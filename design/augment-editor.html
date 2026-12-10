@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayhem 증강·시너지 편집기</title>
+<style>
+:root {
+	--bg: #14161b; --panel: #1d2027; --panel2: #252932; --line: #343a46; --text: #e6e8ec; --muted: #9aa1ad;
+	--accent: #7aa2ff; --danger: #ff6b6b; --ok: #5fd38d; --warn: #ffb547;
+	--iron: #d6dce4; --gold: #ffc83d; --diamond: #4debe6; --netherite: #c77dff; --br: #ff8a5c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Malgun Gothic", "Segoe UI", sans-serif; }
+button { font: inherit; color: inherit; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: #2c4a8a; border-color: #3d63b5; }
+button.danger { background: #5a2226; border-color: #8a3036; }
+button.ghost { background: transparent; }
+button:disabled { opacity: .45; cursor: default; }
+input, select, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+textarea { width: 100%; resize: vertical; min-height: 64px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 16px; margin: 0; white-space: nowrap; }
+nav { display: flex; gap: 4px; }
+nav button { border: none; background: transparent; padding: 8px 14px; border-radius: 6px; }
+nav button.active { background: var(--panel2); color: #fff; font-weight: bold; }
+.count-badge { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: var(--warn); color: #222; font-size: 11px; font-weight: bold; text-align: center; }
+#status { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+#status.unsaved { color: var(--warn); }
+main { padding: 16px 20px 60px; max-width: 1200px; margin: 0 auto; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.toolbar .spacer { flex: 1; }
+.toolbar input[type=search] { width: 220px; }
+.muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 8px; overflow: hidden; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--panel2); font-weight: normal; color: var(--muted); font-size: 12px; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #232733; }
+td.desc { white-space: pre-line; color: #cfd3da; }
+td.desc .br { color: var(--br); }
+.tier { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: #15171c; white-space: nowrap; }
+.tier.iron { background: var(--iron); } .tier.gold { background: var(--gold); } .tier.diamond { background: var(--diamond); } .tier.netherite { background: var(--netherite); }
+.chip { display: inline-block; padding: 1px 8px; margin: 1px 4px 1px 0; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); font-size: 12px; white-space: nowrap; }
+.chip.br { border-color: var(--br); color: var(--br); }
+.chip.none { color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; cursor: pointer; }
+.card:hover { border-color: var(--accent); }
+.card h3 { margin: 0 0 6px; font-size: 15px; }
+.card .note { color: var(--warn); font-size: 12px; margin-bottom: 6px; white-space: pre-line; }
+.level { display: flex; gap: 10px; padding: 4px 0; border-top: 1px dashed var(--line); }
+.level .n { min-width: 28px; font-weight: bold; color: var(--accent); }
+.level.br .n { color: var(--br); }
+.level .e { white-space: pre-line; }
+.members { margin-top: 8px; font-size: 12px; }
+.members span { margin-right: 8px; white-space: nowrap; }
+.log { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+.log.pending { border-left: 4px solid var(--warn); }
+.log.applied { opacity: .7; }
+.log .head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.log .act { font-weight: bold; }
+.log .act.add { color: var(--ok); } .log .act.edit { color: var(--accent); } .log .act.delete { color: var(--danger); }
+.log .time { margin-left: auto; color: var(--muted); font-size: 12px; }
+.log ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+.log .before { color: var(--danger); text-decoration: line-through; white-space: pre-line; }
+.log .after { color: var(--ok); white-space: pre-line; }
+.empty { padding: 30px; text-align: center; color: var(--muted); }
+#start { max-width: 560px; margin: 80px auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 28px; }
+#start h2 { margin-top: 0; }
+#start .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: flex-start; justify-content: center; padding: 50px 16px; z-index: 20; overflow: auto; }
+.modal { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; width: 100%; max-width: 640px; padding: 20px; }
+.modal h2 { margin: 0 0 14px; font-size: 17px; }
+.modal.confirm { max-width: 460px; }
+.field { margin-bottom: 12px; }
+.field > label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.field input[type=text] { width: 100%; }
+.check { display: inline-flex; align-items: center; gap: 6px; margin: 2px 12px 2px 0; cursor: pointer; }
+.hint { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.error { color: var(--danger); font-size: 13px; min-height: 18px; }
+.actions { display: flex; gap: 8px; margin-top: 16px; align-items: center; }
+.actions .spacer { flex: 1; }
+.lvl-row { display: grid; grid-template-columns: 70px 120px 1fr 34px; gap: 8px; align-items: start; margin-bottom: 6px; }
+.lvl-row input[type=number] { width: 70px; }
+.lvl-head { display: grid; grid-template-columns: 70px 120px 1fr 34px; gap: 8px; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.warnbox { background: #3a1f22; border: 1px solid #6b2f34; border-radius: 6px; padding: 10px 12px; margin: 10px 0; max-height: 240px; overflow: auto; }
+.warnbox ul { margin: 6px 0 0; padding-left: 18px; }
+#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--panel2); border: 1px solid var(--line); padding: 8px 16px; border-radius: 6px; display: none; z-index: 30; }
+</style>
+</head>
+<body>
+<header>
+	<h1>Mayhem 증강·시너지 편집기</h1>
+	<nav id="tabs" hidden>
+		<button data-tab="augments">증강</button>
+		<button data-tab="synergies">시너지</button>
+		<button data-tab="log">편집 기록</button>
+	</nav>
+	<span id="status"></span>
+</header>
+
+<div id="start">
+	<h2>데이터 파일 열기</h2>
+	<p>같은 폴더의 <b>augments.json</b>을 열어 주세요. 바꾼 내용은 그 파일에 바로 저장되고, 편집 기록도 함께 남습니다.</p>
+	<p class="muted" id="start-note">Edge 또는 Chrome에서 열어야 파일에 바로 저장됩니다.</p>
+	<div class="buttons">
+		<button class="primary" id="btn-reopen" hidden>지난 파일 다시 열기</button>
+		<button class="primary" id="btn-open">augments.json 열기</button>
+	</div>
+	<input type="file" id="fallback-input" accept=".json,application/json" hidden>
+</div>
+
+<main id="app" hidden></main>
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+// ---------- 상수 ----------
+const TIERS = [
+	{ id: "iron", name: "철" },
+	{ id: "gold", name: "금" },
+	{ id: "diamond", name: "다이아" },
+	{ id: "netherite", name: "네더라이트" },
+];
+const TIER_ORDER = Object.fromEntries(TIERS.map((t, i) => [t.id, i]));
+const TIER_NAME = Object.fromEntries(TIERS.map(t => [t.id, t.name]));
+const FIELD_NAMES = {
+	name: "이름", tier: "등급", description: "내용", synergies: "시너지", battleRoyale: "배틀로얄 전용",
+	battleRoyaleExtra: "배틀로얄 추가 효과", levels: "조건·효과", note: "메모",
+};
+const FS_SUPPORTED = "showOpenFilePicker" in window;
+
+// ---------- 상태 ----------
+let data = null;          // augments.json 내용
+let fileHandle = null;    // File System Access 핸들(지원 시)
+let lastModified = 0;     // 마지막으로 읽거나 쓴 파일 시각
+let fallbackDirty = false;
+let tab = "augments";
+const filters = { search: "", tier: "", synergy: "", br: "" };
+
+// ---------- DOM 도우미 ----------
+function h(tag, props, ...children) {
+	const el = document.createElement(tag);
+	for (const [k, v] of Object.entries(props || {})) {
+		if (v === undefined || v === null || v === false) continue;
+		if (k === "class") el.className = v;
+		else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+		else if (k in el && typeof v !== "string") el[k] = v;
+		else el.setAttribute(k, v === true ? "" : v);
+	}
+	for (const c of children.flat()) {
+		if (c === null || c === undefined || c === false) continue;
+		el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+	}
+	return el;
+}
+function tierBadge(t) { return h("span", { class: "tier " + t }, TIER_NAME[t] || t); }
+function toast(msg) {
+	const t = document.getElementById("toast");
+	t.textContent = msg; t.style.display = "block";
+	clearTimeout(toast.timer); toast.timer = setTimeout(() => t.style.display = "none", 2600);
+}
+function setStatus(text, unsaved) {
+	const s = document.getElementById("status");
+	s.textContent = text; s.classList.toggle("unsaved", !!unsaved);
+}
+function nowIso() {
+	const d = new Date(), p = n => String(n).padStart(2, "0");
+	return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+function clone(v) { return JSON.parse(JSON.stringify(v)); }
+function synergyName(id) { const s = data.synergies.find(x => x.id === id); return s ? s.name : id; }
+
+// ---------- 파일 입출력 ----------
+const DB = { name: "mayhem-augment-editor", store: "handles" };
+function idb(mode, fn) {
+	return new Promise((resolve, reject) => {
+		const req = indexedDB.open(DB.name, 1);
+		req.onupgradeneeded = () => req.result.createObjectStore(DB.store);
+		req.onerror = () => reject(req.error);
+		req.onsuccess = () => {
+			const tx = req.result.transaction(DB.store, mode);
+			const r = fn(tx.objectStore(DB.store));
+			tx.oncomplete = () => resolve(r && r.result);
+			tx.onerror = () => reject(tx.error);
+		};
+	});
+}
+
+function validate(d) {
+	if (!d || !Array.isArray(d.augments) || !Array.isArray(d.synergies)) throw new Error("augments.json 형식이 아닙니다 (augments·synergies 목록 없음)");
+	if (!Array.isArray(d.log)) d.log = [];
+	return d;
+}
+
+async function readHandle() {
+	const file = await fileHandle.getFile();
+	lastModified = file.lastModified;
+	return validate(JSON.parse(await file.text()));
+}
+
+async function openWithHandle(handle) {
+	fileHandle = handle;
+	data = await readHandle();
+	await idb("readwrite", s => s.put(handle, "augments"));
+	started();
+}
+
+async function openFile() {
+	if (!FS_SUPPORTED) { document.getElementById("fallback-input").click(); return; }
+	try {
+		const [handle] = await window.showOpenFilePicker({
+			types: [{ description: "augments.json", accept: { "application/json": [".json"] } }],
+		});
+		await openWithHandle(handle);
+	} catch (e) {
+		if (e.name !== "AbortError") alert("열기 실패: " + e.message);
+	}
+}
+
+async function reopenFile() {
+	try {
+		const handle = await idb("readonly", s => s.get("augments"));
+		if (!handle) { openFile(); return; }
+		if (await handle.requestPermission({ mode: "readwrite" }) !== "granted") { toast("파일 권한이 거부되었습니다"); return; }
+		await openWithHandle(handle);
+	} catch (e) {
+		alert("다시 열기 실패: " + e.message + "\n'augments.json 열기'로 다시 선택해 주세요.");
+	}
+}
+
+/** 바깥(Claude 등)에서 파일이 바뀌었으면 다시 읽는다. 변경 작업 전에 항상 부른다. */
+async function syncFromDisk() {
+	if (!fileHandle) return;
+	const file = await fileHandle.getFile();
+	if (file.lastModified !== lastModified) {
+		data = validate(JSON.parse(await file.text()));
+		lastModified = file.lastModified;
+		render();
+		toast("파일이 바깥에서 바뀌어 다시 불러왔습니다");
+	}
+}
+
+async function save() {
+	const text = JSON.stringify(data, null, 2) + "\n";
+	if (fileHandle) {
+		const w = await fileHandle.createWritable();
+		await w.write(text);
+		await w.close();
+		lastModified = (await fileHandle.getFile()).lastModified;
+		setStatus("저장됨 " + new Date().toLocaleTimeString("ko-KR"));
+	} else {
+		fallbackDirty = true;
+		setStatus("저장 안 됨 — 'JSON 내려받기'로 저장하세요", true);
+	}
+}
+
+function downloadJson() {
+	const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+	const a = h("a", { href: URL.createObjectURL(blob), download: "augments.json" });
+	a.click();
+	URL.revokeObjectURL(a.href);
+	fallbackDirty = false;
+	setStatus("내려받음 — design 폴더의 augments.json을 바꿔 넣으세요");
+}
+
+// ---------- 변경 + 기록 ----------
+function addLog(entry) {
+	const seq = data.log.reduce((m, e) => Math.max(m, e.seq || 0), 0) + 1;
+	data.log.push({ seq, time: nowIso(), ...entry, applied: false });
+}
+
+function diff(before, after, fields) {
+	const changes = {};
+	for (const f of fields) {
+		if (JSON.stringify(before[f]) !== JSON.stringify(after[f])) changes[f] = { before: before[f], after: after[f] };
+	}
+	return changes;
+}
+
+async function mutate(fn) {
+	try {
+		await syncFromDisk();
+	} catch (e) {
+		alert("파일을 다시 읽지 못했습니다: " + e.message);
+		return;
+	}
+	fn();
+	render();
+	try {
+		await save();
+	} catch (e) {
+		setStatus("저장 실패", true);
+		alert("저장 실패: " + e.message);
+	}
+}
+
+function newId(prefix) { return prefix + "_" + Date.now().toString(36); }
+
+const AUG_FIELDS = ["name", "tier", "description", "synergies", "battleRoyale", "battleRoyaleExtra"];
+const SYN_FIELDS = ["name", "levels", "note"];
+
+// ---------- 화면 ----------
+function started() {
+	document.getElementById("start").hidden = true;
+	document.getElementById("app").hidden = false;
+	document.getElementById("tabs").hidden = false;
+	if (fileHandle) setStatus("열림: " + fileHandle.name);
+	render();
+}
+
+function render() {
+	if (!data) return;
+	const pending = data.log.filter(e => !e.applied).length;
+	document.querySelectorAll("#tabs button").forEach(b => {
+		b.classList.toggle("active", b.dataset.tab === tab);
+		if (b.dataset.tab === "log") {
+			b.replaceChildren("편집 기록", pending ? h("span", { class: "count-badge", title: "게임에 아직 반영되지 않은 변경" }, pending) : "");
+		}
+	});
+	const app = document.getElementById("app");
+	app.replaceChildren(tab === "augments" ? renderAugments() : tab === "synergies" ? renderSynergies() : renderLog());
+}
+
+function fileButtons() {
+	return fileHandle ? [] : [h("button", { onclick: downloadJson }, "JSON 내려받기")];
+}
+
+function renderAugments() {
+	const q = filters.search.trim().toLowerCase();
+	const list = data.augments
+		.filter(a => !filters.tier || a.tier === filters.tier)
+		.filter(a => !filters.synergy || (filters.synergy === "-" ? a.synergies.length === 0 : a.synergies.includes(filters.synergy)))
+		.filter(a => !filters.br || (filters.br === "br") === !!a.battleRoyale)
+		.filter(a => !q || (a.name + "\n" + a.description + "\n" + (a.battleRoyaleExtra || "")).toLowerCase().includes(q))
+		.sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.name.localeCompare(b.name, "ko"));
+	const perTier = TIERS.map(t => `${t.name} ${data.augments.filter(a => a.tier === t.id).length}`).join(" · ");
+
+	const toolbar = h("div", { class: "toolbar" },
+		h("input", { type: "search", placeholder: "이름·내용 검색", value: filters.search,
+			oninput: e => { filters.search = e.target.value; rerenderKeepFocus(e.target); } }),
+		h("select", { onchange: e => { filters.tier = e.target.value; render(); } },
+			h("option", { value: "" }, "모든 등급"),
+			TIERS.map(t => h("option", { value: t.id, selected: filters.tier === t.id }, t.name))),
+		h("select", { onchange: e => { filters.synergy = e.target.value; render(); } },
+			h("option", { value: "" }, "모든 시너지"),
+			h("option", { value: "-", selected: filters.synergy === "-" }, "시너지 없음"),
+			data.synergies.map(s => h("option", { value: s.id, selected: filters.synergy === s.id }, s.name))),
+		h("select", { onchange: e => { filters.br = e.target.value; render(); } },
+			h("option", { value: "" }, "모든 모드"),
+			h("option", { value: "any", selected: filters.br === "any" }, "공용"),
+			h("option", { value: "br", selected: filters.br === "br" }, "배틀로얄 전용")),
+		h("span", { class: "muted" }, `${list.length} / ${data.augments.length}개 (${perTier})`),
+		h("span", { class: "spacer" }),
+		...fileButtons(),
+		h("button", { class: "primary", onclick: () => augmentDialog(null) }, "+ 증강 추가"));
+
+	if (!list.length) return h("div", {}, toolbar, h("div", { class: "empty" }, "조건에 맞는 증강이 없습니다"));
+	return h("div", {}, toolbar, h("table", {},
+		h("thead", {}, h("tr", {}, h("th", {}, "등급"), h("th", {}, "이름"), h("th", {}, "시너지"), h("th", {}, "내용"))),
+		h("tbody", {}, list.map(a => h("tr", { onclick: () => augmentDialog(a.id) },
+			h("td", {}, tierBadge(a.tier)),
+			h("td", {}, h("b", {}, a.name), a.battleRoyale ? h("div", {}, h("span", { class: "chip br" }, "배틀로얄 전용")) : null),
+			h("td", {}, a.synergies.length ? a.synergies.map(s => h("span", { class: "chip" }, synergyName(s))) : h("span", { class: "chip none" }, "없음")),
+			h("td", { class: "desc" }, a.description,
+				a.battleRoyaleExtra ? h("div", { class: "br" }, "(배틀로얄 추가 효과) " + a.battleRoyaleExtra) : null))))));
+}
+
+function rerenderKeepFocus(input) {
+	const pos = input.selectionStart;
+	render();
+	const next = document.querySelector('#app input[type=search]');
+	if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+}
+
+function renderSynergies() {
+	const toolbar = h("div", { class: "toolbar" },
+		h("span", { class: "muted" }, `시너지 ${data.synergies.length}개`),
+		h("span", { class: "spacer" }),
+		...fileButtons(),
+		h("button", { class: "primary", onclick: () => synergyDialog(null) }, "+ 시너지 추가"));
+	if (!data.synergies.length) return h("div", {}, toolbar, h("div", { class: "empty" }, "시너지가 없습니다"));
+	return h("div", {}, toolbar, h("div", { class: "cards" }, data.synergies.map(s => {
+		const members = data.augments.filter(a => a.synergies.includes(s.id))
+			.sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.name.localeCompare(b.name, "ko"));
+		const normal = members.filter(a => !a.battleRoyale).length;
+		return h("div", { class: "card", onclick: () => synergyDialog(s.id) },
+			h("h3", {}, s.name, " ", h("span", { class: "muted" }, `· 증강 ${normal}개` + (members.length > normal ? ` (+배틀로얄 전용 ${members.length - normal}개)` : ""))),
+			s.note ? h("div", { class: "note" }, s.note) : null,
+			s.levels.length ? s.levels.map(l => h("div", { class: "level" + (l.battleRoyale ? " br" : "") },
+				h("span", { class: "n" }, l.count + "/"),
+				h("span", { class: "e" }, l.effect, l.battleRoyale ? h("span", { class: "chip br", style: "margin-left:6px" }, "배틀로얄") : null)))
+				: h("div", { class: "muted" }, "조건 없음"),
+			h("div", { class: "members" }, members.length
+				? members.map(a => h("span", {}, h("span", { style: `color:var(--${a.tier})` }, "■ "), a.name, a.battleRoyale ? " (BR)" : ""))
+				: h("span", { class: "muted" }, "속한 증강 없음")));
+	})));
+}
+
+function describeValue(field, v) {
+	if (field === "synergies") return v && v.length ? v.map(synergyName).join(", ") : "없음";
+	if (field === "battleRoyale") return v ? "예" : "아니오";
+	if (field === "tier") return TIER_NAME[v] || v;
+	if (field === "levels") return (v || []).map(l => `${l.count}/${l.battleRoyale ? " [배틀로얄]" : ""} ${l.effect}`).join("\n") || "없음";
+	return v === "" || v === undefined ? "(비어 있음)" : String(v);
+}
+
+function renderLog() {
+	const pending = data.log.filter(e => !e.applied).length;
+	const entries = [...data.log].reverse();
+	const toolbar = h("div", { class: "toolbar" },
+		h("span", {}, pending ? `게임에 반영되지 않은 변경 ${pending}건` : "모든 변경이 게임에 반영되어 있습니다"),
+		h("span", { class: "spacer" }),
+		h("span", { class: "muted" }, "반영 여부는 Claude가 구현 후 표시합니다"));
+	const ACT = { add: "추가", edit: "수정", delete: "삭제", baseline: "기준" };
+	const KIND = { augment: "증강", synergy: "시너지", all: "" };
+	return h("div", {}, toolbar, entries.map(e => {
+		const items = [];
+		if (e.action === "edit" && e.changes) {
+			for (const [f, c] of Object.entries(e.changes)) {
+				items.push(h("li", {}, FIELD_NAMES[f] || f, ": ",
+					h("span", { class: "before" }, describeValue(f, c.before)), " → ",
+					h("span", { class: "after" }, describeValue(f, c.after))));
+			}
+		}
+		if ((e.action === "add" || e.action === "delete") && e.data) {
+			const fields = e.kind === "augment" ? AUG_FIELDS : SYN_FIELDS;
+			for (const f of fields) {
+				if (f === "name" || e.data[f] === undefined || e.data[f] === "") continue;
+				items.push(h("li", {}, FIELD_NAMES[f] || f, ": ", h("span", { class: e.action === "add" ? "after" : "before" }, describeValue(f, e.data[f]))));
+			}
+		}
+		if (e.affected && e.affected.length) items.push(h("li", {}, "시너지가 빠진 증강: " + e.affected.join(", ")));
+		return h("div", { class: "log " + (e.applied ? "applied" : "pending") },
+			h("div", { class: "head" },
+				h("span", { class: "muted" }, "#" + e.seq),
+				h("span", { class: "act " + e.action }, `${KIND[e.kind] || ""} ${ACT[e.action] || e.action}`.trim()),
+				h("b", {}, e.name),
+				h("span", { class: "chip" + (e.applied ? "" : " br") }, e.applied ? "반영됨" : "미반영"),
+				h("span", { class: "time" }, (e.time || "").replace("T", " "))),
+			items.length ? h("ul", {}, items) : null);
+	}));
+}
+
+// ---------- 대화상자 ----------
+function openModal(build, cls) {
+	return new Promise(resolve => {
+		const overlay = h("div", { class: "overlay" });
+		const close = v => { overlay.remove(); document.removeEventListener("keydown", onKey); resolve(v); };
+		const onKey = e => { if (e.key === "Escape") close(undefined); };
+		document.addEventListener("keydown", onKey);
+		overlay.addEventListener("mousedown", e => { if (e.target === overlay) close(undefined); });
+		overlay.append(h("div", { class: "modal " + (cls || "") }, build(close)));
+		document.body.append(overlay);
+		const first = overlay.querySelector("input[type=text], textarea");
+		if (first) first.focus();
+	});
+}
+
+function confirmDialog({ title, message, list, listTitle, okText }) {
+	return openModal(close => [
+		h("h2", {}, title),
+		h("div", {}, message),
+		list ? h("div", { class: "warnbox" }, h("b", {}, listTitle),
+			list.length ? h("ul", {}, list.map(x => h("li", {}, x))) : h("div", { class: "muted" }, "없음")) : null,
+		h("div", { class: "actions" }, h("span", { class: "spacer" }),
+			h("button", { onclick: () => close(false) }, "취소"),
+			h("button", { class: "danger", onclick: () => close(true) }, okText || "삭제")),
+	], "confirm");
+}
+
+function augmentDialog(id) {
+	const existing = id ? data.augments.find(a => a.id === id) : null;
+	const draft = existing ? clone(existing)
+		: { id: newId("new"), name: "", tier: "iron", description: "", synergies: [], battleRoyale: false, battleRoyaleExtra: "" };
+	openModal(close => {
+		const err = h("div", { class: "error" });
+		const name = h("input", { type: "text", value: draft.name, maxlength: 40 });
+		const tier = h("select", {}, TIERS.map(t => h("option", { value: t.id, selected: draft.tier === t.id }, t.name)));
+		const desc = h("textarea", { rows: 4 }, draft.description);
+		const brExtra = h("textarea", { rows: 2 }, draft.battleRoyaleExtra || "");
+		const br = h("input", { type: "checkbox", checked: !!draft.battleRoyale });
+		const synChecks = data.synergies.map(s => {
+			const cb = h("input", { type: "checkbox", value: s.id, checked: draft.synergies.includes(s.id) });
+			return { s, cb, el: h("label", { class: "check" }, cb, s.name) };
+		});
+		const submit = async () => {
+			const next = {
+				id: draft.id, name: name.value.trim(), tier: tier.value, description: desc.value.trim(),
+				synergies: synChecks.filter(x => x.cb.checked).map(x => x.s.id),
+				battleRoyale: br.checked, battleRoyaleExtra: brExtra.value.trim(),
+			};
+			if (!next.name) { err.textContent = "이름을 입력하세요"; return; }
+			if (!next.description) { err.textContent = "내용을 입력하세요"; return; }
+			if (data.augments.some(a => a.id !== next.id && a.name === next.name)) { err.textContent = "같은 이름의 증강이 이미 있습니다"; return; }
+			if (existing) {
+				const changes = diff(existing, next, AUG_FIELDS);
+				if (!Object.keys(changes).length) { close(); return; }
+				close();
+				await mutate(() => {
+					const cur = data.augments.find(a => a.id === next.id);
+					if (!cur) { toast("그 사이 삭제된 증강입니다"); return; }
+					const realChanges = diff(cur, next, AUG_FIELDS);
+					Object.assign(cur, next);
+					addLog({ action: "edit", kind: "augment", id: next.id, name: next.name, changes: realChanges });
+				});
+				toast(`'${next.name}' 수정됨`);
+			} else {
+				close();
+				await mutate(() => {
+					data.augments.push(next);
+					addLog({ action: "add", kind: "augment", id: next.id, name: next.name, data: clone(next) });
+				});
+				toast(`'${next.name}' 추가됨`);
+			}
+		};
+		const remove = async () => {
+			const ok = await confirmDialog({
+				title: "증강 삭제",
+				message: h("div", {}, "정말 ", h("b", {}, `[${TIER_NAME[existing.tier]}] ${existing.name}`), " 증강을 삭제할까요?"),
+				okText: "삭제",
+			});
+			if (!ok) return;
+			close();
+			await mutate(() => {
+				const cur = data.augments.find(a => a.id === existing.id);
+				if (!cur) return;
+				data.augments = data.augments.filter(a => a.id !== existing.id);
+				addLog({ action: "delete", kind: "augment", id: cur.id, name: cur.name, data: clone(cur) });
+			});
+			toast(`'${existing.name}' 삭제됨`);
+		};
+		return [
+			h("h2", {}, existing ? "증강 수정" : "증강 추가"),
+			h("div", { class: "field" }, h("label", {}, "증강 이름"), name),
+			h("div", { class: "field" }, h("label", {}, "등급"), tier),
+			h("div", { class: "field" }, h("label", {}, "증강 내용"), desc, h("div", { class: "hint" }, "게임 설명에 그대로 쓰입니다. 줄바꿈 가능")),
+			h("div", { class: "field" }, h("label", {}, "시너지 (선택하지 않으면 시너지 없는 증강)"),
+				synChecks.length ? synChecks.map(x => x.el) : h("span", { class: "muted" }, "추가된 시너지가 없습니다")),
+			h("div", { class: "field" }, h("label", { class: "check" }, br, "배틀로얄 전용 증강")),
+			h("div", { class: "field" }, h("label", {}, "배틀로얄 추가 효과 (선택)"), brExtra,
+				h("div", { class: "hint" }, "공용 증강이 배틀로얄에서만 추가로 얻는 효과. 없으면 비워 두세요")),
+			err,
+			h("div", { class: "actions" },
+				existing ? h("button", { class: "danger", onclick: remove }, "삭제") : null,
+				h("span", { class: "spacer" }),
+				h("button", { onclick: () => close() }, "취소"),
+				h("button", { class: "primary", onclick: submit }, existing ? "저장" : "추가")),
+		];
+	});
+}
+
+function synergyDialog(id) {
+	const existing = id ? data.synergies.find(s => s.id === id) : null;
+	const draft = existing ? clone(existing) : { id: newId("new"), name: "", levels: [{ count: 2, battleRoyale: false, effect: "" }], note: "" };
+	openModal(close => {
+		const err = h("div", { class: "error" });
+		const name = h("input", { type: "text", value: draft.name, maxlength: 30 });
+		const note = h("input", { type: "text", value: draft.note || "", maxlength: 200 });
+		const rowsBox = h("div");
+		const rows = [];
+		const addRow = l => {
+			const count = h("input", { type: "number", min: 1, max: 99, value: l.count });
+			const br = h("input", { type: "checkbox", checked: !!l.battleRoyale });
+			const effect = h("textarea", { rows: 1, style: "min-height:34px" }, l.effect);
+			const row = { count, br, effect };
+			const el = h("div", { class: "lvl-row" }, count, h("label", { class: "check" }, br, "배틀로얄 전용"), effect,
+				h("button", { class: "ghost", title: "이 조건 삭제", onclick: () => { rows.splice(rows.indexOf(row), 1); el.remove(); } }, "✕"));
+			row.el = el;
+			rows.push(row);
+			rowsBox.append(el);
+		};
+		draft.levels.forEach(addRow);
+		const submit = async () => {
+			const levels = [];
+			for (const r of rows) {
+				const c = Number(r.count.value);
+				if (!Number.isInteger(c) || c < 1 || c > 99) { err.textContent = "증강 개수는 1~99 사이 정수여야 합니다"; return; }
+				if (!r.effect.value.trim()) { err.textContent = `${c}개 조건의 효과를 입력하세요`; return; }
+				levels.push({ count: c, battleRoyale: r.br.checked, effect: r.effect.value.trim() });
+			}
+			levels.sort((a, b) => a.count - b.count || Number(a.battleRoyale) - Number(b.battleRoyale));
+			const next = { id: draft.id, name: name.value.trim(), levels, note: note.value.trim() };
+			if (!next.name) { err.textContent = "이름을 입력하세요"; return; }
+			if (data.synergies.some(s => s.id !== next.id && s.name === next.name)) { err.textContent = "같은 이름의 시너지가 이미 있습니다"; return; }
+			if (existing) {
+				if (!Object.keys(diff(existing, next, SYN_FIELDS)).length) { close(); return; }
+				close();
+				await mutate(() => {
+					const cur = data.synergies.find(s => s.id === next.id);
+					if (!cur) { toast("그 사이 삭제된 시너지입니다"); return; }
+					const changes = diff(cur, next, SYN_FIELDS);
+					Object.assign(cur, next);
+					addLog({ action: "edit", kind: "synergy", id: next.id, name: next.name, changes });
+				});
+				toast(`'${next.name}' 수정됨`);
+			} else {
+				close();
+				await mutate(() => {
+					data.synergies.push(next);
+					addLog({ action: "add", kind: "synergy", id: next.id, name: next.name, data: clone(next) });
+				});
+				toast(`'${next.name}' 추가됨`);
+			}
+		};
+		const remove = async () => {
+			const affected = data.augments.filter(a => a.synergies.includes(existing.id))
+				.sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.name.localeCompare(b.name, "ko"));
+			const ok = await confirmDialog({
+				title: "시너지 삭제",
+				message: h("div", {}, "정말 ", h("b", {}, existing.name), " 시너지를 삭제할까요? 아래 증강에서 이 시너지가 빠집니다(증강 자체는 남습니다)."),
+				listTitle: `영향받는 증강 ${affected.length}개`,
+				list: affected.map(a => `[${TIER_NAME[a.tier]}] ${a.name}` + (a.synergies.length === 1 ? " → 시너지 없음" : "")),
+				okText: "시너지 삭제",
+			});
+			if (!ok) return;
+			close();
+			await mutate(() => {
+				const cur = data.synergies.find(s => s.id === existing.id);
+				if (!cur) return;
+				const hit = data.augments.filter(a => a.synergies.includes(cur.id));
+				hit.forEach(a => a.synergies = a.synergies.filter(x => x !== cur.id));
+				data.synergies = data.synergies.filter(s => s.id !== cur.id);
+				addLog({ action: "delete", kind: "synergy", id: cur.id, name: cur.name, data: clone(cur), affected: hit.map(a => a.name) });
+			});
+			toast(`'${existing.name}' 삭제됨`);
+		};
+		return [
+			h("h2", {}, existing ? "시너지 수정" : "시너지 추가"),
+			h("div", { class: "field" }, h("label", {}, "시너지 이름"), name),
+			h("div", { class: "field" }, h("label", {}, "조건별 효과"),
+				h("div", { class: "lvl-head" }, h("span", {}, "증강 개수"), h("span", {}, "모드"), h("span", {}, "켜지는 효과"), h("span")),
+				rowsBox,
+				h("button", { onclick: () => {
+					const last = rows.length ? Number(rows[rows.length - 1].count.value) || 1 : 1;
+					addRow({ count: last + 1, battleRoyale: false, effect: "" });
+				} }, "+ 조건 추가"),
+				h("div", { class: "hint" }, "조건 개수는 2/3/4, 2/4/6처럼 자유롭게 정할 수 있습니다. 서로 다른 증강 수로 세고, 달성한 조건은 모두 누적 적용됩니다. '배틀로얄 전용' 조건은 배틀로얄에서만 켜집니다.")),
+			h("div", { class: "field" }, h("label", {}, "메모 (선택)"), note),
+			err,
+			h("div", { class: "actions" },
+				existing ? h("button", { class: "danger", onclick: remove }, "삭제") : null,
+				h("span", { class: "spacer" }),
+				h("button", { onclick: () => close() }, "취소"),
+				h("button", { class: "primary", onclick: submit }, existing ? "저장" : "추가")),
+		];
+	});
+}
+
+// ---------- 시작 ----------
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; render(); }));
+document.getElementById("btn-open").addEventListener("click", openFile);
+document.getElementById("btn-reopen").addEventListener("click", reopenFile);
+document.getElementById("fallback-input").addEventListener("change", async e => {
+	const file = e.target.files[0];
+	if (!file) return;
+	try {
+		data = validate(JSON.parse(await file.text()));
+		started();
+		setStatus("읽기 전용 모드 — 바꾼 뒤 'JSON 내려받기'로 저장", true);
+	} catch (err) {
+		alert("열기 실패: " + err.message);
+	}
+});
+window.addEventListener("focus", () => { if (fileHandle) syncFromDisk().catch(e => console.warn("다시 읽기 실패", e)); });
+window.addEventListener("beforeunload", e => { if (fallbackDirty) { e.preventDefault(); e.returnValue = ""; } });
+if (!FS_SUPPORTED) {
+	document.getElementById("start-note").textContent = "이 브라우저는 파일에 바로 저장할 수 없습니다. 바꾼 뒤 'JSON 내려받기'로 저장하세요. (Edge·Chrome 권장)";
+} else {
+	idb("readonly", s => s.get("augments")).then(handle => {
+		if (handle) {
+			const b = document.getElementById("btn-reopen");
+			b.hidden = false;
+			b.textContent = `지난 파일 다시 열기 (${handle.name})`;
+		}
+	}).catch(e => console.warn("지난 파일 정보를 읽지 못했습니다", e));
+}
+</script>
+</body>
+</html>

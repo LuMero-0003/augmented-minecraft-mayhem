@@ -1,0 +1,567 @@
+{
+  "schema": 1,
+  "about": "증강·시너지 기획 데이터. augment-editor.html로 편집한다. log에서 applied=false인 항목이 아직 게임에 반영되지 않은 변경이다.",
+  "synergies": [
+    {
+      "id": "miner",
+      "name": "광부",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "채광 행운 +1"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "블록 상호작용 거리 +1, 채굴 속도 +20%"
+        },
+        {
+          "count": 6,
+          "battleRoyale": false,
+          "effect": "광석 채광 시 30% 확률로 다이아몬드 1~3개"
+        },
+        {
+          "count": 8,
+          "battleRoyale": false,
+          "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "gambler",
+      "name": "도박꾼",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "증강 선택 기회마다 무료 리롤 +1"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "무작위 다이아몬드 등급 증강 1개 획득"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "guardian",
+      "name": "수호자",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "방어력 +2"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "최대 체력 +6"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "크기 +25%, 밀치기 저항 +50%"
+        },
+        {
+          "count": 5,
+          "battleRoyale": true,
+          "effect": "체력 50% 미만에서 방어 강도 +4"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "warrior",
+      "name": "전사",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "공격력 +1, 최대 체력 +2"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "공격 속도 +25%"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
+        },
+        {
+          "count": 5,
+          "battleRoyale": true,
+          "effect": "처치 시 6초 동안 신속 II·성급함 II, 쿨다운 10초"
+        }
+      ],
+      "note": "5단계(배틀로얄)는 Claude 추천안으로 임시 적용"
+    },
+    {
+      "id": "explorer",
+      "name": "탐험가",
+      "levels": [
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+        },
+        {
+          "count": 5,
+          "battleRoyale": false,
+          "effect": "탐험가의 나침반 지급"
+        },
+        {
+          "count": 7,
+          "battleRoyale": false,
+          "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "cheat",
+      "name": "치트",
+      "levels": [],
+      "note": "시너지가 켜지면 불이익을 주는 태그. 조건·효과는 추후 상의."
+    }
+  ],
+  "augments": [
+    {
+      "id": "cat_eyes",
+      "name": "고양이 눈",
+      "tier": "iron",
+      "synergies": [
+        "miner"
+      ],
+      "battleRoyale": false,
+      "description": "영구 야간투시 효과를 얻습니다.",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "long_reach",
+      "name": "긴 팔",
+      "tier": "iron",
+      "synergies": [
+        "miner",
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "description": "블록 상호작용 거리 +1\n엔티티 상호작용 거리 +0.5",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "steady_pick",
+      "name": "단단한 곡괭이",
+      "tier": "iron",
+      "synergies": [
+        "miner"
+      ],
+      "battleRoyale": false,
+      "description": "블록 파괴 속도 +20%",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "sea_blessing",
+      "name": "바다의 축복",
+      "tier": "iron",
+      "synergies": [
+        "explorer",
+        "miner"
+      ],
+      "battleRoyale": false,
+      "description": "산소 +3\n수영 속도 +30%\n수중 채굴 속도 +50%",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "spring_legs",
+      "name": "스프링 다리",
+      "tier": "iron",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "description": "점프력 +25%",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "alchemy_1",
+      "name": "연금술 I",
+      "tier": "iron",
+      "synergies": [
+        "gambler"
+      ],
+      "battleRoyale": false,
+      "description": "선택 시 다음 증강 선택지가 두 개만 제시되는 대신\n금 등급으로 등장합니다.",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "silent_step",
+      "name": "잠입의 귀재",
+      "tier": "iron",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "description": "웅크린 동안 모든 소음 차단\n상자를 조용히 엶\n워든·스컬크가 감지하지 못함",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "quick_step",
+      "name": "잰걸음",
+      "tier": "iron",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "description": "이동 속도 +10%",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "augment_dice_1",
+      "name": "증강 주사위 I",
+      "tier": "iron",
+      "synergies": [
+        "gambler"
+      ],
+      "battleRoyale": false,
+      "description": "선택 시 무작위 금 등급 증강 한 개 획득",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "sturdy_heart",
+      "name": "튼튼한 심장",
+      "tier": "iron",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": false,
+      "description": "최대 체력 +4",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "lucky_dice",
+      "name": "행운의 주사위",
+      "tier": "iron",
+      "synergies": [
+        "gambler"
+      ],
+      "battleRoyale": false,
+      "description": "선택 시 리롤권 2장 획득",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "iron_skin",
+      "name": "강철 피부",
+      "tier": "gold",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": false,
+      "description": "방어력 +4\n방어 강도 +2",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "hedgehog",
+      "name": "고슴도치",
+      "tier": "gold",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "description": "근접 공격을 받으면 주변에 가시 발사\n가시 피해 4\n쿨다운 5초",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "berserk",
+      "name": "광폭화",
+      "tier": "gold",
+      "synergies": [
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 8초 동안 힘 II·신속\n쿨다운 30초",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "second_wind",
+      "name": "기사회생",
+      "tier": "gold",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": false,
+      "description": "[조건형] 체력 35% 이하가 되면\n흡수 II·재생 II\n쿨다운 60초",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "sharp_edge",
+      "name": "날 선 칼날",
+      "tier": "gold",
+      "synergies": [
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "description": "공격력 +2",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "dash",
+      "name": "돌진",
+      "tier": "gold",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 바라보는 방향으로 돌진\n돌진 중 낙하 피해 없음\n쿨다운 8초",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "burning_pick",
+      "name": "불타는 곡괭이",
+      "tier": "gold",
+      "synergies": [
+        "miner"
+      ],
+      "battleRoyale": false,
+      "description": "광석이 제련된 상태로 드롭\n제련 경험치 추가 드롭",
+      "battleRoyaleExtra": "곡괭이로 타격 시 대상을 3초 동안 불태움"
+    },
+    {
+      "id": "leap_of_faith",
+      "name": "신뢰의 도약",
+      "tier": "gold",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "description": "낙하 피해 무시",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "alchemy_2",
+      "name": "연금술 II",
+      "tier": "gold",
+      "synergies": [
+        "gambler"
+      ],
+      "battleRoyale": false,
+      "description": "선택 시 다음 증강 선택지가 두 개만 제시되는 대신\n다이아몬드 등급으로 등장합니다.",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "augment_dice_2",
+      "name": "증강 주사위 II",
+      "tier": "gold",
+      "synergies": [
+        "gambler"
+      ],
+      "battleRoyale": false,
+      "description": "선택 시 무작위 다이아몬드 등급 증강 한 개 획득",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "treasure_hunter",
+      "name": "트레저 헌터",
+      "tier": "gold",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "description": "전리품 상자 행운 +0.5\n전리품 상자 증강 경험치 +50%",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "blood_rage",
+      "name": "피의 분노",
+      "tier": "gold",
+      "synergies": [
+        "warrior"
+      ],
+      "battleRoyale": true,
+      "description": "체력이 적을수록 증가 (최대 +50%)\n이동 속도·공격 속도",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "vampiric_strike",
+      "name": "흡혈",
+      "tier": "gold",
+      "synergies": [
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "description": "입힌 피해의 25%만큼 회복",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "behemoth",
+      "name": "거대괴수",
+      "tier": "diamond",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "description": "크기 +25%\n크기에 비례해 최대 체력 증가",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "colossus",
+      "name": "거신",
+      "tier": "diamond",
+      "synergies": [
+        "guardian",
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "description": "최대 체력 +10\n크기 +25%\n공격력 +2",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "pickaxe_upgrade",
+      "name": "곡괭이 업그레이드",
+      "tier": "diamond",
+      "synergies": [
+        "miner"
+      ],
+      "battleRoyale": false,
+      "description": "파괴되지 않는 다이아몬드 곡괭이 획득\n광석을 캐면 낮은 확률로 효율·행운 상승\n효율 5·행운 3 달성 시 네더라이트로 업그레이드\n최대치 효율 8·행운 6으로 증가",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "overdrive",
+      "name": "극한 가속",
+      "tier": "diamond",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "description": "달리는 동안 이동 속도 서서히 증가\n최대 +100%, 멈추면 서서히 감소",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "diamond_detector",
+      "name": "다이아몬드 감지기",
+      "tier": "diamond",
+      "synergies": [
+        "miner",
+        "cheat"
+      ],
+      "battleRoyale": false,
+      "description": "주변 12칸의 다이아몬드 광석을 하이라이트해\n벽 너머에서도 볼 수 있게 됩니다.",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "double_jump",
+      "name": "더블 점프",
+      "tier": "diamond",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "description": "점프력 +25%\n공중에서 1회 추가 점프",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "warlord",
+      "name": "전쟁군주",
+      "tier": "diamond",
+      "synergies": [
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "description": "공격력 +4\n공격 속도 +25%",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "augment_bundle",
+      "name": "증강 꾸러미",
+      "tier": "diamond",
+      "synergies": [
+        "gambler"
+      ],
+      "battleRoyale": false,
+      "description": "선택 시 무작위 증강 두 개를 획득합니다.\n(등급 무관, 같은 확률)",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "shockwave",
+      "name": "충격파",
+      "tier": "diamond",
+      "synergies": [
+        "warrior"
+      ],
+      "battleRoyale": true,
+      "description": "[액티브] 반경 5칸에 피해 6과 띄우기\n쿨다운 20초",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "polymorph",
+      "name": "폴리모프",
+      "tier": "diamond",
+      "synergies": [
+        "gambler"
+      ],
+      "battleRoyale": false,
+      "description": "선택 시 이 증강을 제외한 보유 중인 모든 증강을\n무작위 다이아몬드 등급 증강으로 교체합니다.\n교체 전에 보유했던 증강이 다시 등장할 수 있습니다.",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "fever_time",
+      "name": "피버 타임",
+      "tier": "diamond",
+      "synergies": [
+        "miner"
+      ],
+      "battleRoyale": false,
+      "description": "블록 파괴 시 2% 확률로 피버 타임\n피버 타임: 5초 동안 성급함 II",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "ancient_core",
+      "name": "고대의 핵",
+      "tier": "netherite",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": false,
+      "description": "최대 체력 +20\n방어 강도 +4",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "ore_god",
+      "name": "광(鑛)신",
+      "tier": "netherite",
+      "synergies": [
+        "miner"
+      ],
+      "battleRoyale": false,
+      "description": "채굴 속도 +100%, 채광 행운 +2\n돌, 심층암 즉시 채굴",
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "teleport",
+      "name": "텔레포트",
+      "tier": "netherite",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 바라보는 위치로 순간이동\n최대 20칸\n쿨다운 15초",
+      "battleRoyaleExtra": ""
+    }
+  ],
+  "log": [
+    {
+      "seq": 1,
+      "time": "2026-12-11T00:00:00",
+      "action": "baseline",
+      "kind": "all",
+      "id": "",
+      "name": "memo 폴더에서 옮긴 초기 데이터 (증강 38개, 시너지 6개)",
+      "applied": true
+    }
+  ]
+}
