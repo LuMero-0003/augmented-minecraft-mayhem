@@ -52,6 +52,8 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> BattleRoyaleHud.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.LootSensePayload.TYPE,
 				(payload, context) -> LootSenseClient.apply(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.OreSensePayload.TYPE,
+				(payload, context) -> OreSenseClient.apply(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			ClientAugmentState.reset();
 			ClearHud.reset();
@@ -60,6 +62,7 @@ public class MayhemClient implements ClientModInitializer {
 			VisualCueManager.stop();
 			ClientGameResult.reset();
 			LootSenseClient.reset();
+			OreSenseClient.reset();
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			AugmentKeys.tick(client);
@@ -68,6 +71,7 @@ public class MayhemClient implements ClientModInitializer {
 			ClientGameResult.tick(client);
 			com.mayhem.client.mobility.AirJumpClient.tick(client);
 			LootSenseClient.tick(client);
+			OreSenseClient.tick(client);
 		});
 		HudElementRegistry.addLast(Mayhem.id("augment_hint"), new AugmentHud());
 		HudElementRegistry.addLast(Mayhem.id("clear_objectives"), new ClearHud());

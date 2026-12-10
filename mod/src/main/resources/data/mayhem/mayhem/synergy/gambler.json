@@ -1,0 +1,22 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "free_rerolls",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "random_augment",
+          "tier": "diamond"
+        }
+      ]
+    }
+  ]
+}

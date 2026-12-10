@@ -3,6 +3,7 @@
 	"package": "com.mayhem.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"BlockDestroyProgressMixin",
 		"BlockDropsMixin",
 		"EnchantRandomlyMixin",
 		"EnchantWithLevelsMixin",

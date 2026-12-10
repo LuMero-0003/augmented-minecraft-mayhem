@@ -1,0 +1,13 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "gambler"
+  ],
+  "icon": "minecraft:chorus_fruit",
+  "effects": [
+    {
+      "type": "polymorph",
+      "tier": "diamond"
+    }
+  ]
+}

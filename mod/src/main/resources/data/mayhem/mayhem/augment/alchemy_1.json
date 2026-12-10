@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "gambler"
+  ],
+  "icon": "minecraft:brewing_stand",
+  "effects": [
+    {
+      "type": "alchemy",
+      "tier": "gold",
+      "slots": 2
+    }
+  ]
+}

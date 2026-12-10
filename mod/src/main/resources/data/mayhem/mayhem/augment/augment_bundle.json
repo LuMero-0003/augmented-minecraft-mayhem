@@ -1,0 +1,13 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "gambler"
+  ],
+  "icon": "minecraft:bundle",
+  "effects": [
+    {
+      "type": "random_augment",
+      "count": 2
+    }
+  ]
+}

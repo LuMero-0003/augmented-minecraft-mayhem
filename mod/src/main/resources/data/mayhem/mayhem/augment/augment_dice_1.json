@@ -1,0 +1,13 @@
+{
+  "tier": "iron",
+  "tags": [
+    "gambler"
+  ],
+  "icon": "minecraft:gold_nugget",
+  "effects": [
+    {
+      "type": "random_augment",
+      "tier": "gold"
+    }
+  ]
+}

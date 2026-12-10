@@ -1,0 +1,25 @@
+{
+  "tier": "netherite",
+  "tags": [
+    "miner"
+  ],
+  "icon": "minecraft:netherite_pickaxe",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:block_break_speed",
+      "amount": 1.0,
+      "operation": "add_multiplied_base"
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:mining_fortune",
+      "amount": 2
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:instant_mine",
+      "amount": 1
+    }
+  ]
+}

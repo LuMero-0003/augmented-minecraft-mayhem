@@ -1,0 +1,13 @@
+{
+  "tier": "iron",
+  "tags": [
+    "miner"
+  ],
+  "icon": "minecraft:golden_carrot",
+  "effects": [
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:night_vision"
+    }
+  ]
+}

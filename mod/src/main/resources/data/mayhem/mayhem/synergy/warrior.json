@@ -38,6 +38,18 @@
           "seconds": 3
         }
       ]
+    },
+    {
+      "count": 5,
+      "mode": "battle_royale",
+      "effects": [
+        {
+          "type": "trigger",
+          "event": "kill",
+          "skill": "frenzy",
+          "cooldown": 200
+        }
+      ]
     }
   ]
 }

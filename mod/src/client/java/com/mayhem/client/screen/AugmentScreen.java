@@ -92,15 +92,18 @@ public class AugmentScreen extends Screen {
 						MayhemSounds.pick();
 						send(AugmentActionPayload.Action.PICK, s);
 					}));
-			// 카드마다 무료 1회, 그 뒤로는 리롤권 사용(판정은 서버)
-			boolean needsTicket = view.rerolled();
+			// 카드마다 무료 1회, 그 뒤로는 후보 공용 무료 리롤 → 리롤권 순(판정은 서버)
+			int bonusRerolls = offer.map(AugmentStatePayload.OfferView::bonusRerolls).orElse(0);
+			boolean needsTicket = view.rerolled() && bonusRerolls <= 0;
 			MayhemButton reroll = MayhemButton.builder(Component.translatable("mayhem.screen.augment.reroll"),
 							b -> send(AugmentActionPayload.Action.REROLL, slot))
 					.bounds(x + cardWidth / 2 - 11, top + cardHeight + 6, 22, 22).icon(MayhemUi.ICON_REROLL).build()
 					.iconOnly(true).badge(needsTicket ? "1" : null);
-			reroll.setTooltip(Tooltip.create(Component.translatable(needsTicket
-					? "mayhem.screen.augment.reroll_ticket_tooltip" : "mayhem.screen.augment.reroll_free_tooltip",
-					ClientAugmentState.rerolls())));
+			reroll.setTooltip(Tooltip.create(needsTicket
+					? Component.translatable("mayhem.screen.augment.reroll_ticket_tooltip", ClientAugmentState.rerolls())
+					: view.rerolled()
+							? Component.translatable("mayhem.screen.augment.reroll_bonus_tooltip", bonusRerolls)
+							: Component.translatable("mayhem.screen.augment.reroll_free_tooltip", ClientAugmentState.rerolls())));
 			reroll.active = !needsTicket || ClientAugmentState.rerolls() > 0;
 			addRenderableWidget(reroll);
 		}

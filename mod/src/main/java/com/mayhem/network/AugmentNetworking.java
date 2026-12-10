@@ -60,7 +60,7 @@ public final class AugmentNetworking {
 		MinecraftServer server = player.level().getServer();
 		PlayerAugmentData data = AugmentService.data(player);
 		Optional<AugmentStatePayload.OfferView> offer = data.offer().map(o -> new AugmentStatePayload.OfferView(
-				o.tier(), GameState.get(server).fragmentRules().forTier(o.tier()),
+				o.tier(), GameState.get(server).fragmentRules().forTier(o.tier()), o.bonusRerolls(),
 				o.slots().stream().map(slot -> new AugmentStatePayload.SlotView(slot.augment(), slot.rerolled(),
 						AugmentRegistry.get(server, slot.augment()).map(AugmentDefinition::tags).orElse(List.of()),
 						AugmentRegistry.get(server, slot.augment()).flatMap(AugmentDefinition::icon)))

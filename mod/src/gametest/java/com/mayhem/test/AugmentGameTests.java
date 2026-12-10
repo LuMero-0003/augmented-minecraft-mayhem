@@ -47,7 +47,7 @@ public class AugmentGameTests {
 		// mayhem_test 네임스페이스는 GameTest 전용 증강(src/gametest/resources)
 		long count = AugmentRegistry.lookup(server).listElements()
 				.filter(h -> h.key().identifier().getNamespace().equals(Mayhem.MOD_ID)).count();
-		check(helper, count == 29, "expected 29 augments, got " + count);
+		check(helper, count == 38, "expected 38 augments, got " + count);
 		AugmentDefinition heart = AugmentRegistry.get(server, Mayhem.id("sturdy_heart")).orElse(null);
 		check(helper, heart != null && heart.tier() == AugmentTier.IRON && heart.icon().isPresent(),
 				"sturdy_heart should be iron with an icon");
@@ -150,7 +150,7 @@ public class AugmentGameTests {
 	@GameTest
 	public void synergyLevelsAccumulate(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
-		check(helper, AugmentRegistry.synergies(server).listElements().count() == 4, "expected 4 synergies");
+		check(helper, AugmentRegistry.synergies(server).listElements().count() == 5, "expected 5 synergies");
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		double baseAttack = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
 		double baseArmor = player.getAttributeValue(Attributes.ARMOR);
@@ -275,7 +275,7 @@ public class AugmentGameTests {
 		check(helper, entry.owned().size() == 2, "roster lists owned augments");
 		AugmentRosterPayload.Synergy warrior = entry.synergies().stream()
 				.filter(s -> s.synergy().equals(Mayhem.id("warrior"))).findFirst().orElse(null);
-		check(helper, warrior != null && warrior.count() == 2 && warrior.steps().size() == 3
+		check(helper, warrior != null && warrior.count() == 2 && warrior.steps().size() == 4
 				&& warrior.steps().get(0).count() == 2 && warrior.steps().get(0).active()
 				&& warrior.steps().get(1).count() == 3 && !warrior.steps().get(1).active(),
 				"roster shows warrior 2 active / 3 inactive");

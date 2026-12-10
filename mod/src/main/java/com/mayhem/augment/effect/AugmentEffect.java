@@ -9,14 +9,20 @@ import java.util.Map;
  * 새 효과 타입은 여기 TYPES에 등록하고, 적용 로직은 AugmentService에서 처리한다.
  */
 public sealed interface AugmentEffect permits AttributeEffect, RerollTicketsEffect, TriggerEffect, ActiveEffect,
-		ScaledAttributeEffect, GrantItemEffect {
-	Map<String, MapCodec<? extends AugmentEffect>> TYPES = Map.of(
-			AttributeEffect.TYPE, AttributeEffect.MAP_CODEC,
-			RerollTicketsEffect.TYPE, RerollTicketsEffect.MAP_CODEC,
-			TriggerEffect.TYPE, TriggerEffect.MAP_CODEC,
-			ActiveEffect.TYPE, ActiveEffect.MAP_CODEC,
-			ScaledAttributeEffect.TYPE, ScaledAttributeEffect.MAP_CODEC,
-			GrantItemEffect.TYPE, GrantItemEffect.MAP_CODEC);
+		ScaledAttributeEffect, GrantItemEffect, RandomAugmentEffect, AlchemyEffect, PolymorphEffect, FreeRerollsEffect,
+		MobEffectEffect {
+	Map<String, MapCodec<? extends AugmentEffect>> TYPES = Map.ofEntries(
+			Map.entry(AttributeEffect.TYPE, AttributeEffect.MAP_CODEC),
+			Map.entry(RerollTicketsEffect.TYPE, RerollTicketsEffect.MAP_CODEC),
+			Map.entry(TriggerEffect.TYPE, TriggerEffect.MAP_CODEC),
+			Map.entry(ActiveEffect.TYPE, ActiveEffect.MAP_CODEC),
+			Map.entry(ScaledAttributeEffect.TYPE, ScaledAttributeEffect.MAP_CODEC),
+			Map.entry(GrantItemEffect.TYPE, GrantItemEffect.MAP_CODEC),
+			Map.entry(RandomAugmentEffect.TYPE, RandomAugmentEffect.MAP_CODEC),
+			Map.entry(AlchemyEffect.TYPE, AlchemyEffect.MAP_CODEC),
+			Map.entry(PolymorphEffect.TYPE, PolymorphEffect.MAP_CODEC),
+			Map.entry(FreeRerollsEffect.TYPE, FreeRerollsEffect.MAP_CODEC),
+			Map.entry(MobEffectEffect.TYPE, MobEffectEffect.MAP_CODEC));
 
 	Codec<AugmentEffect> CODEC = Codec.STRING.dispatch("type", AugmentEffect::type, type -> {
 		MapCodec<? extends AugmentEffect> codec = TYPES.get(type);

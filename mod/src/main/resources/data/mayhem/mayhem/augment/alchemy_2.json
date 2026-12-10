@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "gambler"
+  ],
+  "icon": "minecraft:dragon_breath",
+  "effects": [
+    {
+      "type": "alchemy",
+      "tier": "diamond",
+      "slots": 2
+    }
+  ]
+}

@@ -49,11 +49,15 @@ public record AugmentStatePayload(int tokens, int fragments, int rerolls, Option
 				XpView::new);
 	}
 
-	/** @param forfeitValue 포기 시 받는 조각 수(서버 계산) */
-	public record OfferView(AugmentTier tier, int forfeitValue, List<SlotView> slots) {
+	/**
+	 * @param forfeitValue 포기 시 받는 조각 수(서버 계산)
+	 * @param bonusRerolls 이 후보에서 남은 공용 무료 리롤(카드별 무료 1회와 별개)
+	 */
+	public record OfferView(AugmentTier tier, int forfeitValue, int bonusRerolls, List<SlotView> slots) {
 		public static final StreamCodec<ByteBuf, OfferView> CODEC = StreamCodec.composite(
 				TIER_CODEC, OfferView::tier,
 				ByteBufCodecs.VAR_INT, OfferView::forfeitValue,
+				ByteBufCodecs.VAR_INT, OfferView::bonusRerolls,
 				ByteBufCodecs.<ByteBuf, SlotView, List<SlotView>>collection(ArrayList::new, SlotView.CODEC, 8), OfferView::slots,
 				OfferView::new);
 	}

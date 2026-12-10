@@ -37,6 +37,7 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.mobility.AirJump.register();
 		com.mayhem.stealth.SilentSneak.register();
 		com.mayhem.loot.LootSense.register();
+		com.mayhem.mining.OreSense.register();
 		AugmentRegistry.register();
 		ModAttachments.init();
 		com.mayhem.network.VersionCheck.register();
@@ -55,6 +56,7 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.augment.CombatTracker.register();
 		com.mayhem.augment.NetheriteRewards.register();
 		com.mayhem.augment.ScaledEffects.register();
+		com.mayhem.augment.PersistentEffects.register();
 		com.mayhem.monster.MonsterSkills.register();
 		// 증강 효과는 transient 모디파이어라 접속·리스폰 때마다 다시 계산한다.
 		ServerPlayerEvents.JOIN.register(player -> {

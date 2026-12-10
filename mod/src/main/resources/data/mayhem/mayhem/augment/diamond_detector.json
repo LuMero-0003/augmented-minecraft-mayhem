@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "miner",
+    "cheat"
+  ],
+  "icon": "minecraft:diamond",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:ore_sense",
+      "amount": 12
+    }
+  ]
+}

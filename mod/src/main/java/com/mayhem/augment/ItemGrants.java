@@ -38,6 +38,24 @@ public final class ItemGrants {
 	public static void register() {
 	}
 
+	/**
+	 * 게임마다 key 1회: 진행 중이고 이번 게임에 아직 쓰지 않은 key면 기록하고 true.
+	 * 획득 시 1회 효과(무작위 증강·연금술·폴리모프)가 쓴다.
+	 */
+	static boolean claim(ServerPlayer player, String key) {
+		GameState state = GameState.get(player.level().getServer());
+		if (state.phase() != GamePhase.RUNNING) {
+			return false;
+		}
+		Granted granted = player.getAttachedOrElse(ATTACHMENT, Granted.EMPTY);
+		Set<String> keys = granted.gameId() == state.gameId() ? new HashSet<>(granted.keys()) : new HashSet<>();
+		if (!keys.add(key)) {
+			return false;
+		}
+		player.setAttached(ATTACHMENT, new Granted(state.gameId(), keys));
+		return true;
+	}
+
 	/** 아직 이번 게임에 주지 않았으면 지급한다. 인벤토리가 가득 차면 발밑에 떨군다. */
 	static void grant(ServerPlayer player, String key, GrantItemEffect effect) {
 		GameState state = GameState.get(player.level().getServer());
