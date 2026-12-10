@@ -66,7 +66,8 @@ public final class AugmentNetworking {
 						AugmentRegistry.get(server, slot.augment()).flatMap(AugmentDefinition::icon)))
 						.toList()));
 		ServerPlayNetworking.send(player, new AugmentStatePayload(data.tokens(), data.fragments(), data.rerolls(), offer,
-				xpView(server, data), GameState.get(server).battleRoyale()));
+				xpView(server, data), GameState.get(server).battleRoyale(), data.netheriteTokens(),
+				com.mayhem.augment.NetheriteRewards.ingotCost(data)));
 	}
 
 	static AugmentStatePayload.XpView xpView(MinecraftServer server, PlayerAugmentData data) {

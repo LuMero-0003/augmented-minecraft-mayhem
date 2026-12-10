@@ -1,0 +1,191 @@
+package com.mayhem.test;
+
+import com.mayhem.augment.AugmentOffer;
+import com.mayhem.augment.AugmentService;
+import com.mayhem.augment.AugmentService.Result;
+import com.mayhem.augment.AugmentTier;
+import com.mayhem.augment.NetheriteRewards;
+import com.mayhem.augment.PlayerAugmentData;
+import com.mayhem.game.GameState;
+import com.mayhem.game.Presets;
+import com.mayhem.monster.MonsterAugments;
+import com.mayhem.monster.MonsterRules;
+import com.mojang.serialization.JsonOps;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.monster.warden.Warden;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/** 규칙 확정분: A4 네더라이트 획득, A7 중복 등장 금지, M1 위협도 증강 보정, G5 서버 기본값. */
+public class RulesGameTests {
+	@GameTest
+	public void offeredAugmentsNeverReturn(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		running(server);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		AugmentService.resetIfNewGame(player);
+		AugmentService.grantTokens(player, 3);
+		Set<Identifier> shown = new HashSet<>();
+		int offers = 0;
+		// 선택권 상한(3) 때문에 열 때마다 1개씩 채운다. 리롤도 섞어서 제시된 모든 카드를 기록한다.
+		while (AugmentService.open(player) == Result.OK) {
+			AugmentOffer offer = AugmentService.data(player).offer().orElseThrow();
+			for (AugmentOffer.Slot slot : offer.slots()) {
+				check(helper, shown.add(slot.augment()), "augment offered twice: " + slot.augment());
+			}
+			if (AugmentService.reroll(player, 0) == Result.OK) {
+				Identifier replaced = AugmentService.data(player).offer().orElseThrow().slots().getFirst().augment();
+				check(helper, shown.add(replaced), "reroll returned a seen augment: " + replaced);
+			}
+			AugmentService.forfeit(player);
+			AugmentService.grantTokens(player, 1);
+			check(helper, ++offers < 200, "offers never ran out");
+		}
+		check(helper, AugmentService.open(player) == Result.NO_CANDIDATES, "pool exhausted");
+		check(helper, AugmentService.data(player).tokens() > 0, "token kept when nothing left to offer");
+		check(helper, offers >= 5, "several offers before running out: " + offers);
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void netheriteTokenOpensFirst(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		running(server);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		AugmentService.resetIfNewGame(player);
+		AugmentService.grantTokens(player, 1);
+		AugmentService.grantNetheriteTokens(player, 1);
+		check(helper, AugmentService.open(player) == Result.OK, "open");
+		PlayerAugmentData data = AugmentService.data(player);
+		check(helper, data.offer().orElseThrow().tier() == AugmentTier.NETHERITE, "netherite offer first");
+		check(helper, data.netheriteTokens() == 0 && data.tokens() == 1, "netherite token spent, normal kept");
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void ingotCostDoubles(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		running(server);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		AugmentService.resetIfNewGame(player);
+		player.getInventory().clearContent();
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NETHERITE_INGOT, 5));
+		player.getInventory().add(new ItemStack(Items.NETHERITE_INGOT, 2));
+		// 비용 1, 2, 4 → 7개 모두 소모, 다음 8개는 부족
+		for (int expectedCost : new int[] {1, 2, 4}) {
+			check(helper, NetheriteRewards.ingotCost(AugmentService.data(player)) == expectedCost, "cost " + expectedCost);
+			check(helper, NetheriteRewards.useIngot(player).consumesAction(), "trade at cost " + expectedCost);
+		}
+		check(helper, AugmentService.data(player).netheriteTokens() == 3, "three netherite tokens");
+		check(helper, player.getInventory().clearOrCountMatchingItems(s -> s.is(Items.NETHERITE_INGOT), true,
+				Integer.MAX_VALUE, new net.minecraft.world.SimpleContainer(0)) == 0, "all 7 ingots used");
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NETHERITE_INGOT, 7));
+		check(helper, !NetheriteRewards.useIngot(player).consumesAction(), "7 is not enough for the 8 cost");
+		check(helper, player.getMainHandItem().getCount() == 7 && AugmentService.data(player).netheriteTokens() == 3,
+				"nothing taken on failure");
+		GameState.get(server).reset();
+		check(helper, NetheriteRewards.useIngot(player) == net.minecraft.world.InteractionResult.PASS, "lobby ignores");
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void bossRewardOncePerType(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		running(server);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		AugmentService.resetIfNewGame(player);
+		Identifier dragon = Identifier.withDefaultNamespace("ender_dragon");
+		check(helper, NetheriteRewards.rewardBoss(player, dragon, Component.literal("dragon")), "first dragon");
+		check(helper, !NetheriteRewards.rewardBoss(player, dragon, Component.literal("dragon")), "second dragon ignored");
+		// 실제 처치 경로: 근처의 워든이 죽으면 보상
+		Warden warden = helper.spawn(net.minecraft.world.entity.EntityTypes.WARDEN, new BlockPos(1, 2, 1));
+		player.setPos(warden.getX() + 2, warden.getY(), warden.getZ());
+		warden.kill(helper.getLevel());
+		check(helper, AugmentService.data(player).bossRewards()
+				.contains(Identifier.withDefaultNamespace("warden")), "warden death rewarded");
+		check(helper, AugmentService.data(player).netheriteTokens() == 2, "two netherite tokens");
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void threatGrowsWithAverageAugments(GameTestHelper helper) {
+		PlayerAugmentData four = new PlayerAugmentData(Map.of(Identifier.withDefaultNamespace("a"), 3,
+				Identifier.withDefaultNamespace("b"), 1), Set.of(), 0, Optional.empty()).withXp(0, 0);
+		PlayerAugmentData none = PlayerAugmentData.fresh(0);
+		PlayerAugmentData otherGame = PlayerAugmentData.fresh(7).withAddedStack(Identifier.withDefaultNamespace("c"));
+		// 평균 (4 + 0) / 2 = 2, × 0.5 = 1. 다른 게임 데이터는 빠진다.
+		check(helper, MonsterAugments.augmentThreat(List.of(four, none, otherGame), 0, 0.5F) == 1, "average x factor");
+		check(helper, MonsterAugments.augmentThreat(List.of(four), 0, 0.25F) == 1, "4 augments x 0.25");
+		check(helper, MonsterAugments.augmentThreat(List.of(), 0, 1F) == 0, "nobody online");
+		check(helper, MonsterRules.CODEC.parse(JsonOps.INSTANCE, new com.google.gson.JsonObject()).getOrThrow()
+				.threatPerAugment() == MonsterRules.DEFAULT.threatPerAugment(), "old saves read the default factor");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void serverDefaultAppliesToNewWorldOnly(GameTestHelper helper) throws Exception {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = GameState.get(server);
+		state.reset();
+		check(helper, GameState.CODEC.parse(JsonOps.INSTANCE, new com.google.gson.JsonObject()).getOrThrow()
+				.defaultsApplied(), "existing worlds count as configured");
+		check(helper, !new GameState().defaultsApplied(), "new worlds are not");
+		Path dir = Files.createTempDirectory("mayhem-presets");
+		Presets.setDirectory(dir);
+		try {
+			MonsterRules original = state.monsterRules();
+			state.setMonsterRules(new MonsterRules(true, 1200, 2, 0.4F, 7, 0.1F, 1.5F));
+			check(helper, Presets.save(server, Presets.SERVER_DEFAULT) == Presets.Result.OK, "save default");
+			state.setMonsterRules(original);
+
+			state.setDefaultsApplied(true);
+			Presets.applyServerDefault(server);
+			check(helper, state.monsterRules().equals(original), "configured world is untouched");
+
+			state.setDefaultsApplied(false);
+			Presets.applyServerDefault(server);
+			check(helper, state.monsterRules().threatPerAugment() == 1.5F && state.defaultsApplied(), "applied once");
+			state.setMonsterRules(original);
+			Presets.applyServerDefault(server);
+			check(helper, state.monsterRules().equals(original), "not applied again");
+		} finally {
+			state.setMonsterRules(MonsterRules.DEFAULT);
+			Presets.setDirectory(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir()
+					.resolve("mayhem").resolve("presets"));
+		}
+		helper.succeed();
+	}
+
+	private static void running(MinecraftServer server) {
+		GameState state = GameState.get(server);
+		state.reset();
+		if (state.battleRoyale()) {
+			state.setBattleRoyale(false);
+		}
+		state.start();
+	}
+
+	private static void check(GameTestHelper helper, boolean condition, String message) {
+		if (!condition) {
+			helper.fail(message);
+		}
+	}
+}

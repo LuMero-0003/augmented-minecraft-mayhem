@@ -57,9 +57,30 @@ public final class MonsterAugments {
 		return server.reloadableRegistries().lookup().lookupOrThrow(KEY);
 	}
 
+	/** 위협도 = 시간 위협도 + 증강 보정(M1). */
 	public static int threat(MinecraftServer server) {
+		return timeThreat(server) + augmentThreat(server);
+	}
+
+	/** 진행 시간만으로 정한 위협도(관리자 메뉴·명령어로 직접 지정하는 값). */
+	public static int timeThreat(MinecraftServer server) {
 		GameState state = GameState.get(server);
 		return (int) (state.elapsedTicks() / state.monsterRules().ticksPerThreat());
+	}
+
+	/** 이번 게임 접속자(관전 제외)의 평균 보유 증강 수(중첩 포함) × threat_per_augment, 내림. */
+	public static int augmentThreat(MinecraftServer server) {
+		GameState state = GameState.get(server);
+		return augmentThreat(server.getPlayerList().getPlayers().stream().filter(p -> !p.isSpectator())
+				.map(com.mayhem.augment.AugmentService::data).toList(), state.gameId(), state.monsterRules().threatPerAugment());
+	}
+
+	/** 다른 게임 데이터(game_id 불일치)는 빼고 평균을 낸다. */
+	public static int augmentThreat(List<com.mayhem.augment.PlayerAugmentData> players, int gameId, float threatPerAugment) {
+		double average = players.stream().filter(data -> data.gameId() == gameId)
+				.mapToInt(data -> data.owned().values().stream().mapToInt(Integer::intValue).sum())
+				.average().orElse(0);
+		return (int) Math.floor(average * threatPerAugment);
 	}
 
 	public static List<Identifier> applied(Mob mob) {

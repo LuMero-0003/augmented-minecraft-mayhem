@@ -18,6 +18,13 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 public class MayhemClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		// A4: 네더라이트 주괴 설명줄에 우클릭 교환 비용을 보여 준다(판정은 서버)
+		net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+			if (stack.is(net.minecraft.world.item.Items.NETHERITE_INGOT)) {
+				lines.add(net.minecraft.network.chat.Component.translatable("mayhem.netherite.ingot_tooltip",
+						ClientAugmentState.nextIngotCost()).withStyle(style -> style.withColor(0xC77DFF)));
+			}
+		});
 		Mayhem.LOGGER.info("[{}] client init", Mayhem.MOD_ID);
 		ClientSettings.load();
 		AugmentKeys.init();

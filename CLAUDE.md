@@ -87,11 +87,14 @@
 - 결과 화면(`game/GameResults`): 처치(적대 몹·플레이어)·사망 통계 `PlayerStats`를 GameState `stats`(UUID별, RUNNING에서만, 시작 시 초기화)에 모은다. **종료 판정보다 먼저 기록되도록 `ClearService`·`BattleRoyale`보다 먼저 등록한다.** 종료(`ClearService.finish`, 배틀로얄 우승 포함) 시 S2C `mayhem:game_result`(종료 문구·모드·시간, 플레이어별 승자·처치·사망·증강 레벨·보유 증강)를 전원에게 보낸다. 클라이언트 `ClientGameResult`가 `GameResultScreen`을 열되 사망 화면 중이면 부활 뒤에 연다.
 - 플레이어 머리 아이콘: `MayhemUi.face(g, 이름, x, y, size)`(26.4 `PlayerFaceExtractor`, 접속 중이 아니면 기본 스킨). 증강 현황·관리자 플레이어 탭·결과 화면에서 쓴다.
 - 설정 프리셋(G3, `game/Presets`): 모드·수치(`AdminSettings`)·클리어 조건 묶음을 서버 `config/mayhem/presets/<이름>.json`에 저장/불러오기. 이름 `[a-z0-9_-]{1,32}`(경로 문자 금지), 불러오기는 대기실에서만, 값이 범위를 벗어나면 아무것도 바꾸지 않는다. `/mayhem preset list|save|load <이름>`, 관리자 메뉴 게임 탭. 저장 Codec이 `optionalFieldOf(이름, 기본값)`이라 **기본값과 같은 항목은 파일에 쓰지 않고, 불러올 때 그 시점의 기본값을 쓴다**(기본값을 바꾸면 기존 프리셋에도 반영됨).
+- 서버 기본값(G5): 프리셋 이름 `default`(`Presets.SERVER_DEFAULT`)는 **새 월드가 처음 열릴 때 한 번만** 자동 적용된다(`SERVER_STARTED`, GameState `defaults_applied`). 이 필드가 없는 기존 월드는 적용된 것으로 읽어 덮어쓰지 않는다.
 - 디버그 도구(G4, 권한 gamemaster): `/mayhem augment give <targets> <augment> [count]`(최대 중첩까지, 단계·선택권·액티브 상한 무시, 선택 시 1회 효과 지급) / `remove <targets> <augment> [count]` / `offer <targets> <tier>`(선택권 없이 후보 강제 제시, 네더라이트 가능, 열린 후보 교체), `/mayhem skill reset [targets]`, `/mayhem br next_shrink|end_peace`(진행 시간 `elapsed_ticks`를 당기므로 위협도도 오르고, 지난 단계가 있으면 바로 따라 시작). 서비스는 `AugmentService.giveAugment/removeAugment/forceOffer`, `BattleRoyale.skipToNextShrink/endPeace`. 증강 id 자동완성은 `command/AugmentIdSuggestion`(26.4 `ServerOnlyCustomSuggestion`, brigadier 람다 suggests는 쓰지 않는다). 관리자 메뉴: 플레이어 탭 증강 선택(◀▶)·+A/-A/후보, 게임 탭 다음 자기장·평화 종료·쿨다운 초기화.
 - 통합 서버(싱글플레이)에는 `op` 명령이 없다. 클라이언트 테스트에서 권한이 필요하면 `PlayerList.op(player.nameAndId())`를 쓴다.
 
 ### 3.5 증강 데이터
 - 등급: `iron` / `gold` / `diamond` (일반 추첨) + `netherite` (특수, 추첨 제외). 한 번의 제시는 3장 모두 같은 등급.
+- 네더라이트 선택권(A4, `augment/NetheriteRewards`, `PlayerAugmentData.netherite_tokens`): 보스(태그 `mayhem:netherite_bosses`) 처치 시 128칸 안 플레이어에게 **보스 종류별 게임당 최초 1회**(`boss_rewards`), 네더라이트 주괴 우클릭은 비용 2^`ingot_uses`개(1→2→4…)를 인벤토리에서 소모. RUNNING에서만. 네더라이트 선택권은 일반 선택권보다 먼저 열리고 후보가 없으면 다이아→금→철. 상한 없음(일반 선택권 상한 3과 별개).
+- 중복 금지(A7): 한 게임에서 제시된 증강(`seen`, 리롤 포함)은 **중첩형도 다시 후보에 나오지 않는다.** 다시 얻는 경로는 추첨 밖 효과(추후 무작위 획득 증강)로만 만든다.
 - 증강 정의는 데이터팩 JSON: `data/<ns>/mayhem/augment/<id>.json` (reloadable 레지스트리, `/reload`로 갱신). 이름·설명은 번역 키 `augment.<ns>.<id>` / `.desc`(줄바꿈 `\n`, 등급 문구는 넣지 않음) / `.desc.br`(선택: 배틀로얄 추가 효과, 배틀로얄 모드에서만 표시). 설명 조립은 클라이언트 `AugmentText`.
 - 효과 타입은 `augment/effect/AugmentEffect`에 등록한다. 현재: `attribute`(지속), `reroll_tickets`(선택 시 1회), `trigger`(조건형 패시브: `event` kill/hit/hurt/low_health/mine, `skill`, `chance`, `cooldown`, `threshold`, `power`, 선택 조건 `blocks`(mine 대상)·`held`(주 손 아이템) — `"#ns:tag"` 또는 `"ns:id"`(`RegistryFilter`), 스킬 인자 `item`), `active`(액티브: `skill`, `cooldown` tick, `power`), `scaled_attribute`(상태 비례: `source` missing_health/health_below(`threshold`)/scale/sprint(`seconds`에 걸쳐 증가·감소)/combat(피해를 주고받은 뒤 `seconds`초), amount × 배율 0~1 × 중첩, `augment/ScaledEffects`가 5 tick마다 재계산·1/20 단위). 증강 JSON `icon`(아이템 id)은 단축바 아이콘.
   - 모드별 효과: `attribute`·`trigger`·`scaled_attribute`에 `mode`(any 기본/survival/battle_royale)를 붙이면 그 모드에서만 켜진다(예: 불타는 곡괭이의 배틀로얄 추가 효과). 몬스터 강화에서는 `scaled_attribute`·`mode`를 쓰지 않는다.
@@ -126,7 +129,7 @@
 - 몬스터 강화(`com.mayhem.monster`): 정의는 `data/<ns>/mayhem/monster_augment/<id>.json` (`targets`, `min_threat`, `weight`, `effects`). 효과 타입은 증강과 공용(`AugmentEffect`).
   - `targets`: 비우면 모든 적대 몹(공용), `#ns:tag`는 엔티티 타입 태그(그룹 강화), `ns:id`는 개별 몬스터(고유 강화).
   - 적용 시점은 `Mob.finalizeSpawn` 직후(`mixin/MobSpawnMixin`)뿐이다. 청크 재로딩·기존 몹은 바뀌지 않는다. 결과는 엔티티 첨부 `mayhem:monster_augments`(영구), 효과는 영구 모디파이어.
-  - 위협도 = GameState `elapsed_ticks`(RUNNING 동안만 증가, 시작 시 0) / `MonsterRules.ticksPerThreat`. 배틀로얄·`monster_rules.enabled=false`·평화로움 난이도면 미적용(M7, 다른 난이도는 같은 규칙). 제외 태그 `mayhem:monster_augment_excluded`(보스). 보스 전용 규칙(M5, 예: 위협도별 체력 배율)은 정식 콘텐츠 단계에서 따로 만든다.
+  - 위협도(M1) = 시간 위협도(GameState `elapsed_ticks`(RUNNING 동안만 증가, 시작 시 0) / `MonsterRules.ticksPerThreat`) + 증강 보정(이번 게임 접속자(관전 제외) 평균 보유 증강 수(중첩 포함) × `threat_per_augment`, 임시 0.25, 내림). 관리자 메뉴·`/mayhem monster threat <level>`이 정하는 값은 시간 위협도. 배틀로얄·`monster_rules.enabled=false`·평화로움 난이도면 미적용(M7, 다른 난이도는 같은 규칙). 제외 태그 `mayhem:monster_augment_excluded`(보스). 보스 전용 규칙(M5, 예: 위협도별 체력 배율)은 정식 콘텐츠 단계에서 따로 만든다.
   - 처치 보상: 강화 1개당 `xp_per_augment` 추가 경험치. 표시는 임시로 ★ 이름. `/mayhem monster threat [level]`.
   - 스킬(`monster/MonsterSkills`): 몬스터 강화 JSON에도 `trigger`(hit/hurt/low_health)·`active`(대상이 있을 때 쿨다운마다) 효과를 쓴다. 스킬 id는 `MonsterSkills`에 등록(플레이어 `Skills`와 별개). 성능(M6): 10 tick마다 플레이어 32칸 안의 강화 몹만 처리, 쿨다운은 메모리(WeakHashMap).
   - 정예 표시(M3): 같은 주기로 강화 수 색(노랑/주황/빨강, ★ 이름과 같음)의 먼지 입자 오라.
@@ -138,7 +141,7 @@
 - 모든 C2S 패킷은 서버 스레드에서 처리하고, 수신 즉시 권한·상태·범위 검증 후 실패 시 조용히 무시 + 로그.
 - 패킷 정의는 공용 소스셋 `network/` 패키지에 모아 둔다. 핸들러만 사이드별로 분리.
 - 구현된 패킷 (`network/`):
-  - S2C `mayhem:augment_state` (선택권 수, 열린 후보: 등급·칸별 id·리롤 여부·태그). `AugmentService` 저장 시와 접속 시 자동 전송.
+  - S2C `mayhem:augment_state` (선택권 수, 네더라이트 선택권 수, 다음 주괴 비용, 열린 후보: 등급·칸별 id·리롤 여부·태그). `AugmentService` 저장 시와 접속 시 자동 전송.
   - C2S `mayhem:augment_action` (OPEN / REROLL / PICK + slot) → `AugmentService`로 처리, 실패 시 액션바 메시지. `ROSTER`는 현황 요청.
   - S2C `mayhem:augment_roster` (접속 플레이어별 레벨·경험치·보유 증강·시너지 단계, 서버 계산). 현황 화면이 열려 있는 동안 2초마다 요청.
   - `augment_state`에는 경험치(`XpView`: 레벨, 누적, 현재/다음 레벨 누적치)와 조각·리롤권 수, 후보의 포기 보상(`forfeitValue`)도 포함한다. 클라이언트의 열기 요청 플래그는 후보가 도착했을 때만 해제한다(그 전 다른 상태 패킷으로 지우지 않음). `augment_action`에 `FORFEIT` 추가.

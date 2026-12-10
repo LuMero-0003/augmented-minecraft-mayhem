@@ -1,5 +1,6 @@
 package com.mayhem.client;
 
+import com.mayhem.augment.AugmentTier;
 import com.mayhem.client.ui.MayhemUi;
 import com.mayhem.network.AugmentStatePayload;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
@@ -26,6 +27,7 @@ public final class AugmentHud implements HudElement {
 		}
 		AugmentStatePayload.XpView xp = ClientAugmentState.xp();
 		int tokens = ClientAugmentState.tokens();
+		int netherite = ClientAugmentState.netheriteTokens();
 		int fragments = ClientAugmentState.fragments();
 		int rerolls = ClientAugmentState.rerolls();
 		boolean waiting = ClientAugmentState.offer().isPresent();
@@ -37,12 +39,17 @@ public final class AugmentHud implements HudElement {
 		int cx = X + 5;
 		int cy = Y + 18;
 		cx = counter(graphics, font, MayhemUi.ICON_TOKEN, tokens, cx, cy, tokens > 0 ? MayhemUi.GOLD : MayhemUi.TEXT_DIM);
+		if (netherite > 0) {
+			// 네더라이트 선택권은 있을 때만 등급 색으로 표시
+			cx = counter(graphics, font, MayhemUi.ICON_TOKEN, netherite, cx, cy, MayhemUi.tierColor(AugmentTier.NETHERITE));
+		}
 		cx = counter(graphics, font, MayhemUi.ICON_FRAGMENT, fragments, cx, cy, MayhemUi.FRAGMENT);
 		counter(graphics, font, MayhemUi.ICON_TICKET, rerolls, cx, cy, MayhemUi.ACCENT);
 
-		if (waiting || tokens > 0) {
+		if (waiting || tokens + netherite > 0) {
 			Component key = AugmentKeys.OPEN.getTranslatedKeyMessage();
 			Component text = waiting ? Component.translatable("mayhem.hud.offer_waiting", key)
+					: netherite > 0 ? Component.translatable("mayhem.hud.netherite_tokens", netherite, key)
 					: Component.translatable("mayhem.hud.tokens", tokens, key);
 			int w = font.width(text) + 12;
 			int py = Y + 37;

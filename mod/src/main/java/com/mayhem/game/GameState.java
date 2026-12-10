@@ -37,7 +37,9 @@ public final class GameState extends SavedData {
 			BattleRoyaleRun.CODEC.optionalFieldOf("br_run", BattleRoyaleRun.EMPTY).forGetter(s -> s.brRun),
 			FragmentRules.CODEC.optionalFieldOf("fragment_rules", FragmentRules.DEFAULT).forGetter(s -> s.fragmentRules),
 			Codec.INT.optionalFieldOf("game_id", 0).forGetter(s -> s.gameId),
-			Codec.unboundedMap(Codec.STRING, PlayerStats.CODEC).optionalFieldOf("stats", Map.of()).forGetter(s -> s.stats)
+			Codec.unboundedMap(Codec.STRING, PlayerStats.CODEC).optionalFieldOf("stats", Map.of()).forGetter(s -> s.stats),
+			// G5: 이 필드가 없는 기존 월드는 이미 설정된 것으로 보고 서버 기본값을 덮어쓰지 않는다.
+			Codec.BOOL.optionalFieldOf("defaults_applied", true).forGetter(s -> s.defaultsApplied)
 	).apply(instance, GameState::new));
 
 	// DataFixTypes는 null을 허용하지 않아(로드 시 update 호출) 키 변환이 없는 범용 타입을 사용한다.
@@ -63,17 +65,20 @@ public final class GameState extends SavedData {
 	private int gameId;
 	/** 이번 판 통계: 플레이어 UUID → 처치·사망. 시작 시 초기화. */
 	private final Map<String, PlayerStats> stats;
+	/** G5: 서버 기본값(config/mayhem/presets/default.json)을 이 월드에 적용했는지. 새 월드만 false로 시작한다. */
+	private boolean defaultsApplied;
 
 	public GameState() {
 		this(GamePhase.LOBBY, false, TierWeights.DEFAULT, XpRules.DEFAULT, MonsterRules.DEFAULT, 0L,
 				ClearSettings.DEFAULT, Map.of(), List.of(), BattleRoyaleSettings.DEFAULT, BattleRoyaleRun.EMPTY,
-				FragmentRules.DEFAULT, 0, Map.of());
+				FragmentRules.DEFAULT, 0, Map.of(), false);
 	}
 
 	private GameState(GamePhase phase, boolean battleRoyale, TierWeights tierWeights, XpRules xpRules,
 			MonsterRules monsterRules, long elapsedTicks, ClearSettings clear, Map<String, List<Integer>> clearProgress,
 			List<String> winners, BattleRoyaleSettings brSettings, BattleRoyaleRun brRun, FragmentRules fragmentRules, int gameId,
-			Map<String, PlayerStats> stats) {
+			Map<String, PlayerStats> stats, boolean defaultsApplied) {
+		this.defaultsApplied = defaultsApplied;
 		this.gameId = gameId;
 		this.stats = new HashMap<>(stats);
 		this.fragmentRules = fragmentRules;
@@ -89,6 +94,20 @@ public final class GameState extends SavedData {
 		this.xpRules = xpRules;
 		this.monsterRules = monsterRules;
 		this.elapsedTicks = elapsedTicks;
+	}
+
+	public boolean defaultsApplied() {
+		return defaultsApplied;
+	}
+
+	public void markDefaultsApplied() {
+		setDefaultsApplied(true);
+	}
+
+	/** false로 되돌리는 것은 GameTest(새 월드 흉내)에서만 쓴다. */
+	public void setDefaultsApplied(boolean applied) {
+		defaultsApplied = applied;
+		setDirty();
 	}
 
 	public static GameState get(MinecraftServer server) {

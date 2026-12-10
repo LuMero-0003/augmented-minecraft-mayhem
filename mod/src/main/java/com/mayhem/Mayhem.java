@@ -46,12 +46,14 @@ public class Mayhem implements ModInitializer {
 		MonsterAugments.register();
 		// 통계는 종료 판정(클리어 처치 조건·배틀로얄 마지막 사망)보다 먼저 기록해야 결과에 포함된다
 		com.mayhem.game.GameResults.register();
+		com.mayhem.game.Presets.register();
 		ClearService.register();
 		BattleRoyale.register();
 		ShopService.register();
 		ShopNetworking.register();
 		com.mayhem.skill.SkillService.register();
 		com.mayhem.augment.CombatTracker.register();
+		com.mayhem.augment.NetheriteRewards.register();
 		com.mayhem.augment.ScaledEffects.register();
 		com.mayhem.monster.MonsterSkills.register();
 		// 증강 효과는 transient 모디파이어라 접속·리스폰 때마다 다시 계산한다.

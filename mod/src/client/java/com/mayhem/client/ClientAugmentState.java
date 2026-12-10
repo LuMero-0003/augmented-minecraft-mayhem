@@ -25,8 +25,28 @@ public final class ClientAugmentState {
 	private ClientAugmentState() {
 	}
 
+	/** 일반 선택권 수 */
 	public static int tokens() {
 		return tokens;
+	}
+
+	private static int netheriteTokens;
+
+	/** 네더라이트 등급 선택권 수(일반 선택권보다 먼저 열림) */
+	public static int netheriteTokens() {
+		return netheriteTokens;
+	}
+
+	private static int nextIngotCost = 1;
+
+	/** 다음 네더라이트 주괴 사용 비용(서버 계산) */
+	public static int nextIngotCost() {
+		return nextIngotCost;
+	}
+
+	/** 열 수 있는 선택권 전체(일반 + 네더라이트) */
+	public static int totalTokens() {
+		return tokens + netheriteTokens;
 	}
 
 	public static int rerolls() {
@@ -70,7 +90,7 @@ public final class ClientAugmentState {
 		boolean newOffer = payload.offer().isPresent() && offer.isEmpty();
 		// 접속 직후 첫 상태는 소리 없이 받는다
 		if (synced) {
-			if (payload.tokens() > tokens) {
+			if (payload.tokens() > tokens || payload.netheriteTokens() > netheriteTokens) {
 				MayhemSounds.tokenGained();
 			} else if (payload.fragments() > fragments) {
 				MayhemSounds.fragmentGained();
@@ -78,6 +98,8 @@ public final class ClientAugmentState {
 		}
 		synced = true;
 		tokens = payload.tokens();
+		netheriteTokens = payload.netheriteTokens();
+		nextIngotCost = payload.nextIngotCost();
 		fragments = payload.fragments();
 		rerolls = payload.rerolls();
 		xp = payload.xp();

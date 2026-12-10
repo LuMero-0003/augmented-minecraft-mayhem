@@ -70,6 +70,17 @@ public final class AugmentService {
 		com.mayhem.skill.SkillService.sync(player);
 	}
 
+	/** A4: 네더라이트 등급 선택권 지급(보스 최초 처치·네더라이트 주괴). 상한 없음. */
+	public static void grantNetheriteTokens(ServerPlayer player, int count) {
+		PlayerAugmentData data = data(player);
+		save(player, data.withNetheriteTokens(addClamped(data.netheriteTokens(), count)));
+	}
+
+	/** 저장 후 동기화하는 범용 갱신(네더라이트 보상 처리용). */
+	public static void update(ServerPlayer player, java.util.function.UnaryOperator<PlayerAugmentData> change) {
+		save(player, change.apply(data(player)));
+	}
+
 	public static void grantTokens(ServerPlayer player, int count) {
 		PlayerAugmentData data = data(player);
 		save(player, data.withTokens(data.tokens() + count));
@@ -118,13 +129,26 @@ public final class AugmentService {
 		if (data.offer().isPresent()) {
 			return Result.OK;
 		}
-		if (data.tokens() <= 0) {
+		if (data.tokens() <= 0 && data.netheriteTokens() <= 0) {
 			return Result.NO_TOKENS;
 		}
 		if (CombatTracker.inCombat(player)) {
 			return Result.IN_COMBAT;
 		}
 		RandomSource random = player.getRandom();
+		if (data.netheriteTokens() > 0) {
+			// A4: 네더라이트 선택권이 먼저 열린다. 네더라이트 후보가 다 떨어졌으면 다이아 → 금 → 철 순으로 대신 제시한다.
+			for (AugmentTier tier : fallbackOrder(AugmentTier.NETHERITE)) {
+				List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), OFFER_SIZE, random);
+				if (!picked.isEmpty()) {
+					List<AugmentOffer.Slot> slots = picked.stream().map(id -> new AugmentOffer.Slot(id, false)).toList();
+					save(player, data.withNetheriteTokens(data.netheriteTokens() - 1).withSeen(new HashSet<>(picked))
+							.withOffer(Optional.of(new AugmentOffer(tier, slots))));
+					return Result.OK;
+				}
+			}
+			return Result.NO_CANDIDATES;
+		}
 		TierWeights weights = GameState.get(server).tierWeights();
 		AugmentTier rolled = weights.roll(random);
 		if (rolled == AugmentTier.IRON && data.ironStreak() >= PITY_STREAK) {
@@ -431,9 +455,8 @@ public final class AugmentService {
 	}
 
 	/**
-	 * 후보 조건: 해당 등급, 현재 게임 모드에서 등장 가능, 최대 중첩 미만.
+	 * 후보 조건: 해당 등급, 현재 게임 모드에서 등장 가능, 최대 중첩 미만, 이번 게임에서 아직 제시되지 않음(A7).
 	 * 액티브 증강을 이미 슬롯 수(3)만큼 가졌으면 액티브 증강은 나오지 않는다.
-	 * 단일 증강은 이번 게임에서 한 번이라도 제시됐으면 제외하고, 중첩형은 최대 중첩 전까지 다시 등장할 수 있다.
 	 */
 	private static List<Identifier> candidates(MinecraftServer server, PlayerAugmentData data, AugmentTier tier,
 			Set<Identifier> exclude) {
@@ -445,10 +468,9 @@ public final class AugmentService {
 				.filter(holder -> {
 					Identifier id = holder.key().identifier();
 					AugmentDefinition def = holder.value();
-					if (exclude.contains(id) || data.stacks(id) >= def.maxStacks()) {
-						return false;
-					}
-					return def.maxStacks() > 1 || !data.seen().contains(id);
+					// A7: 이번 게임에서 한 번이라도 제시된 증강은 다시 나오지 않는다(중첩형 포함).
+					// 다시 얻으려면 무작위 획득 효과 등 추첨 밖의 경로를 쓴다.
+					return !exclude.contains(id) && data.stacks(id) < def.maxStacks() && !data.seen().contains(id);
 				})
 				.map(Holder.Reference::key)
 				.map(key -> key.identifier())

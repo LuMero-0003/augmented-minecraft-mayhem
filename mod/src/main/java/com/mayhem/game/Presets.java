@@ -25,6 +25,8 @@ import net.minecraft.server.MinecraftServer;
 /**
  * G3: 관리자 설정 프리셋. 게임 모드·수치 설정·클리어 조건 묶음을 서버 config/mayhem/presets/&lt;이름&gt;.json 으로
  * 저장하고 불러온다. 불러오기는 대기실에서만(G2), 저장된 값은 저장 Codec 범위 검사를 다시 거친다.
+ * G5: 이름이 {@link #SERVER_DEFAULT}인 프리셋은 서버 기본값이다. 새 월드가 처음 열릴 때 한 번 자동으로 적용된다
+ * (월드별 설정은 그 뒤 월드 데이터에 따로 저장되고, 기본값 파일을 바꿔도 이미 만든 월드는 바뀌지 않는다).
  */
 public final class Presets {
 	/** 파일 이름으로 그대로 쓰므로 경로 문자를 막는다. */
@@ -60,6 +62,8 @@ public final class Presets {
 			return "mayhem.preset.result." + name().toLowerCase(java.util.Locale.ROOT);
 		}
 	}
+
+	public static final String SERVER_DEFAULT = "default";
 
 	private static Path dir = FabricLoader.getInstance().getConfigDir().resolve("mayhem").resolve("presets");
 
@@ -115,6 +119,28 @@ public final class Presets {
 		} catch (IOException | RuntimeException e) {
 			Mayhem.LOGGER.warn("Could not read preset {}", name, e);
 			return Optional.empty();
+		}
+	}
+
+	public static void register() {
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Presets::applyServerDefault);
+	}
+
+	/** G5: 새 월드면 서버 기본값 프리셋을 적용한다(없거나 잘못됐으면 내장 기본값 유지, 로그). 한 번만 시도한다. */
+	public static void applyServerDefault(MinecraftServer server) {
+		GameState state = GameState.get(server);
+		if (state.defaultsApplied()) {
+			return;
+		}
+		state.markDefaultsApplied();
+		if (!Files.isRegularFile(dir.resolve(SERVER_DEFAULT + ".json"))) {
+			return;
+		}
+		Result result = load(server, SERVER_DEFAULT);
+		if (result == Result.OK) {
+			Mayhem.LOGGER.info("Applied server default settings ({}.json) to the new world", SERVER_DEFAULT);
+		} else {
+			Mayhem.LOGGER.warn("Server default settings {}.json not applied: {}", SERVER_DEFAULT, result);
 		}
 	}
 

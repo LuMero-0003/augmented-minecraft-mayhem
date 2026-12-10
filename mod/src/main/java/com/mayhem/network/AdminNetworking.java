@@ -38,7 +38,7 @@ public final class AdminNetworking {
 		MinecraftServer server = player.level().getServer();
 		GameState state = GameState.get(server);
 		ServerPlayNetworking.send(player, new AdminStatePayload(open, state.phase(), state.battleRoyale(),
-				state.elapsedTicks(), MonsterAugments.threat(server), AdminSettings.of(state), state.clearSettings(),
+				state.elapsedTicks(), MonsterAugments.timeThreat(server), AdminSettings.of(state), state.clearSettings(),
 				server.getPlayerList().getPlayers().stream().map(ServerPlayer::getPlainTextName).toList(),
 				com.mayhem.game.Presets.list(),
 				com.mayhem.augment.AugmentRegistry.lookup(server).listElements()

@@ -43,6 +43,7 @@ public record AdminSettings(TierWeights tierWeights, XpRules xpRules, MonsterRul
 			ByteBufCodecs.FLOAT, MonsterRules::chancePerRoll,
 			ByteBufCodecs.VAR_INT, MonsterRules::xpPerAugment,
 			ByteBufCodecs.FLOAT, MonsterRules::fragmentChancePerAugment,
+			ByteBufCodecs.FLOAT, MonsterRules::threatPerAugment,
 			MonsterRules::new);
 
 	private static final StreamCodec<ByteBuf, FragmentRules> FRAGMENT_RULES = StreamCodec.composite(
@@ -120,7 +121,8 @@ public record AdminSettings(TierWeights tierWeights, XpRules xpRules, MonsterRul
 		return valid(TierWeights.CODEC, tierWeights) && valid(XpRules.CODEC, xpRules)
 				&& valid(MonsterRules.CODEC, monsterRules) && valid(FragmentRules.CODEC, fragmentRules)
 				&& tierWeights.iron() + tierWeights.gold() + tierWeights.diamond() > 0
-				&& Float.isFinite(monsterRules.chancePerRoll()) && Float.isFinite(monsterRules.fragmentChancePerAugment()) && battleRoyale.isValid();
+				&& Float.isFinite(monsterRules.chancePerRoll()) && Float.isFinite(monsterRules.fragmentChancePerAugment())
+				&& Float.isFinite(monsterRules.threatPerAugment()) && battleRoyale.isValid();
 	}
 
 	private static <T> boolean valid(Codec<T> codec, T value) {

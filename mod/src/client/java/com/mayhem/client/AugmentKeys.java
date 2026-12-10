@@ -72,7 +72,7 @@ public final class AugmentKeys {
 			}
 			if (ClientAugmentState.offer().isPresent()) {
 				minecraft.gui.setScreen(new AugmentScreen());
-			} else if (ClientAugmentState.tokens() > 0) {
+			} else if (ClientAugmentState.totalTokens() > 0) {
 				ClientAugmentState.requestOpen();
 				ClientPlayNetworking.send(new AugmentActionPayload(AugmentActionPayload.Action.OPEN, 0));
 			} else {

@@ -126,7 +126,8 @@ public final class MayhemCommand {
 		GameState state = GameState.get(server);
 		long minutes = state.elapsedTicks() / 1200;
 		ctx.getSource().sendSuccess(() -> Component.translatable("mayhem.monster.threat",
-				MonsterAugments.threat(server), minutes), false);
+				MonsterAugments.threat(server), MonsterAugments.timeThreat(server), MonsterAugments.augmentThreat(server),
+				minutes), false);
 		return MonsterAugments.threat(server);
 	}
 

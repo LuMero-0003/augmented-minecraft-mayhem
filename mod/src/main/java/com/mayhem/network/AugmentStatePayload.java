@@ -14,8 +14,9 @@ import net.minecraft.resources.Identifier;
 
 /** S2C: 플레이어의 증강 선택 상태(선택권 수, 열린 후보). 클라이언트는 표시만 하고 판정하지 않는다. */
 /** battleRoyale: 현재 배틀로얄 모드인지(카드 설명의 배틀로얄 추가 효과 표시용). */
+/** netheriteTokens: 네더라이트 등급 선택권 수(일반 선택권보다 먼저 열림). nextIngotCost: 다음 네더라이트 주괴 사용 비용. */
 public record AugmentStatePayload(int tokens, int fragments, int rerolls, Optional<OfferView> offer, XpView xp,
-		boolean battleRoyale)
+		boolean battleRoyale, int netheriteTokens, int nextIngotCost)
 		implements CustomPacketPayload {
 	public static final Type<AugmentStatePayload> TYPE = new Type<>(Mayhem.id("augment_state"));
 
@@ -29,6 +30,8 @@ public record AugmentStatePayload(int tokens, int fragments, int rerolls, Option
 			ByteBufCodecs.optional(OfferView.CODEC), AugmentStatePayload::offer,
 			XpView.CODEC, AugmentStatePayload::xp,
 			ByteBufCodecs.BOOL, AugmentStatePayload::battleRoyale,
+			ByteBufCodecs.VAR_INT, AugmentStatePayload::netheriteTokens,
+			ByteBufCodecs.VAR_INT, AugmentStatePayload::nextIngotCost,
 			AugmentStatePayload::new);
 
 	@Override

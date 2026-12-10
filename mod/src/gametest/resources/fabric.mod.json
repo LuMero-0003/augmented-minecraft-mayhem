@@ -20,7 +20,8 @@
 			"com.mayhem.test.LootGameTests",
 			"com.mayhem.test.EffectEngineGameTests",
 			"com.mayhem.test.ExplorationGameTests",
-			"com.mayhem.test.ContentGameTests"
+			"com.mayhem.test.ContentGameTests",
+			"com.mayhem.test.RulesGameTests"
 		]
 	},
 	"depends": {

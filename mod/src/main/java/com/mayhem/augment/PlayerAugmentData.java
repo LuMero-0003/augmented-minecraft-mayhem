@@ -24,9 +24,13 @@ import net.minecraft.resources.Identifier;
  * @param rerolls   추가 리롤권(카드별 무료 리롤 1회를 쓴 뒤 사용)
  * @param gameId    이 데이터가 속한 게임 번호(GameState game_id)
  * @param ironStreak 연속으로 제시된 철 등급 후보 수(불운 보정 A5)
+ * @param netheriteTokens 네더라이트 등급 선택권 수(A4: 보스 최초 처치·네더라이트 주괴 사용, 일반 선택권보다 먼저 열림)
+ * @param ingotUses   이번 게임에서 네더라이트 주괴로 선택권을 받은 횟수(다음 비용 = 2^횟수)
+ * @param bossRewards 이번 게임에서 처치 보상을 받은 보스 종류(종류마다 1회)
  */
 public record PlayerAugmentData(Map<Identifier, Integer> owned, Set<Identifier> seen, int tokens,
-		Optional<AugmentOffer> offer, int xp, int level, int fragments, int rerolls, int gameId, int ironStreak) {
+		Optional<AugmentOffer> offer, int xp, int level, int fragments, int rerolls, int gameId, int ironStreak,
+		int netheriteTokens, int ingotUses, Set<Identifier> bossRewards) {
 	public static final PlayerAugmentData EMPTY = new PlayerAugmentData(Map.of(), Set.of(), 0, Optional.empty());
 
 	public static final Codec<PlayerAugmentData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -42,22 +46,28 @@ public record PlayerAugmentData(Map<Identifier, Integer> owned, Set<Identifier> 
 			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("fragments", 0).forGetter(PlayerAugmentData::fragments),
 			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("rerolls", 0).forGetter(PlayerAugmentData::rerolls),
 			Codec.INT.optionalFieldOf("game_id", 0).forGetter(PlayerAugmentData::gameId),
-			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("iron_streak", 0).forGetter(PlayerAugmentData::ironStreak)
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("iron_streak", 0).forGetter(PlayerAugmentData::ironStreak),
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("netherite_tokens", 0)
+					.forGetter(PlayerAugmentData::netheriteTokens),
+			Codec.intRange(0, 62).optionalFieldOf("ingot_uses", 0).forGetter(PlayerAugmentData::ingotUses),
+			Identifier.CODEC.listOf().<Set<Identifier>>xmap(LinkedHashSet::new, List::copyOf)
+					.optionalFieldOf("boss_rewards", Set.of()).forGetter(PlayerAugmentData::bossRewards)
 	).apply(instance, PlayerAugmentData::new));
 
 	public PlayerAugmentData {
 		owned = java.util.Collections.unmodifiableMap(new LinkedHashMap<>(owned));
 		seen = java.util.Collections.unmodifiableSet(new LinkedHashSet<>(seen));
+		bossRewards = java.util.Collections.unmodifiableSet(new LinkedHashSet<>(bossRewards));
 	}
 
 	public PlayerAugmentData(Map<Identifier, Integer> owned, Set<Identifier> seen, int tokens,
 			Optional<AugmentOffer> offer) {
-		this(owned, seen, tokens, offer, 0, 0, 0, 0, 0, 0);
+		this(owned, seen, tokens, offer, 0, 0, 0, 0, 0, 0, 0, 0, Set.of());
 	}
 
 	/** 새 게임용 빈 데이터. */
 	public static PlayerAugmentData fresh(int gameId) {
-		return new PlayerAugmentData(Map.of(), Set.of(), 0, Optional.empty(), 0, 0, 0, 0, gameId, 0);
+		return new PlayerAugmentData(Map.of(), Set.of(), 0, Optional.empty(), 0, 0, 0, 0, gameId, 0, 0, 0, Set.of());
 	}
 
 	public int stacks(Identifier augment) {
@@ -65,23 +75,27 @@ public record PlayerAugmentData(Map<Identifier, Integer> owned, Set<Identifier> 
 	}
 
 	public PlayerAugmentData withTokens(int tokens) {
-		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
 	}
 
 	public PlayerAugmentData withOffer(Optional<AugmentOffer> offer) {
-		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
 	}
 
 	public PlayerAugmentData withSeen(Set<Identifier> added) {
 		Set<Identifier> copy = new LinkedHashSet<>(seen);
 		copy.addAll(added);
-		return new PlayerAugmentData(owned, copy, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+		return new PlayerAugmentData(owned, copy, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
 	}
 
 	public PlayerAugmentData withAddedStack(Identifier augment) {
 		Map<Identifier, Integer> copy = new LinkedHashMap<>(owned);
 		copy.merge(augment, 1, Integer::sum);
-		return new PlayerAugmentData(copy, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+		return new PlayerAugmentData(copy, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
 	}
 
 	/** 보유 중첩을 count만큼 줄인다(0이 되면 목록에서 뺀다). */
@@ -93,22 +107,44 @@ public record PlayerAugmentData(Map<Identifier, Integer> owned, Set<Identifier> 
 		} else {
 			copy.remove(augment);
 		}
-		return new PlayerAugmentData(copy, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+		return new PlayerAugmentData(copy, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
 	}
 
 	public PlayerAugmentData withFragments(int fragments) {
-		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
 	}
 
 	public PlayerAugmentData withRerolls(int rerolls) {
-		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
 	}
 
 	public PlayerAugmentData withXp(int xp, int level) {
-		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
 	}
 
 	public PlayerAugmentData withIronStreak(int ironStreak) {
-		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
+	}
+
+	public PlayerAugmentData withNetheriteTokens(int netheriteTokens) {
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
+	}
+
+	public PlayerAugmentData withIngotUses(int ingotUses) {
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, bossRewards);
+	}
+
+	public PlayerAugmentData withBossReward(Identifier boss) {
+		Set<Identifier> copy = new LinkedHashSet<>(bossRewards);
+		copy.add(boss);
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak,
+				netheriteTokens, ingotUses, copy);
 	}
 }
