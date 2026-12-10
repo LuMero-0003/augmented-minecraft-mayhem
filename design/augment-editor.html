@@ -568,8 +568,12 @@ function synergyPicker(initial) {
 	const selected = initial.filter(id => data.synergies.some(s => s.id === id));
 	let highlight = 0;
 	let open = false;
+	let enterAfterCompose = false; // 한글 조합 중 Enter: 조합이 끝난 뒤 한 번만 추가
+	let lastAdd = 0;
 	const input = h("input", { type: "text", placeholder: "시너지 검색", autocomplete: "off" });
-	const tags = h("div", { class: "tags", onclick: () => input.focus() });
+	// 입력칸은 다시 붙이지 않는다(DOM에서 떼면 포커스가 풀려 목록이 닫힌다). 태그만 chips 안에서 다시 그린다.
+	const chips = h("span", { style: "display: contents" });
+	const tags = h("div", { class: "tags", onclick: () => input.focus() }, chips, input);
 	const list = h("div", { class: "list", hidden: true });
 	const memberCount = id => data.augments.filter(a => a.synergies.includes(id)).length;
 	const matches = () => {
@@ -580,7 +584,13 @@ function synergyPicker(initial) {
 				return ap !== bp ? (ap ? -1 : 1) : a.name.localeCompare(b.name, "ko");
 			});
 	};
+	const addHighlighted = () => {
+		if (Date.now() - lastAdd < 150) return; // 조합 종료 직후 브라우저가 Enter를 한 번 더 보내는 경우
+		const m = matches();
+		if (m[highlight]) add(m[highlight].id);
+	};
 	const add = id => {
+		lastAdd = Date.now();
 		if (!selected.includes(id)) selected.push(id);
 		input.value = "";
 		highlight = 0;
@@ -593,8 +603,9 @@ function synergyPicker(initial) {
 		input.focus();
 	};
 	function draw() {
-		tags.replaceChildren(...selected.map(id => h("span", { class: "tag" }, synergyName(id),
-			h("button", { type: "button", title: "빼기", onclick: e => { e.stopPropagation(); remove(id); } }, "×"))), input);
+		chips.replaceChildren(...selected.map(id => h("span", { class: "tag" }, synergyName(id),
+			h("button", { type: "button", title: "빼기", onmousedown: e => e.preventDefault(),
+				onclick: e => { e.stopPropagation(); remove(id); } }, "×"))));
 		const m = matches();
 		highlight = Math.max(0, Math.min(highlight, m.length - 1));
 		list.hidden = !open;
@@ -610,11 +621,20 @@ function synergyPicker(initial) {
 	input.addEventListener("focus", () => { open = true; draw(); });
 	input.addEventListener("blur", () => { open = false; list.hidden = true; });
 	input.addEventListener("input", () => { open = true; highlight = 0; draw(); });
+	input.addEventListener("compositionend", () => {
+		if (!enterAfterCompose) return;
+		enterAfterCompose = false;
+		setTimeout(addHighlighted, 0);
+	});
 	input.addEventListener("keydown", e => {
 		const m = matches();
 		if (e.key === "ArrowDown") { e.preventDefault(); open = true; highlight = Math.min(highlight + 1, m.length - 1); draw(); }
 		else if (e.key === "ArrowUp") { e.preventDefault(); highlight = Math.max(highlight - 1, 0); draw(); }
-		else if (e.key === "Enter") { e.preventDefault(); if (m[highlight]) add(m[highlight].id); }
+		else if (e.key === "Enter") {
+			e.preventDefault();
+			if (e.isComposing || e.keyCode === 229) enterAfterCompose = true;
+			else addHighlighted();
+		}
 		else if (e.key === "Backspace" && !input.value && selected.length) { remove(selected[selected.length - 1]); }
 		else if (e.key === "Escape" && open) { e.stopPropagation(); open = false; list.hidden = true; }
 	});
