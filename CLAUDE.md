@@ -207,6 +207,7 @@ mod/src/main/resources/assets/<modid>/
 ```
 
 - 버전: SemVer `MAJOR.MINOR.PATCH`. 프로토콜(패킷·저장 데이터) 비호환 변경 시 MAJOR 증가. 서버는 접속 시 클라이언트 모드 버전을 확인해 MAJOR.MINOR가 다르면 접속 거부 + 안내 메시지.
+  - 구현: `network/VersionCheck`(설정 단계 작업). 서버가 S2C `mayhem:version_check`를 보내고 클라이언트가 C2S `mayhem:version_reply`로 답한다. 채널이 없으면(모드 없음) 바로 거부. **패킷 형식이 바뀌면 최소 MINOR를 올린다**(같은 MINOR끼리는 패킷 호환 전제). 검증: 클라이언트 GameTest `VersionCheckClientGameTest`(데디케이티드 서버, `VersionCheck.testClientVersion`으로 버전 위장).
 - 해시: 파일 전체 바이트의 SHA-256, 소문자 hex. 런처는 **다운로드 후 해시 검증 성공 시에만** 원자적으로 교체(임시 파일 → rename). 실패 시 기존 파일 유지.
 - 배포 경로: GitHub Releases. `manifest.json`은 고정 URL(예: `releases/latest/download/manifest.json`)로 조회.
 - `url`은 HTTPS만 허용. 런처는 manifest에 적힌 경로 외의 위치에 파일을 쓰지 않는다(경로 조작 방지: `name`에 `/`, `\`, `..` 금지).
@@ -226,7 +227,7 @@ cd mod
 .\gradlew.bat runClient          # 셰이더·GUI 변경 시 실제 실행 확인
 .\gradlew.bat runServer          # 서버 권위 로직 변경 시 데디케이티드 서버 기동 확인
 .\gradlew.bat runGameTest        # 서버 GameTest(src/gametest). 서버 로직 변경 시 테스트 추가·실행
-.\gradlew.bat runClientGameTest  # 클라이언트 GameTest(키 입력·화면·후처리 자동 검증, 스크린샷: build/run/clientGameTest/screenshots). 창 1920×1080(build.gradle 시작 인자)·GUI 배율 3. 실행 중 resizeWindow는 VK_ERROR_DEVICE_LOST로 멈추므로 쓰지 않는다
+.\gradlew.bat runClientGameTest  # 클라이언트 GameTest(키 입력·화면·후처리 자동 검증, 스크린샷: build/run/clientGameTest/screenshots). 데디케이티드 서버 테스트용 EULA 동의는 사용자 허락(2026-12-11)으로 `build.gradle` `eula = true`. 창 1920×1080(build.gradle 시작 인자)·GUI 배율 3. 실행 중 resizeWindow는 VK_ERROR_DEVICE_LOST로 멈추므로 쓰지 않는다
 ```
 
 - `compileJava` 실패 상태로 작업 완료를 선언하지 않는다.

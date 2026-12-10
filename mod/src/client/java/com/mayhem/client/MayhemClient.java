@@ -21,6 +21,10 @@ public class MayhemClient implements ClientModInitializer {
 		Mayhem.LOGGER.info("[{}] client init", Mayhem.MOD_ID);
 		ClientSettings.load();
 		AugmentKeys.init();
+		// 접속 시 버전 확인: 서버가 묻으면 자기 버전을 답한다(판정은 서버)
+		net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking.registerGlobalReceiver(
+				com.mayhem.network.VersionCheckPayload.TYPE, (payload, context) -> context.responseSender()
+						.sendPacket(new com.mayhem.network.VersionReplyPayload(com.mayhem.network.VersionCheck.clientVersion())));
 		ClientPlayNetworking.registerGlobalReceiver(AugmentStatePayload.TYPE,
 				(payload, context) -> ClientAugmentState.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(AugmentRosterPayload.TYPE,

@@ -365,5 +365,7 @@
 	"synergy.mayhem.explorer.step.2": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1",
 	"augment.mayhem.burning_pick.desc.br": "곡괭이로 타격 시 대상을 3초 동안 불태움",
 	"mayhem.augment.br_bonus": "[배틀로얄] %s",
-	"mayhem.synergy.step": "%s개: %s"
+	"mayhem.synergy.step": "%s개: %s",
+	"mayhem.version.missing": "이 서버는 Augmented Minecraft: Mayhem 모드 %s 버전이 필요합니다. Mayhem 런처로 설치하세요.",
+	"mayhem.version.mismatch": "Mayhem 버전이 맞지 않습니다: 서버 %s, 내 버전 %s. Mayhem 런처로 모드를 업데이트하세요."
 }

@@ -6,7 +6,8 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
-			"com.mayhem.test.AugmentClientGameTest"
+			"com.mayhem.test.AugmentClientGameTest",
+			"com.mayhem.test.VersionCheckClientGameTest"
 		],
 		"fabric-gametest": [
 			"com.mayhem.test.AugmentGameTests",

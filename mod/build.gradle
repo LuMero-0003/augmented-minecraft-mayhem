@@ -25,8 +25,8 @@ fabricApi {
 		modId = "${project.mod_id}-test"
 		enableGameTests = true
 		enableClientGameTests = true
-		// GameTest 서버는 EULA 확인 없이 실행된다(26.4 확인). 동의가 필요 없으므로 false 유지.
-		eula = false
+		// 클라이언트 GameTest의 데디케이티드 서버(createServer)는 EULA 동의가 필요하다. 사용자 동의(2026-12-11)로 true
+		eula = true
 	}
 }
 

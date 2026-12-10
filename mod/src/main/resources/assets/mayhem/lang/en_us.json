@@ -365,5 +365,7 @@
 	"synergy.mayhem.explorer.step.2": "Nearby unopened loot chests are highlighted, chest loot luck +1",
 	"augment.mayhem.burning_pick.desc.br": "Pickaxe hits set the target on fire for 3s",
 	"mayhem.augment.br_bonus": "[Battle royale] %s",
-	"mayhem.synergy.step": "%s: %s"
+	"mayhem.synergy.step": "%s: %s",
+	"mayhem.version.missing": "This server requires the Augmented Minecraft: Mayhem mod %s. Install it with the Mayhem launcher.",
+	"mayhem.version.mismatch": "Mayhem version mismatch: server %s, yours %s. Update the mod with the Mayhem launcher."
 }

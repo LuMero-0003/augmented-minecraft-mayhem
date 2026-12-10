@@ -39,6 +39,7 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.loot.LootSense.register();
 		AugmentRegistry.register();
 		ModAttachments.init();
+		com.mayhem.network.VersionCheck.register();
 		AugmentNetworking.register();
 		AdminNetworking.register();
 		AugmentXpSources.register();
