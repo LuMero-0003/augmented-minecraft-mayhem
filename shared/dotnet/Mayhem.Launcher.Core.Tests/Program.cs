@@ -23,10 +23,12 @@ if (args.Length == 3 && args[0] == "--online")
 {
 	tests = [("online: Fabric client version + server boots with mods (no EULA)", () => Tests.Online(args[1], args[2]))];
 }
-// --release <manifest URL>: 실제 Release에서 매니페스트·파일을 받아 임시 폴더에 동기화(두 번째는 모두 최신이어야 함)
-if (args.Length == 2 && args[0] == "--release")
+// --release <manifest URL> [이전 manifest URL]: 실제 Release에서 받아 임시 폴더에 동기화(두 번째는 모두 최신이어야 함).
+// 이전 URL을 주면 그 버전을 먼저 설치한 뒤 업데이트하고, 예전 모드 JAR이 정리되는지도 확인한다.
+if (args.Length is 2 or 3 && args[0] == "--release")
 {
-	tests = [("release: download and verify from " + args[1], () => Tests.Release(args[1]))];
+	string? previous = args.Length == 3 ? args[2] : null;
+	tests = [("release: download and verify from " + args[1], () => Tests.Release(args[1], previous))];
 }
 int failed = 0;
 foreach (var (name, body) in tests)
@@ -233,12 +235,24 @@ static class Tests
 		Console.WriteLine("  " + string.Join("\n  ", output.Where(l => l.Contains("Loading") || l.Contains("EULA") || l.Contains("mayhem")).Take(6)));
 	}
 
-	public static async Task Release(string url)
+	public static async Task Release(string url, string? previousUrl)
 	{
 		using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
 		http.DefaultRequestHeaders.UserAgent.ParseAdd("MayhemLauncherTests/0.1");
 		var manifest = await ManifestSource.LoadAsync(http, url);
 		string mods = TempDir();
+		if (previousUrl is not null)
+		{
+			var previous = await ManifestSource.LoadAsync(http, previousUrl);
+			await new ModSync(http).SyncAsync(previous, mods);
+			var update = await new ModSync(http).SyncAsync(manifest, mods);
+			Console.WriteLine($"  {previous.Version} -> {manifest.Version}: downloaded [{string.Join(", ", update.Downloaded)}], "
+					+ $"kept [{string.Join(", ", update.UpToDate)}], removed [{string.Join(", ", update.Removed)}]");
+			Require(update.Removed.SequenceEqual([previous.ModFile.Name]) && !File.Exists(Path.Combine(mods, previous.ModFile.Name)),
+					"old mod removed");
+			Require(update.Downloaded.SequenceEqual([manifest.ModFile.Name]), "only the new mod downloaded");
+			mods = TempDir();
+		}
 		var first = await new ModSync(http).SyncAsync(manifest, mods);
 		var second = await new ModSync(http).SyncAsync(manifest, mods);
 		Console.WriteLine($"  {manifest.Version}: downloaded [{string.Join(", ", first.Downloaded)}], then up to date {second.UpToDate.Count}");

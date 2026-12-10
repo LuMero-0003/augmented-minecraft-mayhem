@@ -242,7 +242,7 @@ cd mod
   dotnet build Mayhem.Launchers.slnx                              # 런처 변경 후 필수
   dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests   # Core 테스트(패키지 없는 실행기, 실패 시 종료 코드 1)
   dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests -- --online <mayhem JAR> <fabric-api JAR>  # 실제 meta·Java로 서버 기동 점검(EULA 미동의로 멈추는 것까지)
-  dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests -- --release <manifest URL>  # 실제 Release에서 받아 해시 검증·재실행 시 최신 확인(임시 폴더)
+  dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests -- --release <manifest URL> [이전 manifest URL]  # 실제 Release에서 받아 해시 검증·재실행 시 최신 확인, 이전 URL을 주면 업데이트 교체·정리까지(임시 폴더)
   ```
   - 저장소: https://github.com/LuMero-0003/augmented-minecraft-mayhem (공개). 릴리스마다 모드 JAR·Fabric API JAR(`+`→`-`)·manifest.json을 같은 Release에 올린다.
   - 테스트는 임시 폴더만 쓴다. 실제 `%APPDATA%\.minecraft`(launcher_profiles.json·versions)는 사용자 확인 없이 건드리지 않는다.
