@@ -10,7 +10,7 @@ namespace Mayhem.Launcher.Server;
 
 public sealed class ServerSettings
 {
-	public string Manifest { get; set; } = "https://github.com/lumerokr/augmented-minecraft-mayhem/releases/latest/download/manifest.json";
+	public string Manifest { get; set; } = "https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/latest/download/manifest.json";
 	/// <summary>문서 폴더는 OneDrive로 동기화되는 경우가 많아(월드 파일 충돌·용량) 사용자 폴더 바로 아래를 기본으로 한다.</summary>
 	public string ServerDir { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "MayhemServer");
 	public string Java { get; set; } = "";

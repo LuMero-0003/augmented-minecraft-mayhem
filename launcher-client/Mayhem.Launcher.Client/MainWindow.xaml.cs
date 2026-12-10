@@ -8,7 +8,7 @@ namespace Mayhem.Launcher.Client;
 
 public sealed class ClientSettings
 {
-	public const string DefaultManifest = "https://github.com/lumerokr/augmented-minecraft-mayhem/releases/latest/download/manifest.json";
+	public const string DefaultManifest = "https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/latest/download/manifest.json";
 
 	public string Manifest { get; set; } = DefaultManifest;
 	public string GameDir { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".mayhem");
