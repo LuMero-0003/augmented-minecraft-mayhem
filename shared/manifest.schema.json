@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mayhem:manifest:1",
+  "title": "Mayhem release manifest",
+  "description": "런처가 조회하는 배포 매니페스트(schemaVersion 1). 규칙 전문은 shared/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "modId", "version", "minecraft", "fabricLoader", "releasedAt", "files"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "modId": { "const": "mayhem" },
+    "version": {
+      "description": "SemVer MAJOR.MINOR.PATCH (선택: -prerelease). 서버 접속 호환은 MAJOR.MINOR가 같을 때.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
+    },
+    "minecraft": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "fabricLoader": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "releasedAt": {
+      "description": "UTC ISO-8601, 초 단위, Z로 끝남",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/file" }
+    },
+    "changelog": { "type": "string", "maxLength": 20000 }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name", "url", "sha256", "size", "required"],
+      "properties": {
+        "type": {
+          "description": "mod: 이 모드 JAR(정확히 1개) / dependency: 함께 설치할 다른 모드(예: Fabric API)",
+          "enum": ["mod", "dependency"]
+        },
+        "name": {
+          "description": "mods 폴더에 저장할 파일 이름. 경로 문자(/, \\)와 '..' 금지",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}\\.jar$"
+        },
+        "url": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 2048 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size": { "type": "integer", "minimum": 1, "maximum": 536870912 },
+        "required": { "type": "boolean" }
+      }
+    }
+  }
+}

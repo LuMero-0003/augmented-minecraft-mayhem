@@ -182,7 +182,8 @@ mod/src/main/resources/assets/<modid>/
 
 ## 5. 자동 업데이트 매니페스트 규격
 
-원본 스키마는 `/shared`에 둔다. 아래는 요약이다.
+원본 규격은 `/shared/README.md`·`manifest.schema.json`, 생성·검증 도구는 `shared/tools/manifest.py`(표준 라이브러리만, 테스트 `python -m unittest discover -s shared/tools`). 아래는 요약이다.
+- `files[].type`: `mod`(이 모드 JAR, 정확히 1개) / `dependency`(Fabric API 등 함께 설치할 모드). 런처는 자기가 설치한 파일만 정리한다.
 
 ```json
 {

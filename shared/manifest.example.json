@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "modId": "mayhem",
+  "version": "0.1.0",
+  "minecraft": "26.4",
+  "fabricLoader": "0.20.1",
+  "releasedAt": "2026-12-11T00:00:00Z",
+  "files": [
+    {
+      "type": "mod",
+      "name": "mayhem-0.1.0.jar",
+      "url": "https://github.com/<owner>/<repo>/releases/download/v0.1.0/mayhem-0.1.0.jar",
+      "sha256": "90070439f224de48f2bf7192dce2c1e7a0f2971ae5cc58001736a9665280d033",
+      "size": 123456,
+      "required": true
+    },
+    {
+      "type": "dependency",
+      "name": "fabric-api-0.169.3+26.4.jar",
+      "url": "https://github.com/<owner>/<repo>/releases/download/v0.1.0/fabric-api-0.169.3+26.4.jar",
+      "sha256": "fd6e605ec7ef9c5e2111fb89da287a9f2290baf3ab16b92a5cb22647d25f3d6c",
+      "size": 2345678,
+      "required": true
+    }
+  ],
+  "changelog": "예시 파일입니다. 해시·크기는 가짜 값이며 실제 매니페스트는 tools/manifest.py generate로 만듭니다."
+}
