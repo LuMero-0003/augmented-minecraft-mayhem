@@ -1,0 +1,11 @@
+# 저장소에는 LF로 저장, 작업 폴더 줄바꿈은 OS 설정을 따른다
+* text=auto
+# 셸 스크립트는 리눅스에서 실행되므로 항상 LF
+gradlew text eol=lf
+*.sh text eol=lf
+# Windows 배치 파일은 항상 CRLF
+*.bat text eol=crlf
+# 바이너리
+*.png binary
+*.ogg binary
+*.jar binary
