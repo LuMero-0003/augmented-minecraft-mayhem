@@ -23,6 +23,11 @@ if (args.Length == 3 && args[0] == "--online")
 {
 	tests = [("online: Fabric client version + server boots with mods (no EULA)", () => Tests.Online(args[1], args[2]))];
 }
+// --release <manifest URL>: 실제 Release에서 매니페스트·파일을 받아 임시 폴더에 동기화(두 번째는 모두 최신이어야 함)
+if (args.Length == 2 && args[0] == "--release")
+{
+	tests = [("release: download and verify from " + args[1], () => Tests.Release(args[1]))];
+}
 int failed = 0;
 foreach (var (name, body) in tests)
 {
@@ -226,6 +231,18 @@ static class Tests
 		Require(log.Contains("EULA"), "server stopped at the EULA check");
 		Require(!ServerInstall.EulaAccepted(serverDir), "launcher did not accept the EULA");
 		Console.WriteLine("  " + string.Join("\n  ", output.Where(l => l.Contains("Loading") || l.Contains("EULA") || l.Contains("mayhem")).Take(6)));
+	}
+
+	public static async Task Release(string url)
+	{
+		using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+		http.DefaultRequestHeaders.UserAgent.ParseAdd("MayhemLauncherTests/0.1");
+		var manifest = await ManifestSource.LoadAsync(http, url);
+		string mods = TempDir();
+		var first = await new ModSync(http).SyncAsync(manifest, mods);
+		var second = await new ModSync(http).SyncAsync(manifest, mods);
+		Console.WriteLine($"  {manifest.Version}: downloaded [{string.Join(", ", first.Downloaded)}], then up to date {second.UpToDate.Count}");
+		Require(first.Downloaded.Count == manifest.Files.Count && second.UpToDate.Count == manifest.Files.Count, "sync");
 	}
 
 	static Manifest Manifest(string version, params (string Type, string Name, byte[] Bytes)[] files) =>
