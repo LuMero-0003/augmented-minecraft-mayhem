@@ -1,0 +1,62 @@
+<Window x:Class="Mayhem.Launcher.Server.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mayhem 서버 런처" Width="900" Height="640" MinWidth="680" MinHeight="480"
+        Background="{StaticResource Bg}" WindowStartupLocation="CenterScreen" Closing="OnClosing">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel>
+            <TextBlock Text="Mayhem 서버" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
+            <TextBlock x:Name="StatusText" Margin="14,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Dim}" Text="정지됨"/>
+        </DockPanel>
+        <Grid Grid.Row="1" Margin="0,14,0,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="매니페스트" VerticalAlignment="Center"/>
+            <TextBox x:Name="ManifestBox" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,3"
+                     ToolTip="https:// 주소 또는 manifest.json 파일 경로"/>
+            <TextBlock Grid.Row="1" Text="서버 폴더" VerticalAlignment="Center"/>
+            <TextBox x:Name="ServerDirBox" Grid.Row="1" Grid.Column="1" Margin="0,3"/>
+            <Button Grid.Row="1" Grid.Column="2" Content="찾기" Margin="6,3,0,3" Click="BrowseServerDir"/>
+            <TextBlock Grid.Row="2" Text="Java" VerticalAlignment="Center"/>
+            <TextBox x:Name="JavaBox" Grid.Row="2" Grid.Column="1" Margin="0,3" ToolTip="Java 25 이상의 java.exe"/>
+            <Button Grid.Row="2" Grid.Column="2" Content="자동 찾기" Margin="6,3,0,3" Click="DetectJava"/>
+            <TextBlock Grid.Row="3" Text="메모리 (MB)" VerticalAlignment="Center"/>
+            <TextBox x:Name="MemoryBox" Grid.Row="3" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,3"/>
+        </Grid>
+        <WrapPanel Grid.Row="2" Margin="0,4,0,10">
+            <Button x:Name="InstallButton" Content="설치·업데이트" Click="Install"/>
+            <CheckBox x:Name="EulaBox" Margin="16,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Text}" Checked="EulaChanged" Unchecked="EulaChanged">
+                <TextBlock>
+                    <Run Text="Minecraft EULA에 동의합니다 "/>
+                    <Hyperlink NavigateUri="https://aka.ms/MinecraftEULA" RequestNavigate="OpenLink" Foreground="{StaticResource Accent}">(약관 보기)</Hyperlink>
+                </TextBlock>
+            </CheckBox>
+            <Button x:Name="StartButton" Content="시작" Margin="16,0,0,0" FontWeight="Bold" Click="StartServer"/>
+            <Button x:Name="StopButton" Content="중지" Margin="6,0,0,0" Click="StopServer" IsEnabled="False"/>
+        </WrapPanel>
+        <Border Grid.Row="3" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1">
+            <TextBox x:Name="ConsoleBox" IsReadOnly="True" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto" BorderThickness="0" FontFamily="Consolas" Background="Transparent"/>
+        </Border>
+        <DockPanel Grid.Row="4" Margin="0,8,0,0">
+            <Button DockPanel.Dock="Right" Content="보내기" Margin="6,0,0,0" Click="SendCommand"/>
+            <TextBox x:Name="CommandBox" KeyDown="CommandKeyDown" ToolTip="서버 명령어 (예: mayhem start, op 이름)"/>
+        </DockPanel>
+    </Grid>
+</Window>

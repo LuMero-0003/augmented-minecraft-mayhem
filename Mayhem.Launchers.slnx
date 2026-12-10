@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/launcher-client/">
+    <Project Path="launcher-client/Mayhem.Launcher.Client/Mayhem.Launcher.Client.csproj" />
+  </Folder>
+  <Folder Name="/launcher-server/">
+    <Project Path="launcher-server/Mayhem.Launcher.Server/Mayhem.Launcher.Server.csproj" />
+  </Folder>
+  <Folder Name="/shared/" />
+  <Folder Name="/shared/dotnet/">
+    <Project Path="shared/dotnet/Mayhem.Launcher.Core.Tests/Mayhem.Launcher.Core.Tests.csproj" />
+    <Project Path="shared/dotnet/Mayhem.Launcher.Core/Mayhem.Launcher.Core.csproj" />
+  </Folder>
+</Solution>

@@ -1,4 +1,18 @@
 # launcher-client
 
-유저용 간편 접속 + 모드 자동 업데이트(manifest 조회 → SHA-256 비교 → 다운로드/교체) 런처.
-기술 스택 미정. 규칙은 루트 `CLAUDE.md` 참고.
+유저용 접속 런처 (.NET 11, WPF). 공식 마인크래프트 런처와 연동한다. 규칙은 루트 `CLAUDE.md`, 매니페스트 규격은 `shared/README.md`.
+
+"설치·업데이트 후 실행" 한 번에:
+1. 매니페스트 읽기(https 주소 또는 로컬 파일) → 규칙 검사(실패 시 아무것도 바꾸지 않음)
+2. Mayhem 전용 게임 폴더(기본 `%APPDATA%\.mayhem`)의 `mods/`를 맞춤: 해시가 같으면 건너뛰고, 받은 파일은 크기·SHA-256 확인 뒤 한꺼번에 교체, 예전 파일은 이 런처가 설치한 것만 정리(`mods/.mayhem-launcher.json`)
+3. `%APPDATA%\.minecraft\versions\fabric-loader-<loader>-<mc>\`에 Fabric 버전 JSON 설치(meta.fabricmc.net)
+4. `launcher_profiles.json`에 `mayhem` 프로필 추가·갱신(다른 프로필은 그대로, 쓰기 전 `.mayhem-backup` 백업). 공식 런처가 켜져 있으면 진행하지 않음
+5. 공식 런처 열기(Store판 우선) → 'Mayhem' 프로필로 플레이
+
+로그인·Java 런타임은 공식 런처가 처리한다. 이 런처는 계정 정보를 다루지 않는다.
+설정: `%APPDATA%\MayhemLauncher\client.json`. 기본 매니페스트 주소는 GitHub 저장소를 만든 뒤 `ClientSettings.DefaultManifest`에 넣는다.
+
+```powershell
+dotnet build Mayhem.Launchers.slnx
+dotnet run --project launcher-client/Mayhem.Launcher.Client
+```

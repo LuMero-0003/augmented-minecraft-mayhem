@@ -234,7 +234,13 @@ cd mod
 - `compileJava` 실패 상태로 작업 완료를 선언하지 않는다.
 - 클라이언트 전용 코드 누수는 `runServer` 기동 시 `ClassNotFoundException`/`NoClassDefFoundError`로 드러난다. 사이드 관련 변경 후에는 반드시 확인한다.
 - 셰이더/post_effect JSON 오류는 컴파일로 잡히지 않는다. `runClient` 로그의 리소스 로드 에러를 확인한다.
-- 런처 프로젝트의 빌드·테스트 명령은 스택 확정 후 이 절에 추가한다.
+- 런처(.NET 11 SDK, WPF): 공용 로직은 `shared/dotnet/Mayhem.Launcher.Core`(매니페스트 검사·`ModSync`·Fabric meta·공식 런처 프로필·Java 찾기·서버 프로세스), 화면은 `launcher-client`·`launcher-server`. NuGet 패키지 없이 BCL만 쓴다.
+  ```powershell
+  dotnet build Mayhem.Launchers.slnx                              # 런처 변경 후 필수
+  dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests   # Core 테스트(패키지 없는 실행기, 실패 시 종료 코드 1)
+  dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests -- --online <mayhem JAR> <fabric-api JAR>  # 실제 meta·Java로 서버 기동 점검(EULA 미동의로 멈추는 것까지)
+  ```
+  - 테스트는 임시 폴더만 쓴다. 실제 `%APPDATA%\.minecraft`(launcher_profiles.json·versions)는 사용자 확인 없이 건드리지 않는다.
 
 ---
 

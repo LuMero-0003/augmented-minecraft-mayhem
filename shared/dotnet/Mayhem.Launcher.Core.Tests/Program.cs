@@ -1,0 +1,286 @@
+using System.Net;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json.Nodes;
+using Mayhem.Launcher.Core;
+
+// 패키지 없는 테스트 실행기: dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests (실패 시 종료 코드 1)
+var tests = new List<(string Name, Func<Task> Body)>
+{
+	("example manifest is valid", Tests.ExampleIsValid),
+	("unsafe names, http, hash, duplicates rejected", Tests.RulesRejectBadEntries),
+	("version compatibility = MAJOR.MINOR", Tests.Compatibility),
+	("SafePath stays inside the folder", Tests.SafePathStaysInside),
+	("sync downloads, verifies and cleans only own files", Tests.SyncDownloadsAndCleans),
+	("sync keeps old files when any download fails", Tests.SyncAtomicOnFailure),
+	("redirect to http is rejected", Tests.RedirectToHttpRejected),
+	("profile upsert keeps other profiles", Tests.ProfileUpsert),
+	("EULA written only on request", Tests.Eula),
+	("java release file is read", Tests.JavaInspect),
+};
+// --online: 실제 meta.fabricmc.net·Java로 점검(EULA는 동의하지 않는다). 인자: --online <mayhem JAR> <fabric-api JAR>
+if (args.Length == 3 && args[0] == "--online")
+{
+	tests = [("online: Fabric client version + server boots with mods (no EULA)", () => Tests.Online(args[1], args[2]))];
+}
+int failed = 0;
+foreach (var (name, body) in tests)
+{
+	try
+	{
+		await body();
+		Console.WriteLine($"PASS {name}");
+	}
+	catch (Exception e)
+	{
+		failed++;
+		Console.WriteLine($"FAIL {name}: {e.Message}");
+	}
+}
+Console.WriteLine($"{tests.Count - failed}/{tests.Count} passed");
+return failed == 0 ? 0 : 1;
+
+static class Tests
+{
+	static string ExamplePath()
+	{
+		for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+		{
+			string candidate = Path.Combine(dir.FullName, "shared", "manifest.example.json");
+			if (File.Exists(candidate))
+			{
+				return candidate;
+			}
+		}
+		throw new FileNotFoundException("shared/manifest.example.json");
+	}
+
+	static JsonObject Example() => (JsonObject)JsonNode.Parse(File.ReadAllText(ExamplePath()))!;
+
+	static void Require(bool condition, string message)
+	{
+		if (!condition)
+		{
+			throw new Exception(message);
+		}
+	}
+
+	static List<string> Errors(Action<JsonObject> mutate)
+	{
+		var json = Example();
+		mutate(json);
+		return ManifestValidator.Parse(json.ToJsonString()).Errors.ToList();
+	}
+
+	public static Task ExampleIsValid()
+	{
+		var (manifest, errors) = ManifestValidator.Parse(File.ReadAllText(ExamplePath()));
+		Require(manifest is not null && errors.Count == 0, string.Join("; ", errors));
+		Require(manifest!.ModFile.Name == "mayhem-0.1.0.jar", "mod file");
+		return Task.CompletedTask;
+	}
+
+	public static Task RulesRejectBadEntries()
+	{
+		foreach (string bad in new[] { "../mayhem.jar", "mods/mayhem.jar", "..\\x.jar", "a..b.jar", "mayhem.zip", ".hidden.jar" })
+		{
+			Require(Errors(j => j["files"]![0]!["name"] = bad).Count > 0, "name " + bad);
+		}
+		Require(Errors(j => j["files"]![0]!["url"] = "http://example.com/x.jar").Count > 0, "http");
+		Require(Errors(j => j["files"]![0]!["sha256"] = new string('A', 64)).Count > 0, "uppercase sha");
+		Require(Errors(j => j["files"]![1]!["name"] = "MAYHEM-0.1.0.jar").Count > 0, "duplicate (case-insensitive)");
+		Require(Errors(j => j["files"]![1]!["type"] = "mod").Count > 0, "two mods");
+		Require(Errors(j => j["extra"] = 1).Count > 0, "unknown field");
+		Require(Errors(j => j["files"]![0]!["size"] = true).Count > 0, "bool size");
+		Require(Errors(j => j["version"] = "1.0").Count > 0, "version");
+		return Task.CompletedTask;
+	}
+
+	public static Task Compatibility()
+	{
+		Require(ManifestValidator.Compatible("0.1.0", "0.1.7") && !ManifestValidator.Compatible("0.1.0", "0.2.0")
+				&& !ManifestValidator.Compatible("1.1.0", "0.1.0") && !ManifestValidator.Compatible("0.1.0", "x"), "rule");
+		return Task.CompletedTask;
+	}
+
+	public static Task SafePathStaysInside()
+	{
+		string dir = TempDir();
+		Require(ModSync.SafePath(dir, "a.jar") == Path.Combine(Path.GetFullPath(dir), "a.jar"), "inside");
+		Require(Throws(() => ModSync.SafePath(dir, "..\\a.jar")) && Throws(() => ModSync.SafePath(dir, "C:\\a.jar")), "escape");
+		return Task.CompletedTask;
+	}
+
+	public static async Task SyncDownloadsAndCleans()
+	{
+		string mods = TempDir();
+		byte[] mod = Encoding.UTF8.GetBytes("mod v1");
+		byte[] api = Encoding.UTF8.GetBytes("fabric api");
+		var http = Fake(new() { ["https://h/mayhem-0.1.0.jar"] = mod, ["https://h/api.jar"] = api });
+		File.WriteAllText(Path.Combine(mods, "user-mod.jar"), "mine");
+		var sync = new ModSync(http);
+		var r1 = await sync.SyncAsync(Manifest("0.1.0", ("mod", "mayhem-0.1.0.jar", mod), ("dependency", "api.jar", api)), mods);
+		Require(r1.Downloaded.Count == 2 && File.ReadAllBytes(Path.Combine(mods, "api.jar")).SequenceEqual(api), "downloaded");
+		var r2 = await sync.SyncAsync(Manifest("0.1.0", ("mod", "mayhem-0.1.0.jar", mod), ("dependency", "api.jar", api)), mods);
+		Require(r2.Downloaded.Count == 0 && r2.UpToDate.Count == 2, "second run is a no-op");
+
+		byte[] mod2 = Encoding.UTF8.GetBytes("mod v2");
+		var http2 = Fake(new() { ["https://h/mayhem-0.2.0.jar"] = mod2, ["https://h/api.jar"] = api });
+		var r3 = await new ModSync(http2).SyncAsync(Manifest("0.2.0", ("mod", "mayhem-0.2.0.jar", mod2), ("dependency", "api.jar", api)), mods);
+		Require(r3.Removed.SequenceEqual(["mayhem-0.1.0.jar"]), "old own mod removed: " + string.Join(",", r3.Removed));
+		Require(File.Exists(Path.Combine(mods, "user-mod.jar")), "user mod untouched");
+		Require(!Directory.EnumerateFiles(mods, "*.part").Any(), "no leftovers");
+	}
+
+	public static async Task SyncAtomicOnFailure()
+	{
+		string mods = TempDir();
+		byte[] mod = Encoding.UTF8.GetBytes("mod v1");
+		await new ModSync(Fake(new() { ["https://h/mayhem.jar"] = mod })).SyncAsync(Manifest("0.1.0", ("mod", "mayhem.jar", mod)), mods);
+		byte[] good = Encoding.UTF8.GetBytes("new mod");
+		byte[] api = Encoding.UTF8.GetBytes("api");
+		// mayhem.jar는 정상, api.jar는 서버가 다른 바이트를 준다(해시 불일치)
+		var http = Fake(new() { ["https://h/mayhem.jar"] = good, ["https://h/api.jar"] = Encoding.UTF8.GetBytes("evil") });
+		var manifest = Manifest("0.1.0", ("mod", "mayhem.jar", good), ("dependency", "api.jar", api));
+		Require(await ThrowsAsync(() => new ModSync(http).SyncAsync(manifest, mods)), "mismatch throws");
+		Require(File.ReadAllBytes(Path.Combine(mods, "mayhem.jar")).SequenceEqual(mod), "old mod kept (nothing replaced)");
+		Require(!File.Exists(Path.Combine(mods, "api.jar")) && !Directory.EnumerateFiles(mods, "*.part").Any(), "no partial files");
+	}
+
+	public static async Task RedirectToHttpRejected()
+	{
+		byte[] mod = Encoding.UTF8.GetBytes("mod");
+		var http = new HttpClient(new FakeHandler(new() { ["https://h/mayhem.jar"] = mod }, finalUri: "http://evil/mayhem.jar"));
+		Require(await ThrowsAsync(() => new ModSync(http).SyncAsync(Manifest("0.1.0", ("mod", "mayhem.jar", mod)), TempDir())), "rejected");
+	}
+
+	public static Task ProfileUpsert()
+	{
+		string dir = TempDir();
+		string path = Path.Combine(dir, "launcher_profiles.json");
+		File.WriteAllText(path, """{"profiles":{"abc":{"name":"Vanilla","type":"latest-release"}},"settings":{"keep":true},"version":3}""");
+		OfficialLauncher.UpsertProfile(path, "Mayhem", "fabric-loader-0.20.1-26.4", "C:\\games\\mayhem", "-Xmx4G", DateTime.UtcNow);
+		OfficialLauncher.UpsertProfile(path, "Mayhem", "fabric-loader-0.20.2-26.4", "C:\\games\\mayhem", "-Xmx4G", DateTime.UtcNow);
+		var root = JsonNode.Parse(File.ReadAllText(path))!;
+		Require(root["profiles"]!["abc"]!["name"]!.GetValue<string>() == "Vanilla", "other profile kept");
+		Require(root["settings"]!["keep"]!.GetValue<bool>(), "settings kept");
+		Require(root["profiles"]!["mayhem"]!["lastVersionId"]!.GetValue<string>() == "fabric-loader-0.20.2-26.4", "updated");
+		Require(File.Exists(path + ".mayhem-backup"), "backup written");
+		return Task.CompletedTask;
+	}
+
+	public static Task Eula()
+	{
+		string dir = TempDir();
+		Require(!ServerInstall.EulaAccepted(dir), "not accepted by default");
+		ServerInstall.AcceptEula(dir, DateTime.UtcNow);
+		Require(ServerInstall.EulaAccepted(dir), "accepted after request");
+		return Task.CompletedTask;
+	}
+
+	public static Task JavaInspect()
+	{
+		string home = TempDir();
+		Directory.CreateDirectory(Path.Combine(home, "bin"));
+		File.WriteAllText(Path.Combine(home, "bin", "java.exe"), "");
+		File.WriteAllText(Path.Combine(home, "release"), "IMPLEMENTOR=\"x\"\nJAVA_VERSION=\"25.0.1\"\n");
+		var java = JavaFinder.Inspect(Path.Combine(home, "bin", "java.exe"));
+		Require(java is { Major: 25 }, "major 25 from release file");
+		return Task.CompletedTask;
+	}
+
+	public static async Task Online(string modJar, string apiJar)
+	{
+		using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+		http.DefaultRequestHeaders.UserAgent.ParseAdd("MayhemLauncherTests/0.1");
+		string minecraftDir = TempDir();
+		string id = await FabricMeta.InstallClientVersionAsync(http, minecraftDir, "26.4", "0.20.1");
+		Require(id == "fabric-loader-0.20.1-26.4" && File.Exists(Path.Combine(minecraftDir, "versions", id, id + ".json")), "client version " + id);
+
+		string serverDir = TempDir();
+		string installer = await FabricMeta.LatestStableInstallerAsync(http);
+		await using (var jar = await http.GetStreamAsync(FabricMeta.ServerJarUrl("26.4", "0.20.1", installer)))
+		await using (var file = File.Create(Path.Combine(serverDir, ServerInstall.LaunchJar)))
+		{
+			await jar.CopyToAsync(file);
+		}
+		Directory.CreateDirectory(Path.Combine(serverDir, "mods"));
+		File.Copy(modJar, Path.Combine(serverDir, "mods", Path.GetFileName(modJar)));
+		File.Copy(apiJar, Path.Combine(serverDir, "mods", Path.GetFileName(apiJar)));
+		var java = JavaFinder.FindBest() ?? throw new Exception("no Java 25+");
+		Console.WriteLine($"  java {java.Major}: {java.Executable}");
+		var output = new System.Collections.Concurrent.ConcurrentQueue<string>();
+		using var server = new ServerProcess(java.Executable, serverDir, 2048);
+		var exited = new TaskCompletionSource<int>();
+		server.Output += output.Enqueue;
+		server.Exited += code => exited.TrySetResult(code);
+		server.Start();
+		var finished = await Task.WhenAny(exited.Task, Task.Delay(TimeSpan.FromMinutes(4)));
+		if (finished != exited.Task)
+		{
+			await server.StopAsync(TimeSpan.FromSeconds(10));
+			throw new Exception("server did not stop by itself");
+		}
+		string log = string.Join("\n", output);
+		Require(log.Contains("mayhem"), "mayhem mod listed in the server log");
+		Require(log.Contains("EULA"), "server stopped at the EULA check");
+		Require(!ServerInstall.EulaAccepted(serverDir), "launcher did not accept the EULA");
+		Console.WriteLine("  " + string.Join("\n  ", output.Where(l => l.Contains("Loading") || l.Contains("EULA") || l.Contains("mayhem")).Take(6)));
+	}
+
+	static Manifest Manifest(string version, params (string Type, string Name, byte[] Bytes)[] files) =>
+			new(1, "mayhem", version, "26.4", "0.20.1", "2026-12-11T00:00:00Z",
+					files.Select(f => new ManifestFile(f.Type, f.Name, "https://h/" + f.Name,
+							Convert.ToHexStringLower(SHA256.HashData(f.Bytes)), f.Bytes.Length, true)).ToList());
+
+	static HttpClient Fake(Dictionary<string, byte[]> responses) => new(new FakeHandler(responses));
+
+	static string TempDir()
+	{
+		string dir = Path.Combine(Path.GetTempPath(), "mayhem-launcher-tests", Guid.NewGuid().ToString("N"));
+		Directory.CreateDirectory(dir);
+		return dir;
+	}
+
+	static bool Throws(Action action)
+	{
+		try
+		{
+			action();
+			return false;
+		}
+		catch (InvalidOperationException)
+		{
+			return true;
+		}
+	}
+
+	static async Task<bool> ThrowsAsync(Func<Task> action)
+	{
+		try
+		{
+			await action();
+			return false;
+		}
+		catch (InvalidOperationException)
+		{
+			return true;
+		}
+	}
+}
+
+sealed class FakeHandler(Dictionary<string, byte[]> responses, string? finalUri = null) : HttpMessageHandler
+{
+	protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+	{
+		if (!responses.TryGetValue(request.RequestUri!.ToString(), out var body))
+		{
+			return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotFound) { RequestMessage = request });
+		}
+		if (finalUri is not null)
+		{
+			request.RequestUri = new Uri(finalUri);
+		}
+		return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(body), RequestMessage = request });
+	}
+}

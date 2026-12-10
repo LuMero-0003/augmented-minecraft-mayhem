@@ -1,0 +1,231 @@
+using System.Diagnostics;
+using System.IO;
+using System.Net.Http;
+using System.Windows;
+using System.Windows.Input;
+using Mayhem.Launcher.Core;
+using Microsoft.Win32;
+
+namespace Mayhem.Launcher.Server;
+
+public sealed class ServerSettings
+{
+	public string Manifest { get; set; } = "";
+	/// <summary>문서 폴더는 OneDrive로 동기화되는 경우가 많아(월드 파일 충돌·용량) 사용자 폴더 바로 아래를 기본으로 한다.</summary>
+	public string ServerDir { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "MayhemServer");
+	public string Java { get; set; } = "";
+	public int MemoryMb { get; set; } = 4096;
+}
+
+public partial class MainWindow : Window
+{
+	const string SettingsName = "server";
+	const int MaxConsoleChars = 400_000;
+	static readonly HttpClient Http = CreateHttp();
+	readonly ServerSettings settings = LauncherSettings.Load<ServerSettings>(SettingsName);
+	ServerProcess? server;
+	bool closingAfterStop;
+
+	public MainWindow()
+	{
+		InitializeComponent();
+		ManifestBox.Text = settings.Manifest;
+		ServerDirBox.Text = settings.ServerDir;
+		MemoryBox.Text = settings.MemoryMb.ToString();
+		JavaBox.Text = settings.Java.Length > 0 ? settings.Java : JavaFinder.FindBest()?.Executable ?? "";
+		if (JavaBox.Text.Length == 0)
+		{
+			Print($"[런처] Java {JavaFinder.RequiredMajor} 이상을 찾지 못했습니다. https://adoptium.net 에서 설치한 뒤 '자동 찾기'를 누르세요.");
+		}
+		EulaBox.IsChecked = Directory.Exists(settings.ServerDir) && ServerInstall.EulaAccepted(settings.ServerDir);
+		UpdateButtons();
+	}
+
+	static HttpClient CreateHttp()
+	{
+		var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
+		http.DefaultRequestHeaders.UserAgent.ParseAdd("MayhemServerLauncher/0.1");
+		return http;
+	}
+
+	void Print(string line) => Dispatcher.BeginInvoke(() =>
+	{
+		ConsoleBox.AppendText(line + "\n");
+		if (ConsoleBox.Text.Length > MaxConsoleChars)
+		{
+			ConsoleBox.Text = ConsoleBox.Text[^(MaxConsoleChars / 2)..];
+		}
+		ConsoleBox.ScrollToEnd();
+	});
+
+	bool SaveSettings()
+	{
+		if (!int.TryParse(MemoryBox.Text, out int memory) || memory is < 1024 or > 262144)
+		{
+			MessageBox.Show(this, "메모리는 1024~262144 MB 사이로 입력하세요.", "Mayhem", MessageBoxButton.OK, MessageBoxImage.Warning);
+			return false;
+		}
+		try
+		{
+			settings.ServerDir = Path.GetFullPath(ServerDirBox.Text.Trim());
+		}
+		catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+		{
+			MessageBox.Show(this, "서버 폴더 경로가 올바르지 않습니다.", "Mayhem", MessageBoxButton.OK, MessageBoxImage.Warning);
+			return false;
+		}
+		settings.Manifest = ManifestBox.Text.Trim();
+		settings.Java = JavaBox.Text.Trim();
+		settings.MemoryMb = memory;
+		LauncherSettings.Save(SettingsName, settings);
+		return true;
+	}
+
+	void UpdateButtons()
+	{
+		bool running = server?.Running == true;
+		StartButton.IsEnabled = !running && EulaBox.IsChecked == true;
+		StopButton.IsEnabled = running;
+		InstallButton.IsEnabled = !running;
+		EulaBox.IsEnabled = !running;
+		StatusText.Text = running ? "실행 중" : "정지됨";
+	}
+
+	void BrowseServerDir(object sender, RoutedEventArgs e)
+	{
+		var dialog = new OpenFolderDialog { Title = "서버 폴더", InitialDirectory = ServerDirBox.Text };
+		if (dialog.ShowDialog(this) == true)
+		{
+			ServerDirBox.Text = dialog.FolderName;
+			EulaBox.IsChecked = ServerInstall.EulaAccepted(dialog.FolderName);
+		}
+	}
+
+	void DetectJava(object sender, RoutedEventArgs e)
+	{
+		var java = JavaFinder.FindBest();
+		JavaBox.Text = java?.Executable ?? "";
+		Print(java is null ? $"[런처] Java {JavaFinder.RequiredMajor} 이상을 찾지 못했습니다." : $"[런처] Java {java.Major}: {java.Executable}");
+	}
+
+	void OpenLink(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+	{
+		Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+		e.Handled = true;
+	}
+
+	void EulaChanged(object sender, RoutedEventArgs e) => UpdateButtons();
+
+	async void Install(object sender, RoutedEventArgs e)
+	{
+		if (!SaveSettings())
+		{
+			return;
+		}
+		InstallButton.IsEnabled = false;
+		try
+		{
+			Print("[런처] 매니페스트 확인 중: " + settings.Manifest);
+			var manifest = await ManifestSource.LoadAsync(Http, settings.Manifest);
+			Print($"[런처] Mayhem {manifest.Version} 설치 중 → {settings.ServerDir}");
+			await ServerInstall.InstallAsync(Http, manifest, settings.ServerDir, line => Print("[런처] " + line));
+			Print("[런처] 설치 완료.");
+		}
+		catch (Exception ex) when (ex is InvalidOperationException or HttpRequestException or IOException
+				or TaskCanceledException or UnauthorizedAccessException or System.Text.Json.JsonException or ArgumentException)
+		{
+			Print("[런처] 설치 실패: " + ex.Message);
+		}
+		finally
+		{
+			UpdateButtons();
+		}
+	}
+
+	void StartServer(object sender, RoutedEventArgs e)
+	{
+		if (!SaveSettings())
+		{
+			return;
+		}
+		if (!File.Exists(Path.Combine(settings.ServerDir, ServerInstall.LaunchJar)))
+		{
+			Print("[런처] 먼저 '설치·업데이트'를 누르세요.");
+			return;
+		}
+		var java = File.Exists(settings.Java) ? JavaFinder.Inspect(settings.Java) : null;
+		if (java is null || java.Major < JavaFinder.RequiredMajor)
+		{
+			Print($"[런처] Java {JavaFinder.RequiredMajor} 이상의 java.exe를 지정하세요. 현재: {(java is null ? "없음" : java.Major)}");
+			return;
+		}
+		if (EulaBox.IsChecked == true && !ServerInstall.EulaAccepted(settings.ServerDir))
+		{
+			ServerInstall.AcceptEula(settings.ServerDir, DateTime.Now);
+			Print("[런처] EULA 동의를 eula.txt에 기록했습니다.");
+		}
+		server = new ServerProcess(java.Executable, settings.ServerDir, settings.MemoryMb);
+		server.Output += Print;
+		server.Exited += code => Dispatcher.BeginInvoke(() =>
+		{
+			Print($"[런처] 서버가 종료되었습니다 (코드 {code}).");
+			UpdateButtons();
+			if (closingAfterStop)
+			{
+				Close();
+			}
+		});
+		server.Start();
+		Print($"[런처] 서버 시작 (Java {java.Major}, 메모리 {settings.MemoryMb} MB)");
+		UpdateButtons();
+	}
+
+	async void StopServer(object sender, RoutedEventArgs e)
+	{
+		if (server is null)
+		{
+			return;
+		}
+		StopButton.IsEnabled = false;
+		await server.StopAsync(TimeSpan.FromSeconds(60));
+	}
+
+	void SendCommand(object sender, RoutedEventArgs e)
+	{
+		string command = CommandBox.Text.Trim();
+		if (command.Length == 0 || server?.Running != true)
+		{
+			return;
+		}
+		Print("> " + command);
+		server.Send(command);
+		CommandBox.Clear();
+	}
+
+	void CommandKeyDown(object sender, KeyEventArgs e)
+	{
+		if (e.Key == Key.Enter)
+		{
+			SendCommand(sender, e);
+		}
+	}
+
+	async void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
+	{
+		if (server?.Running != true)
+		{
+			return;
+		}
+		e.Cancel = true;
+		if (closingAfterStop)
+		{
+			return;
+		}
+		if (MessageBox.Show(this, "서버가 실행 중입니다. 저장하고 종료한 뒤 창을 닫을까요?", "Mayhem",
+				MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK)
+		{
+			closingAfterStop = true;
+			await server.StopAsync(TimeSpan.FromSeconds(60));
+		}
+	}
+}
