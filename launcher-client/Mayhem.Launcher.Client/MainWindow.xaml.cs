@@ -8,8 +8,7 @@ namespace Mayhem.Launcher.Client;
 
 public sealed class ClientSettings
 {
-	/// <summary>GitHub 저장소를 만들면 releases/latest/download/manifest.json 주소를 기본값으로 넣는다(아직 미정).</summary>
-	public const string DefaultManifest = "";
+	public const string DefaultManifest = "https://github.com/lumerokr/augmented-minecraft-mayhem/releases/latest/download/manifest.json";
 
 	public string Manifest { get; set; } = DefaultManifest;
 	public string GameDir { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".mayhem");

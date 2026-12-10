@@ -10,7 +10,7 @@
 5. 공식 런처 열기(Store판 우선) → 'Mayhem' 프로필로 플레이
 
 로그인·Java 런타임은 공식 런처가 처리한다. 이 런처는 계정 정보를 다루지 않는다.
-설정: `%APPDATA%\MayhemLauncher\client.json`. 기본 매니페스트 주소는 GitHub 저장소를 만든 뒤 `ClientSettings.DefaultManifest`에 넣는다.
+설정: `%APPDATA%\MayhemLauncher\client.json`. 기본 매니페스트 주소는 `https://github.com/lumerokr/augmented-minecraft-mayhem/releases/latest/download/manifest.json`(`ClientSettings.DefaultManifest`, 서버 런처도 같음).
 
 ```powershell
 dotnet build Mayhem.Launchers.slnx
