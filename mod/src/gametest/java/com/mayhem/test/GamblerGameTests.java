@@ -55,6 +55,8 @@ public class GamblerGameTests {
 		ServerPlayer player = start(helper);
 		AugmentService.giveAugment(player, id("augment_bundle"), 1);
 		check(helper, AugmentService.data(player).owned().size() >= 3, "bundle + two: " + AugmentService.data(player).owned());
+		check(helper, AugmentService.data(player).owned().keySet().stream()
+				.noneMatch(a -> tierOf(helper.getLevel().getServer(), a) == AugmentTier.NETHERITE), "no netherite from bundle");
 		AugmentService.clear(player);
 		helper.succeed();
 	}
@@ -95,7 +97,8 @@ public class GamblerGameTests {
 		check(helper, owned.size() >= 4 && owned.containsKey(id("polymorph")), "polymorph + 3: " + owned);
 		check(helper, owned.keySet().stream().filter(a -> tierOf(server, a) == AugmentTier.DIAMOND).count() >= 4,
 				"3 diamonds + polymorph: " + owned);
-		check(helper, !owned.containsKey(id("steady_pick")), "old augments removed");
+		// 증강 꾸러미가 연쇄되면 지운 증강이 다시 나올 수 있다
+		check(helper, owned.containsKey(id("augment_bundle")) || !owned.containsKey(id("steady_pick")), "old augments removed");
 		AugmentService.clear(player);
 		helper.succeed();
 	}
@@ -167,6 +170,22 @@ public class GamblerGameTests {
 		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		check(helper, helper.getLevel().getBlockState(stone).getDestroyProgress(player, helper.getLevel(), stone) < 1.0F,
 				"needs a pickaxe");
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void volcanoBornIgnoresLava(GameTestHelper helper) {
+		ServerPlayer player = start(helper);
+		// mock 플레이어는 무적이라 피해 대신 점화로 확인한다
+		player.lavaIgnite();
+		check(helper, player.isOnFire(), "lava ignites without the augment");
+		player.clearFire();
+		AugmentService.giveAugment(player, id("volcano_born"), 1);
+		check(helper, com.mayhem.mobility.LavaSwim.has(player), "lava swim attribute");
+		player.lavaIgnite();
+		player.lavaHurt();
+		check(helper, !player.isOnFire(), "no ignition from lava");
 		AugmentService.clear(player);
 		helper.succeed();
 	}

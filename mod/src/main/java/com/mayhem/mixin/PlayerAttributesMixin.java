@@ -17,6 +17,7 @@ public abstract class PlayerAttributesMixin {
 				.add(com.mayhem.mining.MiningBonus.AUTO_SMELT).add(com.mayhem.mobility.AirJump.ATTRIBUTE)
 				.add(com.mayhem.stealth.SilentSneak.ATTRIBUTE).add(com.mayhem.loot.LootSense.ATTRIBUTE)
 				.add(com.mayhem.augment.AugmentXpSources.CHEST_XP_BONUS)
-				.add(com.mayhem.mining.OreSense.ATTRIBUTE).add(com.mayhem.mining.InstantMine.ATTRIBUTE);
+				.add(com.mayhem.mining.OreSense.ATTRIBUTE).add(com.mayhem.mining.InstantMine.ATTRIBUTE)
+				.add(com.mayhem.mobility.LavaSwim.ATTRIBUTE);
 	}
 }

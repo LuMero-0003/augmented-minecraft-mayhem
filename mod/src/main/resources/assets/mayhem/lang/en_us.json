@@ -402,5 +402,8 @@
 	"mayhem.screen.augment.reroll_bonus_tooltip": "Reroll this card (%s extra free rerolls left)",
 	"mayhem.augment.random_gained": "Random augment gained: %s",
 	"mayhem.augment.alchemy": "Alchemy: your next augment offer is %s tier, %s cards.",
-	"mayhem.augment.polymorph": "Polymorph: replacing %s of your augments."
+	"mayhem.augment.polymorph": "Polymorph: replacing %s of your augments.",
+	"augment.mayhem.volcano_born": "Volcano Born",
+	"augment.mayhem.volcano_born.desc": "Immune to lava damage.\nSwim in lava as if it were water.",
+	"attribute.name.mayhem.lava_swim": "Lava Swimming"
 }

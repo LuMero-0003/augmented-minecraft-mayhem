@@ -551,6 +551,18 @@
       "battleRoyale": false,
       "description": "[액티브] 바라보는 위치로 순간이동\n최대 20칸\n쿨다운 15초",
       "battleRoyaleExtra": ""
+    },
+    {
+      "id": "volcano_born",
+      "name": "화산태생",
+      "tier": "gold",
+      "description": "용암 피해에 면역됩니다.\n용암에서 물처럼 수영할 수 있게 됩니다.",
+      "synergies": [
+        "miner",
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
     }
   ],
   "log": [
@@ -561,6 +573,27 @@
       "kind": "all",
       "id": "",
       "name": "memo 폴더에서 옮긴 초기 데이터 (증강 38개, 시너지 6개)",
+      "applied": true
+    },
+    {
+      "seq": 2,
+      "time": "2026-12-11T05:56:13",
+      "action": "add",
+      "kind": "augment",
+      "id": "volcano_born",
+      "name": "화산태생",
+      "data": {
+        "id": "volcano_born",
+        "name": "화산태생",
+        "tier": "gold",
+        "description": "용암 피해에 면역됩니다. 용암에서 물처럼 수영할 수 있게됩니다.",
+        "synergies": [
+          "miner",
+          "explorer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
       "applied": true
     }
   ]

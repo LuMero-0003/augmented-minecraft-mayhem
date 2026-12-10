@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "miner",
+    "explorer"
+  ],
+  "icon": "minecraft:magma_cream",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:lava_swim",
+      "amount": 1
+    }
+  ]
+}

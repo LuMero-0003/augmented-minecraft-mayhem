@@ -88,6 +88,18 @@ td.desc .br { color: var(--br); }
 .lvl-head { display: grid; grid-template-columns: 70px 120px 1fr 34px; gap: 8px; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
 .warnbox { background: #3a1f22; border: 1px solid #6b2f34; border-radius: 6px; padding: 10px 12px; margin: 10px 0; max-height: 240px; overflow: auto; }
 .warnbox ul { margin: 6px 0 0; padding-left: 18px; }
+.picker { position: relative; }
+.picker .tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; cursor: text; }
+.picker .tags:focus-within { border-color: var(--accent); }
+.picker .tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 4px 1px 9px; border-radius: 10px; background: #2c4a8a; font-size: 13px; }
+.picker .tag button { border: none; background: transparent; padding: 0 4px; line-height: 1; color: #c9d6ff; }
+.picker .tag button:hover { color: #fff; }
+.picker .tags input { flex: 1; min-width: 140px; border: none; background: transparent; padding: 3px 2px; }
+.picker .list { position: absolute; left: 0; right: 0; top: 100%; margin-top: 2px; max-height: 190px; overflow-y: auto; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; z-index: 2; }
+.picker .opt { padding: 6px 10px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+.picker .opt.hl { background: #2c4a8a; }
+.picker .opt .muted { font-size: 12px; }
+.picker .none { padding: 6px 10px; color: var(--muted); }
 #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--panel2); border: 1px solid var(--line); padding: 8px 16px; border-radius: 6px; display: none; z-index: 30; }
 </style>
 </head>
@@ -484,14 +496,11 @@ function augmentDialog(id) {
 		const desc = h("textarea", { rows: 4 }, draft.description);
 		const brExtra = h("textarea", { rows: 2 }, draft.battleRoyaleExtra || "");
 		const br = h("input", { type: "checkbox", checked: !!draft.battleRoyale });
-		const synChecks = data.synergies.map(s => {
-			const cb = h("input", { type: "checkbox", value: s.id, checked: draft.synergies.includes(s.id) });
-			return { s, cb, el: h("label", { class: "check" }, cb, s.name) };
-		});
+		const synPicker = synergyPicker(draft.synergies);
 		const submit = async () => {
 			const next = {
 				id: draft.id, name: name.value.trim(), tier: tier.value, description: desc.value.trim(),
-				synergies: synChecks.filter(x => x.cb.checked).map(x => x.s.id),
+				synergies: synPicker.get(),
 				battleRoyale: br.checked, battleRoyaleExtra: brExtra.value.trim(),
 			};
 			if (!next.name) { err.textContent = "이름을 입력하세요"; return; }
@@ -539,8 +548,8 @@ function augmentDialog(id) {
 			h("div", { class: "field" }, h("label", {}, "증강 이름"), name),
 			h("div", { class: "field" }, h("label", {}, "등급"), tier),
 			h("div", { class: "field" }, h("label", {}, "증강 내용"), desc, h("div", { class: "hint" }, "게임 설명에 그대로 쓰입니다. 줄바꿈 가능")),
-			h("div", { class: "field" }, h("label", {}, "시너지 (선택하지 않으면 시너지 없는 증강)"),
-				synChecks.length ? synChecks.map(x => x.el) : h("span", { class: "muted" }, "추가된 시너지가 없습니다")),
+			h("div", { class: "field" }, h("label", {}, "시너지 (비워 두면 시너지 없는 증강)"), synPicker.el,
+				h("div", { class: "hint" }, "입력하면 목록이 좁혀집니다. ↑↓로 고르고 Enter로 추가, 빈 칸에서 Backspace로 마지막 태그 삭제")),
 			h("div", { class: "field" }, h("label", { class: "check" }, br, "배틀로얄 전용 증강")),
 			h("div", { class: "field" }, h("label", {}, "배틀로얄 추가 효과 (선택)"), brExtra,
 				h("div", { class: "hint" }, "공용 증강이 배틀로얄에서만 추가로 얻는 효과. 없으면 비워 두세요")),
@@ -552,6 +561,65 @@ function augmentDialog(id) {
 				h("button", { class: "primary", onclick: submit }, existing ? "저장" : "추가")),
 		];
 	});
+}
+
+/** 시너지 태그 입력: 입력창 + 자동완성 목록(스크롤). Enter·클릭으로 추가, ×·Backspace로 제거. */
+function synergyPicker(initial) {
+	const selected = initial.filter(id => data.synergies.some(s => s.id === id));
+	let highlight = 0;
+	let open = false;
+	const input = h("input", { type: "text", placeholder: "시너지 검색", autocomplete: "off" });
+	const tags = h("div", { class: "tags", onclick: () => input.focus() });
+	const list = h("div", { class: "list", hidden: true });
+	const memberCount = id => data.augments.filter(a => a.synergies.includes(id)).length;
+	const matches = () => {
+		const q = input.value.trim().toLowerCase();
+		return data.synergies.filter(s => !selected.includes(s.id) && (!q || s.name.toLowerCase().includes(q)))
+			.sort((a, b) => {
+				const ap = a.name.toLowerCase().startsWith(q), bp = b.name.toLowerCase().startsWith(q);
+				return ap !== bp ? (ap ? -1 : 1) : a.name.localeCompare(b.name, "ko");
+			});
+	};
+	const add = id => {
+		if (!selected.includes(id)) selected.push(id);
+		input.value = "";
+		highlight = 0;
+		draw();
+		input.focus();
+	};
+	const remove = id => {
+		selected.splice(selected.indexOf(id), 1);
+		draw();
+		input.focus();
+	};
+	function draw() {
+		tags.replaceChildren(...selected.map(id => h("span", { class: "tag" }, synergyName(id),
+			h("button", { type: "button", title: "빼기", onclick: e => { e.stopPropagation(); remove(id); } }, "×"))), input);
+		const m = matches();
+		highlight = Math.max(0, Math.min(highlight, m.length - 1));
+		list.hidden = !open;
+		list.replaceChildren(...(m.length ? m.map((s, i) => h("div", {
+			class: "opt" + (i === highlight ? " hl" : ""),
+			onmousedown: e => { e.preventDefault(); add(s.id); },
+			onmouseenter: () => { highlight = i; list.querySelectorAll(".opt").forEach((o, j) => o.classList.toggle("hl", j === i)); },
+		}, s.name, h("span", { class: "muted" }, `증강 ${memberCount(s.id)}개`)))
+			: [h("div", { class: "none" }, data.synergies.length === selected.length ? "모든 시너지를 골랐습니다" : "일치하는 시너지가 없습니다")]));
+		const hl = list.querySelector(".opt.hl");
+		if (hl) hl.scrollIntoView({ block: "nearest" });
+	}
+	input.addEventListener("focus", () => { open = true; draw(); });
+	input.addEventListener("blur", () => { open = false; list.hidden = true; });
+	input.addEventListener("input", () => { open = true; highlight = 0; draw(); });
+	input.addEventListener("keydown", e => {
+		const m = matches();
+		if (e.key === "ArrowDown") { e.preventDefault(); open = true; highlight = Math.min(highlight + 1, m.length - 1); draw(); }
+		else if (e.key === "ArrowUp") { e.preventDefault(); highlight = Math.max(highlight - 1, 0); draw(); }
+		else if (e.key === "Enter") { e.preventDefault(); if (m[highlight]) add(m[highlight].id); }
+		else if (e.key === "Backspace" && !input.value && selected.length) { remove(selected[selected.length - 1]); }
+		else if (e.key === "Escape" && open) { e.stopPropagation(); open = false; list.hidden = true; }
+	});
+	draw();
+	return { el: h("div", { class: "picker" }, tags, list), get: () => [...selected] };
 }
 
 function synergyDialog(id) {

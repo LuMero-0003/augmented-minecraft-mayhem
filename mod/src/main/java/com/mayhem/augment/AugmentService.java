@@ -507,13 +507,15 @@ public final class AugmentService {
 		};
 	}
 
-	/** 무작위 획득 후보: 해당 등급(없으면 전체), 현재 모드, 보유하지 않음, 액티브 상한. seen은 따지지 않는다. */
+	/** 무작위 획득 후보: 해당 등급(없으면 네더라이트를 뺀 전체), 현재 모드, 보유하지 않음, 액티브 상한. seen은 따지지 않는다. */
 	private static List<Identifier> acquirablePool(MinecraftServer server, PlayerAugmentData data,
 			Optional<AugmentTier> tier) {
 		boolean battleRoyale = GameState.get(server).battleRoyale();
 		boolean activeFull = ownedActiveCount(server, data) >= com.mayhem.skill.SkillService.MAX_ACTIVE_SLOTS;
 		return AugmentRegistry.lookup(server).listElements()
-				.filter(holder -> tier.map(t -> holder.value().tier() == t).orElse(true))
+				// 등급을 정하지 않은 무작위 획득(증강 꾸러미)은 일반 추첨처럼 특수 등급(네더라이트)을 뺀다
+				.filter(holder -> tier.map(t -> holder.value().tier() == t)
+						.orElse(holder.value().tier() != AugmentTier.NETHERITE))
 				.filter(holder -> holder.value().mode().allows(battleRoyale))
 				.filter(holder -> !(activeFull && holder.value().isActive()))
 				.filter(holder -> data.stacks(holder.key().identifier()) == 0)

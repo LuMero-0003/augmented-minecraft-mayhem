@@ -402,5 +402,8 @@
 	"mayhem.screen.augment.reroll_bonus_tooltip": "이 카드 리롤 (추가 무료 리롤 %s회 남음)",
 	"mayhem.augment.random_gained": "무작위 증강 획득: %s",
 	"mayhem.augment.alchemy": "연금술: 다음 증강 선택지는 %s 등급 %s장입니다.",
-	"mayhem.augment.polymorph": "폴리모프: 보유 증강 %s개를 교체합니다."
+	"mayhem.augment.polymorph": "폴리모프: 보유 증강 %s개를 교체합니다.",
+	"augment.mayhem.volcano_born": "화산태생",
+	"augment.mayhem.volcano_born.desc": "용암 피해에 면역됩니다.\n용암에서 물처럼 수영할 수 있게 됩니다.",
+	"attribute.name.mayhem.lava_swim": "용암 수영"
 }
