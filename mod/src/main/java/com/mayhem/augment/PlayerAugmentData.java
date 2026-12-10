@@ -1,0 +1,114 @@
+package com.mayhem.augment;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.resources.Identifier;
+
+/**
+ * 플레이어별 증강 상태(불변). 서버에서만 수정하며 플레이어 데이터에 영구 저장되고 사망 시에도 유지된다.
+ * 새 게임이 시작되면(game_id가 바뀌면) 전부 초기화된다.
+ *
+ * @param owned     보유 증강과 중첩 수
+ * @param seen      이번 게임에서 한 번이라도 제시된 증강(중복 등장 방지)
+ * @param tokens    아직 열지 않은 증강 선택권 수
+ * @param offer     현재 열려 있는 후보(없으면 empty)
+ * @param xp        누적 증강 경험치(줄어들지 않음)
+ * @param level     증강 레벨(레벨업마다 선택권 1개 지급)
+ * @param fragments 증강 조각(상점 화폐)
+ * @param rerolls   추가 리롤권(카드별 무료 리롤 1회를 쓴 뒤 사용)
+ * @param gameId    이 데이터가 속한 게임 번호(GameState game_id)
+ * @param ironStreak 연속으로 제시된 철 등급 후보 수(불운 보정 A5)
+ */
+public record PlayerAugmentData(Map<Identifier, Integer> owned, Set<Identifier> seen, int tokens,
+		Optional<AugmentOffer> offer, int xp, int level, int fragments, int rerolls, int gameId, int ironStreak) {
+	public static final PlayerAugmentData EMPTY = new PlayerAugmentData(Map.of(), Set.of(), 0, Optional.empty());
+
+	public static final Codec<PlayerAugmentData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+			Codec.unboundedMap(Identifier.CODEC, Codec.intRange(1, 99)).optionalFieldOf("owned", Map.of())
+					.forGetter(PlayerAugmentData::owned),
+			Identifier.CODEC.listOf().<Set<Identifier>>xmap(LinkedHashSet::new, List::copyOf)
+					.optionalFieldOf("seen", Set.of()).forGetter(PlayerAugmentData::seen),
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("tokens", 0).forGetter(PlayerAugmentData::tokens),
+			AugmentOffer.CODEC.optionalFieldOf("offer").forGetter(PlayerAugmentData::offer),
+			// 이후 단계에서 추가된 필드: 이전 저장 데이터에는 없으므로 0으로 읽는다.
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("xp", 0).forGetter(PlayerAugmentData::xp),
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("level", 0).forGetter(PlayerAugmentData::level),
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("fragments", 0).forGetter(PlayerAugmentData::fragments),
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("rerolls", 0).forGetter(PlayerAugmentData::rerolls),
+			Codec.INT.optionalFieldOf("game_id", 0).forGetter(PlayerAugmentData::gameId),
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("iron_streak", 0).forGetter(PlayerAugmentData::ironStreak)
+	).apply(instance, PlayerAugmentData::new));
+
+	public PlayerAugmentData {
+		owned = java.util.Collections.unmodifiableMap(new LinkedHashMap<>(owned));
+		seen = java.util.Collections.unmodifiableSet(new LinkedHashSet<>(seen));
+	}
+
+	public PlayerAugmentData(Map<Identifier, Integer> owned, Set<Identifier> seen, int tokens,
+			Optional<AugmentOffer> offer) {
+		this(owned, seen, tokens, offer, 0, 0, 0, 0, 0, 0);
+	}
+
+	/** 새 게임용 빈 데이터. */
+	public static PlayerAugmentData fresh(int gameId) {
+		return new PlayerAugmentData(Map.of(), Set.of(), 0, Optional.empty(), 0, 0, 0, 0, gameId, 0);
+	}
+
+	public int stacks(Identifier augment) {
+		return owned.getOrDefault(augment, 0);
+	}
+
+	public PlayerAugmentData withTokens(int tokens) {
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+	}
+
+	public PlayerAugmentData withOffer(Optional<AugmentOffer> offer) {
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+	}
+
+	public PlayerAugmentData withSeen(Set<Identifier> added) {
+		Set<Identifier> copy = new LinkedHashSet<>(seen);
+		copy.addAll(added);
+		return new PlayerAugmentData(owned, copy, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+	}
+
+	public PlayerAugmentData withAddedStack(Identifier augment) {
+		Map<Identifier, Integer> copy = new LinkedHashMap<>(owned);
+		copy.merge(augment, 1, Integer::sum);
+		return new PlayerAugmentData(copy, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+	}
+
+	/** 보유 중첩을 count만큼 줄인다(0이 되면 목록에서 뺀다). */
+	public PlayerAugmentData withRemovedStacks(Identifier augment, int count) {
+		Map<Identifier, Integer> copy = new LinkedHashMap<>(owned);
+		int left = copy.getOrDefault(augment, 0) - count;
+		if (left > 0) {
+			copy.put(augment, left);
+		} else {
+			copy.remove(augment);
+		}
+		return new PlayerAugmentData(copy, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+	}
+
+	public PlayerAugmentData withFragments(int fragments) {
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+	}
+
+	public PlayerAugmentData withRerolls(int rerolls) {
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+	}
+
+	public PlayerAugmentData withXp(int xp, int level) {
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+	}
+
+	public PlayerAugmentData withIronStreak(int ironStreak) {
+		return new PlayerAugmentData(owned, seen, tokens, offer, xp, level, fragments, rerolls, gameId, ironStreak);
+	}
+}

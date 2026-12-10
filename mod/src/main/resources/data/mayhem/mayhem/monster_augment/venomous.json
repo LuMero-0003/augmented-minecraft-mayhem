@@ -1,0 +1,6 @@
+{
+	"targets": [],
+	"min_threat": 2,
+	"weight": 10,
+	"effects": [ { "type": "trigger", "event": "hit", "skill": "venom" } ]
+}

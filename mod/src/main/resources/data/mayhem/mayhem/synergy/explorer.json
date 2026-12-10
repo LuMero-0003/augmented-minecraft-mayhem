@@ -1,0 +1,44 @@
+{
+  "levels": [
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:movement_speed",
+          "amount": 0.25,
+          "operation": "add_multiplied_base"
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:step_height",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 5,
+      "effects": [
+        {
+          "type": "grant_item",
+          "item": "mayhem:explorer_compass"
+        }
+      ]
+    },
+    {
+      "count": 7,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:loot_sense",
+          "amount": 24
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:chest_loot_luck",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

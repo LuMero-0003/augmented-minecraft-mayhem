@@ -1,0 +1,55 @@
+# ---- OS / Editor ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ---- Gradle / Java (mod) ----
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+*.log
+hs_err_pid*
+
+# ---- Fabric Loom dev runtime ----
+run/
+mod/run/
+remappedSrc/
+
+# ---- Launchers (Node / Tauri / .NET 공통 산출물) ----
+node_modules/
+dist/
+release/
+target/
+bin/
+obj/
+*.exe
+*.msi
+
+# ---- Server launcher 런타임 데이터 (월드·로그·서버 JAR) ----
+launcher-server/data/
+launcher-server/servers/
+launcher-server/worlds/
+
+# ---- 배포 산출물 (Releases로 업로드, 저장소에는 커밋 금지) ----
+/artifacts/
+*.jar
+!gradle/wrapper/*.jar
+!**/gradle/wrapper/*.jar
+
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.keystore
+secrets/

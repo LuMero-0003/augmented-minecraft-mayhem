@@ -1,0 +1,8 @@
+{ "tier": "netherite", "tags": ["test_only"],
+  "effects": [
+    { "type": "attribute", "attribute": "mayhem:air_jumps", "amount": 1 },
+    { "type": "attribute", "attribute": "mayhem:silent_sneak", "amount": 1 },
+    { "type": "attribute", "attribute": "mayhem:loot_sense", "amount": 16 },
+    { "type": "attribute", "attribute": "mayhem:chest_xp_bonus", "amount": 0.5 },
+    { "type": "grant_item", "item": "mayhem:explorer_compass" }
+  ] }

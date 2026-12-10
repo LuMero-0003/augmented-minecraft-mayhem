@@ -1,0 +1,2 @@
+{ "tier": "netherite", "tags": ["test_only"],
+  "effects": [ { "type": "trigger", "event": "hurt", "skill": "thorns", "cooldown": 100 } ] }

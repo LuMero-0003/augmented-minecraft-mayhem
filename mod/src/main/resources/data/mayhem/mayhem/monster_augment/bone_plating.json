@@ -1,0 +1,6 @@
+{
+	"targets": [ "minecraft:skeleton", "minecraft:stray" ],
+	"min_threat": 2,
+	"weight": 10,
+	"effects": [ { "type": "attribute", "attribute": "minecraft:armor", "amount": 8 } ]
+}

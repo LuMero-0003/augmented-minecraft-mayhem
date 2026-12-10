@@ -1,0 +1,20 @@
+{
+  "tier": "iron",
+  "tags": [
+    "miner",
+    "warrior"
+  ],
+  "icon": "minecraft:spyglass",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:block_interaction_range",
+      "amount": 1
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:entity_interaction_range",
+      "amount": 0.5
+    }
+  ]
+}

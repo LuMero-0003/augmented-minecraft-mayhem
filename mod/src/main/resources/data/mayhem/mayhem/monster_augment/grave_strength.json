@@ -1,0 +1,6 @@
+{
+	"targets": [ "#minecraft:undead" ],
+	"min_threat": 1,
+	"weight": 15,
+	"effects": [ { "type": "attribute", "attribute": "minecraft:attack_damage", "amount": 2 } ]
+}

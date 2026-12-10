@@ -1,0 +1,2 @@
+{ "tier": "netherite", "tags": ["test_only"], "icon": "minecraft:ender_pearl",
+  "effects": [ { "type": "active", "skill": "teleport", "cooldown": 300 } ] }

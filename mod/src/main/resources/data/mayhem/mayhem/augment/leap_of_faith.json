@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "minecraft:feather",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:fall_damage_multiplier",
+      "amount": -1,
+      "operation": "add_multiplied_total"
+    }
+  ]
+}

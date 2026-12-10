@@ -1,0 +1,113 @@
+package com.mayhem.client.fx;
+
+import com.mayhem.Mayhem;
+import com.mayhem.augment.AugmentTier;
+import com.mayhem.client.ClientSettings;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.resources.Identifier;
+
+/**
+ * 클라이언트 후처리 연출 관리. 활성 효과는 LocalPlayer.getActivePostEffects()에 덧붙여진다(믹스인).
+ * 서버가 보낸 바닐라 /posteffect 목록은 건드리지 않는다.
+ *
+ * <p>26.4 post_effect 유니폼은 고정값이라, 진행도·세기별 키프레임 JSON을 tick마다 바꿔 끼워 애니메이션한다
+ * (tools/gen_post_effects.py). 여러 연출이 겹치면 우선순위가 가장 높은 하나만 보이고, 나머지는 시간은 흐르되 가려진다.
+ */
+public final class VisualCueManager {
+	/** tools/gen_post_effects.py 의 FRAMES와 같아야 한다. 1 tick에 1프레임. */
+	public static final int REVEAL_FRAMES = 16;
+
+	/** 우선순위: 충격(단발) > 증강 등장 > 버프(지속) > 상태 — CLAUDE.md §4.2 */
+	enum Priority {
+		STATUS, BUFF, REVEAL, IMPACT
+	}
+
+	/**
+	 * @param frames    키프레임 수(생성기와 같아야 함)
+	 * @param intensity true면 세기 곡선(서서히 켜졌다 꺼짐), false면 진행도(0→1 한 번)
+	 */
+	record CueSpec(String path, int frames, boolean intensity, Priority priority) {
+	}
+
+	private static final Map<String, CueSpec> CUES = Map.of(
+			"dash", new CueSpec("skill/dash", 8, false, Priority.IMPACT),
+			"shockwave", new CueSpec("skill/shockwave", 14, false, Priority.IMPACT),
+			"rage", new CueSpec("skill/rage", 8, true, Priority.BUFF),
+			"frenzy", new CueSpec("skill/frenzy", 8, true, Priority.BUFF),
+			"lifesteal", new CueSpec("skill/lifesteal", 8, true, Priority.BUFF),
+			"second_wind", new CueSpec("skill/second_wind", 8, true, Priority.BUFF));
+
+	private static final class Running {
+		final String base;
+		final CueSpec spec;
+		final int duration;
+		int age;
+
+		Running(String base, CueSpec spec, int duration) {
+			this.base = base;
+			this.spec = spec;
+			this.duration = Math.max(1, duration);
+		}
+
+		Identifier frameId() {
+			int frame;
+			if (spec.intensity()) {
+				// 6 tick 동안 켜지고, 끝나기 전 10 tick 동안 꺼진다
+				float level = Math.min(Math.min(1F, (age + 1) / 6F), Math.max(0F, (duration - age) / 10F));
+				frame = Math.clamp(Math.round(level * spec.frames()) - 1, 0, spec.frames() - 1);
+			} else {
+				frame = Math.clamp(age * spec.frames() / duration, 0, spec.frames() - 1);
+			}
+			return Mayhem.id(base + frame);
+		}
+	}
+
+	private static final List<Running> RUNNING = new ArrayList<>();
+
+	private VisualCueManager() {
+	}
+
+	private static ClientSettings.PostEffectLevel level() {
+		return ClientSettings.get().postEffectLevel;
+	}
+
+	/** 증강 등급 등장 연출. 설정이 OFF면 아무것도 하지 않는다. */
+	public static void playAugmentReveal(AugmentTier tier) {
+		RUNNING.removeIf(r -> r.spec.priority() == Priority.REVEAL);
+		if (level() == ClientSettings.PostEffectLevel.OFF) {
+			return;
+		}
+		CueSpec spec = new CueSpec("augment_reveal/" + tier.getSerializedName(), REVEAL_FRAMES, false, Priority.REVEAL);
+		RUNNING.add(new Running(spec.path() + "_" + level().suffix() + "_f", spec, REVEAL_FRAMES));
+	}
+
+	/** 서버가 보낸 스킬 연출(VisualCuePayload). 같은 연출이 다시 오면 처음부터. */
+	public static void play(String cue, int ticks) {
+		CueSpec spec = CUES.get(cue);
+		if (spec == null) {
+			Mayhem.LOGGER.warn("Unknown visual cue '{}'", cue);
+			return;
+		}
+		RUNNING.removeIf(r -> r.spec == spec);
+		if (level() == ClientSettings.PostEffectLevel.OFF) {
+			return;
+		}
+		RUNNING.add(new Running(spec.path() + "_" + level().suffix() + "_f", spec, ticks));
+	}
+
+	public static void stop() {
+		RUNNING.clear();
+	}
+
+	public static void tick() {
+		RUNNING.removeIf(r -> ++r.age >= r.duration);
+	}
+
+	public static List<Identifier> activeEffects() {
+		return RUNNING.stream().max(Comparator.comparing((Running r) -> r.spec.priority()).thenComparing(r -> -r.age))
+				.map(r -> List.of(r.frameId())).orElse(List.of());
+	}
+}

@@ -1,0 +1,20 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "warrior"
+  ],
+  "icon": "minecraft:netherite_sword",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 4
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:attack_speed",
+      "amount": 0.25,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

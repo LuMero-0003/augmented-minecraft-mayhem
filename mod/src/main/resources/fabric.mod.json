@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "mayhem",
+	"version": "${version}",
+	"name": "Augmented Minecraft: Mayhem",
+	"description": "Augment-based survival multiplayer mod.",
+	"authors": [],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.mayhem.Mayhem"
+		],
+		"client": [
+			"com.mayhem.client.MayhemClient"
+		]
+	},
+	"mixins": [
+		"mayhem.mixins.json",
+		{
+			"config": "mayhem.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

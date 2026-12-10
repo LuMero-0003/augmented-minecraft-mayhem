@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "mayhem-test",
+	"version": "1.0.0",
+	"name": "Mayhem GameTests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.mayhem.test.AugmentClientGameTest"
+		],
+		"fabric-gametest": [
+			"com.mayhem.test.AugmentGameTests",
+			"com.mayhem.test.MonsterGameTests",
+			"com.mayhem.test.AdminGameTests",
+			"com.mayhem.test.ClearGameTests",
+			"com.mayhem.test.BattleRoyaleGameTests",
+			"com.mayhem.test.ShopGameTests",
+			"com.mayhem.test.SkillGameTests",
+			"com.mayhem.test.LootGameTests",
+			"com.mayhem.test.EffectEngineGameTests",
+			"com.mayhem.test.ExplorationGameTests",
+			"com.mayhem.test.ContentGameTests"
+		]
+	},
+	"depends": {
+		"mayhem": "*",
+		"fabric-gametest-api-v1": "*"
+	}
+}

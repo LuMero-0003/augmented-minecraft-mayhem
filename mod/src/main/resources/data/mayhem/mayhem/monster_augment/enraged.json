@@ -1,0 +1,6 @@
+{
+	"targets": [],
+	"min_threat": 2,
+	"weight": 10,
+	"effects": [ { "type": "trigger", "event": "low_health", "threshold": 0.4, "skill": "enrage", "cooldown": 600 } ]
+}

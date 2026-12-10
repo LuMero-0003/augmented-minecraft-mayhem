@@ -1,0 +1,5 @@
+{
+  "tier": "netherite",
+  "tags": [],
+  "effects": [{"type": "trigger", "event": "kill", "skill": "frenzy"}]
+}

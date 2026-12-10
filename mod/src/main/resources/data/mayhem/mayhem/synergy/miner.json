@@ -1,0 +1,70 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:mining_fortune",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:block_interaction_range",
+          "amount": 1
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:block_break_speed",
+          "amount": 0.2,
+          "operation": "add_multiplied_base"
+        }
+      ]
+    },
+    {
+      "count": 6,
+      "effects": [
+        {
+          "type": "trigger",
+          "event": "mine",
+          "blocks": "#c:ores",
+          "skill": "drop_item",
+          "item": "minecraft:diamond",
+          "power": 3,
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "count": 8,
+      "effects": [
+        {
+          "type": "trigger",
+          "event": "mine",
+          "blocks": "#minecraft:diamond_ores",
+          "skill": "fragment",
+          "chance": 0.05
+        },
+        {
+          "type": "trigger",
+          "event": "mine",
+          "blocks": "#minecraft:emerald_ores",
+          "skill": "fragment",
+          "chance": 0.05
+        },
+        {
+          "type": "trigger",
+          "event": "mine",
+          "blocks": "minecraft:ancient_debris",
+          "skill": "fragment",
+          "chance": 0.3
+        }
+      ]
+    }
+  ]
+}

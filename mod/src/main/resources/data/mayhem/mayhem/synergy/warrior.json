@@ -1,0 +1,43 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:attack_damage",
+          "amount": 1
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:max_health",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:attack_speed",
+          "amount": 0.25,
+          "operation": "add_multiplied_base"
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:movement_speed",
+          "amount": 0.3,
+          "operation": "add_multiplied_base",
+          "source": "combat",
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

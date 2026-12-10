@@ -1,0 +1,5 @@
+{
+	"min_threat": 1,
+	"weight": 20,
+	"effects": [ { "type": "attribute", "attribute": "minecraft:max_health", "amount": 6 } ]
+}

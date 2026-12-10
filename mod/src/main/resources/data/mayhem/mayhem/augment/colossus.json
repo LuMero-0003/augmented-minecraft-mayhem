@@ -1,0 +1,26 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "guardian",
+    "warrior"
+  ],
+  "icon": "minecraft:anvil",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 10
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:scale",
+      "amount": 0.25,
+      "operation": "add_multiplied_base"
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 2
+    }
+  ]
+}

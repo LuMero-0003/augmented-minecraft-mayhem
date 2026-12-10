@@ -1,0 +1,148 @@
+package com.mayhem.augment;
+
+import com.mayhem.Mayhem;
+import com.mayhem.augment.effect.AugmentEffect;
+import com.mayhem.augment.effect.ScaledAttributeEffect;
+import com.mayhem.game.GameState;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+
+/**
+ * 상태 비례 속성(scaled_attribute)을 {@link #PERIOD} tick마다 다시 계산한다(서버 전용, 저장 안 함).
+ * 보유 증강(× 중첩)과 켜진 시너지 단계의 효과를 모두 본다. 배율은 1/20 단위로 맞춰 속성 동기화가 잦지 않게 한다.
+ */
+public final class ScaledEffects {
+	public static final int PERIOD = 5;
+	private static final int STEPS = 20;
+	/** player → 지금 붙어 있는 모디파이어(속성, id) */
+	private static final Map<UUID, Map<Identifier, Holder<Attribute>>> APPLIED = new HashMap<>();
+	/** player → (모디파이어 id → sprint 진행도 0~1) */
+	private static final Map<UUID, Map<Identifier, Float>> RAMP = new HashMap<>();
+
+	private ScaledEffects() {
+	}
+
+	public static void register() {
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT
+				.register((handler, server) -> forget(handler.player));
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % PERIOD == 0) {
+				server.getPlayerList().getPlayers().forEach(ScaledEffects::update);
+			}
+		});
+	}
+
+	public static void update(ServerPlayer player) {
+		MinecraftServer server = player.level().getServer();
+		PlayerAugmentData data = AugmentService.data(player);
+		boolean battleRoyale = GameState.get(server).battleRoyale();
+		Map<Identifier, Holder<Attribute>> previous = APPLIED.getOrDefault(player.getUUID(), Map.of());
+		Map<Identifier, Holder<Attribute>> now = new HashMap<>();
+		Set<Identifier> rampSeen = new HashSet<>();
+		float healthBefore = player.getHealth();
+
+		for (Identifier id : data.owned().keySet()) {
+			AugmentDefinition def = AugmentRegistry.get(server, id).orElse(null);
+			if (def != null) {
+				apply(player, def.effects(), "augment/" + id.getNamespace() + "/" + id.getPath(), data.stacks(id),
+						battleRoyale, now, rampSeen);
+			}
+		}
+		Map<String, Integer> tagCounts = AugmentService.tagCounts(server, data);
+		AugmentRegistry.synergies(server).listElements().forEach(holder -> {
+			Identifier id = holder.key().identifier();
+			SynergyDefinition synergy = holder.value();
+			int count = tagCounts.getOrDefault(id.getPath(), 0);
+			for (int level = 0; level < synergy.levels().size(); level++) {
+				if (synergy.isActive(level, count, battleRoyale)) {
+					apply(player, synergy.levels().get(level).effects(),
+							"synergy/" + id.getNamespace() + "/" + id.getPath() + "/" + level, 1, battleRoyale, now, rampSeen);
+				}
+			}
+		});
+		// 더 이상 해당하지 않는 모디파이어 제거
+		previous.forEach((modifierId, attribute) -> {
+			if (!now.containsKey(modifierId)) {
+				AttributeInstance instance = player.getAttribute(attribute);
+				if (instance != null) {
+					instance.removeModifier(modifierId);
+				}
+			}
+		});
+		if (now.isEmpty()) {
+			APPLIED.remove(player.getUUID());
+		} else {
+			APPLIED.put(player.getUUID(), now);
+		}
+		Map<Identifier, Float> ramp = RAMP.get(player.getUUID());
+		if (ramp != null) {
+			ramp.keySet().retainAll(rampSeen);
+		}
+		if (player.getHealth() > player.getMaxHealth() || healthBefore > player.getMaxHealth()) {
+			player.setHealth(Math.min(healthBefore, player.getMaxHealth()));
+		}
+	}
+
+	private static void apply(ServerPlayer player, List<AugmentEffect> effects, String prefix, int multiplier,
+			boolean battleRoyale, Map<Identifier, Holder<Attribute>> now, Set<Identifier> rampSeen) {
+		for (int i = 0; i < effects.size(); i++) {
+			if (!(effects.get(i) instanceof ScaledAttributeEffect effect) || !effect.mode().allows(battleRoyale)) {
+				continue;
+			}
+			AttributeInstance instance = player.getAttribute(effect.attribute());
+			if (instance == null) {
+				continue;
+			}
+			Identifier modifierId = Mayhem.id("scaled/" + prefix + "/" + i);
+			float factor = Math.round(factor(player, effect, modifierId, rampSeen) * STEPS) / (float) STEPS;
+			if (factor <= 0) {
+				instance.removeModifier(modifierId);
+				continue;
+			}
+			double value = effect.amount() * factor * multiplier;
+			AttributeModifier current = instance.getModifier(modifierId);
+			if (current == null || current.amount() != value) {
+				instance.addOrUpdateTransientModifier(new AttributeModifier(modifierId, value, effect.operation()));
+			}
+			now.put(modifierId, effect.attribute());
+		}
+	}
+
+	static float factor(ServerPlayer player, ScaledAttributeEffect effect, Identifier modifierId, Set<Identifier> rampSeen) {
+		float healthRatio = player.getMaxHealth() <= 0 ? 1 : player.getHealth() / player.getMaxHealth();
+		return switch (effect.source()) {
+			case MISSING_HEALTH -> Math.clamp(1 - healthRatio, 0F, 1F);
+			case HEALTH_BELOW -> healthRatio < effect.threshold() ? 1 : 0;
+			case SCALE -> (float) Math.max(0, player.getAttributeValue(Attributes.SCALE) - 1);
+			case COMBAT -> CombatTracker.ticksSince(player) <= effect.seconds() * 20 ? 1 : 0;
+			case SPRINT -> {
+				rampSeen.add(modifierId);
+				Map<Identifier, Float> ramp = RAMP.computeIfAbsent(player.getUUID(), id -> new HashMap<>());
+				float step = PERIOD / (effect.seconds() * 20);
+				float value = ramp.getOrDefault(modifierId, 0F) + (player.isSprinting() ? step : -step);
+				value = Math.clamp(value, 0F, 1F);
+				ramp.put(modifierId, value);
+				yield value;
+			}
+		};
+	}
+
+	/** 접속 종료 시 메모리 정리(모디파이어는 transient라 저장되지 않는다). */
+	public static void forget(ServerPlayer player) {
+		APPLIED.remove(player.getUUID());
+		RAMP.remove(player.getUUID());
+	}
+}

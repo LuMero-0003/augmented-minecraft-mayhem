@@ -1,0 +1,19 @@
+{
+  "tier": "netherite",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "minecraft:heavy_core",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 20
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:armor_toughness",
+      "amount": 4
+    }
+  ]
+}

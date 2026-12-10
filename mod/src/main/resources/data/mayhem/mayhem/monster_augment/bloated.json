@@ -1,0 +1,9 @@
+{
+	"targets": [ "minecraft:creeper" ],
+	"min_threat": 2,
+	"weight": 10,
+	"effects": [
+		{ "type": "attribute", "attribute": "minecraft:scale", "amount": 0.5 },
+		{ "type": "attribute", "attribute": "minecraft:max_health", "amount": 10 }
+	]
+}

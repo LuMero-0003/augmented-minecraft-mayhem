@@ -1,0 +1,76 @@
+package com.mayhem;
+
+import com.mayhem.augment.AugmentRegistry;
+import com.mayhem.augment.AugmentService;
+import com.mayhem.augment.AugmentXpSources;
+import com.mayhem.augment.ModAttachments;
+import com.mayhem.command.MayhemCommand;
+import com.mayhem.game.BattleRoyale;
+import com.mayhem.game.GamePhase;
+import com.mayhem.game.GameState;
+import com.mayhem.network.ShopNetworking;
+import com.mayhem.shop.ShopService;
+import com.mayhem.game.ClearService;
+import com.mayhem.monster.MonsterAugments;
+import com.mayhem.network.AdminNetworking;
+import com.mayhem.network.AugmentNetworking;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.minecraft.resources.Identifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/** 공용(서버 권위) 엔트리포인트. 클라이언트 전용 클래스를 참조하지 않는다. */
+public class Mayhem implements ModInitializer {
+	public static final String MOD_ID = "mayhem";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	@Override
+	public void onInitialize() {
+		LOGGER.info("[{}] common init", MOD_ID);
+		com.mayhem.loot.ChestLootBonus.register();
+		com.mayhem.mining.MiningBonus.register();
+		com.mayhem.item.ModItems.register();
+		com.mayhem.mining.GrowingPickaxe.register();
+		com.mayhem.augment.ItemGrants.register();
+		com.mayhem.mobility.AirJump.register();
+		com.mayhem.stealth.SilentSneak.register();
+		com.mayhem.loot.LootSense.register();
+		AugmentRegistry.register();
+		ModAttachments.init();
+		AugmentNetworking.register();
+		AdminNetworking.register();
+		AugmentXpSources.register();
+		MonsterAugments.register();
+		// 통계는 종료 판정(클리어 처치 조건·배틀로얄 마지막 사망)보다 먼저 기록해야 결과에 포함된다
+		com.mayhem.game.GameResults.register();
+		ClearService.register();
+		BattleRoyale.register();
+		ShopService.register();
+		ShopNetworking.register();
+		com.mayhem.skill.SkillService.register();
+		com.mayhem.augment.CombatTracker.register();
+		com.mayhem.augment.ScaledEffects.register();
+		com.mayhem.monster.MonsterSkills.register();
+		// 증강 효과는 transient 모디파이어라 접속·리스폰 때마다 다시 계산한다.
+		ServerPlayerEvents.JOIN.register(player -> {
+			// 진행 중인 게임과 다른 게임의 데이터면 초기화(대기실에서는 지난 게임 결과를 그대로 둔다)
+			if (GameState.get(player.level().getServer()).phase() != GamePhase.LOBBY
+					&& AugmentService.resetIfNewGame(player)) {
+				// 진행 중 새로 들어온 플레이어는 평균 경험치까지 따라잡기(A13)
+				AugmentService.catchUp(player);
+			}
+			AugmentService.applyEffects(player);
+			AugmentNetworking.sync(player);
+			com.mayhem.skill.SkillService.sync(player);
+		});
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> AugmentService.applyEffects(newPlayer));
+		CommandRegistrationCallback.EVENT.register(
+				(dispatcher, registryAccess, environment) -> MayhemCommand.register(dispatcher));
+	}
+
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+}

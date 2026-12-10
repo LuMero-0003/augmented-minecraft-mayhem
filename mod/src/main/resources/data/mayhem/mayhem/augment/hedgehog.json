@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "minecraft:cactus",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "hurt",
+      "skill": "thorns",
+      "cooldown": 100
+    }
+  ]
+}

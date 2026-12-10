@@ -1,0 +1,6 @@
+{
+  "tier": "netherite",
+  "tags": ["guardian"],
+  "max_stacks": 3,
+  "effects": [{"type": "attribute", "attribute": "minecraft:max_health", "amount": 2}]
+}

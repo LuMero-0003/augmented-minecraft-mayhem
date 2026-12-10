@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "minecraft:wind_charge",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "dash",
+      "cooldown": 160
+    }
+  ]
+}

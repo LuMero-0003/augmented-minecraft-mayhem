@@ -1,0 +1,26 @@
+{
+  "tier": "iron",
+  "tags": [
+    "explorer",
+    "miner"
+  ],
+  "icon": "minecraft:heart_of_the_sea",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:oxygen_bonus",
+      "amount": 3
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:water_movement_efficiency",
+      "amount": 0.3
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:submerged_mining_speed",
+      "amount": 0.5,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

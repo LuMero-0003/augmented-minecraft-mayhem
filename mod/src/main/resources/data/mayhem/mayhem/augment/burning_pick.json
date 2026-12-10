@@ -1,0 +1,21 @@
+{
+  "tier": "gold",
+  "tags": [
+    "miner"
+  ],
+  "icon": "minecraft:fire_charge",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:auto_smelt",
+      "amount": 1
+    },
+    {
+      "type": "trigger",
+      "event": "hit",
+      "held": "#minecraft:pickaxes",
+      "skill": "ignite",
+      "mode": "battle_royale"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:armor",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:max_health",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:scale",
+          "amount": 0.25,
+          "operation": "add_multiplied_base"
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:knockback_resistance",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 5,
+      "mode": "battle_royale",
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:armor_toughness",
+          "amount": 4,
+          "source": "health_below",
+          "threshold": 0.5
+        }
+      ]
+    }
+  ]
+}

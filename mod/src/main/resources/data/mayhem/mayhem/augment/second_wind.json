@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "minecraft:totem_of_undying",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "low_health",
+      "threshold": 0.35,
+      "skill": "second_wind",
+      "cooldown": 1200
+    }
+  ]
+}

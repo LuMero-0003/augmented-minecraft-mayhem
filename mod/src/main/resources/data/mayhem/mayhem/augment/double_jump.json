@@ -1,0 +1,20 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "minecraft:slime_ball",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:jump_strength",
+      "amount": 0.25,
+      "operation": "add_multiplied_base"
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:air_jumps",
+      "amount": 1
+    }
+  ]
+}

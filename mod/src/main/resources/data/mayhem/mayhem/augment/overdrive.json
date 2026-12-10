@@ -1,0 +1,17 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "minecraft:sugar",
+  "effects": [
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": 1.0,
+      "operation": "add_multiplied_base",
+      "source": "sprint",
+      "seconds": 5
+    }
+  ]
+}

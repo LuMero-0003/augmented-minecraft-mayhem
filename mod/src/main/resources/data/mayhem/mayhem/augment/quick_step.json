@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "minecraft:leather_boots",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": 0.1,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

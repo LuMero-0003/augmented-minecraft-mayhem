@@ -1,0 +1,26 @@
+{
+	"required": true,
+	"package": "com.mayhem.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockDropsMixin",
+		"EnchantRandomlyMixin",
+		"EnchantWithLevelsMixin",
+		"EntityPortalMixin",
+		"LootEntryWeightMixin",
+		"LootItemAccessor",
+		"LootPoolMixin",
+		"LootTableFillMixin",
+		"MobSpawnMixin",
+		"PlayerAdvancementsMixin",
+		"PlayerAttributesMixin",
+		"ServerLevelGameEventMixin",
+		"SetItemDamageMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

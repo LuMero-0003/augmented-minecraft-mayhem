@@ -1,0 +1,22 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "minecraft:ravager_spawn_egg",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:scale",
+      "amount": 0.25,
+      "operation": "add_multiplied_base"
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 20,
+      "source": "scale"
+    }
+  ]
+}

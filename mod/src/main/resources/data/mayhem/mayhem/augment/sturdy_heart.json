@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "minecraft:glistering_melon_slice",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 4
+    }
+  ]
+}

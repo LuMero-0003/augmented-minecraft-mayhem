@@ -1,0 +1,5 @@
+cd "C:\1. Proj\Augmented Minecraft - Mayhem\mod"
+
+$env:JAVA_HOME = "$HOME\.jdks\openjdk-26.0.2"
+
+.\gradlew.bat runClient

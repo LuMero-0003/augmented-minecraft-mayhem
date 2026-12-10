@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "minecraft:white_wool",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:silent_sneak",
+      "amount": 1
+    }
+  ]
+}

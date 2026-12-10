@@ -1,0 +1,240 @@
+package com.mayhem.skill;
+
+import com.mayhem.Mayhem;
+import com.mayhem.augment.AugmentDefinition;
+import com.mayhem.augment.AugmentRegistry;
+import com.mayhem.augment.AugmentService;
+import com.mayhem.augment.effect.ActiveEffect;
+import com.mayhem.augment.effect.AugmentEffect;
+import com.mayhem.augment.effect.TriggerEffect;
+import com.mayhem.game.GamePhase;
+import com.mayhem.game.GameState;
+import com.mayhem.network.ActiveStatePayload;
+import com.mayhem.network.UseActivePayload;
+import com.mayhem.network.VisualCuePayload;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * 증강 스킬 실행(서버 권위). 조건형 패시브(trigger)는 이벤트에서, 액티브(active)는 C2S 요청에서 발동한다.
+ * 쿨다운은 서버 tick 기준이며 저장하지 않는다(재접속·재시작 시 초기화).
+ */
+public final class SkillService {
+	public static final int MAX_ACTIVE_SLOTS = 3;
+	/** player → (키 → 사용 가능해지는 서버 tick). 키: 액티브 "증강id", 트리거 "증강id#순번" */
+	private static final Map<UUID, Map<String, Integer>> READY_AT = new HashMap<>();
+	/** 스킬이 낸 피해로 다시 트리거가 발동하는 연쇄를 막는다. */
+	private static boolean running;
+
+	private SkillService() {
+	}
+
+	public static void register() {
+		ModSounds.init();
+		PayloadTypeRegistry.clientboundPlay().register(ActiveStatePayload.TYPE, ActiveStatePayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(VisualCuePayload.TYPE, VisualCuePayload.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(UseActivePayload.TYPE, UseActivePayload.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(UseActivePayload.TYPE,
+				(payload, context) -> useActive(context.player(), payload.slot()));
+		ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((level, killer, killed, source) -> {
+			if (killer instanceof ServerPlayer player) {
+				fire(player, TriggerEffect.Event.KILL, killed, 0);
+			}
+		});
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
+			if (damageTaken <= 0 || running) {
+				return;
+			}
+			if (source.getEntity() instanceof ServerPlayer attacker && attacker != entity) {
+				fire(attacker, TriggerEffect.Event.HIT, null, new Skill.Context(attacker, 1, entity, damageTaken, source, null, null));
+			}
+			if (entity instanceof ServerPlayer victim && victim.isAlive()) {
+				LivingEntity attacker = source.getEntity() instanceof LivingEntity living ? living : null;
+				Skill.Context context = new Skill.Context(victim, 1, attacker, damageTaken, source, null, null);
+				fire(victim, TriggerEffect.Event.HURT, null, context);
+				fire(victim, TriggerEffect.Event.LOW_HEALTH, null, context);
+			}
+		});
+		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
+			if (player instanceof ServerPlayer serverPlayer) {
+				fire(serverPlayer, TriggerEffect.Event.MINE, state, new Skill.Context(serverPlayer, 1, null, 0, null, pos, null));
+			}
+		});
+	}
+
+	private static boolean active(ServerPlayer player) {
+		return GameState.get(player.level().getServer()).phase() == GamePhase.RUNNING && !player.isSpectator()
+				&& player.isAlive();
+	}
+
+	private static int now(ServerPlayer player) {
+		return player.level().getServer().getTickCount();
+	}
+
+	private static Map<String, Integer> cooldowns(ServerPlayer player) {
+		return READY_AT.computeIfAbsent(player.getUUID(), id -> new HashMap<>());
+	}
+
+	/** 보유 증강의 조건형 패시브를 사건에 맞춰 발동한다. */
+	public static void fire(ServerPlayer player, TriggerEffect.Event event, @Nullable LivingEntity target, float amount) {
+		fire(player, event, null, new Skill.Context(player, 1, target, amount));
+	}
+
+	/**
+	 * @param block MINE 사건의 블록(blocks 조건 확인용). 다른 사건은 null
+	 * @param base  사건 정보(power·item은 트리거마다 바꿔 넣는다)
+	 */
+	public static void fire(ServerPlayer player, TriggerEffect.Event event, @Nullable BlockState block,
+			Skill.Context base) {
+		if (!active(player)) {
+			return;
+		}
+		MinecraftServer server = player.level().getServer();
+		boolean battleRoyale = GameState.get(server).battleRoyale();
+		var data = AugmentService.data(player);
+		for (Identifier id : List.copyOf(data.owned().keySet())) {
+			AugmentDefinition definition = AugmentRegistry.get(server, id).orElse(null);
+			if (definition != null) {
+				fireEffects(player, event, block, base, definition.effects(), id.toString(), battleRoyale);
+			}
+		}
+		// 켜진 시너지 단계의 조건형 효과(예: 광부 6 — 광석 채굴 시 다이아몬드)
+		Map<String, Integer> tagCounts = AugmentService.tagCounts(server, data);
+		AugmentRegistry.synergies(server).listElements().forEach(holder -> {
+			var synergy = holder.value();
+			int count = tagCounts.getOrDefault(holder.key().identifier().getPath(), 0);
+			for (int level = 0; level < synergy.levels().size(); level++) {
+				if (synergy.isActive(level, count, battleRoyale)) {
+					fireEffects(player, event, block, base, synergy.levels().get(level).effects(),
+							"synergy/" + holder.key().identifier() + "/" + level, battleRoyale);
+				}
+			}
+		});
+	}
+
+	private static void fireEffects(ServerPlayer player, TriggerEffect.Event event, @Nullable BlockState block,
+			Skill.Context base, List<AugmentEffect> effects, String keyPrefix, boolean battleRoyale) {
+		for (int i = 0; i < effects.size(); i++) {
+			if (!(effects.get(i) instanceof TriggerEffect trigger) || trigger.event() != event
+					|| !trigger.mode().allows(battleRoyale)) {
+				continue;
+			}
+			if (event == TriggerEffect.Event.LOW_HEALTH
+					&& player.getHealth() > player.getMaxHealth() * trigger.threshold()) {
+				continue;
+			}
+			if (trigger.blocks().isPresent() && (block == null || !trigger.blocks().get().matches(block))) {
+				continue;
+			}
+			if (trigger.held().isPresent() && !trigger.held().get().matches(player.getMainHandItem())) {
+				continue;
+			}
+			String key = keyPrefix + "#" + i;
+			if (cooldowns(player).getOrDefault(key, 0) > now(player)
+					|| player.getRandom().nextFloat() >= trigger.chance()) {
+				continue;
+			}
+			Skill.Context context = new Skill.Context(player, trigger.power(), base.target(), base.amount(),
+					base.source(), base.pos(), trigger.item().orElse(null));
+			if (run(trigger.skill(), context) && trigger.cooldown() > 0) {
+				cooldowns(player).put(key, now(player) + trigger.cooldown());
+			}
+		}
+	}
+
+	private static boolean run(String skillId, Skill.Context context) {
+		Skill skill = Skills.get(skillId);
+		if (skill == null) {
+			Mayhem.LOGGER.warn("Unknown skill '{}'", skillId);
+			return false;
+		}
+		running = true;
+		try {
+			return skill.run(context);
+		} finally {
+			running = false;
+		}
+	}
+
+	/** 액티브 슬롯 = 보유 증강 중 active 효과가 있는 것, 획득 순서대로 최대 3개. */
+	public static List<Map.Entry<Identifier, ActiveEffect>> activeSlots(ServerPlayer player) {
+		MinecraftServer server = player.level().getServer();
+		List<Map.Entry<Identifier, ActiveEffect>> slots = new ArrayList<>();
+		for (Identifier id : AugmentService.data(player).owned().keySet()) {
+			AugmentRegistry.get(server, id).flatMap(def -> def.effects().stream()
+					.filter(e -> e instanceof ActiveEffect).map(e -> (ActiveEffect) e).findFirst())
+					.ifPresent(effect -> slots.add(Map.entry(id, effect)));
+			if (slots.size() == MAX_ACTIVE_SLOTS) {
+				break;
+			}
+		}
+		return slots;
+	}
+
+	public enum Result {
+		OK, NOT_RUNNING, NO_SLOT, COOLDOWN, NO_EFFECT
+	}
+
+	/** C2S 처리: 검증 실패는 조용히 무시하고 로그만 남긴다(클라이언트가 쿨다운을 미리 표시한다). */
+	public static Result useActive(ServerPlayer player, int slot) {
+		if (!active(player)) {
+			return Result.NOT_RUNNING;
+		}
+		List<Map.Entry<Identifier, ActiveEffect>> slots = activeSlots(player);
+		if (slot < 0 || slot >= slots.size()) {
+			Mayhem.LOGGER.debug("{} used invalid active slot {}", player.getName().getString(), slot);
+			return Result.NO_SLOT;
+		}
+		Identifier id = slots.get(slot).getKey();
+		ActiveEffect effect = slots.get(slot).getValue();
+		if (cooldowns(player).getOrDefault(id.toString(), 0) > now(player)) {
+			return Result.COOLDOWN;
+		}
+		if (!run(effect.skill(), new Skill.Context(player, effect.power(), null, 0))) {
+			return Result.NO_EFFECT;
+		}
+		cooldowns(player).put(id.toString(), now(player) + effect.cooldown());
+		sync(player);
+		return Result.OK;
+	}
+
+	/** 쿨다운 초기화(새 게임·디버그). */
+	public static void resetCooldowns(ServerPlayer player) {
+		READY_AT.remove(player.getUUID());
+		sync(player);
+	}
+
+	public static ActiveStatePayload view(ServerPlayer player) {
+		MinecraftServer server = player.level().getServer();
+		List<ActiveStatePayload.Slot> slots = new ArrayList<>();
+		for (Map.Entry<Identifier, ActiveEffect> entry : activeSlots(player)) {
+			int remaining = Math.max(0, cooldowns(player).getOrDefault(entry.getKey().toString(), 0) - now(player));
+			ItemStack icon = AugmentRegistry.get(server, entry.getKey()).flatMap(AugmentDefinition::icon)
+					.flatMap(BuiltInRegistries.ITEM::getOptional).map(ItemStack::new).orElse(ItemStack.EMPTY);
+			slots.add(new ActiveStatePayload.Slot(entry.getKey(), icon, entry.getValue().cooldown(), remaining));
+		}
+		return new ActiveStatePayload(slots);
+	}
+
+	public static void sync(ServerPlayer player) {
+		if (ServerPlayNetworking.canSend(player, ActiveStatePayload.TYPE)) {
+			ServerPlayNetworking.send(player, view(player));
+		}
+	}
+}

@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "minecraft:rabbit_foot",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:jump_strength",
+      "amount": 0.25,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

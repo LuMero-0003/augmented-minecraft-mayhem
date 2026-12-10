@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "warrior"
+  ],
+  "icon": "minecraft:mace",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "shockwave",
+      "cooldown": 400
+    }
+  ]
+}

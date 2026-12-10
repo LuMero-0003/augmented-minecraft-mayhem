@@ -1,0 +1,19 @@
+{
+  "tier": "gold",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "minecraft:chest",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:chest_loot_luck",
+      "amount": 0.5
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:chest_xp_bonus",
+      "amount": 0.5
+    }
+  ]
+}

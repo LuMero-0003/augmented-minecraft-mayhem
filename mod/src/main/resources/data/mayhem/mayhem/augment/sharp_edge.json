@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "warrior"
+  ],
+  "icon": "minecraft:iron_sword",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 2
+    }
+  ]
+}

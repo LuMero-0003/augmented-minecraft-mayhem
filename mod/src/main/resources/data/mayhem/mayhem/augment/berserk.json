@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "warrior"
+  ],
+  "icon": "minecraft:blaze_powder",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "berserk",
+      "cooldown": 600
+    }
+  ]
+}

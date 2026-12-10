@@ -1,0 +1,50 @@
+package com.mayhem.skill;
+
+import com.mayhem.Mayhem;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvent;
+
+/**
+ * 모드 전용 효과음. 소리 파일은 assets/mayhem/sounds/*.ogg, 매핑은 assets/mayhem/sounds.json.
+ * 서버에서 위치 소리로 재생하면 주변 플레이어 모두 듣는다(소리 id만 전송).
+ */
+public final class ModSounds {
+	private static final Map<String, Holder<SoundEvent>> ALL = new LinkedHashMap<>();
+
+	public static final Holder<SoundEvent> SKILL_DASH = register("skill.dash");
+	public static final Holder<SoundEvent> SKILL_SHOCKWAVE = register("skill.shockwave");
+	public static final Holder<SoundEvent> SKILL_BERSERK = register("skill.berserk");
+	public static final Holder<SoundEvent> SKILL_LIFESTEAL = register("skill.lifesteal");
+	public static final Holder<SoundEvent> SKILL_SECOND_WIND = register("skill.second_wind");
+	public static final Holder<SoundEvent> SKILL_FRENZY = register("skill.frenzy");
+	public static final Holder<SoundEvent> SKILL_TELEPORT = register("skill.teleport");
+	public static final Holder<SoundEvent> SKILL_THORNS = register("skill.thorns");
+	public static final Holder<SoundEvent> SKILL_FEVER = register("skill.fever");
+	public static final Holder<SoundEvent> SKILL_BONUS_DROP = register("skill.bonus_drop");
+	public static final Holder<SoundEvent> SKILL_AIR_JUMP = register("skill.air_jump");
+	public static final Holder<SoundEvent> UI_COOLDOWN_READY = register("ui.cooldown_ready");
+	public static final Holder<SoundEvent> UI_SKILL_DENIED = register("ui.skill_denied");
+
+	private ModSounds() {
+	}
+
+	private static Holder<SoundEvent> register(String path) {
+		var id = Mayhem.id(path);
+		Holder<SoundEvent> holder = Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, id,
+				SoundEvent.createVariableRangeEvent(id));
+		ALL.put(path, holder);
+		return holder;
+	}
+
+	public static Map<String, Holder<SoundEvent>> all() {
+		return ALL;
+	}
+
+	/** 클래스 로딩으로 등록을 확정한다(엔트리포인트에서 호출). */
+	public static void init() {
+	}
+}

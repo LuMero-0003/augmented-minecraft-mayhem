@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "warrior"
+  ],
+  "icon": "minecraft:redstone",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "hit",
+      "skill": "lifesteal",
+      "cooldown": 10
+    }
+  ]
+}

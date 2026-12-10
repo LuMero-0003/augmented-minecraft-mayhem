@@ -1,0 +1,24 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "warrior"
+  ],
+  "icon": "minecraft:fermented_spider_eye",
+  "effects": [
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": 0.5,
+      "operation": "add_multiplied_base",
+      "source": "missing_health"
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_speed",
+      "amount": 0.5,
+      "operation": "add_multiplied_base",
+      "source": "missing_health"
+    }
+  ]
+}

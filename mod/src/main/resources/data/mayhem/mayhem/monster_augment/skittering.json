@@ -1,0 +1,6 @@
+{
+	"targets": [ "#minecraft:arthropod" ],
+	"min_threat": 1,
+	"weight": 15,
+	"effects": [ { "type": "attribute", "attribute": "minecraft:movement_speed", "amount": 0.2, "operation": "add_multiplied_base" } ]
+}

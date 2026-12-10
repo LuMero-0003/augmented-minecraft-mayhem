@@ -1,0 +1,9 @@
+{ "tier": "netherite", "tags": ["test_only"],
+  "effects": [
+    { "type": "scaled_attribute", "attribute": "minecraft:armor_toughness", "amount": 4, "source": "health_below", "threshold": 0.5 },
+    { "type": "scaled_attribute", "attribute": "minecraft:attack_speed", "amount": 0.5, "operation": "add_multiplied_base", "source": "missing_health" },
+    { "type": "scaled_attribute", "attribute": "minecraft:max_health", "amount": 20, "source": "scale" },
+    { "type": "scaled_attribute", "attribute": "minecraft:movement_speed", "amount": 0.3, "operation": "add_multiplied_base", "source": "combat", "seconds": 3 },
+    { "type": "scaled_attribute", "attribute": "minecraft:jump_strength", "amount": 1, "operation": "add_multiplied_base", "source": "sprint", "seconds": 1 },
+    { "type": "attribute", "attribute": "minecraft:armor", "amount": 3, "mode": "battle_royale" }
+  ] }

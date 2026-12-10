@@ -1,0 +1,8 @@
+{ "tier": "netherite", "tags": ["test_only"],
+  "effects": [
+    { "type": "attribute", "attribute": "mayhem:mining_fortune", "amount": 1 },
+    { "type": "attribute", "attribute": "mayhem:auto_smelt", "amount": 1 },
+    { "type": "trigger", "event": "mine", "blocks": "#c:ores", "skill": "drop_item", "item": "minecraft:diamond", "power": 3 },
+    { "type": "trigger", "event": "mine", "blocks": "minecraft:stone", "skill": "fever" },
+    { "type": "trigger", "event": "hit", "held": "#minecraft:pickaxes", "skill": "ignite", "mode": "battle_royale" }
+  ] }

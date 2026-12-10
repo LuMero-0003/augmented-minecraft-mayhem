@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "tags": [],
+  "icon": "minecraft:emerald",
+  "effects": [
+    {
+      "type": "reroll_tickets",
+      "amount": 2
+    }
+  ]
+}
