@@ -39,6 +39,25 @@
           "amount": 1
         }
       ]
+    },
+    {
+      "count": 9,
+      "effects": [
+        {
+          "type": "grant_item",
+          "item": "minecraft:elytra",
+          "components": {
+            "minecraft:unbreakable": {}
+          }
+        },
+        {
+          "type": "grant_item",
+          "item": "minecraft:firework_rocket",
+          "components": {
+            "mayhem:infinite": {}
+          }
+        }
+      ]
     }
   ]
 }

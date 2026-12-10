@@ -1,0 +1,14 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:shop_discount",
+          "amount": 0.25
+        }
+      ]
+    }
+  ]
+}

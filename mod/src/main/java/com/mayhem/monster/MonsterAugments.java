@@ -87,6 +87,24 @@ public final class MonsterAugments {
 		return mob.getAttachedOrElse(APPLIED, List.of());
 	}
 
+	/** 치트 3단계 등: 이 반경 안 플레이어의 mayhem:threat_bonus 중 가장 큰 값을 그 자리에서 생성되는 몹의 위협도에 더한다. */
+	public static final double THREAT_BONUS_RADIUS = 48;
+	public static final Holder<net.minecraft.world.entity.ai.attributes.Attribute> THREAT_BONUS =
+			net.minecraft.core.Registry.registerForHolder(net.minecraft.core.registries.BuiltInRegistries.ATTRIBUTE,
+					Mayhem.id("threat_bonus"), new net.minecraft.world.entity.ai.attributes.RangedAttribute(
+							"attribute.name.mayhem.threat_bonus", 0.0, 0.0, 10.0));
+
+	public static int nearbyThreatBonus(Mob mob) {
+		double best = 0;
+		for (var player : mob.level().players()) {
+			if (!player.isSpectator() && player.distanceToSqr(mob) <= THREAT_BONUS_RADIUS * THREAT_BONUS_RADIUS) {
+				var attr = player.getAttribute(THREAT_BONUS);
+				best = Math.max(best, attr == null ? 0 : attr.getValue());
+			}
+		}
+		return (int) Math.floor(best);
+	}
+
 	/** Mob.finalizeSpawn 직후 호출(믹스인). 조건이 맞으면 강화를 굴려 적용한다. */
 	public static void onSpawn(Mob mob) {
 		MinecraftServer server = mob.level().getServer();
@@ -101,7 +119,7 @@ public final class MonsterAugments {
 				|| mob.level().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
 			return;
 		}
-		List<Identifier> rolled = roll(server, mob.getType(), threat(server), rules, mob.getRandom());
+		List<Identifier> rolled = roll(server, mob.getType(), threat(server) + nearbyThreatBonus(mob), rules, mob.getRandom());
 		if (!rolled.isEmpty()) {
 			apply(mob, rolled);
 		}

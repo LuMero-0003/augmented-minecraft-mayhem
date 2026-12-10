@@ -19,6 +19,11 @@ public final class ModItems {
 					.build());
 
 	/** 성장하는 곡괭이 표식(mining/GrowingPickaxe). 증강 grant_item의 components로 붙인다. */
+	/** 표식: 이 아이템은 사용해도 줄지 않는다(탐험가 9단계 폭죽, mixin/FireworkInfiniteMixin). */
+	public static final DataComponentType<net.minecraft.util.Unit> INFINITE = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("infinite"),
+			DataComponentType.<net.minecraft.util.Unit>builder().persistent(net.minecraft.util.Unit.CODEC)
+					.networkSynchronized(net.minecraft.util.Unit.STREAM_CODEC).build());
 	public static final DataComponentType<net.minecraft.util.Unit> GROWING_PICKAXE = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("growing_pickaxe"),
 			DataComponentType.<net.minecraft.util.Unit>builder().persistent(net.minecraft.util.Unit.CODEC)

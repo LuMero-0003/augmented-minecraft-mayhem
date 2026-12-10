@@ -158,6 +158,17 @@ public final class SkillService {
 		}
 	}
 
+	/** 스킬처럼 다른 트리거 연쇄 없이 실행한다(킬 오라 등 주기 효과). */
+	public static void runGuarded(Runnable action) {
+		boolean previous = running;
+		running = true;
+		try {
+			action.run();
+		} finally {
+			running = previous;
+		}
+	}
+
 	private static boolean run(String skillId, Skill.Context context) {
 		Skill skill = Skills.get(skillId);
 		if (skill == null) {

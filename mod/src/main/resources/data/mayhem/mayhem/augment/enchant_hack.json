@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "enchanter",
+    "cheat"
+  ],
+  "icon": "minecraft:enchanting_table",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:enchant_reveal",
+      "amount": 1
+    }
+  ]
+}

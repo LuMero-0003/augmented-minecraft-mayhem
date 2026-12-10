@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "tamer",
+    "explorer"
+  ],
+  "icon": "minecraft:bone",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:summon_wolf",
+      "amount": 1
+    }
+  ]
+}

@@ -128,6 +128,7 @@ public final class ScaledEffects {
 			case HEALTH_BELOW -> healthRatio < effect.threshold() ? 1 : 0;
 			case SCALE -> (float) Math.max(0, player.getAttributeValue(Attributes.SCALE) - 1);
 			case COMBAT -> CombatTracker.ticksSince(player) <= effect.seconds() * 20 ? 1 : 0;
+			case RAMPAGE -> BuffTimers.ticksSince(player, "rampage") <= effect.seconds() * 20 ? 1 : 0;
 			case SPRINT -> {
 				rampSeen.add(modifierId);
 				Map<Identifier, Float> ramp = RAMP.computeIfAbsent(player.getUUID(), id -> new HashMap<>());

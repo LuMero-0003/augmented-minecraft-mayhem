@@ -1,0 +1,34 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:hidden_cards",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:threat_bonus",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:ban_wave",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

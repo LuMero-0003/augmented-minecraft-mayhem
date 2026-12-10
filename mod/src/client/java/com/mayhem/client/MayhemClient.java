@@ -54,6 +54,10 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> LootSenseClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.OreSensePayload.TYPE,
 				(payload, context) -> OreSenseClient.apply(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.EspPayload.TYPE,
+				(payload, context) -> EspClient.apply(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.EnchantRevealPayload.TYPE,
+				(payload, context) -> EnchantRevealClient.apply(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			ClientAugmentState.reset();
 			ClearHud.reset();
@@ -63,6 +67,8 @@ public class MayhemClient implements ClientModInitializer {
 			ClientGameResult.reset();
 			LootSenseClient.reset();
 			OreSenseClient.reset();
+			EspClient.reset();
+			EnchantRevealClient.reset();
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			AugmentKeys.tick(client);

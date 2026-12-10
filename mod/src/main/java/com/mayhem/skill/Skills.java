@@ -42,7 +42,8 @@ public final class Skills {
 			Map.entry("ignite", Skills::ignite),
 			Map.entry("fever", Skills::fever),
 			Map.entry("drop_item", Skills::dropItem),
-			Map.entry("fragment", Skills::fragment));
+			Map.entry("fragment", Skills::fragment),
+			Map.entry("rampage", Skills::rampage));
 	/** 순간이동 최대 거리(power 1 기준) */
 	public static final double TELEPORT_RANGE = 20;
 
@@ -153,6 +154,20 @@ public final class Skills {
 		particles(player.level(), ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1, player.getZ(), 40, 0.6);
 		sound(player, ModSounds.SKILL_SECOND_WIND, 1F);
 		cue(player, "second_wind", 30);
+		return true;
+	}
+
+	/**
+	 * 질주(전사 배틀로얄 5단계): 재생 II 6초 × power, 이동 속도 증가는 같은 시간 동안
+	 * scaled_attribute(source rampage)가 맡는다.
+	 */
+	private static boolean rampage(Skill.Context c) {
+		ServerPlayer player = c.player();
+		player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, Math.round(120 * c.power()), 1));
+		com.mayhem.augment.BuffTimers.mark(player, "rampage");
+		particles(player.level(), ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1, player.getZ(), 20, 0.5);
+		sound(player, ModSounds.SKILL_FRENZY, 0.9F);
+		cue(player, "frenzy", 16);
 		return true;
 	}
 

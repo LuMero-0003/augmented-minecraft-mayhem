@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "miner",
+    "cheat"
+  ],
+  "icon": "minecraft:tnt",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:vein_mine",
+      "amount": 32
+    }
+  ]
+}

@@ -46,8 +46,16 @@
         {
           "type": "trigger",
           "event": "kill",
-          "skill": "frenzy",
+          "skill": "rampage",
           "cooldown": 200
+        },
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:movement_speed",
+          "amount": 0.3,
+          "operation": "add_multiplied_base",
+          "source": "rampage",
+          "seconds": 6
         }
       ]
     }

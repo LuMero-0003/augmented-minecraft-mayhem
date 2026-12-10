@@ -1,0 +1,21 @@
+{
+  "tier": "gold",
+  "tags": [
+    "cheat",
+    "explorer"
+  ],
+  "icon": "minecraft:spyglass",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:esp",
+      "amount": 24
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:esp_players",
+      "amount": 1,
+      "mode": "battle_royale"
+    }
+  ]
+}

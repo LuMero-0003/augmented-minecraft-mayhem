@@ -1,0 +1,21 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "cheat",
+    "warrior"
+  ],
+  "icon": "minecraft:netherite_sword",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:kill_aura",
+      "amount": 0.5
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:kill_aura_players",
+      "amount": 1,
+      "mode": "battle_royale"
+    }
+  ]
+}

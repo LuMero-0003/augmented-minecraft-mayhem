@@ -40,10 +40,16 @@ public record AugmentOffer(AugmentTier tier, List<Slot> slots, int bonusRerolls)
 	}
 
 	/** 후보 1칸. rerolled가 true면 이 칸은 더 이상 리롤할 수 없다. */
-	public record Slot(Identifier augment, boolean rerolled) {
+	/** @param hidden 치트 시너지 2단계: 클라이언트에는 내용을 보내지 않는 카드(리롤해도 가려진 채로 남는다) */
+	public record Slot(Identifier augment, boolean rerolled, boolean hidden) {
 		public static final Codec<Slot> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 				Identifier.CODEC.fieldOf("augment").forGetter(Slot::augment),
-				Codec.BOOL.optionalFieldOf("rerolled", false).forGetter(Slot::rerolled)
+				Codec.BOOL.optionalFieldOf("rerolled", false).forGetter(Slot::rerolled),
+				Codec.BOOL.optionalFieldOf("hidden", false).forGetter(Slot::hidden)
 		).apply(instance, Slot::new));
+
+		public Slot(Identifier augment, boolean rerolled) {
+			this(augment, rerolled, false);
+		}
 	}
 }

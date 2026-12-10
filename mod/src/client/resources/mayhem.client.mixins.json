@@ -4,7 +4,9 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"LavaFogMixin",
-		"LocalPlayerPostEffectsMixin"
+		"LocalPlayerPostEffectsMixin",
+		"MinecraftGlowingMixin",
+		"EnchantmentScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

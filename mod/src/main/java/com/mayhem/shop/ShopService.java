@@ -26,6 +26,11 @@ import net.minecraft.world.item.Items;
 
 /** 상점 품목 레지스트리와 구매 처리(서버 전용). 가격·재고 판정은 모두 서버에서 한다. */
 public final class ShopService {
+	/** 상점 할인율(상인 시너지). 0~0.9, 서버 전용. */
+	public static final net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> DISCOUNT =
+			net.minecraft.core.Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, Mayhem.id("shop_discount"),
+					new net.minecraft.world.entity.ai.attributes.RangedAttribute("attribute.name.mayhem.shop_discount", 0.0, 0.0, 0.9));
+
 	public static final ResourceKey<Registry<ShopEntry>> KEY = ResourceKey.createRegistryKey(Mayhem.id("shop"));
 
 	private ShopService() {
@@ -71,7 +76,8 @@ public final class ShopService {
 				&& AugmentService.data(player).tokens() + reward.amount() > AugmentService.MAX_TOKENS) {
 			return AugmentService.Result.TOKEN_CAP;
 		}
-		if (!AugmentService.spendFragments(player, entry.get().cost())) {
+		int price = price(player, entry.get().cost());
+		if (!AugmentService.spendFragments(player, price)) {
 			return AugmentService.Result.NOT_ENOUGH_FRAGMENTS;
 		}
 		switch (reward.type()) {
@@ -87,8 +93,15 @@ public final class ShopService {
 		}
 		player.level().playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS,
 				0.5F, 1.2F);
-		Mayhem.LOGGER.info("{} bought {} for {} fragments", player.getName().getString(), id, entry.get().cost());
+		Mayhem.LOGGER.info("{} bought {} for {} fragments", player.getName().getString(), id, price);
 		return AugmentService.Result.OK;
+	}
+
+	/** 속성 mayhem:shop_discount(0~0.9)를 적용한 가격. 반올림, 최소 1. */
+	public static int price(ServerPlayer player, int cost) {
+		net.minecraft.world.entity.ai.attributes.AttributeInstance discount = player.getAttribute(DISCOUNT);
+		double d = discount == null ? 0 : discount.getValue();
+		return Math.max(1, (int) Math.round(cost * (1 - d)));
 	}
 
 	private static Optional<Item> itemOf(ShopEntry.Reward reward) {
@@ -111,7 +124,7 @@ public final class ShopService {
 		MinecraftServer server = player.level().getServer();
 		List<ShopStatePayload.Entry> list = entries(server).stream().map(holder -> {
 			Identifier id = holder.key().identifier();
-			return new ShopStatePayload.Entry(id, holder.value().cost(),
+			return new ShopStatePayload.Entry(id, price(player, holder.value().cost()),
 					Component.translatable("shop." + id.getNamespace() + "." + id.getPath()),
 					describe(holder.value().reward()), holder.value().reward().type(),
 					holder.value().reward().type() != ShopEntry.Type.ITEM ? ItemStack.EMPTY

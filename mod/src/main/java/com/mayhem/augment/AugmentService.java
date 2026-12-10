@@ -141,7 +141,7 @@ public final class AugmentService {
 			for (AugmentTier tier : fallbackOrder(AugmentTier.NETHERITE)) {
 				List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), OFFER_SIZE, random);
 				if (!picked.isEmpty()) {
-					List<AugmentOffer.Slot> slots = picked.stream().map(id -> new AugmentOffer.Slot(id, false)).toList();
+					List<AugmentOffer.Slot> slots = slotsFor(player, picked);
 					save(player, data.withNetheriteTokens(data.netheriteTokens() - 1).withSeen(new HashSet<>(picked))
 							.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data)))));
 					return Result.OK;
@@ -163,7 +163,7 @@ public final class AugmentService {
 		for (AugmentTier tier : fallbackOrder(rolled)) {
 			List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), size, random);
 			if (!picked.isEmpty()) {
-				List<AugmentOffer.Slot> slots = picked.stream().map(id -> new AugmentOffer.Slot(id, false)).toList();
+				List<AugmentOffer.Slot> slots = slotsFor(player, picked);
 				save(player, data.withTokens(data.tokens() - 1)
 						.withIronStreak(tier == AugmentTier.IRON ? data.ironStreak() + 1 : 0)
 						.withSeen(new HashSet<>(picked))
@@ -202,7 +202,7 @@ public final class AugmentService {
 		}
 		Identifier replacement = picked.getFirst();
 		save(player, data.withRerolls(data.rerolls() - (useTicket ? 1 : 0)).withSeen(Set.of(replacement))
-				.withOffer(Optional.of(offer.withSlot(slotIndex, new AugmentOffer.Slot(replacement, true))
+				.withOffer(Optional.of(offer.withSlot(slotIndex, new AugmentOffer.Slot(replacement, true, offer.slots().get(slotIndex).hidden()))
 						.withBonusRerolls(offer.bonusRerolls() - (useBonus ? 1 : 0)))));
 		return Result.OK;
 	}
@@ -279,7 +279,7 @@ public final class AugmentService {
 		if (picked.isEmpty()) {
 			return Result.NO_CANDIDATES;
 		}
-		List<AugmentOffer.Slot> slots = picked.stream().map(id -> new AugmentOffer.Slot(id, false)).toList();
+		List<AugmentOffer.Slot> slots = slotsFor(player, picked);
 		save(player, data.withSeen(new HashSet<>(picked)).withOffer(Optional.of(new AugmentOffer(tier, slots))));
 		Mayhem.LOGGER.info("[debug] forced {} offer for {}: {}", tier.getSerializedName(), player.getPlainTextName(), picked);
 		return Result.OK;
@@ -417,6 +417,32 @@ public final class AugmentService {
 	/** 모드가 바뀌면(모드별 시너지 단계) 접속자 전원의 효과를 다시 계산한다. */
 	public static void reapplyAll(MinecraftServer server) {
 		server.getPlayerList().getPlayers().forEach(AugmentService::applyEffects);
+	}
+
+	/** 치트 시너지 2단계: 후보 중 가려서 보낼 카드 수(속성, 서버 전용). */
+	public static final Holder<net.minecraft.world.entity.ai.attributes.Attribute> HIDDEN_CARDS =
+			net.minecraft.core.Registry.registerForHolder(net.minecraft.core.registries.BuiltInRegistries.ATTRIBUTE,
+					Mayhem.id("hidden_cards"), new net.minecraft.world.entity.ai.attributes.RangedAttribute(
+							"attribute.name.mayhem.hidden_cards", 0.0, 0.0, 3.0));
+
+	/** 후보 칸을 만들고, 가릴 카드 수만큼 무작위 칸을 가린다. */
+	private static List<AugmentOffer.Slot> slotsFor(ServerPlayer player, List<Identifier> picked) {
+		AttributeInstance attr = player.getAttribute(HIDDEN_CARDS);
+		int hide = Math.min(picked.size(), attr == null ? 0 : (int) Math.floor(attr.getValue()));
+		List<Integer> order = new ArrayList<>();
+		for (int i = 0; i < picked.size(); i++) {
+			order.add(i);
+		}
+		RandomSource random = player.getRandom();
+		for (int i = order.size() - 1; i > 0; i--) {
+			java.util.Collections.swap(order, i, random.nextInt(i + 1));
+		}
+		Set<Integer> hidden = new HashSet<>(order.subList(0, hide));
+		List<AugmentOffer.Slot> slots = new ArrayList<>();
+		for (int i = 0; i < picked.size(); i++) {
+			slots.add(new AugmentOffer.Slot(picked.get(i), false, hidden.contains(i)));
+		}
+		return slots;
 	}
 
 	/** 후보 1회에 더해지는 공용 무료 리롤 수(보유 증강 중첩 × amount + 켜진 시너지 단계). */

@@ -95,10 +95,10 @@
         {
           "count": 5,
           "battleRoyale": true,
-          "effect": "처치 시 6초 동안 신속 II·성급함 II, 쿨다운 10초"
+          "effect": "처치 시 6초 동안 이동속도 +30%, 재생 II 부여, 쿨다운 10초"
         }
       ],
-      "note": "5단계(배틀로얄)는 Claude 추천안으로 임시 적용"
+      "note": "5단계(배틀로얄)는 사용자 수정안으로 구현(스킬 rampage)"
     },
     {
       "id": "explorer",
@@ -118,6 +118,11 @@
           "count": 7,
           "battleRoyale": false,
           "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+        },
+        {
+          "count": 9,
+          "battleRoyale": false,
+          "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
         }
       ],
       "note": ""
@@ -142,7 +147,58 @@
           "effect": "밴 웨이브: 1분마다 10% 확률로 나만 쫓는 관리자 몬스터 등장(벽 통과)\n처치하면 증강 조각, 3분 지나거나 내가 죽으면 사라짐\n퇴장 후 10분 동안은 나오지 않음"
         }
       ],
-      "note": "불이익 시너지(2026-12-11 확정). 3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 의미 있으려면 치트 증강 4개 이상 필요(현재 1개)."
+      "note": "불이익 시너지(2026-12-11 확정·구현). 3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 관리자 = 벡스(체력 40·공격력 6·크기 1.5, 처치 시 조각 2개, 임시 수치)."
+    },
+    {
+      "id": "enchanter",
+      "name": "마법부여사",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "마법 부여 소모 레벨·청금석 -1 (요구 레벨은 그대로)"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "모루 비용 50% 할인"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "마법 부여가 항상 최적의 결과(같은 칸에서 가장 좋은 묶음). 상황 한정 인챈트(폭발·화염·발사체 보호, 강타, 살충, 찌르기)는 나오지 않음"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tamer",
+      "name": "조련사",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "길들인 동물 체력 +50%"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "길들인 동물 공격력 2배"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "merchant",
+      "name": "상인",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "증강 조각 상점 할인 25%"
+        }
+      ],
+      "note": ""
     }
   ],
   "augments": [
@@ -579,6 +635,77 @@
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
+    },
+    {
+      "id": "esp",
+      "name": "ESP",
+      "tier": "gold",
+      "description": "주변 24칸의 플레이어를 제외한 생명체와 화물이 실린 상자 수레를 벽 너머로 테두리 표시",
+      "synergies": [
+        "cheat",
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "플레이어도 표시합니다."
+    },
+    {
+      "id": "kill_aura",
+      "name": "킬 오라",
+      "tier": "diamond",
+      "description": "1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. (공격력의 50%)",
+      "synergies": [
+        "cheat",
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "플레이어를 우선 공격합니다."
+    },
+    {
+      "id": "enchant_hack",
+      "name": "마법 해킹",
+      "tier": "iron",
+      "description": "마법 부여대에서 어떤 인챈트가 부여되는지 모두 확인할 수 있습니다.",
+      "synergies": [
+        "enchanter",
+        "cheat"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "wolf_rider",
+      "name": "울프 라이더",
+      "tier": "gold",
+      "description": "기존의 늑대보다 체력이 높고, 크기가 크며 탑승할 수 있는 특별한 늑대를 소환합니다.\n탑승해 있지 않을 때 주변의 적을 자동으로 공격합니다.\n\n늑대는 사망 시 120초 후 부활합니다.",
+      "synergies": [
+        "tamer",
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "fierce_polar_bear",
+      "name": "흉포한 북극곰",
+      "tier": "diamond",
+      "description": "북극곰을 소환합니다. 북극곰은 근처의 적을 자동으로 공격합니다.\n\n북극곰 사망 시 120초 후 부활합니다.",
+      "synergies": [
+        "tamer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "vein_nuker",
+      "name": "광맥 뉴커",
+      "tier": "diamond",
+      "description": "광석 하나를 캐면 이어진 같은 광석이 한 번에 모두 캐집니다. (최대 32개, 웅크리면 끔)",
+      "synergies": [
+        "miner",
+        "cheat"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
     }
   ],
   "log": [
@@ -645,7 +772,493 @@
           "after": "불이익 시너지(2026-12-11 확정). 3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 의미 있으려면 치트 증강 4개 이상 필요(현재 1개)."
         }
       },
-      "applied": false
+      "applied": true
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-11T06:21:18",
+      "action": "add",
+      "kind": "augment",
+      "id": "esp",
+      "name": "ESP",
+      "data": {
+        "id": "esp",
+        "name": "ESP",
+        "tier": "gold",
+        "description": "주변 24칸의 몬스터를 벽 너머로 테두리 표시",
+        "synergies": [
+          "cheat"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "플레이어도 표시합니다."
+      },
+      "applied": true
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-11T06:22:41",
+      "action": "add",
+      "kind": "augment",
+      "id": "kill_aura",
+      "name": "킬 오라",
+      "data": {
+        "id": "kill_aura",
+        "name": "킬 오라",
+        "tier": "diamond",
+        "description": "1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. (공격력의 50%)",
+        "synergies": [
+          "cheat"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "플레이어를 우선 공격합니다."
+      },
+      "applied": true
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-11T06:23:01",
+      "action": "edit",
+      "kind": "augment",
+      "id": "kill_aura",
+      "name": "킬 오라",
+      "changes": {
+        "synergies": {
+          "before": [
+            "cheat"
+          ],
+          "after": [
+            "cheat",
+            "warrior"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-11T06:24:55",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "explorer",
+      "name": "탐험가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            }
+          ],
+          "after": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-11T06:25:29",
+      "action": "edit",
+      "kind": "augment",
+      "id": "esp",
+      "name": "ESP",
+      "changes": {
+        "description": {
+          "before": "주변 24칸의 몬스터를 벽 너머로 테두리 표시",
+          "after": "주변 24칸의 엔티티를 벽 너머로 테두리 표시"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-11T06:25:40",
+      "action": "edit",
+      "kind": "augment",
+      "id": "esp",
+      "name": "ESP",
+      "changes": {
+        "description": {
+          "before": "주변 24칸의 엔티티를 벽 너머로 테두리 표시",
+          "after": "주변 24칸의 플레이어를 제외한 엔티티를 벽 너머로 테두리 표시"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-11T06:25:46",
+      "action": "edit",
+      "kind": "augment",
+      "id": "esp",
+      "name": "ESP",
+      "changes": {
+        "synergies": {
+          "before": [
+            "cheat"
+          ],
+          "after": [
+            "cheat",
+            "explorer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-11T06:29:28",
+      "action": "add",
+      "kind": "synergy",
+      "id": "enchanter",
+      "name": "마법부여사",
+      "data": {
+        "id": "enchanter",
+        "name": "마법부여사",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "마법 부여 비용 -1"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "모루 비용 할인 50%"
+          },
+          {
+            "count": 4,
+            "battleRoyale": false,
+            "effect": "마법 부여가 항상 최적의 결과를 제공합니다."
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 12,
+      "time": "2026-12-11T06:30:00",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "warrior",
+      "name": "전사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "공격력 +1, 최대 체력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "공격 속도 +25%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "처치 시 6초 동안 신속 II·성급함 II, 쿨다운 10초"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "공격력 +1, 최대 체력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "공격 속도 +25%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "처치 시 6초 동안 신속 II·재생 II, 쿨다운 10초"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 13,
+      "time": "2026-12-11T06:30:25",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "warrior",
+      "name": "전사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "공격력 +1, 최대 체력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "공격 속도 +25%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "처치 시 6초 동안 신속 II·재생 II, 쿨다운 10초"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "공격력 +1, 최대 체력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "공격 속도 +25%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "처치 시 6초 동안 이동속도 +30%, 재생 II 부여, 쿨다운 10초"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 14,
+      "time": "2026-12-11T06:32:06",
+      "action": "add",
+      "kind": "augment",
+      "id": "enchant_hack",
+      "name": "마법 해킹",
+      "data": {
+        "id": "enchant_hack",
+        "name": "마법 해킹",
+        "tier": "iron",
+        "description": "어떤 인챈트가 부여되는지 확인할 수 있습니다.",
+        "synergies": [
+          "enchanter",
+          "cheat"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 15,
+      "time": "2026-12-11T06:34:51",
+      "action": "add",
+      "kind": "synergy",
+      "id": "tamer",
+      "name": "조련사",
+      "data": {
+        "id": "tamer",
+        "name": "조련사",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "길들인 동물 체력 +50%"
+          },
+          {
+            "count": 4,
+            "battleRoyale": false,
+            "effect": "동물 공격력 2배"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 16,
+      "time": "2026-12-11T06:36:22",
+      "action": "add",
+      "kind": "augment",
+      "id": "wolf_rider",
+      "name": "울프 라이더",
+      "data": {
+        "id": "wolf_rider",
+        "name": "울프 라이더",
+        "tier": "diamond",
+        "description": "기존의 늑대보다 강력하고, 크기가 크며 탑승할 수 있는 특별한 늑대를 소환합니다.\n탑승해 있지 않을 때 주변의 적을 자동으로 공격합니다.",
+        "synergies": [
+          "tamer",
+          "explorer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 17,
+      "time": "2026-12-11T06:37:10",
+      "action": "edit",
+      "kind": "augment",
+      "id": "wolf_rider",
+      "name": "울프 라이더",
+      "changes": {
+        "description": {
+          "before": "기존의 늑대보다 강력하고, 크기가 크며 탑승할 수 있는 특별한 늑대를 소환합니다.\n탑승해 있지 않을 때 주변의 적을 자동으로 공격합니다.",
+          "after": "기존의 늑대보다 강력하고, 크기가 크며 탑승할 수 있는 특별한 늑대를 소환합니다.\n탑승해 있지 않을 때 주변의 적을 자동으로 공격합니다.\n\n늑대는 사망 시 120초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 18,
+      "time": "2026-12-11T06:40:16",
+      "action": "add",
+      "kind": "augment",
+      "id": "fierce_polar_bear",
+      "name": "흉포한 북극곰",
+      "data": {
+        "id": "fierce_polar_bear",
+        "name": "흉포한 북극곰",
+        "tier": "diamond",
+        "description": "북극곰을 소환합니다. 북극곰은 근처의 적을 자동으로 공격합니다.\n\n북극곰 사망 시 120초 후 부활합니다.",
+        "synergies": [
+          "tamer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 19,
+      "time": "2026-12-11T06:40:33",
+      "action": "edit",
+      "kind": "augment",
+      "id": "wolf_rider",
+      "name": "울프 라이더",
+      "changes": {
+        "tier": {
+          "before": "diamond",
+          "after": "gold"
+        },
+        "description": {
+          "before": "기존의 늑대보다 강력하고, 크기가 크며 탑승할 수 있는 특별한 늑대를 소환합니다.\n탑승해 있지 않을 때 주변의 적을 자동으로 공격합니다.\n\n늑대는 사망 시 120초 후 부활합니다.",
+          "after": "기존의 늑대보다 체력이 높고, 크기가 크며 탑승할 수 있는 특별한 늑대를 소환합니다.\n탑승해 있지 않을 때 주변의 적을 자동으로 공격합니다.\n\n늑대는 사망 시 120초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 20,
+      "time": "2026-12-11T06:41:12",
+      "action": "add",
+      "kind": "synergy",
+      "id": "merchant",
+      "name": "상인",
+      "data": {
+        "id": "merchant",
+        "name": "상인",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "증강 조각 상점 할인 25%"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 21,
+      "time": "2026-12-11T06:42:11",
+      "action": "add",
+      "kind": "augment",
+      "id": "vein_nuker",
+      "name": "광맥 뉴커",
+      "data": {
+        "id": "vein_nuker",
+        "name": "광맥 뉴커",
+        "tier": "diamond",
+        "description": "광석 하나를 캐면 이어진 같은 광석이 한 번에 모두 캐집니다.",
+        "synergies": [
+          "miner",
+          "cheat"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 22,
+      "time": "2026-12-11T06:42:20",
+      "action": "edit",
+      "kind": "augment",
+      "id": "vein_nuker",
+      "name": "광맥 뉴커",
+      "changes": {
+        "description": {
+          "before": "광석 하나를 캐면 이어진 같은 광석이 한 번에 모두 캐집니다.",
+          "after": "광석 하나를 캐면 이어진 같은 광석이 한 번에 모두 캐집니다. (최대 32개)"
+        }
+      },
+      "applied": true
     }
   ]
 }

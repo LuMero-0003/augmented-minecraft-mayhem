@@ -1,0 +1,24 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:pet_health",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:pet_damage",
+          "amount": 1.0
+        }
+      ]
+    }
+  ]
+}

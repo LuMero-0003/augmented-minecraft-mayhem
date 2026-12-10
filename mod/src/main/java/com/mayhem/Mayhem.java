@@ -38,6 +38,13 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.stealth.SilentSneak.register();
 		com.mayhem.loot.LootSense.register();
 		com.mayhem.mining.OreSense.register();
+		com.mayhem.mining.VeinMine.register();
+		com.mayhem.skill.KillAura.register();
+		com.mayhem.stealth.Esp.register();
+		com.mayhem.enchant.Enchanting.register();
+		com.mayhem.pet.Companions.register();
+		com.mayhem.pet.TamerBonus.register();
+		com.mayhem.cheat.BanWave.register();
 		AugmentRegistry.register();
 		ModAttachments.init();
 		com.mayhem.network.VersionCheck.register();

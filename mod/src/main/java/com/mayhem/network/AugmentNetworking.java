@@ -61,7 +61,10 @@ public final class AugmentNetworking {
 		PlayerAugmentData data = AugmentService.data(player);
 		Optional<AugmentStatePayload.OfferView> offer = data.offer().map(o -> new AugmentStatePayload.OfferView(
 				o.tier(), GameState.get(server).fragmentRules().forTier(o.tier()), o.bonusRerolls(),
-				o.slots().stream().map(slot -> new AugmentStatePayload.SlotView(slot.augment(), slot.rerolled(),
+				o.slots().stream().map(slot -> slot.hidden()
+						// 가려진 카드는 내용을 보내지 않는다(서버 권위). 클라이언트는 augment.mayhem.hidden 문구로 그린다.
+						? new AugmentStatePayload.SlotView(com.mayhem.Mayhem.id("hidden"), slot.rerolled(), List.of(), Optional.empty())
+						: new AugmentStatePayload.SlotView(slot.augment(), slot.rerolled(),
 						AugmentRegistry.get(server, slot.augment()).map(AugmentDefinition::tags).orElse(List.of()),
 						AugmentRegistry.get(server, slot.augment()).flatMap(AugmentDefinition::icon)))
 						.toList()));

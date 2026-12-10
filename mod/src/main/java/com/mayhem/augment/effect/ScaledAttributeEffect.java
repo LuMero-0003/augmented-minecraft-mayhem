@@ -46,7 +46,9 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 		HEALTH_BELOW,
 		SCALE,
 		SPRINT,
-		COMBAT;
+		COMBAT,
+		/** 스킬 rampage가 켜진 뒤 seconds초 동안 1 */
+		RAMPAGE;
 
 		public static final Codec<Source> CODEC = StringRepresentable.fromEnum(Source::values);
 

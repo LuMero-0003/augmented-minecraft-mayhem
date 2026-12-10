@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "tamer"
+  ],
+  "icon": "minecraft:cod",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:summon_polar_bear",
+      "amount": 1
+    }
+  ]
+}
