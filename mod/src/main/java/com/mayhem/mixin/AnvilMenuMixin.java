@@ -27,6 +27,22 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
 		super(type, id, inventory, access, slots);
 	}
 
+	@org.spongepowered.asm.mixin.Unique
+	private int mayhem$levelBefore;
+
+	@Inject(method = "onTake", at = @At("HEAD"))
+	private void mayhem$beforeTake(net.minecraft.world.entity.player.Player taker, net.minecraft.world.item.ItemStack stack,
+			CallbackInfo ci) {
+		mayhem$levelBefore = taker.experienceLevel;
+	}
+
+	/** 경험치 페이백: 모루로 쓴 레벨만큼. */
+	@Inject(method = "onTake", at = @At("RETURN"))
+	private void mayhem$afterTake(net.minecraft.world.entity.player.Player taker, net.minecraft.world.item.ItemStack stack,
+			CallbackInfo ci) {
+		Enchanting.payback(taker, mayhem$levelBefore, taker.experienceLevel);
+	}
+
 	@Inject(method = "createResult", at = @At("RETURN"))
 	private void mayhem$discount(CallbackInfo ci) {
 		cost.set(Enchanting.anvilCost(player, cost.get()));

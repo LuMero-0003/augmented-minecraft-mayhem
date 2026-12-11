@@ -145,6 +145,7 @@ public final class AugmentService {
 					List<AugmentOffer.Slot> slots = slotsFor(player, picked);
 					save(player, data.withNetheriteTokens(data.netheriteTokens() - 1).withSeen(new HashSet<>(picked))
 							.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data)))));
+					noticeShortOffer(player, tier, picked.size(), OFFER_SIZE);
 					return Result.OK;
 				}
 			}
@@ -170,11 +171,23 @@ public final class AugmentService {
 						.withSeen(new HashSet<>(picked))
 						.withNextOffer(Optional.empty())
 						.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data)))));
+				noticeShortOffer(player, tier, picked.size(), size);
 				return Result.OK;
 			}
 		}
 		// 후보가 하나도 없으면 선택권을 소모하지 않는다.
 		return Result.NO_CANDIDATES;
+	}
+
+	/**
+	 * A7(제시된 증강은 다시 나오지 않음)로 그 등급 후보가 모자라 정한 장 수보다 적게 제시하면 채팅으로 알린다.
+	 * 연금술처럼 장 수 자체를 줄인 경우는 size가 이미 작으므로 알리지 않는다.
+	 */
+	private static void noticeShortOffer(ServerPlayer player, AugmentTier tier, int shown, int size) {
+		if (shown < size) {
+			player.sendSystemMessage(Component.translatable("mayhem.augment.short_offer",
+					Component.translatable(tier.translationKey()), shown).withStyle(net.minecraft.ChatFormatting.GRAY));
+		}
 	}
 
 	/**

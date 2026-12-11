@@ -30,14 +30,17 @@ public final class ModItems {
 					.networkSynchronized(net.minecraft.util.Unit.STREAM_CODEC).build());
 
 	public static final Item EXPLORER_COMPASS = register("explorer_compass",
-			new Item.Properties().stacksTo(1).component(EXPLORER_TARGET, 0));
+			new Item.Properties().stacksTo(1).component(EXPLORER_TARGET, 0), ExplorerCompassItem::new);
+	public static final Item PORTABLE_ANVIL = register("portable_anvil", new Item.Properties().stacksTo(1),
+			PortableAnvilItem::new);
 
 	private ModItems() {
 	}
 
-	private static Item register(String path, Item.Properties properties) {
+	private static Item register(String path, Item.Properties properties,
+			java.util.function.Function<Item.Properties, Item> factory) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Mayhem.id(path));
-		return Registry.register(BuiltInRegistries.ITEM, key, new ExplorerCompassItem(properties.setId(key)));
+		return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
 	}
 
 	/** 클래스 로딩으로 등록을 확정한다. */

@@ -26,6 +26,8 @@ public abstract class PlayerAttributesMixin {
 				.add(com.mayhem.enchant.Enchanting.DISCOUNT).add(com.mayhem.enchant.Enchanting.ANVIL_DISCOUNT)
 				.add(com.mayhem.enchant.Enchanting.OPTIMAL).add(com.mayhem.enchant.Enchanting.REVEAL)
 				.add(com.mayhem.pet.Companions.Kind.WOLF.attribute).add(com.mayhem.pet.Companions.Kind.POLAR_BEAR.attribute)
-				.add(com.mayhem.pet.TamerBonus.HEALTH).add(com.mayhem.pet.TamerBonus.DAMAGE).add(com.mayhem.cheat.BanWave.ATTRIBUTE);
+				.add(com.mayhem.pet.TamerBonus.HEALTH).add(com.mayhem.pet.TamerBonus.DAMAGE).add(com.mayhem.cheat.BanWave.ATTRIBUTE)
+				.add(com.mayhem.enchant.Enchanting.XP_PAYBACK).add(com.mayhem.gear.LowTierBoost.ATTRIBUTE)
+				.add(com.mayhem.farm.CropGrowth.ATTRIBUTE);
 	}
 }

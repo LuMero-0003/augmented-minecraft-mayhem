@@ -152,7 +152,14 @@ public final class BanWave {
 		ServerLevel level = player.level();
 		Vex vex = EntityTypes.VEX.create(level, EntitySpawnReason.MOB_SUMMONED);
 		double angle = player.getRandom().nextDouble() * Math.PI * 2;
-		vex.snapTo(player.getX() + Math.cos(angle) * 12, player.getY() + 3, player.getZ() + Math.sin(angle) * 12, 0, 0);
+		double x = player.getX() + Math.cos(angle) * 12;
+		double z = player.getZ() + Math.sin(angle) * 12;
+		if (!level.hasChunkAt(net.minecraft.core.BlockPos.containing(x, player.getY(), z))) {
+			// 그 자리 청크가 로드되지 않았으면 추가가 조용히 실패하므로 플레이어 위에 소환한다
+			x = player.getX();
+			z = player.getZ();
+		}
+		vex.snapTo(x, player.getY() + 3, z, 0, 0);
 		vex.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
 		vex.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(6);
 		vex.getAttribute(Attributes.SCALE).setBaseValue(1.5);

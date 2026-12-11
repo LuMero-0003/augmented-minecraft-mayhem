@@ -1,0 +1,29 @@
+{
+  "tier": "gold",
+  "tags": [
+    "enchanter"
+  ],
+  "icon": "minecraft:enchanting_table",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:enchanting_table",
+      "count": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:lapis_lazuli",
+      "count": 64
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:experience_bottle",
+      "count": 64
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:bookshelf",
+      "count": 15
+    }
+  ]
+}

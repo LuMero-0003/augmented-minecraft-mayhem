@@ -1,0 +1,79 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "enchanter"
+  ],
+  "icon": "minecraft:anvil",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "mayhem:portable_anvil",
+      "count": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:enchanted_book",
+      "count": 1,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:sharpness": 5
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:enchanted_book",
+      "count": 1,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:efficiency": 5
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:enchanted_book",
+      "count": 1,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:fortune": 3
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:enchanted_book",
+      "count": 1,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:power": 5
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:enchanted_book",
+      "count": 1,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:infinity": 1
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:enchanted_book",
+      "count": 3,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "minecraft:unbreaking": 3
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:experience_bottle",
+      "count": 64
+    }
+  ]
+}

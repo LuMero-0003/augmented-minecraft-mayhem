@@ -46,6 +46,8 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.pet.TamerBonus.register();
 		com.mayhem.cheat.BanWave.register();
 		com.mayhem.augment.EmeraldUnlocks.register();
+		com.mayhem.gear.LowTierBoost.register();
+		com.mayhem.farm.CropGrowth.register();
 		AugmentRegistry.register();
 		ModAttachments.init();
 		com.mayhem.network.VersionCheck.register();

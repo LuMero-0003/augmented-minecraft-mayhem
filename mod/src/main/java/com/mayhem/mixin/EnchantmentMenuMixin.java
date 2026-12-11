@@ -27,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** 마법부여사 시너지(비용 할인·최적 부여)와 마법 해킹(전체 미리보기). 계산은 {@link Enchanting}. */
 @Mixin(EnchantmentMenu.class)
@@ -39,6 +40,8 @@ public abstract class EnchantmentMenuMixin {
 	private Container enchantSlots;
 	@Unique
 	private Player mayhem$player;
+	@Unique
+	private int mayhem$levelBefore;
 
 	@Shadow
 	protected abstract List<EnchantmentInstance> getEnchantmentList(HolderGetter.Provider registries, ItemStack stack,
@@ -48,6 +51,24 @@ public abstract class EnchantmentMenuMixin {
 			at = @At("RETURN"))
 	private void mayhem$capturePlayer(int containerId, Inventory inventory, ContainerLevelAccess access, CallbackInfo ci) {
 		mayhem$player = inventory.player;
+	}
+
+	@Inject(method = "clickMenuButton", at = @At("HEAD"))
+	private void mayhem$beforeEnchant(Player player, int buttonId, CallbackInfoReturnable<Boolean> cir) {
+		mayhem$levelBefore = player.experienceLevel;
+	}
+
+	/** 부여 뒤: 경험치 페이백, 쓰레기를 보물로 획득 조건 통계. */
+	@Inject(method = "clickMenuButton", at = @At("RETURN"))
+	private void mayhem$afterEnchant(Player player, int buttonId, CallbackInfoReturnable<Boolean> cir) {
+		if (!cir.getReturnValueZ() || !(player instanceof ServerPlayer serverPlayer)) {
+			return;
+		}
+		Enchanting.payback(player, mayhem$levelBefore, player.experienceLevel);
+		ItemStack stack = enchantSlots.getItem(0);
+		if (stack.isEnchanted()) {
+			com.mayhem.gear.LowTierBoost.onEnchanted(serverPlayer, stack, buttonId);
+		}
 	}
 
 	/** 바닐라: 소모 레벨·청금석 = 칸 번호 + 1(지역 변수 5). 요구 레벨 검사(costs)는 그대로 둔다. */

@@ -40,6 +40,8 @@ public final class Enchanting {
 	public static final Holder<Attribute> ANVIL_DISCOUNT = attribute("anvil_discount", 0.9);
 	public static final Holder<Attribute> OPTIMAL = attribute("enchant_optimal", 1);
 	public static final Holder<Attribute> REVEAL = attribute("enchant_reveal", 1);
+	/** 경험치 페이백: 마법 부여·모루로 쓴 경험치의 이 비율만큼 경험치 구슬을 떨어뜨린다. */
+	public static final Holder<Attribute> XP_PAYBACK = attribute("xp_payback", 1);
 
 	private Enchanting() {
 	}
@@ -51,6 +53,33 @@ public final class Enchanting {
 
 	public static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(EnchantRevealPayload.TYPE, EnchantRevealPayload.CODEC);
+	}
+
+	/**
+	 * 레벨 before → after로 줄었으면 쓴 경험치(점수) × xp_payback만큼 경험치 구슬을 플레이어 자리에 떨군다.
+	 * 레벨별 필요 경험치는 바닐라 {@code Player.getXpNeededForNextLevel}과 같은 식.
+	 */
+	public static void payback(Player player, int before, int after) {
+		if (!(player instanceof ServerPlayer server) || after >= before) {
+			return;
+		}
+		double ratio = value(player, XP_PAYBACK);
+		if (ratio <= 0) {
+			return;
+		}
+		int points = 0;
+		for (int level = Math.max(0, after); level < before; level++) {
+			points += xpForLevel(level);
+		}
+		int refund = (int) Math.floor(points * ratio);
+		if (refund > 0) {
+			net.minecraft.world.entity.ExperienceOrb.award(server.level(), server.position(), refund);
+		}
+	}
+
+	/** 레벨 level에서 level+1로 가는 데 필요한 경험치. */
+	public static int xpForLevel(int level) {
+		return level >= 30 ? 112 + (level - 30) * 9 : level >= 15 ? 37 + (level - 15) * 5 : 7 + level * 2;
 	}
 
 	public static double value(Player player, Holder<Attribute> attribute) {

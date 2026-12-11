@@ -1,0 +1,19 @@
+{
+  "tier": "emerald",
+  "tags": [
+    "enchanter"
+  ],
+  "icon": "minecraft:iron_sword",
+  "unlock": {
+    "type": "stat",
+    "target": "mayhem:low_tier_enchant",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:low_tier_boost",
+      "amount": 0.5
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "enchanter"
+  ],
+  "icon": "minecraft:experience_bottle",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:xp_payback",
+      "amount": 0.5
+    }
+  ]
+}

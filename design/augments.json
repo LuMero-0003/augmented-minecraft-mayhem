@@ -199,6 +199,28 @@
         }
       ],
       "note": ""
+    },
+    {
+      "id": "farmer",
+      "name": "농부",
+      "levels": [
+        {
+          "count": 1,
+          "battleRoyale": false,
+          "effect": "주변의 묘목과 농작물이 100% 빠르게 성장합니다."
+        },
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "주변의 묘목과 농작물이 추가로 200% 빠르게 성장합니다!"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "주변의 묘목과 농작물이 다시 한 번 추가로 300% 빠르게 성장합니다!!!"
+        }
+      ],
+      "note": ""
     }
   ],
   "augments": [
@@ -703,6 +725,51 @@
       "synergies": [
         "miner",
         "cheat"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "enchant_gift_box",
+      "name": "강화 선물상자",
+      "tier": "diamond",
+      "description": "휴대용 모루, 날카로움 V, 효율 V, 행운 III, 힘 V, 무한 인챈트 책 각 1개씩, 내구성 인챈트 책 3개, 경험치 병 64개를 얻습니다.",
+      "synergies": [
+        "enchanter"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "enchanting_starter_pack",
+      "name": "마법 부여 특별팩",
+      "tier": "gold",
+      "description": "마법부여대 한 개, 청금석 64개, 경험치 병 64개, 책장 15개를 얻습니다.",
+      "synergies": [
+        "enchanter"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "trash_to_treasure",
+      "name": "쓰레기를 보물로",
+      "tier": "emerald",
+      "description": "철 티어 이하 무기, 도구, 방어구가 +50% 좋아집니다. (무기 공격력·도구 채굴 속도·방어구 방어력)",
+      "synergies": [
+        "enchanter"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "",
+      "unlock": "철 티어 이하 무기, 도구, 방어구에 마법 부여대 3번째(가장 비싼) 칸으로 인챈트 부여"
+    },
+    {
+      "id": "xp_payback",
+      "name": "경험치 페이백",
+      "tier": "gold",
+      "description": "마법 부여, 모루 합성 시 소모된 경험치의 50% 만큼의 경험치 구슬이 떨어집니다.",
+      "synergies": [
+        "enchanter"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -1256,6 +1323,180 @@
         "description": {
           "before": "광석 하나를 캐면 이어진 같은 광석이 한 번에 모두 캐집니다.",
           "after": "광석 하나를 캐면 이어진 같은 광석이 한 번에 모두 캐집니다. (최대 32개)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 23,
+      "time": "2026-12-11T15:45:36",
+      "action": "add",
+      "kind": "augment",
+      "id": "enchant_gift_box",
+      "name": "강화 선물상자",
+      "data": {
+        "id": "enchant_gift_box",
+        "name": "강화 선물상자",
+        "tier": "diamond",
+        "description": "휴대용 모루, 날카로움 V, 효율 V, 행운 III, 힘 V, 무한, 수선 인챈트 책 3개, 내구성 인챈트 책 3개, 경험치 병 64개를 얻습니다.",
+        "synergies": [
+          "enchanter"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 24,
+      "time": "2026-12-11T15:46:36",
+      "action": "edit",
+      "kind": "augment",
+      "id": "enchant_gift_box",
+      "name": "강화 선물상자",
+      "changes": {
+        "description": {
+          "before": "휴대용 모루, 날카로움 V, 효율 V, 행운 III, 힘 V, 무한, 수선 인챈트 책 3개, 내구성 인챈트 책 3개, 경험치 병 64개를 얻습니다.",
+          "after": "휴대용 모루, 날카로움 V, 효율 V, 행운 III, 힘 V, 무한 인챈트 책 각 1개씩, 내구성 인챈트 책 3개, 경험치 병 64개를 얻습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 25,
+      "time": "2026-12-11T15:48:42",
+      "action": "add",
+      "kind": "augment",
+      "id": "enchanting_starter_pack",
+      "name": "마법 부여 특별팩",
+      "data": {
+        "id": "enchanting_starter_pack",
+        "name": "마법 부여 특별팩",
+        "tier": "gold",
+        "description": "마법부여대 한 개, 청금석 64개, 경험치 병 64개, 책장 15개를 얻습니다.",
+        "synergies": [
+          "enchanter"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 26,
+      "time": "2026-12-11T15:52:33",
+      "action": "add",
+      "kind": "augment",
+      "id": "trash_to_treasure",
+      "name": "쓰레기를 보물로",
+      "data": {
+        "id": "trash_to_treasure",
+        "name": "쓰레기를 보물로",
+        "tier": "emerald",
+        "description": "철 티어 이하 무기, 도구, 방어구가 +50% 좋아집니다.",
+        "synergies": [
+          "enchanter"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "",
+        "unlock": "철 티어 이하 무기, 도구, 방어구에 3단계 인챈트 부여"
+      },
+      "applied": true
+    },
+    {
+      "seq": 27,
+      "time": "2026-12-11T15:55:20",
+      "action": "add",
+      "kind": "augment",
+      "id": "xp_payback",
+      "name": "경험치 페이백",
+      "data": {
+        "id": "xp_payback",
+        "name": "경험치 페이백",
+        "tier": "gold",
+        "description": "마법 부여, 모루 합성 시 소모된 경험치의 50% 만큼의 경험치 구슬이 떨어집니다.",
+        "synergies": [
+          "enchanter"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 28,
+      "time": "2026-12-11T15:58:48",
+      "action": "add",
+      "kind": "synergy",
+      "id": "farmer",
+      "name": "농부",
+      "data": {
+        "id": "farmer",
+        "name": "농부",
+        "levels": [
+          {
+            "count": 1,
+            "battleRoyale": false,
+            "effect": "주변의 묘목과 농작물이 100% 빠르게 성장합니다."
+          },
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "주변의 묘목과 농작물이 추가로 100% 빠르게 성장합니다!"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "주변의 묘목과 농작물이 다시 한 번 추가로 100% 빠르게 성장합니다!!!"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 29,
+      "time": "2026-12-11T15:59:02",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "farmer",
+      "name": "농부",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "주변의 묘목과 농작물이 100% 빠르게 성장합니다."
+            },
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "주변의 묘목과 농작물이 추가로 100% 빠르게 성장합니다!"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "주변의 묘목과 농작물이 다시 한 번 추가로 100% 빠르게 성장합니다!!!"
+            }
+          ],
+          "after": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "주변의 묘목과 농작물이 100% 빠르게 성장합니다."
+            },
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "주변의 묘목과 농작물이 추가로 200% 빠르게 성장합니다!"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "주변의 묘목과 농작물이 다시 한 번 추가로 300% 빠르게 성장합니다!!!"
+            }
+          ]
         }
       },
       "applied": true

@@ -1,0 +1,34 @@
+{
+  "levels": [
+    {
+      "count": 1,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:crop_growth",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:crop_growth",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:crop_growth",
+          "amount": 3
+        }
+      ]
+    }
+  ]
+}
