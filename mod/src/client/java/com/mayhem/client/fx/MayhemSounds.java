@@ -39,6 +39,10 @@ public final class MayhemSounds {
 				play(SoundEvents.BEACON_ACTIVATE, 0.9F, 0.8F);
 				play(SoundEvents.TRIAL_SPAWNER_OMINOUS_ACTIVATE, 1.2F, 0.6F);
 			}
+			case EMERALD -> {
+				play(SoundEvents.BEACON_ACTIVATE, 1.2F, 0.8F);
+				play(SoundEvents.AMETHYST_BLOCK_RESONATE, 1.4F, 1F);
+			}
 		}
 	}
 

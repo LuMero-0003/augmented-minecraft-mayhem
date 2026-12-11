@@ -45,6 +45,7 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.pet.Companions.register();
 		com.mayhem.pet.TamerBonus.register();
 		com.mayhem.cheat.BanWave.register();
+		com.mayhem.augment.EmeraldUnlocks.register();
 		AugmentRegistry.register();
 		ModAttachments.init();
 		com.mayhem.network.VersionCheck.register();

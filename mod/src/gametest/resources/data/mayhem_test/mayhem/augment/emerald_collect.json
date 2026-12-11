@@ -1,0 +1,16 @@
+{
+  "tier": "emerald",
+  "icon": "minecraft:emerald",
+  "unlock": {
+    "type": "collect_item",
+    "target": "minecraft:emerald_block",
+    "count": 2
+  },
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 2
+    }
+  ]
+}

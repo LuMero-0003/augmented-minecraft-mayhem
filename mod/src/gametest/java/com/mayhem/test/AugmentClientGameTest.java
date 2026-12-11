@@ -182,6 +182,13 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.clickScreenButton("+Tok");
 			require(waitServer(context, world, s -> data(s).tokens() == tokensBeforeGive + 1), "admin gave a token");
 			// G4 디버그: 선택한 증강 지급(+A) → 제거(-A), 다이아 후보 강제 제시
+			// 앞서 무작위로 고른 증강이 목록 첫 증강(최대 중첩)이면 +A가 늘지 않으므로 보유 증강을 비운다
+			world.getServer().runOnServer(s -> {
+				var p = s.getPlayerList().getPlayers().getFirst();
+				for (var id : java.util.List.copyOf(data(s).owned().keySet())) {
+					AugmentService.removeAugment(p, id, 99);
+				}
+			});
 			int ownedBefore = world.getServer().computeOnServer(s -> data(s).owned().size());
 			context.clickScreenButton("+A");
 			require(waitServer(context, world, s -> data(s).owned().size() == ownedBefore + 1), "admin gave an augment");

@@ -21,7 +21,7 @@ public record FragmentRules(int iron, int gold, int diamond) {
 			case IRON -> iron;
 			case GOLD -> gold;
 			case DIAMOND -> diamond;
-			case NETHERITE -> diamond * 2;
+			case NETHERITE, EMERALD -> diamond * 2;
 		};
 	}
 }

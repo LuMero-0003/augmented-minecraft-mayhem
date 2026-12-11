@@ -105,7 +105,10 @@ public class AugmentScreen extends Screen {
 							? Component.translatable("mayhem.screen.augment.reroll_bonus_tooltip", bonusRerolls)
 							: Component.translatable("mayhem.screen.augment.reroll_free_tooltip", ClientAugmentState.rerolls())));
 			reroll.active = !needsTicket || ClientAugmentState.rerolls() > 0;
-			addRenderableWidget(reroll);
+			// 에메랄드(히든) 카드는 리롤할 수 없다
+			if (offer.map(o -> o.tier() != com.mayhem.augment.AugmentTier.EMERALD).orElse(true)) {
+				addRenderableWidget(reroll);
+			}
 		}
 		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.screen.augment.put_down"),
 				b -> onClose()).bounds(width / 2 - 50, height - 26, 100, 20).style(MayhemButton.Style.PRIMARY).build());

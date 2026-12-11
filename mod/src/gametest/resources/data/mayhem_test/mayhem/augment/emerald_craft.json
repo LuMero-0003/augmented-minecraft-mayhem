@@ -1,0 +1,10 @@
+{
+  "tier": "emerald",
+  "icon": "minecraft:crafting_table",
+  "unlock": {
+    "type": "craft_item",
+    "target": "minecraft:lodestone",
+    "count": 1
+  },
+  "effects": []
+}

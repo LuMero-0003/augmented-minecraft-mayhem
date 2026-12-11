@@ -126,7 +126,13 @@ public class AugmentStatusScreen extends Screen {
 			graphics.text(font, line, left + 13, y, color);
 			List<Component> tip = new java.util.ArrayList<>();
 			tip.add(Component.translatable(key).withColor(color));
-			tip.addAll(com.mayhem.client.AugmentText.descriptionLines(id, ClientAugmentState.roster().battleRoyale()));
+			boolean self = minecraft.player != null && entry.name().equals(minecraft.player.getPlainTextName());
+			if (owned.tier() == com.mayhem.augment.AugmentTier.EMERALD && !self) {
+				// 에메랄드(히든) 증강의 효과는 본인에게만 보인다
+				tip.add(Component.translatable("mayhem.screen.status.emerald_hidden").withColor(0xFF808080));
+			} else {
+				tip.addAll(com.mayhem.client.AugmentText.descriptionLines(id, ClientAugmentState.roster().battleRoyale()));
+			}
 			hoverTooltip(graphics, left, y, columnWidth, tip);
 			y += LINE;
 		}

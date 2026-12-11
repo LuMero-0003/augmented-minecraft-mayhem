@@ -14,7 +14,7 @@ import net.minecraft.util.StringRepresentable;
  * 이름·설명은 id에서 파생한 번역 키(augment.&lt;ns&gt;.&lt;path&gt;, .desc)를 쓴다.
  */
 public record AugmentDefinition(AugmentTier tier, List<String> tags, int maxStacks, List<AugmentEffect> effects,
-		Mode mode, Optional<Identifier> icon) {
+		Mode mode, Optional<Identifier> icon, Optional<UnlockCondition> unlock) {
 	public static final Codec<AugmentDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			AugmentTier.CODEC.fieldOf("tier").forGetter(AugmentDefinition::tier),
 			Codec.STRING.listOf().optionalFieldOf("tags", List.of()).forGetter(AugmentDefinition::tags),
@@ -22,11 +22,13 @@ public record AugmentDefinition(AugmentTier tier, List<String> tags, int maxStac
 			AugmentEffect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(AugmentDefinition::effects),
 			Mode.CODEC.optionalFieldOf("mode", Mode.ANY).forGetter(AugmentDefinition::mode),
 			// 카드·액티브 슬롯에 그릴 아이템 id(없으면 등급 재료)
-			Identifier.CODEC.optionalFieldOf("icon").forGetter(AugmentDefinition::icon)
+			Identifier.CODEC.optionalFieldOf("icon").forGetter(AugmentDefinition::icon),
+			// 에메랄드(히든) 증강의 획득 조건
+			UnlockCondition.CODEC.optionalFieldOf("unlock").forGetter(AugmentDefinition::unlock)
 	).apply(instance, AugmentDefinition::new));
 
 	public AugmentDefinition(AugmentTier tier, List<String> tags, int maxStacks, List<AugmentEffect> effects) {
-		this(tier, tags, maxStacks, effects, Mode.ANY, Optional.empty());
+		this(tier, tags, maxStacks, effects, Mode.ANY, Optional.empty(), Optional.empty());
 	}
 
 	/** 등장하는 게임 모드. battle_royale이면 배틀로얄 전용 증강. */

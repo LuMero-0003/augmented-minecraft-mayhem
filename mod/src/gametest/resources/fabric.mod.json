@@ -23,7 +23,8 @@
 			"com.mayhem.test.ContentGameTests",
 			"com.mayhem.test.RulesGameTests",
 			"com.mayhem.test.GamblerGameTests",
-			"com.mayhem.test.CheatTamerGameTests"
+			"com.mayhem.test.CheatTamerGameTests",
+			"com.mayhem.test.EmeraldGameTests"
 		]
 	},
 	"depends": {

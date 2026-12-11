@@ -52,6 +52,7 @@ public class AugmentCard extends Button {
 			case GOLD -> Items.GOLD_INGOT;
 			case DIAMOND -> Items.DIAMOND;
 			case NETHERITE -> Items.NETHERITE_INGOT;
+			case EMERALD -> Items.EMERALD;
 		});
 	}
 

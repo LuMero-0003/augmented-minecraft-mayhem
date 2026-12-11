@@ -458,5 +458,15 @@
 	"attribute.name.mayhem.summon_wolf": "Wolf Summon",
 	"attribute.name.mayhem.summon_polar_bear": "Polar Bear Summon",
 	"attribute.name.mayhem.pet_health": "Tamed Animal Health",
-	"attribute.name.mayhem.pet_damage": "Tamed Animal Damage"
+	"attribute.name.mayhem.pet_damage": "Tamed Animal Damage",
+	"mayhem.tier.emerald": "Emerald",
+	"mayhem.augment.result.cannot_reroll": "Emerald augments cannot be rerolled.",
+	"mayhem.emerald.found": "Hidden condition met! An emerald augment appears.",
+	"mayhem.emerald.announce": "%s obtained the emerald augment [%s]! Condition: %s",
+	"mayhem.screen.status.emerald_hidden": "Effect hidden",
+	"mayhem.unlock.kill_entity": "Kill %s x%s",
+	"mayhem.unlock.craft_item": "Craft %s x%s",
+	"mayhem.unlock.collect_item": "Hold %s x%s",
+	"mayhem.unlock.advancement": "Complete advancement '%s'",
+	"mayhem.unlock.stat": "%s: %s"
 }

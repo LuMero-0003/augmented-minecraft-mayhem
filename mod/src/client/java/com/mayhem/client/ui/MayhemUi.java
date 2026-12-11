@@ -47,6 +47,7 @@ public final class MayhemUi {
 			case GOLD -> 0xFFFFC83D;
 			case DIAMOND -> 0xFF4DEBE6;
 			case NETHERITE -> 0xFFC77DFF;
+			case EMERALD -> 0xFF3DDC84;
 		};
 	}
 

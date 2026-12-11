@@ -455,7 +455,8 @@ public class AdminScreen extends Screen {
 		com.mayhem.augment.AugmentTier tier = com.mayhem.augment.AugmentTier.values()[offerTier];
 		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.debug.offer_tier",
 				Component.translatable(tier.translationKey())), b -> {
-			offerTier = (offerTier + 1) % com.mayhem.augment.AugmentTier.values().length;
+			// 에메랄드(히든)는 강제 제시 대상이 아니다
+			offerTier = (offerTier + 1) % com.mayhem.augment.AugmentTier.EMERALD.ordinal();
 			rebuildWidgets();
 		}).bounds(left() + 220, 78, 80, 18).build());
 

@@ -46,7 +46,8 @@ public final class AugmentService {
 		NO_REROLL_TICKETS,
 		UNKNOWN_ITEM,
 		IN_COMBAT,
-		TOKEN_CAP;
+		TOKEN_CAP,
+		CANNOT_REROLL;
 
 		public String translationKey() {
 			return "mayhem.augment.result." + name().toLowerCase(java.util.Locale.ROOT);
@@ -176,6 +177,22 @@ public final class AugmentService {
 		return Result.NO_CANDIDATES;
 	}
 
+	/**
+	 * 에메랄드(히든) 증강 카드 1장을 제시한다(조건 달성 시 {@link EmeraldUnlocks}가 부른다).
+	 * 다른 후보가 열려 있거나 진행 중이 아니거나 전투 중이면 열지 않는다. 리롤할 수 없고, 포기하면 조각을 받는다.
+	 */
+	public static boolean openEmerald(ServerPlayer player, Identifier augment) {
+		PlayerAugmentData data = data(player);
+		if (data.offer().isPresent() || CombatTracker.inCombat(player)
+				|| GameState.get(player.level().getServer()).phase() != GamePhase.RUNNING) {
+			return false;
+		}
+		save(player, data.withSeen(Set.of(augment)).withOffer(Optional.of(
+				new AugmentOffer(AugmentTier.EMERALD, List.of(new AugmentOffer.Slot(augment, false))))));
+		Mayhem.LOGGER.info("{} was offered emerald augment {}", player.getPlainTextName(), augment);
+		return true;
+	}
+
 	/** 카드 1장을 같은 등급의 다른 증강으로 교체한다. 카드마다 1회 무료, 그 뒤로는 리롤권 1장씩. */
 	public static Result reroll(ServerPlayer player, int slotIndex) {
 		PlayerAugmentData data = data(player);
@@ -185,6 +202,9 @@ public final class AugmentService {
 		AugmentOffer offer = data.offer().get();
 		if (slotIndex < 0 || slotIndex >= offer.slots().size()) {
 			return Result.INVALID_SLOT;
+		}
+		if (offer.tier() == AugmentTier.EMERALD) {
+			return Result.CANNOT_REROLL;
 		}
 		boolean paid = offer.slots().get(slotIndex).rerolled();
 		// 카드별 무료 1회를 쓴 카드는 후보 공용 무료 리롤 → 리롤권 순으로 쓴다
@@ -222,6 +242,9 @@ public final class AugmentService {
 		}
 		Identifier chosen = offer.slots().get(slotIndex).augment();
 		addAugment(player, data.withOffer(Optional.empty()), chosen);
+		if (offer.tier() == AugmentTier.EMERALD) {
+			EmeraldUnlocks.announce(player, chosen);
+		}
 		Mayhem.LOGGER.info("{} picked augment {}", player.getName().getString(), chosen);
 		return Result.OK;
 	}
@@ -273,6 +296,10 @@ public final class AugmentService {
 	 * 진행 단계·전투 잠금·불운 보정은 무시하고 추첨 규칙(모드·중첩·이미 본 증강·액티브 상한)은 그대로 쓴다.
 	 */
 	public static Result forceOffer(ServerPlayer player, AugmentTier tier) {
+		if (tier == AugmentTier.EMERALD) {
+			// 에메랄드(히든)는 조건 달성으로만 제시한다(무작위 3장은 숨겨진 증강을 드러냄)
+			return Result.NO_CANDIDATES;
+		}
 		PlayerAugmentData data = data(player);
 		List<Identifier> picked = pickRandom(candidates(player.level().getServer(), data, tier, Set.of()), OFFER_SIZE,
 				player.getRandom());
@@ -501,9 +528,11 @@ public final class AugmentService {
 		Map<Identifier, Integer> kept = new java.util.LinkedHashMap<>();
 		int removed = 0;
 		for (Map.Entry<Identifier, Integer> owned : data.owned().entrySet()) {
-			boolean isPolymorph = AugmentRegistry.get(server, owned.getKey()).map(def -> def.effects().stream()
-					.anyMatch(e -> e instanceof com.mayhem.augment.effect.PolymorphEffect)).orElse(false);
-			if (isPolymorph) {
+			// 폴리모프 증강과 에메랄드(히든) 증강은 지우지 않는다
+			boolean keep = AugmentRegistry.get(server, owned.getKey()).map(def -> def.tier() == AugmentTier.EMERALD
+					|| def.effects().stream().anyMatch(e -> e instanceof com.mayhem.augment.effect.PolymorphEffect))
+					.orElse(false);
+			if (keep) {
 				kept.put(owned.getKey(), owned.getValue());
 			} else {
 				removed += owned.getValue();
@@ -530,6 +559,7 @@ public final class AugmentService {
 			case GOLD -> 0xFFC83D;
 			case DIAMOND -> 0x4DEBE6;
 			case NETHERITE -> 0xC77DFF;
+			case EMERALD -> 0x3DDC84;
 		};
 	}
 
@@ -539,7 +569,9 @@ public final class AugmentService {
 		boolean battleRoyale = GameState.get(server).battleRoyale();
 		boolean activeFull = ownedActiveCount(server, data) >= com.mayhem.skill.SkillService.MAX_ACTIVE_SLOTS;
 		return AugmentRegistry.lookup(server).listElements()
-				// 등급을 정하지 않은 무작위 획득(증강 꾸러미)은 일반 추첨처럼 특수 등급(네더라이트)을 뺀다
+				// 등급을 정하지 않은 무작위 획득(증강 꾸러미)은 일반 추첨처럼 특수 등급(네더라이트)을 뺀다.
+				// 에메랄드(히든)는 조건 달성으로만 얻으므로 무작위 획득에서 항상 뺀다.
+				.filter(holder -> holder.value().tier() != AugmentTier.EMERALD)
 				.filter(holder -> tier.map(t -> holder.value().tier() == t)
 						.orElse(holder.value().tier() != AugmentTier.NETHERITE))
 				.filter(holder -> holder.value().mode().allows(battleRoyale))

@@ -458,5 +458,15 @@
 	"attribute.name.mayhem.summon_wolf": "늑대 소환",
 	"attribute.name.mayhem.summon_polar_bear": "북극곰 소환",
 	"attribute.name.mayhem.pet_health": "길들인 동물 체력",
-	"attribute.name.mayhem.pet_damage": "길들인 동물 공격력"
+	"attribute.name.mayhem.pet_damage": "길들인 동물 공격력",
+	"mayhem.tier.emerald": "에메랄드",
+	"mayhem.augment.result.cannot_reroll": "에메랄드 증강은 리롤할 수 없습니다.",
+	"mayhem.emerald.found": "숨겨진 조건을 달성했습니다! 에메랄드 증강이 나타납니다.",
+	"mayhem.emerald.announce": "%s님이 에메랄드 증강 [%s]을(를) 획득했습니다! 조건: %s",
+	"mayhem.screen.status.emerald_hidden": "효과 비공개",
+	"mayhem.unlock.kill_entity": "%s %s마리 처치",
+	"mayhem.unlock.craft_item": "%s %s개 제작",
+	"mayhem.unlock.collect_item": "%s %s개 보유",
+	"mayhem.unlock.advancement": "발전과제 '%s' 달성",
+	"mayhem.unlock.stat": "%s %s 달성"
 }

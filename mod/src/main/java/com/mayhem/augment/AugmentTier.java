@@ -4,12 +4,13 @@ import com.mojang.serialization.Codec;
 import java.util.Locale;
 import net.minecraft.util.StringRepresentable;
 
-/** 증강 등급. NETHERITE는 특수 등급으로 일반 추첨에 포함되지 않는다. */
+/** 증강 등급. NETHERITE·EMERALD는 특수 등급으로 일반 추첨에 포함되지 않는다(EMERALD = 히든 증강, 조건 달성 시 제시). */
 public enum AugmentTier implements StringRepresentable {
 	IRON(true),
 	GOLD(true),
 	DIAMOND(true),
-	NETHERITE(false);
+	NETHERITE(false),
+	EMERALD(false);
 
 	public static final Codec<AugmentTier> CODEC = StringRepresentable.fromEnum(AugmentTier::values);
 

@@ -8,7 +8,7 @@
 :root {
 	--bg: #14161b; --panel: #1d2027; --panel2: #252932; --line: #343a46; --text: #e6e8ec; --muted: #9aa1ad;
 	--accent: #7aa2ff; --danger: #ff6b6b; --ok: #5fd38d; --warn: #ffb547;
-	--iron: #d6dce4; --gold: #ffc83d; --diamond: #4debe6; --netherite: #c77dff; --br: #ff8a5c;
+	--iron: #d6dce4; --gold: #ffc83d; --diamond: #4debe6; --netherite: #c77dff; --emerald: #3ddc84; --br: #ff8a5c;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Malgun Gothic", "Segoe UI", sans-serif; }
@@ -42,7 +42,7 @@ tbody tr:hover { background: #232733; }
 td.desc { white-space: pre-line; color: #cfd3da; }
 td.desc .br { color: var(--br); }
 .tier { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: #15171c; white-space: nowrap; }
-.tier.iron { background: var(--iron); } .tier.gold { background: var(--gold); } .tier.diamond { background: var(--diamond); } .tier.netherite { background: var(--netherite); }
+.tier.iron { background: var(--iron); } .tier.gold { background: var(--gold); } .tier.diamond { background: var(--diamond); } .tier.netherite { background: var(--netherite); } .tier.emerald { background: var(--emerald); }
 .chip { display: inline-block; padding: 1px 8px; margin: 1px 4px 1px 0; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); font-size: 12px; white-space: nowrap; }
 .chip.br { border-color: var(--br); color: var(--br); }
 .chip.none { color: var(--muted); }
@@ -137,12 +137,13 @@ const TIERS = [
 	{ id: "gold", name: "금" },
 	{ id: "diamond", name: "다이아" },
 	{ id: "netherite", name: "네더라이트" },
+	{ id: "emerald", name: "에메랄드(히든)" },
 ];
 const TIER_ORDER = Object.fromEntries(TIERS.map((t, i) => [t.id, i]));
 const TIER_NAME = Object.fromEntries(TIERS.map(t => [t.id, t.name]));
 const FIELD_NAMES = {
 	name: "이름", tier: "등급", description: "내용", synergies: "시너지", battleRoyale: "배틀로얄 전용",
-	battleRoyaleExtra: "배틀로얄 추가 효과", levels: "조건·효과", note: "메모",
+	battleRoyaleExtra: "배틀로얄 추가 효과", unlock: "획득 조건", levels: "조건·효과", note: "메모",
 };
 const FS_SUPPORTED = "showOpenFilePicker" in window;
 
@@ -313,7 +314,7 @@ async function mutate(fn) {
 
 function newId(prefix) { return prefix + "_" + Date.now().toString(36); }
 
-const AUG_FIELDS = ["name", "tier", "description", "synergies", "battleRoyale", "battleRoyaleExtra"];
+const AUG_FIELDS = ["name", "tier", "description", "synergies", "battleRoyale", "battleRoyaleExtra", "unlock"];
 const SYN_FIELDS = ["name", "levels", "note"];
 
 // ---------- 화면 ----------
@@ -379,6 +380,7 @@ function renderAugments() {
 			h("td", {}, h("b", {}, a.name), a.battleRoyale ? h("div", {}, h("span", { class: "chip br" }, "배틀로얄 전용")) : null),
 			h("td", {}, a.synergies.length ? a.synergies.map(s => h("span", { class: "chip" }, synergyName(s))) : h("span", { class: "chip none" }, "없음")),
 			h("td", { class: "desc" }, a.description,
+				a.unlock ? h("div", { class: "br" }, "(획득 조건) " + a.unlock) : null,
 				a.battleRoyaleExtra ? h("div", { class: "br" }, "(배틀로얄 추가 효과) " + a.battleRoyaleExtra) : null))))));
 }
 
@@ -495,6 +497,12 @@ function augmentDialog(id) {
 		const tier = h("select", {}, TIERS.map(t => h("option", { value: t.id, selected: draft.tier === t.id }, t.name)));
 		const desc = h("textarea", { rows: 4 }, draft.description);
 		const brExtra = h("textarea", { rows: 2 }, draft.battleRoyaleExtra || "");
+		const unlock = h("textarea", { rows: 2 }, draft.unlock || "");
+		const unlockField = h("div", { class: "field" }, h("label", {}, "획득 조건 (에메랄드 전용)"), unlock,
+			h("div", { class: "hint" }, "예: 다이아몬드 블록 9개 보유, 엔더 드래곤 처치, 신호기 제작. 달성하면 카드 1장 제시"));
+		const syncUnlock = () => { unlockField.hidden = tier.value !== "emerald"; };
+		tier.addEventListener("change", syncUnlock);
+		syncUnlock();
 		const br = h("input", { type: "checkbox", checked: !!draft.battleRoyale });
 		const synPicker = synergyPicker(draft.synergies);
 		const submit = async () => {
@@ -502,7 +510,9 @@ function augmentDialog(id) {
 				id: draft.id, name: name.value.trim(), tier: tier.value, description: desc.value.trim(),
 				synergies: synPicker.get(),
 				battleRoyale: br.checked, battleRoyaleExtra: brExtra.value.trim(),
+				unlock: tier.value === "emerald" ? unlock.value.trim() : undefined,
 			};
+			if (next.tier === "emerald" && !next.unlock) { err.textContent = "에메랄드 증강은 획득 조건을 입력하세요"; return; }
 			if (!next.name) { err.textContent = "이름을 입력하세요"; return; }
 			if (!next.description) { err.textContent = "내용을 입력하세요"; return; }
 			if (data.augments.some(a => a.id !== next.id && a.name === next.name)) { err.textContent = "같은 이름의 증강이 이미 있습니다"; return; }
@@ -547,6 +557,7 @@ function augmentDialog(id) {
 			h("h2", {}, existing ? "증강 수정" : "증강 추가"),
 			h("div", { class: "field" }, h("label", {}, "증강 이름"), name),
 			h("div", { class: "field" }, h("label", {}, "등급"), tier),
+			unlockField,
 			h("div", { class: "field" }, h("label", {}, "증강 내용"), desc, h("div", { class: "hint" }, "게임 설명에 그대로 쓰입니다. 줄바꿈 가능")),
 			h("div", { class: "field" }, h("label", {}, "시너지 (비워 두면 시너지 없는 증강)"), synPicker.el,
 				h("div", { class: "hint" }, "입력하면 목록이 좁혀집니다. ↑↓로 고르고 Enter로 추가, 빈 칸에서 Backspace로 마지막 태그 삭제")),
