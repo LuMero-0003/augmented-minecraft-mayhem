@@ -516,7 +516,7 @@
 	"augment.mayhem.steady_pick_2": "Sturdy Pickaxe II",
 	"augment.mayhem.steady_pick_2.desc": "Block break speed +50%",
 	"augment.mayhem.alchemist_cauldron": "Alchemist's Cauldron",
-	"augment.mayhem.alchemist_cauldron.desc": "Receive a cauldron and a water bucket.\nAdd ingredients to a water cauldron to brew potions like a brewing stand, then scoop them with a glass bottle (uses water).",
+	"augment.mayhem.alchemist_cauldron.desc": "Receive a cauldron and a water bucket.\nAdd ingredients to a water cauldron to brew potions like a brewing stand, then scoop them with a glass bottle (uses water).\nNo nether wart needed: add ingredients straight to water (e.g. sugar → swiftness).",
 	"augment.mayhem.potion_merchant": "Potion Merchant",
 	"augment.mayhem.potion_merchant.desc": "Sell potions for augment fragments in the shop.\n4 basic potions = 1 fragment, 2 enhanced/extended potions = 1 fragment",
 	"augment.mayhem.potion_infusion": "Potion Infusion",

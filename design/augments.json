@@ -314,6 +314,28 @@
         }
       ],
       "note": ""
+    },
+    {
+      "id": "new_mxj9j9oh",
+      "name": "야생",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "날음식, 썩은 고기를 먹어도 디버프가 생기지 않습니다. 모든 음식 포만감 +50%"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "밤이거나 어두운 곳에서 이동속도 +15%, 공격력 +15%"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "독, 달콤한 열매 덤불, 선인장 피해 면역"
+        }
+      ],
+      "note": ""
     }
   ],
   "augments": [
@@ -322,7 +344,7 @@
       "name": "고양이 눈",
       "tier": "iron",
       "synergies": [
-        "miner"
+        "new_mxj9j9oh"
       ],
       "battleRoyale": false,
       "description": "영구 야간투시 효과를 얻습니다.",
@@ -336,7 +358,7 @@
         "miner"
       ],
       "battleRoyale": false,
-      "description": "블록 상호작용 거리 +1\n엔티티 상호작용 거리 +0.5",
+      "description": "블록 상호작용 거리 +1",
       "battleRoyaleExtra": ""
     },
     {
@@ -873,7 +895,9 @@
       "name": "소식가",
       "tier": "iron",
       "description": "허기가 50% 느리게 닳습니다.",
-      "synergies": [],
+      "synergies": [
+        "new_mxj9j9oh"
+      ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
     },
@@ -1017,7 +1041,7 @@
       "id": "alchemist_cauldron",
       "name": "연금술사의 가마솥",
       "tier": "iron",
-      "description": "연금술사의 가마솥을 획득합니다. 가마솥에 포션 재료와 물을 넣어 포션을 제작할 수 있습니다. 빈 병을 들고 우클릭하면 가마솥의 물이 소모되고 제작된 포션을 획득합니다.",
+      "description": "연금술사의 가마솥을 획득합니다. 가마솥에 포션 재료와 물을 넣어 포션을 제작할 수 있습니다. 빈 병을 들고 우클릭하면 가마솥의 물이 소모되고 제작된 포션을 획득합니다. 네더 사마귀(어색한 물약) 없이 물에 바로 재료를 넣어도 됩니다(예: 설탕 → 신속의 물약).",
       "synergies": [
         "alchemist"
       ],
@@ -1064,7 +1088,9 @@
       "name": "정찰병",
       "tier": "emerald",
       "description": "망원경으로 적을 보면 30초 동안 하이라이트되어 그 동안에는 벽 너머에서도 관측할 수 있습니다.",
-      "synergies": [],
+      "synergies": [
+        "new_mxj9j9oh"
+      ],
       "battleRoyale": false,
       "battleRoyaleExtra": "적 플레이어의 경우 붉은색으로 하이라이트 됩니다.",
       "unlock": "망원경 획득"
@@ -1155,6 +1181,28 @@
       "description": "철 32개, 참나무 원목 16개, 조약돌 64개를 획득합니다.",
       "synergies": [
         "blacksmith"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "new_mxj9dvdc",
+      "name": "곡괭이 숙련",
+      "tier": "iron",
+      "description": "블록 파괴 속도 +10%, 채광 행운 +1",
+      "synergies": [
+        "miner"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "new_mxj9f8wr",
+      "name": "올빼미",
+      "tier": "gold",
+      "description": "실명과 어둠 디버프에 면역됩니다. 어두운 곳에서 이동속도 +30%, 공격력 +15%",
+      "synergies": [
+        "new_mxj9j9oh"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -3605,6 +3653,296 @@
         "battleRoyaleExtra": ""
       },
       "applied": true
+    },
+    {
+      "seq": 109,
+      "time": "2026-12-12T02:27:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "new_mxj9dvdc",
+      "name": "곡괭이 숙련",
+      "data": {
+        "id": "new_mxj9dvdc",
+        "name": "곡괭이 숙련",
+        "tier": "iron",
+        "description": "채광 행운 +1",
+        "synergies": [
+          "miner"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": false
+    },
+    {
+      "seq": 110,
+      "time": "2026-12-12T02:28:10",
+      "action": "edit",
+      "kind": "augment",
+      "id": "new_mxj9dvdc",
+      "name": "곡괭이 숙련",
+      "changes": {
+        "description": {
+          "before": "채광 행운 +1",
+          "after": "블록 파괴 속도 +10%, 채광 행운 +1"
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 111,
+      "time": "2026-12-12T02:28:19",
+      "action": "edit",
+      "kind": "augment",
+      "id": "long_reach",
+      "name": "긴 팔",
+      "changes": {
+        "description": {
+          "before": "블록 상호작용 거리 +1\n엔티티 상호작용 거리 +0.5",
+          "after": "블록 상호작용 거리 +1"
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 112,
+      "time": "2026-12-12T02:29:03",
+      "action": "add",
+      "kind": "augment",
+      "id": "new_mxj9f8wr",
+      "name": "고양이 눈 II",
+      "data": {
+        "id": "new_mxj9f8wr",
+        "name": "고양이 눈 II",
+        "tier": "iron",
+        "description": "영구 야간투시 효과를 얻습니다. 또한 실명과 어둠 디버프에 면역됩니다.",
+        "synergies": [
+          "miner"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": false
+    },
+    {
+      "seq": 113,
+      "time": "2026-12-12T02:29:06",
+      "action": "edit",
+      "kind": "augment",
+      "id": "new_mxj9f8wr",
+      "name": "고양이 눈 II",
+      "changes": {
+        "tier": {
+          "before": "iron",
+          "after": "gold"
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 114,
+      "time": "2026-12-12T02:29:59",
+      "action": "edit",
+      "kind": "augment",
+      "id": "new_mxj9f8wr",
+      "name": "올빼미 눈",
+      "changes": {
+        "name": {
+          "before": "고양이 눈 II",
+          "after": "올빼미 눈"
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 115,
+      "time": "2026-12-12T02:31:56",
+      "action": "add",
+      "kind": "synergy",
+      "id": "new_mxj9j9oh",
+      "name": "야생",
+      "data": {
+        "id": "new_mxj9j9oh",
+        "name": "야생",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "."
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": ","
+          },
+          {
+            "count": 4,
+            "battleRoyale": false,
+            "effect": ","
+          }
+        ],
+        "note": ""
+      },
+      "applied": false
+    },
+    {
+      "seq": 116,
+      "time": "2026-12-12T02:32:05",
+      "action": "edit",
+      "kind": "augment",
+      "id": "cat_eyes",
+      "name": "고양이 눈",
+      "changes": {
+        "synergies": {
+          "before": [
+            "miner"
+          ],
+          "after": [
+            "miner",
+            "new_mxj9j9oh"
+          ]
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 117,
+      "time": "2026-12-12T02:32:14",
+      "action": "edit",
+      "kind": "augment",
+      "id": "new_mxj9f8wr",
+      "name": "올빼미 눈",
+      "changes": {
+        "synergies": {
+          "before": [
+            "miner"
+          ],
+          "after": [
+            "new_mxj9j9oh"
+          ]
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 118,
+      "time": "2026-12-12T02:32:16",
+      "action": "edit",
+      "kind": "augment",
+      "id": "cat_eyes",
+      "name": "고양이 눈",
+      "changes": {
+        "synergies": {
+          "before": [
+            "miner",
+            "new_mxj9j9oh"
+          ],
+          "after": [
+            "new_mxj9j9oh"
+          ]
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 119,
+      "time": "2026-12-12T02:38:05",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "new_mxj9j9oh",
+      "name": "야생",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "."
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": ","
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": ","
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "날음식, 썩은 고기를 먹어도 디버프가 생기지 않습니다. 모든 음식 포만감 +50%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "밤이거나 어두운 곳에서 이동속도 +15%, 공격력 +15%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "독, 달콤한 열매 덤불, 선인장 피해 면역"
+            }
+          ]
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 120,
+      "time": "2026-12-12T02:38:48",
+      "action": "edit",
+      "kind": "augment",
+      "id": "scout",
+      "name": "정찰병",
+      "changes": {
+        "synergies": {
+          "before": [],
+          "after": [
+            "new_mxj9j9oh"
+          ]
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 121,
+      "time": "2026-12-12T02:39:57",
+      "action": "edit",
+      "kind": "augment",
+      "id": "new_mxj9f8wr",
+      "name": "올빼미",
+      "changes": {
+        "name": {
+          "before": "올빼미 눈",
+          "after": "올빼미"
+        },
+        "description": {
+          "before": "영구 야간투시 효과를 얻습니다. 또한 실명과 어둠 디버프에 면역됩니다.",
+          "after": "실명과 어둠 디버프에 면역됩니다. 어두운 곳에서 이동속도 +30%, 공격력 +15%"
+        }
+      },
+      "applied": false
+    },
+    {
+      "seq": 122,
+      "time": "2026-12-12T02:40:22",
+      "action": "edit",
+      "kind": "augment",
+      "id": "light_eater",
+      "name": "소식가",
+      "changes": {
+        "synergies": {
+          "before": [],
+          "after": [
+            "new_mxj9j9oh"
+          ]
+        }
+      },
+      "applied": false
     }
   ]
 }

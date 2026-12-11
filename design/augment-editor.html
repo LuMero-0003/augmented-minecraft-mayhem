@@ -343,7 +343,7 @@ function fileButtons() {
 	return fileHandle ? [] : [h("button", { onclick: downloadJson }, "JSON 내려받기")];
 }
 
-function renderAugments() {
+function filteredAugments() {
 	const q = filters.search.trim().toLowerCase();
 	const list = data.augments
 		.filter(a => !filters.tier || a.tier === filters.tier)
@@ -351,11 +351,31 @@ function renderAugments() {
 		.filter(a => !filters.br || (filters.br === "br") === !!a.battleRoyale)
 		.filter(a => !q || (a.name + "\n" + a.description + "\n" + (a.battleRoyaleExtra || "")).toLowerCase().includes(q))
 		.sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.name.localeCompare(b.name, "ko"));
+	return list;
+}
+
+function augmentCountText(list) {
 	const perTier = TIERS.map(t => `${t.name} ${data.augments.filter(a => a.tier === t.id).length}`).join(" · ");
+	return `${list.length} / ${data.augments.length}개 (${perTier})`;
+}
+
+// 검색 입력 중에는 검색창을 다시 만들지 않고 결과(개수·표)만 바꾼다.
+// 검색창을 새로 만들면 한글 조합이 끊겨 자모로 쪼개진다(ㅇㅓㅇㅏ…).
+function refreshAugmentResults() {
+	const list = filteredAugments();
+	const count = document.getElementById("augment-count");
+	const box = document.getElementById("augment-results");
+	if (!count || !box) { render(); return; }
+	count.textContent = augmentCountText(list);
+	box.replaceChildren(augmentTable(list));
+}
+
+function renderAugments() {
+	const list = filteredAugments();
 
 	const toolbar = h("div", { class: "toolbar" },
 		h("input", { type: "search", placeholder: "이름·내용 검색", value: filters.search,
-			oninput: e => { filters.search = e.target.value; rerenderKeepFocus(e.target); } }),
+			oninput: e => { filters.search = e.target.value; refreshAugmentResults(); } }),
 		h("select", { onchange: e => { filters.tier = e.target.value; render(); } },
 			h("option", { value: "" }, "모든 등급"),
 			TIERS.map(t => h("option", { value: t.id, selected: filters.tier === t.id }, t.name))),
@@ -367,13 +387,17 @@ function renderAugments() {
 			h("option", { value: "" }, "모든 모드"),
 			h("option", { value: "any", selected: filters.br === "any" }, "공용"),
 			h("option", { value: "br", selected: filters.br === "br" }, "배틀로얄 전용")),
-		h("span", { class: "muted" }, `${list.length} / ${data.augments.length}개 (${perTier})`),
+		h("span", { class: "muted", id: "augment-count" }, augmentCountText(list)),
 		h("span", { class: "spacer" }),
 		...fileButtons(),
 		h("button", { class: "primary", onclick: () => augmentDialog(null) }, "+ 증강 추가"));
 
-	if (!list.length) return h("div", {}, toolbar, h("div", { class: "empty" }, "조건에 맞는 증강이 없습니다"));
-	return h("div", {}, toolbar, h("table", {},
+	return h("div", {}, toolbar, h("div", { id: "augment-results" }, augmentTable(list)));
+}
+
+function augmentTable(list) {
+	if (!list.length) return h("div", { class: "empty" }, "조건에 맞는 증강이 없습니다");
+	return h("table", {},
 		h("thead", {}, h("tr", {}, h("th", {}, "등급"), h("th", {}, "이름"), h("th", {}, "시너지"), h("th", {}, "내용"))),
 		h("tbody", {}, list.map(a => h("tr", { onclick: () => augmentDialog(a.id) },
 			h("td", {}, tierBadge(a.tier)),
@@ -381,14 +405,7 @@ function renderAugments() {
 			h("td", {}, a.synergies.length ? a.synergies.map(s => h("span", { class: "chip" }, synergyName(s))) : h("span", { class: "chip none" }, "없음")),
 			h("td", { class: "desc" }, a.description,
 				a.unlock ? h("div", { class: "br" }, "(획득 조건) " + a.unlock) : null,
-				a.battleRoyaleExtra ? h("div", { class: "br" }, "(배틀로얄 추가 효과) " + a.battleRoyaleExtra) : null))))));
-}
-
-function rerenderKeepFocus(input) {
-	const pos = input.selectionStart;
-	render();
-	const next = document.querySelector('#app input[type=search]');
-	if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+				a.battleRoyaleExtra ? h("div", { class: "br" }, "(배틀로얄 추가 효과) " + a.battleRoyaleExtra) : null)))));
 }
 
 function renderSynergies() {

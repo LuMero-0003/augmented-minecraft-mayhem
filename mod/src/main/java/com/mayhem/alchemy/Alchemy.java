@@ -71,6 +71,11 @@ public final class Alchemy {
 	}
 
 	public static void register() {
+		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
+			if (state.is(Blocks.WATER_CAULDRON) && level instanceof ServerLevel serverLevel) {
+				Cauldrons.get(serverLevel).remove(pos);
+			}
+		});
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
 				return useCauldron(serverLevel, serverPlayer, hand, hit.getBlockPos());
@@ -157,7 +162,13 @@ public final class Alchemy {
 			return InteractionResult.PASS;
 		}
 		ItemStack held = player.getItemInHand(hand);
-		ItemStack brewed = cauldrons.get(pos);
+		int waterLevel = state.getValue(LayeredCauldronBlock.LEVEL);
+		ItemStack brewed = cauldrons.get(pos, waterLevel);
+		if (held.is(Items.BUCKET) && waterLevel >= LayeredCauldronBlock.MAX_FILL_LEVEL) {
+			// 가득 찬 가마솥을 양동이로 퍼 가면 비워진다(바닐라 처리 전에 기록을 지움)
+			cauldrons.remove(pos);
+			return InteractionResult.PASS;
+		}
 		if (held.is(Items.GLASS_BOTTLE) && brewed != null) {
 			ItemStack potion = brewed.copyWithCount(1);
 			held.consume(1, player);
@@ -165,7 +176,10 @@ public final class Alchemy {
 				player.drop(potion, false, net.minecraft.util.Prediction.SERVER_ONLY);
 			}
 			LayeredCauldronBlock.lowerFillLevel(state, level, pos);
-			if (!level.getBlockState(pos).is(Blocks.WATER_CAULDRON)) {
+			BlockState after = level.getBlockState(pos);
+			if (after.is(Blocks.WATER_CAULDRON)) {
+				cauldrons.put(pos, brewed, after.getValue(LayeredCauldronBlock.LEVEL));
+			} else {
 				cauldrons.remove(pos);
 			}
 			level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1F, 1F);
@@ -175,16 +189,31 @@ public final class Alchemy {
 			return InteractionResult.PASS;
 		}
 		ItemStack current = brewed != null ? brewed : PotionContents.createItemStack(Items.POTION, Potions.WATER);
-		Optional<ItemStack> result = brew(level, current, held);
+		Optional<ItemStack> result = brewInCauldron(level, current, held);
 		if (result.isEmpty()) {
 			return InteractionResult.PASS;
 		}
 		held.consume(1, player);
-		cauldrons.put(pos, result.get());
+		cauldrons.put(pos, result.get(), waterLevel);
 		level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 1F, 1F);
 		level.sendParticles(ParticleTypes.WITCH, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 12, 0.25, 0.2, 0.25, 0);
 		player.sendSystemMessage(result.get().getHoverName(), true);
 		return InteractionResult.SUCCESS;
+	}
+
+	/**
+	 * 가마솥 양조: 물(투척·잔류 물 포함)이면 어색한 물약 단계를 건너뛴다 — 어색한 물약에 넣었을 때의 결과가 있으면 그것
+	 * (예: 물 + 설탕 = 신속의 물약), 없으면 바닐라대로 물에 넣은 결과(예: 발효된 거미 눈 = 나약함, 네더 사마귀 = 어색한 물약).
+	 */
+	public static Optional<ItemStack> brewInCauldron(ServerLevel level, ItemStack potion, ItemStack reagent) {
+		PotionContents contents = potion.get(DataComponents.POTION_CONTENTS);
+		if (contents != null && contents.is(Potions.WATER) && !reagent.is(Items.NETHER_WART)) {
+			Optional<ItemStack> skipped = brew(level, PotionContents.createItemStack(potion.getItem(), Potions.AWKWARD), reagent);
+			if (skipped.isPresent()) {
+				return skipped;
+			}
+		}
+		return brew(level, potion, reagent);
 	}
 
 	/** 바닐라 양조 레시피 결과 */
@@ -196,38 +225,55 @@ public final class Alchemy {
 
 	/** 가마솥 안 물약(차원별 저장) */
 	public static final class Cauldrons extends SavedData {
-		private record Entry(long pos, ItemStack potion) {
+		/** level: 마지막으로 이 기능이 확인한 물 칸 수. -1은 이전 버전 데이터(처음 확인할 때 지금 칸 수를 믿는다) */
+		private record Entry(long pos, ItemStack potion, int level) {
 			static final Codec<Entry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 					Codec.LONG.fieldOf("pos").forGetter(Entry::pos),
-					ItemStack.CODEC.fieldOf("potion").forGetter(Entry::potion)
+					ItemStack.CODEC.fieldOf("potion").forGetter(Entry::potion),
+					Codec.INT.optionalFieldOf("level", -1).forGetter(Entry::level)
 			).apply(instance, Entry::new));
 		}
 
 		public static final Codec<Cauldrons> CODEC = Entry.CODEC.listOf().xmap(Cauldrons::new,
-				c -> c.map.entrySet().stream().map(e -> new Entry(e.getKey(), e.getValue())).toList());
+				c -> c.map.entrySet().stream().map(e -> new Entry(e.getKey(), e.getValue().potion(), e.getValue().level())).toList());
 		public static final SavedDataType<Cauldrons> TYPE = new SavedDataType<>(Mayhem.id("alchemy_cauldrons"),
 				Cauldrons::new, CODEC, DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
 
-		private final Map<Long, ItemStack> map = new HashMap<>();
+		private record Brew(ItemStack potion, int level) {
+		}
+
+		private final Map<Long, Brew> map = new HashMap<>();
 
 		private Cauldrons() {
 		}
 
 		private Cauldrons(List<Entry> entries) {
-			entries.forEach(e -> map.put(e.pos(), e.potion()));
+			entries.forEach(e -> map.put(e.pos(), new Brew(e.potion(), e.level())));
 		}
 
 		public static Cauldrons get(ServerLevel level) {
 			return level.getDataStorage().computeIfAbsent(TYPE);
 		}
 
+		/**
+		 * 이 가마솥의 물약. 물 칸 수가 기록과 다르면(비·점적석·양동이·물병·디스펜서 등 이 기능 밖에서 물이 바뀜)
+		 * 기록을 지우고 null — 다시 채운 물에서 예전 물약이 떠지지 않게 한다.
+		 */
 		@Nullable
-		public ItemStack get(BlockPos pos) {
-			return map.get(pos.asLong());
+		public ItemStack get(BlockPos pos, int currentLevel) {
+			Brew brew = map.get(pos.asLong());
+			if (brew == null) {
+				return null;
+			}
+			if (brew.level() >= 0 && brew.level() != currentLevel) {
+				remove(pos);
+				return null;
+			}
+			return brew.potion();
 		}
 
-		public void put(BlockPos pos, ItemStack potion) {
-			map.put(pos.asLong(), potion.copyWithCount(1));
+		public void put(BlockPos pos, ItemStack potion, int level) {
+			map.put(pos.asLong(), new Brew(potion.copyWithCount(1), level));
 			setDirty();
 		}
 

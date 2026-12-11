@@ -218,6 +218,56 @@ public class PlaytestFixGameTests {
 		});
 	}
 
+	private static net.minecraft.world.InteractionResult useOn(GameTestHelper helper, ServerPlayer player, BlockPos relative,
+			ItemStack held) {
+		player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held);
+		BlockPos pos = helper.absolutePos(relative);
+		var hit = new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos), net.minecraft.core.Direction.UP, pos, false);
+		return net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.invoker()
+				.interact(player, helper.getLevel(), net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+	}
+
+	private static boolean holds(ItemStack stack, net.minecraft.core.Holder<net.minecraft.world.item.alchemy.Potion> potion) {
+		var contents = stack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+		return contents != null && contents.is(potion);
+	}
+
+	@GameTest
+	public void cauldronSkipsAwkwardAndForgetsRefills(GameTestHelper helper) {
+		ServerPlayer player = start(helper);
+		AugmentService.giveAugment(player, id("alchemist_cauldron"), 1);
+		BlockPos rel = new BlockPos(2, 1, 2);
+		BlockPos pos = helper.absolutePos(rel);
+		var level = helper.getLevel();
+		helper.setBlock(rel, Blocks.WATER_CAULDRON.defaultBlockState()
+				.setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL, 3));
+		var cauldrons = com.mayhem.alchemy.Alchemy.Cauldrons.get(level);
+		// 물 + 설탕 = 신속(어색한 물약 생략)
+		useOn(helper, player, rel, new ItemStack(Items.SUGAR));
+		check(helper, holds(cauldrons.get(pos, 3), net.minecraft.world.item.alchemy.Potions.SWIFTNESS), "water + sugar = swiftness");
+		// 떠 가면 물 1칸 소모, 기록은 남은 칸 수로
+		useOn(helper, player, rel, new ItemStack(Items.GLASS_BOTTLE));
+		check(helper, holds(player.getInventory().getItem(player.getInventory().findSlotMatchingItem(
+				player.getInventory().getNonEquipmentItems().stream().filter(st -> st.is(Items.POTION)).findFirst()
+						.orElse(ItemStack.EMPTY))), net.minecraft.world.item.alchemy.Potions.SWIFTNESS), "bottled swiftness");
+		check(helper, cauldrons.get(pos, 2) != null, "record follows the lower water level");
+		// 비 등으로 물이 다시 차면(칸 수가 바뀜) 예전 물약은 잊는다
+		helper.setBlock(rel, Blocks.WATER_CAULDRON.defaultBlockState()
+				.setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL, 3));
+		check(helper, cauldrons.get(pos, 3) == null, "refilled water forgets the old potion");
+		// 물에 바로 쓸 수 있는 재료는 바닐라대로
+		useOn(helper, player, rel, new ItemStack(Items.FERMENTED_SPIDER_EYE));
+		check(helper, holds(cauldrons.get(pos, 3), net.minecraft.world.item.alchemy.Potions.WEAKNESS), "water + spider eye = weakness");
+		cauldrons.remove(pos);
+		useOn(helper, player, rel, new ItemStack(Items.NETHER_WART));
+		check(helper, holds(cauldrons.get(pos, 3), net.minecraft.world.item.alchemy.Potions.AWKWARD), "nether wart still makes awkward");
+		// 가득 찬 가마솥을 양동이로 퍼 가면 잊는다
+		useOn(helper, player, rel, new ItemStack(Items.BUCKET));
+		check(helper, cauldrons.get(pos, 3) == null, "bucket pickup forgets the potion");
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
 	private static ServerPlayer start(GameTestHelper helper) {
 		GameState state = GameState.get(helper.getLevel().getServer());
 		state.reset();

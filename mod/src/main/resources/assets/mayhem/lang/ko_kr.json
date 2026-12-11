@@ -516,7 +516,7 @@
 	"augment.mayhem.steady_pick_2": "단단한 곡괭이 II",
 	"augment.mayhem.steady_pick_2.desc": "블록 파괴 속도 +50%",
 	"augment.mayhem.alchemist_cauldron": "연금술사의 가마솥",
-	"augment.mayhem.alchemist_cauldron.desc": "가마솥과 물 양동이를 받습니다.\n물이 든 가마솥에 재료를 넣어 양조대처럼 물약을 만들고, 유리병으로 떠 갑니다(물 소모).",
+	"augment.mayhem.alchemist_cauldron.desc": "가마솥과 물 양동이를 받습니다.\n물이 든 가마솥에 재료를 넣어 양조대처럼 물약을 만들고, 유리병으로 떠 갑니다(물 소모).\n네더 사마귀 없이 물에 바로 재료를 넣어도 됩니다(예: 설탕 → 신속).",
 	"augment.mayhem.potion_merchant": "포션 상인",
 	"augment.mayhem.potion_merchant.desc": "상점에서 물약을 증강 조각으로 팔 수 있습니다.\n기본 물약 4개 = 조각 1개, 강화·연장 물약 2개 = 조각 1개",
 	"augment.mayhem.potion_infusion": "포션 합성",
