@@ -12,3 +12,5 @@
 ```powershell
 dotnet run --project launcher-server/Mayhem.Launcher.Server
 ```
+
+**자기 업데이트**: 단일 EXE로 실행하면 시작할 때 Release의 `launcher.json`을 확인해 새 버전이 있으면 묻고, 수락하면 SHA-256 확인 뒤 EXE를 교체하고 다시 시작한다(`shared/README.md` §5). 버전은 창 제목에 표시된다.

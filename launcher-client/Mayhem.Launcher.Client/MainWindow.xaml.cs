@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Windows;
@@ -29,6 +30,48 @@ public partial class MainWindow : Window
 		GameDirBox.Text = settings.GameDir;
 		MemoryBox.Text = settings.MemoryMb.ToString();
 		VersionText.Text = "설치된 버전: " + (settings.InstalledVersion ?? "없음");
+		Loaded += async (_, _) => await CheckLauncherUpdateAsync();
+	}
+
+	/// <summary>시작할 때 런처 자기 업데이트 확인(단일 EXE로 실행했을 때만). 실패해도 런처는 그대로 쓴다.</summary>
+	async Task CheckLauncherUpdateAsync()
+	{
+		var assembly = typeof(MainWindow).Assembly;
+		var current = LauncherUpdate.CurrentVersion(assembly);
+		Title += $" {current}";
+		string? exe = LauncherUpdate.UpdatableExePath(assembly);
+		if (exe is null)
+		{
+			return;
+		}
+		await LauncherUpdate.CleanupAsync(exe, Log);
+		try
+		{
+			var found = await LauncherUpdate.CheckAsync(Http, LauncherUpdate.DefaultUrl, "client", current);
+			if (found is null)
+			{
+				Log($"런처 {current}: 최신 버전입니다.");
+				return;
+			}
+			var (file, version) = found.Value;
+			if (MessageBox.Show(this, $"새 런처 {version}이(가) 있습니다(지금 {current}).\n지금 업데이트하고 다시 시작할까요?",
+					"Mayhem 런처 업데이트", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+			{
+				Log($"런처 {version} 업데이트를 건너뛰었습니다.");
+				return;
+			}
+			IsEnabled = false;
+			Log($"런처 {version} 내려받는 중...");
+			await LauncherUpdate.ApplyAsync(Http, file, exe);
+			Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true });
+			Application.Current.Shutdown();
+		}
+		catch (Exception e) when (e is HttpRequestException or IOException or UnauthorizedAccessException
+				or InvalidOperationException or TaskCanceledException or System.ComponentModel.Win32Exception)
+		{
+			IsEnabled = true;
+			Log($"런처 업데이트 실패: {e.Message} (직접 받기: {LauncherUpdate.ReleasesPage})");
+		}
 	}
 
 	static HttpClient CreateHttp()

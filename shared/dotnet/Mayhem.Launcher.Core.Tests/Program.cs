@@ -17,6 +17,9 @@ var tests = new List<(string Name, Func<Task> Body)>
 	("profile upsert keeps other profiles", Tests.ProfileUpsert),
 	("EULA written only on request", Tests.Eula),
 	("java release file is read", Tests.JavaInspect),
+	("launcher manifest example valid, bad entries rejected", Tests.LauncherManifestRules),
+	("launcher update: newer only, verified replace, cleanup", Tests.LauncherSelfUpdate),
+	("launcher update keeps exe on hash mismatch", Tests.LauncherUpdateMismatch),
 };
 // --online: 실제 meta.fabricmc.net·Java로 점검(EULA는 동의하지 않는다). 인자: --online <mayhem JAR> <fabric-api JAR>
 if (args.Length == 3 && args[0] == "--online")
@@ -263,6 +266,60 @@ static class Tests
 			new(1, "mayhem", version, "26.4", "0.20.1", "2026-12-11T00:00:00Z",
 					files.Select(f => new ManifestFile(f.Type, f.Name, "https://h/" + f.Name,
 							Convert.ToHexStringLower(SHA256.HashData(f.Bytes)), f.Bytes.Length, true)).ToList());
+
+	static string LauncherExamplePath() => Path.Combine(Path.GetDirectoryName(ExamplePath())!, "launcher.example.json");
+
+	public static Task LauncherManifestRules()
+	{
+		string json = File.ReadAllText(LauncherExamplePath());
+		var (manifest, errors) = LauncherUpdate.Parse(json);
+		Require(manifest is not null && errors.Count == 0, "example valid: " + string.Join(", ", errors));
+		foreach (var (from, to) in new[] { ("Mayhem-Launcher.exe\"", "..\\\\x.exe\""), ("https://github.com/LuMero", "http://github.com/LuMero"),
+				("\"server\"", "\"client\""), ("\"1.1.0\"", "\"1.1\"") })
+		{
+			Require(LauncherUpdate.Parse(json.Replace(from, to)).Manifest is null, "rejected: " + to);
+		}
+		return Task.CompletedTask;
+	}
+
+	static (HttpClient Http, byte[] Exe) LauncherRelease(string version, byte[] exe, string? sha = null)
+	{
+		string json = $$"""
+				{"schemaVersion":1,"version":"{{version}}","releasedAt":"2026-12-11T00:00:00Z","files":[
+				{"type":"client","name":"Mayhem-Launcher.exe","url":"https://h/Mayhem-Launcher.exe","sha256":"{{sha ?? Convert.ToHexStringLower(SHA256.HashData(exe))}}","size":{{exe.Length}}}]}
+				""";
+		return (Fake(new() { ["https://h/launcher.json"] = Encoding.UTF8.GetBytes(json), ["https://h/Mayhem-Launcher.exe"] = exe }), exe);
+	}
+
+	public static async Task LauncherSelfUpdate()
+	{
+		var (http, exe) = LauncherRelease("1.2.0", Encoding.UTF8.GetBytes("new launcher"));
+		Require(await LauncherUpdate.CheckAsync(http, "https://h/launcher.json", "client", new Version(1, 2, 0)) is null, "same version: none");
+		Require(await LauncherUpdate.CheckAsync(http, "https://h/launcher.json", "server", new Version(1, 0, 0)) is null, "no server file: none");
+		var found = await LauncherUpdate.CheckAsync(http, "https://h/launcher.json", "client", new Version(1, 1, 0));
+		Require(found is { Version.Minor: 2 }, "newer found");
+		string path = Path.Combine(TempDir(), "Renamed.exe");
+		File.WriteAllText(path, "old launcher");
+		await LauncherUpdate.ApplyAsync(http, found!.Value.File, path);
+		Require(File.ReadAllBytes(path).SequenceEqual(exe), "replaced under the same name");
+		Require(File.ReadAllText(path + ".old") == "old launcher" && !File.Exists(path + ".new"), "old kept until cleanup");
+		await LauncherUpdate.CleanupAsync(path);
+		Require(!File.Exists(path + ".old"), "cleanup removes .old");
+		Require(LauncherUpdate.UpdatableExePath(@"C:\dev\bin\App.dll", @"C:\dev\bin\App.exe") is null, "dev build skipped");
+		Require(LauncherUpdate.UpdatableExePath("", @"C:\Games\App.exe") is not null, "bundled single file");
+		Require(LauncherUpdate.UpdatableExePath(@"C:\Temp\.net\App\x\App.dll", @"C:\Games\App.exe") is not null, "extracted single file");
+		Require(LauncherUpdate.UpdatableExePath(@"C:\dev\App.dll", @"C:\Program Files\dotnet\dotnet.exe") is null, "dotnet host skipped");
+	}
+
+	public static async Task LauncherUpdateMismatch()
+	{
+		var (http, _) = LauncherRelease("2.0.0", Encoding.UTF8.GetBytes("tampered"), new string('a', 64));
+		var found = await LauncherUpdate.CheckAsync(http, "https://h/launcher.json", "client", new Version(1, 0, 0));
+		string path = Path.Combine(TempDir(), "Mayhem-Launcher.exe");
+		File.WriteAllText(path, "old launcher");
+		Require(await ThrowsAsync(() => LauncherUpdate.ApplyAsync(http, found!.Value.File, path)), "mismatch throws");
+		Require(File.ReadAllText(path) == "old launcher" && !File.Exists(path + ".new") && !File.Exists(path + ".old"), "untouched");
+	}
 
 	static HttpClient Fake(Dictionary<string, byte[]> responses) => new(new FakeHandler(responses));
 

@@ -264,7 +264,7 @@ cd mod
   dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests -- --release <manifest URL> [이전 manifest URL]  # 실제 Release에서 받아 해시 검증·재실행 시 최신 확인, 이전 URL을 주면 업데이트 교체·정리까지(임시 폴더)
   ```
   - 저장소: https://github.com/LuMero-0003/augmented-minecraft-mayhem (공개). 릴리스마다 모드 JAR·Fabric API JAR(`+`→`-`)·manifest.json을 같은 Release에 올린다.
-  - 런처 배포: 두 런처를 자체 포함 단일 EXE로 게시해 같은 Release에 `Mayhem-Launcher.exe`·`Mayhem-Server-Launcher.exe`로 올린다. WPF의 `DirectWriteForwarder.dll`(C++/CLI)은 묶음 안에서 로드되지 않으므로 `IncludeAllContentForSelfExtract=true`가 필수(빠지면 시작 즉시 BadImageFormatException).
+  - 런처 배포: 두 런처를 자체 포함 단일 EXE로 게시해 같은 Release에 `Mayhem-Launcher.exe`·`Mayhem-Server-Launcher.exe`로 올린다. 런처는 시작할 때 `launcher.json`(규격 `shared/README.md` §5, 생성 `shared/tools/launcher_manifest.py`)으로 자기 업데이트를 확인하므로 **모든 Release에 `launcher.json`을 올린다**(런처가 그대로면 직전 것을 다시 올림). 런처 버전은 루트 `Directory.Build.props`의 `Version`. WPF의 `DirectWriteForwarder.dll`(C++/CLI)은 묶음 안에서 로드되지 않으므로 `IncludeAllContentForSelfExtract=true`가 필수(빠지면 시작 즉시 BadImageFormatException).
     ```powershell
     dotnet publish launcher-client/Mayhem.Launcher.Client -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o <출력 폴더>
     ```

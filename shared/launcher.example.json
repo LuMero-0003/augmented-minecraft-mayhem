@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "version": "1.1.0",
+  "releasedAt": "2026-12-11T00:00:00Z",
+  "files": [
+    {
+      "type": "client",
+      "name": "Mayhem-Launcher.exe",
+      "url": "https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/download/v0.5.0/Mayhem-Launcher.exe",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 67511057
+    },
+    {
+      "type": "server",
+      "name": "Mayhem-Server-Launcher.exe",
+      "url": "https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/download/v0.5.0/Mayhem-Server-Launcher.exe",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "size": 67512795
+    }
+  ]
+}
