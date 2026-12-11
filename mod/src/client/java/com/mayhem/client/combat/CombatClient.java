@@ -1,0 +1,52 @@
+package com.mayhem.client.combat;
+
+import com.mayhem.combat.AxeThrow;
+import com.mayhem.network.AirSweepPayload;
+import com.mayhem.race.Races;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.phys.HitResult;
+
+/**
+ * 전투·종족 클라이언트 처리.
+ * <ul>
+ * <li>던진 도끼({@code mayhem:thrown_axe}) 렌더러: 바닐라 던진 아이템 렌더러.</li>
+ * <li>검객 4단계 공중 베기: 검을 들고 허공(블록·엔티티 아님)을 휘두르면 C2S {@code mayhem:air_sweep}(서버가 속성·충전 검사).
+ * {@code mixin/MinecraftAttackMixin}이 {@link #onMissSwing}를 부른다.</li>
+ * <li>골렘의 신체: 로컬 플레이어가 물에서 가라앉는다({@link Races#sink}).</li>
+ * </ul>
+ */
+public final class CombatClient {
+	private CombatClient() {
+	}
+
+	public static void init() {
+		ResourceKey<EntityRendererProvider<?>> key = ResourceKey.create(
+				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, AxeThrow.KEY.identifier());
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, key,
+				(EntityRendererProvider<com.mayhem.combat.ThrownAxe>) ThrownItemRenderer::new);
+	}
+
+	public static void tick(Minecraft client) {
+		if (client.player != null && !client.isPaused()) {
+			Races.sink(client.player);
+		}
+	}
+
+	public static void onMissSwing(Minecraft client) {
+		if (client.player == null || client.hitResult == null || client.hitResult.getType() != HitResult.Type.MISS) {
+			return;
+		}
+		if (client.player.getMainHandItem().is(ItemTags.SWORDS) && client.player.getAttackStrengthScale(0.5F) >= 0.9F
+				&& ClientPlayNetworking.canSend(AirSweepPayload.TYPE)) {
+			ClientPlayNetworking.send(AirSweepPayload.INSTANCE);
+		}
+	}
+
+}

@@ -82,9 +82,9 @@ public class ContentGameTests {
 		mineOres(player, pos, 40);
 		check(helper, diamonds(helper, pos) == 0, "miner x5: no diamond drops");
 		AugmentService.giveAugment(player, Mayhem.id("pickaxe_upgrade"), 1);
-		mineOres(player, pos, 40);
+		mineOres(player, pos, 200);
 		int count = diamonds(helper, pos);
-		check(helper, count > 0, "miner x6: ores drop diamonds (30%)");
+		check(helper, count > 0, "miner x6: ores drop diamonds (5%)");
 		AugmentService.clear(player);
 		helper.succeed();
 	}

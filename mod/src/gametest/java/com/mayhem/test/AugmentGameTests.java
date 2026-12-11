@@ -47,7 +47,7 @@ public class AugmentGameTests {
 		// mayhem_test 네임스페이스는 GameTest 전용 증강(src/gametest/resources)
 		long count = AugmentRegistry.lookup(server).listElements()
 				.filter(h -> h.key().identifier().getNamespace().equals(Mayhem.MOD_ID)).count();
-		check(helper, count == 75, "expected 75 augments, got " + count);
+		check(helper, count == 101, "expected 101 augments, got " + count);
 		AugmentDefinition heart = AugmentRegistry.get(server, Mayhem.id("sturdy_heart")).orElse(null);
 		check(helper, heart != null && heart.tier() == AugmentTier.IRON && heart.icon().isPresent(),
 				"sturdy_heart should be iron with an icon");
@@ -150,26 +150,32 @@ public class AugmentGameTests {
 	@GameTest
 	public void synergyLevelsAccumulate(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
-		check(helper, AugmentRegistry.synergies(server).listElements().count() == 14, "expected 14 synergies");
+		check(helper, AugmentRegistry.synergies(server).listElements().count() == 20, "expected 20 synergies");
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		double baseAttack = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
 		double baseArmor = player.getAttributeValue(Attributes.ARMOR);
 
-		// 전사 1개: 시너지 없음 (날 선 칼날 +2)
+		// 전사 1개: 시너지 없음 (날 선 칼날 +1, 검 공격력 +1은 검을 들 때만)
 		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1));
-		check(helper, player.getAttributeValue(Attributes.ATTACK_DAMAGE) == baseAttack + 2, "warrior x1 has no synergy");
+		check(helper, player.getAttributeValue(Attributes.ATTACK_DAMAGE) == baseAttack + 1, "warrior x1 has no synergy");
 
-		// 전사 2개: +1 (날 선 칼날 +2, 흡혈 일격은 공격력 없음)
+		// 전사 2개: +1 (흡혈 일격은 공격력 없음)
 		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("vampiric_strike"), 1));
-		check(helper, player.getAttributeValue(Attributes.ATTACK_DAMAGE) == baseAttack + 2 + 1, "warrior x2 gives +1");
+		check(helper, player.getAttributeValue(Attributes.ATTACK_DAMAGE) == baseAttack + 1 + 1, "warrior x2 gives +1");
 
-		// 전사 3개: 달성한 단계 누적(2단계 공격력 +1·체력 +2 유지 + 3단계 공격 속도 +25%)
+		// 전사 3개: 다음 단계(4) 미달성, 2단계 유지
 		double baseSpeed = player.getAttributeBaseValue(Attributes.ATTACK_SPEED);
 		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("vampiric_strike"), 1, Mayhem.id("colossus"), 1));
 		double attack = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
-		check(helper, attack == baseAttack + 2 + 2 + 1, "warrior x3 keeps level 2 (거신 +2), got " + attack);
+		check(helper, attack == baseAttack + 1 + 2 + 1, "warrior x3 keeps level 2 (거신 +2), got " + attack);
+		check(helper, player.getAttributeValue(Attributes.ATTACK_SPEED) == baseSpeed, "warrior x3 no attack speed yet");
+
+		// 전사 4개: 달성한 단계 누적(2단계 유지 + 4단계 공격 속도 +25%)
+		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("vampiric_strike"), 1, Mayhem.id("colossus"), 1,
+				Mayhem.id("retaliation"), 1));
+		check(helper, player.getAttributeValue(Attributes.ATTACK_DAMAGE) == baseAttack + 1 + 2 + 1, "warrior x4 keeps level 2");
 		check(helper, Math.abs(player.getAttributeValue(Attributes.ATTACK_SPEED) - baseSpeed * 1.25) < 1e-6,
-				"warrior x3 adds attack speed");
+				"warrior x4 adds attack speed");
 
 		// 단계별 모드: 배틀로얄 전용 단계는 배틀로얄에서만, 야생 전용은 야생에서만
 		var definition = new com.mayhem.augment.SynergyDefinition(List.of(
@@ -277,8 +283,8 @@ public class AugmentGameTests {
 				.filter(s -> s.synergy().equals(Mayhem.id("warrior"))).findFirst().orElse(null);
 		check(helper, warrior != null && warrior.count() == 2 && warrior.steps().size() == 4
 				&& warrior.steps().get(0).count() == 2 && warrior.steps().get(0).active()
-				&& warrior.steps().get(1).count() == 3 && !warrior.steps().get(1).active(),
-				"roster shows warrior 2 active / 3 inactive");
+				&& warrior.steps().get(1).count() == 4 && !warrior.steps().get(1).active(),
+				"roster shows warrior 2 active / 4 inactive");
 
 		// 2단계 이전 저장 형식(xp·level 없음)도 읽힌다
 		JsonObject legacy = JsonParser.parseString("{\"owned\":{\"mayhem:sharp_edge\":1},\"tokens\":2}")

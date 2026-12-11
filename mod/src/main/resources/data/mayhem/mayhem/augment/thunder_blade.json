@@ -1,0 +1,17 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "swordsman",
+    "thunder"
+  ],
+  "icon": "minecraft:lightning_rod",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "hit",
+      "skill": "lightning",
+      "chance": 0.05,
+      "held": "#minecraft:swords"
+    }
+  ]
+}

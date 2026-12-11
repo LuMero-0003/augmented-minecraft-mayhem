@@ -1,0 +1,25 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "swordsman"
+  ],
+  "icon": "minecraft:diamond_sword",
+  "effects": [
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 1,
+      "source": "always",
+      "held": "#minecraft:swords"
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_speed",
+      "amount": 0.3,
+      "operation": "add_multiplied_base",
+      "source": "always",
+      "held": "#minecraft:swords"
+    }
+  ]
+}

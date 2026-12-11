@@ -47,6 +47,16 @@
       "count": 9,
       "effects": [
         {
+          "type": "attribute",
+          "attribute": "mayhem:structure_xp",
+          "amount": 25
+        }
+      ]
+    },
+    {
+      "count": 11,
+      "effects": [
+        {
           "type": "grant_item",
           "item": "minecraft:elytra",
           "components": {

@@ -1,6 +1,20 @@
 {
   "levels": [
     {
+      "count": 1,
+      "effects": [
+        {
+          "type": "grant_item",
+          "item": "minecraft:bow"
+        },
+        {
+          "type": "grant_item",
+          "item": "minecraft:arrow",
+          "count": 16
+        }
+      ]
+    },
+    {
       "count": 2,
       "effects": [
         {

@@ -58,6 +58,16 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.gear.Blacksmith.register();
 		com.mayhem.forge.PortableForge.register();
 		com.mayhem.stealth.Scout.register();
+		com.mayhem.augment.ModAttributes.init();
+		com.mayhem.mining.AreaMine.register();
+		com.mayhem.mining.TreeFell.register();
+		com.mayhem.combat.Swordsman.register();
+		com.mayhem.combat.DamageHooks.register();
+		com.mayhem.combat.Primitive.register();
+		com.mayhem.combat.AxeThrow.register();
+		com.mayhem.race.Races.register();
+		com.mayhem.alchemy.PotionDice.register();
+		com.mayhem.explore.Discoveries.register();
 		AugmentRegistry.register();
 		ModAttachments.init();
 		com.mayhem.network.VersionCheck.register();

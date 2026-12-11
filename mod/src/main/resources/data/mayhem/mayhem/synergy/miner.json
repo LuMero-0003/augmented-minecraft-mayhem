@@ -42,7 +42,7 @@
           "skill": "drop_item",
           "item": "minecraft:diamond",
           "power": 3,
-          "chance": 0.3
+          "chance": 0.05
         }
       ]
     },
@@ -69,6 +69,37 @@
           "blocks": "minecraft:ancient_debris",
           "skill": "fragment",
           "chance": 0.3
+        }
+      ]
+    },
+    {
+      "count": 10,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:area_mine",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 10,
+      "mode": "battle_royale",
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:attack_damage",
+          "amount": 5,
+          "source": "always",
+          "held": "#minecraft:pickaxes"
+        },
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:attack_speed",
+          "amount": 0.5,
+          "operation": "add_multiplied_base",
+          "source": "always",
+          "held": "#minecraft:pickaxes"
         }
       ]
     }

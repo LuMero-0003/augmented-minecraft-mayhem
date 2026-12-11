@@ -1,0 +1,37 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:movement_speed",
+          "amount": 0.3,
+          "operation": "add_multiplied_base",
+          "source": "alone"
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:wanderer_radius_cut",
+          "amount": 50
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "mode": "battle_royale",
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:wanderer_unlimited",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

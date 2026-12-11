@@ -1,7 +1,8 @@
 {
   "tier": "diamond",
   "tags": [
-    "guardian"
+    "guardian",
+    "wild"
   ],
   "icon": "minecraft:cooked_beef",
   "effects": [

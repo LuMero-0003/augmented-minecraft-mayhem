@@ -1,0 +1,30 @@
+{
+  "tier": "gold",
+  "tags": [
+    "wild",
+    "warrior"
+  ],
+  "icon": "minecraft:stone_axe",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:primitive",
+      "amount": 1
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 4
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:armor",
+      "amount": 6
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 4
+    }
+  ]
+}

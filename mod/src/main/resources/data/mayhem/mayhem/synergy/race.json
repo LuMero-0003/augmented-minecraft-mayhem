@@ -1,0 +1,24 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:race_peace",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:race_no_drawback",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

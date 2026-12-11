@@ -1,0 +1,19 @@
+{
+  "tier": "iron",
+  "tags": [
+    "race"
+  ],
+  "icon": "minecraft:cobweb",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:wall_climb",
+      "amount": 1
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:web_immune",
+      "amount": 1
+    }
+  ]
+}

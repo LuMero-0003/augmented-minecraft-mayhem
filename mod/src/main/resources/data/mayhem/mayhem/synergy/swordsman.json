@@ -1,0 +1,39 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:attack_damage",
+          "amount": 2,
+          "source": "always",
+          "held": "#minecraft:swords"
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:sweeping_damage_ratio",
+          "amount": 0.25
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:attack_speed",
+          "amount": 0.5,
+          "operation": "add_multiplied_base",
+          "source": "always",
+          "held": "#minecraft:swords"
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:air_sweep",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

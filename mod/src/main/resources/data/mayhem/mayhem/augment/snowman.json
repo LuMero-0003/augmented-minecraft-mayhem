@@ -1,0 +1,19 @@
+{
+  "tier": "iron",
+  "tags": [
+    "race"
+  ],
+  "icon": "minecraft:snowball",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:snow_trail",
+      "amount": 4
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:fire_weakness",
+      "amount": 1
+    }
+  ]
+}

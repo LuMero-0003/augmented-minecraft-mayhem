@@ -1,0 +1,28 @@
+{
+  "tier": "gold",
+  "tags": [
+    "warrior",
+    "guardian"
+  ],
+  "icon": "minecraft:glistering_melon_slice",
+  "effects": [
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:regeneration",
+      "amplifier": 1,
+      "mode": "survival"
+    },
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:regeneration",
+      "mode": "battle_royale"
+    },
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:regeneration",
+      "amplifier": 1,
+      "mode": "battle_royale",
+      "when": "out_of_combat"
+    }
+  ]
+}

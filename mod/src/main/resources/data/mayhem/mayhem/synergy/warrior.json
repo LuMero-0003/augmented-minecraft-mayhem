@@ -16,18 +16,23 @@
       ]
     },
     {
-      "count": 3,
+      "count": 4,
       "effects": [
         {
           "type": "attribute",
           "attribute": "minecraft:attack_speed",
           "amount": 0.25,
           "operation": "add_multiplied_base"
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:max_health",
+          "amount": 2
         }
       ]
     },
     {
-      "count": 4,
+      "count": 6,
       "effects": [
         {
           "type": "scaled_attribute",
@@ -40,7 +45,7 @@
       ]
     },
     {
-      "count": 5,
+      "count": 7,
       "mode": "battle_royale",
       "effects": [
         {

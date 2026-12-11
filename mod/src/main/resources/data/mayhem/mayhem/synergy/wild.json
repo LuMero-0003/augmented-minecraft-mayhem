@@ -1,0 +1,48 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:food_safe",
+          "amount": 1
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:food_saturation",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:movement_speed",
+          "amount": 0.15,
+          "operation": "add_multiplied_base",
+          "source": "night_or_dark"
+        },
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:attack_damage",
+          "amount": 0.15,
+          "operation": "add_multiplied_base",
+          "source": "night_or_dark"
+        }
+      ]
+    },
+    {
+      "count": 5,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:nature_immune",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

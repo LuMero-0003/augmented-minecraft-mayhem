@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "swordsman"
+  ],
+  "icon": "minecraft:golden_sword",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "spin_slash",
+      "cooldown": 200
+    }
+  ]
+}

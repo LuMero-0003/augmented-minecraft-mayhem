@@ -19,12 +19,22 @@
         {
           "count": 6,
           "battleRoyale": false,
-          "effect": "광석 채광 시 30% 확률로 다이아몬드 1~3개"
+          "effect": "광석 채광 시 5% 확률로 다이아몬드 1~3개"
         },
         {
           "count": 8,
           "battleRoyale": false,
           "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+        },
+        {
+          "count": 10,
+          "battleRoyale": false,
+          "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+        },
+        {
+          "count": 10,
+          "battleRoyale": true,
+          "effect": "곡괭이의 공격력 +5 공격 속도 +50%"
         }
       ],
       "note": ""
@@ -42,6 +52,11 @@
           "count": 4,
           "battleRoyale": false,
           "effect": "무작위 다이아몬드 등급 증강 1개 획득"
+        },
+        {
+          "count": 6,
+          "battleRoyale": false,
+          "effect": "보유 중인 모든 시너지에 +1 가산"
         }
       ],
       "note": ""
@@ -67,8 +82,13 @@
         },
         {
           "count": 5,
+          "battleRoyale": false,
+          "effect": "보조 손에 방패가 있을 경우 방어력 +4, 방패가 도끼에 의해 무력화되지 않음"
+        },
+        {
+          "count": 6,
           "battleRoyale": true,
-          "effect": "체력 50% 미만에서 방어 강도 +4"
+          "effect": "체력 50% 미만에서 방어 강도 +6"
         }
       ],
       "note": ""
@@ -83,22 +103,22 @@
           "effect": "공격력 +1, 최대 체력 +2"
         },
         {
-          "count": 3,
+          "count": 4,
           "battleRoyale": false,
-          "effect": "공격 속도 +25%"
+          "effect": "공격 속도 +25%, 최대 체력 +2"
         },
         {
-          "count": 4,
+          "count": 6,
           "battleRoyale": false,
           "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
         },
         {
-          "count": 5,
+          "count": 7,
           "battleRoyale": true,
           "effect": "처치 시 6초 동안 이동속도 +30%, 재생 II 부여, 쿨다운 10초"
         }
       ],
-      "note": "5단계(배틀로얄)는 사용자 수정안으로 구현(스킬 rampage)"
+      "note": ""
     },
     {
       "id": "explorer",
@@ -121,6 +141,11 @@
         },
         {
           "count": 9,
+          "battleRoyale": false,
+          "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
+        },
+        {
+          "count": 11,
           "battleRoyale": false,
           "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
         }
@@ -147,7 +172,7 @@
           "effect": "밴 웨이브: 1분마다 10% 확률로 나만 쫓는 관리자 몬스터 등장(벽 통과)\n처치하면 증강 조각, 3분 지나거나 내가 죽으면 사라짐\n퇴장 후 10분 동안은 나오지 않음"
         }
       ],
-      "note": "증강 선택 화면에 시너지 태그랑 H 증강 현황에서 치트 시너지는 붉은색 시너지로 표시해줘. 3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 관리자 = 벡스(체력 40·공격력 6·크기 1.5, 처치 시 조각 2개, 임시 수치)."
+      "note": "3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 관리자 = 벡스(체력 40·공격력 6·크기 1.5, 처치 시 조각 2개, 임시 수치)."
     },
     {
       "id": "enchanter",
@@ -231,6 +256,11 @@
       "id": "archer",
       "name": "궁수",
       "levels": [
+        {
+          "count": 1,
+          "battleRoyale": false,
+          "effect": "활 1개, 화살 16개 지급"
+        },
         {
           "count": 2,
           "battleRoyale": false,
@@ -316,7 +346,7 @@
       "note": ""
     },
     {
-      "id": "new_mxj9j9oh",
+      "id": "wild",
       "name": "야생",
       "levels": [
         {
@@ -330,9 +360,94 @@
           "effect": "밤이거나 어두운 곳에서 이동속도 +15%, 공격력 +15%"
         },
         {
-          "count": 4,
+          "count": 5,
           "battleRoyale": false,
           "effect": "독, 달콤한 열매 덤불, 선인장 피해 면역"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "race",
+      "name": "종족",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "같은 종족 몹이 공격하지 않습니다."
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "종족 증강의 단점을 제거합니다."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lumberjack",
+      "name": "나무꾼",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "도끼 피해량 +15%"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "도끼 공격속도 +30%"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "swordsman",
+      "name": "검사",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "검 피해 +2, 휩쓸기 피해가 25% 증가합니다."
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "검 공격속도 +50%, 검을 허공에 휘둘러도 휩쓸기가 발동합니다."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "thunder",
+      "name": "천둥",
+      "levels": [
+        {
+          "count": 1,
+          "battleRoyale": false,
+          "effect": "자신이 사용한 번개 효과에 면역됩니다."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "wanderer",
+      "name": "방랑자",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "주변(100블록)에 아무 플레이어도 없을 경우 이동속도 +30%"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "방랑자 효과 범위를 50 블록으로 낮춥니다."
+        },
+        {
+          "count": 4,
+          "battleRoyale": true,
+          "effect": "방랑자 효과 범위를 제거합니다. 대신 플레이어와 전투 중일 경우 효과가 꺼집니다."
         }
       ],
       "note": ""
@@ -344,7 +459,7 @@
       "name": "고양이 눈",
       "tier": "iron",
       "synergies": [
-        "new_mxj9j9oh"
+        "wild"
       ],
       "battleRoyale": false,
       "description": "영구 야간투시 효과를 얻습니다.",
@@ -510,10 +625,11 @@
       "name": "날 선 칼날",
       "tier": "gold",
       "synergies": [
+        "swordsman",
         "warrior"
       ],
       "battleRoyale": false,
-      "description": "공격력 +2",
+      "description": "공격력 +1, 검 공격력 +1",
       "battleRoyaleExtra": ""
     },
     {
@@ -678,7 +794,8 @@
       "name": "전쟁군주",
       "tier": "diamond",
       "synergies": [
-        "warrior"
+        "warrior",
+        "swordsman"
       ],
       "battleRoyale": false,
       "description": "공격력 +4\n공격 속도 +25%",
@@ -725,7 +842,7 @@
         "miner"
       ],
       "battleRoyale": false,
-      "description": "블록 파괴 시 2% 확률로 피버 타임\n피버 타임: 5초 동안 성급함 II",
+      "description": "블록 파괴 시 2% 확률로 피버 타임\n피버 타임: 5초 동안 성급함 III",
       "battleRoyaleExtra": ""
     },
     {
@@ -747,7 +864,7 @@
         "miner"
       ],
       "battleRoyale": false,
-      "description": "블록 파괴 속도 +100%, 채광 행운 +2\n돌, 심층암 즉시 채굴",
+      "description": "블록 파괴 속도 +200%, 채광 행운 +2\n돌, 심층암 즉시 채굴. 곡괭이의 내구도가 닳지 않게됩니다.",
       "battleRoyaleExtra": ""
     },
     {
@@ -896,7 +1013,7 @@
       "tier": "iron",
       "description": "허기가 50% 느리게 닳습니다.",
       "synergies": [
-        "new_mxj9j9oh"
+        "wild"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -907,7 +1024,8 @@
       "tier": "diamond",
       "description": "허기가 100% 빠르게 닳는 대신 이동속도 +20%, 최대 체력 +10, 크기 +25%",
       "synergies": [
-        "guardian"
+        "guardian",
+        "wild"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -1089,7 +1207,7 @@
       "tier": "emerald",
       "description": "망원경으로 적을 보면 30초 동안 하이라이트되어 그 동안에는 벽 너머에서도 관측할 수 있습니다.",
       "synergies": [
-        "new_mxj9j9oh"
+        "wild"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": "적 플레이어의 경우 붉은색으로 하이라이트 됩니다.",
@@ -1177,7 +1295,7 @@
     {
       "id": "material_pouch",
       "name": "재료 주머니",
-      "tier": "iron",
+      "tier": "gold",
       "description": "철 32개, 참나무 원목 16개, 조약돌 64개를 획득합니다.",
       "synergies": [
         "blacksmith"
@@ -1186,7 +1304,7 @@
       "battleRoyaleExtra": ""
     },
     {
-      "id": "new_mxj9dvdc",
+      "id": "pickaxe_mastery",
       "name": "곡괭이 숙련",
       "tier": "iron",
       "description": "블록 파괴 속도 +10%, 채광 행운 +1",
@@ -1197,15 +1315,281 @@
       "battleRoyaleExtra": ""
     },
     {
-      "id": "new_mxj9f8wr",
+      "id": "owl",
       "name": "올빼미",
       "tier": "gold",
       "description": "실명과 어둠 디버프에 면역됩니다. 어두운 곳에서 이동속도 +30%, 공격력 +15%",
       "synergies": [
-        "new_mxj9j9oh"
+        "wild"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
+    },
+    {
+      "id": "potion_dice",
+      "name": "포션 주사위",
+      "tier": "iron",
+      "description": "10초마다 5초씩 랜덤 포션 효과 I를 얻습니다.\n즉시 효과는 한 번씩만 적용됩니다.\n흉조, 공중 부양, 즉시 피해, 위더는 목록에서 제외됩니다.",
+      "synergies": [
+        "alchemist"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "midas_touch",
+      "name": "미다스의 손",
+      "tier": "gold",
+      "description": "돌, 심층암 채광 시 3% 확률로 대신 금 원석을 획득합니다. (불타는 곡괭이 적용 가능)\n금 블록을 상점에 판매할 수 있습니다. (3개당 증강 조각 1개)",
+      "synergies": [
+        "miner",
+        "merchant"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "chop_tree",
+      "name": "찹트리",
+      "tier": "iron",
+      "description": "도끼로 나무 밑동을 캐면 나무 전체가 한 번에 캐집니다.\n웅크리고 캐면 한 블록만 캡니다.",
+      "synergies": [
+        "lumberjack"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "nocturnal",
+      "name": "야행성",
+      "tier": "iron",
+      "description": "밤에는 신속 I 성급함 I를  얻지만, 낮에는 나약함 I과 이동속도 -10%를 얻습니다.",
+      "synergies": [
+        "wild"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "swimmer",
+      "name": "수영 선수",
+      "tier": "iron",
+      "description": "물 속에서 돌고래의 가호를 얻습니다.",
+      "synergies": [
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "porter",
+      "name": "짐꾼",
+      "tier": "gold",
+      "description": "27칸 짜리 귀속 배낭 아이템을 얻습니다.",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "iron_wall",
+      "name": "철벽",
+      "tier": "iron",
+      "description": "방패로 막을 때마다 흡수 하트가 반 칸씩 생깁니다. 계속 유지, 최대 3칸. 전투가 끝나면 서서히 감소합니다.",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "healing_factor",
+      "name": "힐링 팩터",
+      "tier": "gold",
+      "description": "영구 재생 II 효과를 얻습니다.",
+      "synergies": [
+        "warrior",
+        "guardian"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "전투 중 재생 I 로 하향됩니다."
+    },
+    {
+      "id": "sword_specialist",
+      "name": "도검 전문가",
+      "tier": "iron",
+      "description": "검의 공격력이 2 증가합니다. 대신 다른 무기(창, 삼지창, 철퇴, 도끼)의 피해가 2 감소합니다.",
+      "synergies": [
+        "swordsman"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "caveman",
+      "name": "원시인",
+      "tier": "gold",
+      "description": "돌 티어 이하 무기와 가죽 방어구만 사용할 수 있습니다. (도구는 모든 티어 사용 가능)\n대신, 공격력 +4, 방어력 +6, 최대 체력 +4를 얻습니다.",
+      "synergies": [
+        "wild",
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "retaliation",
+      "name": "보복",
+      "tier": "iron",
+      "description": "피해를 입으면 공격한 대상에게 다음 공격 한 번의 피해량이 20% 증가합니다.",
+      "synergies": [
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "steady_pick_3",
+      "name": "단단한 곡괭이 III",
+      "tier": "diamond",
+      "description": "블록 파괴 속도 +100%",
+      "synergies": [
+        "miner"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "snowman",
+      "name": "눈 사람",
+      "tier": "iron",
+      "description": "지나가는 길 바닥에 눈이 쌓이고, 주변 적에게 빙결 I 를 부여합니다.\n대신 받는 화염 피해가 2배가 됩니다.",
+      "synergies": [
+        "race"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "collector",
+      "name": "수집가",
+      "tier": "diamond",
+      "description": "처음 얻는 종류의 아이템을 획득할 때마다 증강 경험치를 얻습니다. (아이템의 희귀도에 비례)\n증강을 얻을 때 이미 가지고 있던 아이템은 제외됩니다.",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "blaze_human",
+      "name": "블레이즈 인간",
+      "tier": "gold",
+      "description": "화염 피해, 영구 느린 낙하 I / 물, 비에 피해를 입습니다.",
+      "synergies": [
+        "race"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "spider_legs",
+      "name": "거미 다리",
+      "tier": "iron",
+      "description": "벽을 타고 오를 수 있고, 거미줄에 영향을 받지 않습니다.",
+      "synergies": [
+        "race"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "creeper_heart",
+      "name": "크리퍼의 심장",
+      "tier": "diamond",
+      "description": "사망 시 폭발을 일으킵니다. 폭발력은 최대 체력이 높을수록 증가합니다. (체력 20에서 3)",
+      "synergies": [
+        "race"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "golem_body",
+      "name": "골렘의 신체",
+      "tier": "diamond",
+      "description": "방어력 +6, 방어 강도 +2, 밀치기에 면역 / 이동 속도 -15%, 물 속으로 빠르게 가라앉음",
+      "synergies": [
+        "race"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "spin_slash",
+      "name": "회전 베기",
+      "tier": "gold",
+      "description": "[액티브] 검으로 주변을 베어 검 공격력만큼의 피해를 입힙니다. *검을 들고있어야합니다. 쿨다운 10초",
+      "synergies": [
+        "swordsman"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "thunder_blade",
+      "name": "천둥검",
+      "tier": "diamond",
+      "description": "검으로 피해를 입힐 시 5% 확률로 대상에게 낙뢰가 쳐 번개 피해를 입힙니다.\n발동 시 4초 동안 이동속도 +40%",
+      "synergies": [
+        "swordsman",
+        "thunder"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "swordsmanship_1",
+      "name": "검술 숙련 I",
+      "tier": "iron",
+      "description": "검 공격력 +1, 검 공격속도 +10%",
+      "synergies": [
+        "swordsman"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "swordsmanship_2",
+      "name": "검술 숙련 II",
+      "tier": "gold",
+      "description": "검 공격력 +1, 검 공격속도 +30%",
+      "synergies": [
+        "swordsman"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "master_angler",
+      "name": "강태공",
+      "tier": "gold",
+      "description": "낚시 행운 +2, 가끔(5%) 특별한 물고기가 낚입니다. 특별한 물고기를 상점에 판매 시 증강 조각 +1",
+      "synergies": [
+        "merchant",
+        "wanderer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "axe_throw",
+      "name": "도끼 투척",
+      "tier": "gold",
+      "description": "도끼를 들고 웅크린 채 우클릭하면 손에 들고 있는 도끼를 던집니다. 투척한 도끼는 25% 증가한 도끼 피해를 입힙니다.",
+      "synergies": [
+        "lumberjack",
+        "warrior"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "8초 이내에 도끼를 줍지 않으면 다른 플레이어도 도끼를 주울 수 있게됩니다."
     }
   ],
   "log": [
@@ -3659,10 +4043,10 @@
       "time": "2026-12-12T02:27:53",
       "action": "add",
       "kind": "augment",
-      "id": "new_mxj9dvdc",
+      "id": "pickaxe_mastery",
       "name": "곡괭이 숙련",
       "data": {
-        "id": "new_mxj9dvdc",
+        "id": "pickaxe_mastery",
         "name": "곡괭이 숙련",
         "tier": "iron",
         "description": "채광 행운 +1",
@@ -3672,14 +4056,14 @@
         "battleRoyale": false,
         "battleRoyaleExtra": ""
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 110,
       "time": "2026-12-12T02:28:10",
       "action": "edit",
       "kind": "augment",
-      "id": "new_mxj9dvdc",
+      "id": "pickaxe_mastery",
       "name": "곡괭이 숙련",
       "changes": {
         "description": {
@@ -3687,7 +4071,7 @@
           "after": "블록 파괴 속도 +10%, 채광 행운 +1"
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 111,
@@ -3702,17 +4086,17 @@
           "after": "블록 상호작용 거리 +1"
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 112,
       "time": "2026-12-12T02:29:03",
       "action": "add",
       "kind": "augment",
-      "id": "new_mxj9f8wr",
+      "id": "owl",
       "name": "고양이 눈 II",
       "data": {
-        "id": "new_mxj9f8wr",
+        "id": "owl",
         "name": "고양이 눈 II",
         "tier": "iron",
         "description": "영구 야간투시 효과를 얻습니다. 또한 실명과 어둠 디버프에 면역됩니다.",
@@ -3722,14 +4106,14 @@
         "battleRoyale": false,
         "battleRoyaleExtra": ""
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 113,
       "time": "2026-12-12T02:29:06",
       "action": "edit",
       "kind": "augment",
-      "id": "new_mxj9f8wr",
+      "id": "owl",
       "name": "고양이 눈 II",
       "changes": {
         "tier": {
@@ -3737,14 +4121,14 @@
           "after": "gold"
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 114,
       "time": "2026-12-12T02:29:59",
       "action": "edit",
       "kind": "augment",
-      "id": "new_mxj9f8wr",
+      "id": "owl",
       "name": "올빼미 눈",
       "changes": {
         "name": {
@@ -3752,17 +4136,17 @@
           "after": "올빼미 눈"
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 115,
       "time": "2026-12-12T02:31:56",
       "action": "add",
       "kind": "synergy",
-      "id": "new_mxj9j9oh",
+      "id": "wild",
       "name": "야생",
       "data": {
-        "id": "new_mxj9j9oh",
+        "id": "wild",
         "name": "야생",
         "levels": [
           {
@@ -3783,7 +4167,7 @@
         ],
         "note": ""
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 116,
@@ -3799,18 +4183,18 @@
           ],
           "after": [
             "miner",
-            "new_mxj9j9oh"
+            "wild"
           ]
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 117,
       "time": "2026-12-12T02:32:14",
       "action": "edit",
       "kind": "augment",
-      "id": "new_mxj9f8wr",
+      "id": "owl",
       "name": "올빼미 눈",
       "changes": {
         "synergies": {
@@ -3818,11 +4202,11 @@
             "miner"
           ],
           "after": [
-            "new_mxj9j9oh"
+            "wild"
           ]
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 118,
@@ -3835,21 +4219,21 @@
         "synergies": {
           "before": [
             "miner",
-            "new_mxj9j9oh"
+            "wild"
           ],
           "after": [
-            "new_mxj9j9oh"
+            "wild"
           ]
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 119,
       "time": "2026-12-12T02:38:05",
       "action": "edit",
       "kind": "synergy",
-      "id": "new_mxj9j9oh",
+      "id": "wild",
       "name": "야생",
       "changes": {
         "levels": {
@@ -3889,7 +4273,7 @@
           ]
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 120,
@@ -3902,18 +4286,18 @@
         "synergies": {
           "before": [],
           "after": [
-            "new_mxj9j9oh"
+            "wild"
           ]
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 121,
       "time": "2026-12-12T02:39:57",
       "action": "edit",
       "kind": "augment",
-      "id": "new_mxj9f8wr",
+      "id": "owl",
       "name": "올빼미",
       "changes": {
         "name": {
@@ -3925,7 +4309,7 @@
           "after": "실명과 어둠 디버프에 면역됩니다. 어두운 곳에서 이동속도 +30%, 공격력 +15%"
         }
       },
-      "applied": false
+      "applied": true
     },
     {
       "seq": 122,
@@ -3938,11 +4322,2390 @@
         "synergies": {
           "before": [],
           "after": [
-            "new_mxj9j9oh"
+            "wild"
           ]
         }
       },
-      "applied": false
+      "applied": true
+    },
+    {
+      "seq": 123,
+      "time": "2026-12-12T02:57:37",
+      "action": "add",
+      "kind": "augment",
+      "id": "potion_dice",
+      "name": "포션 주사위",
+      "data": {
+        "id": "potion_dice",
+        "name": "포션 주사위",
+        "tier": "iron",
+        "description": "10초마다 5초씩 랜덤 포션 효과를 얻습니다. (디버프 효과 포함)\n즉시 효과는 한 번씩만 적용됩니다.",
+        "synergies": [
+          "alchemist"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 124,
+      "time": "2026-12-12T02:58:15",
+      "action": "edit",
+      "kind": "augment",
+      "id": "glutton",
+      "name": "대식가",
+      "changes": {
+        "synergies": {
+          "before": [
+            "guardian"
+          ],
+          "after": [
+            "guardian",
+            "wild"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 125,
+      "time": "2026-12-12T03:00:13",
+      "action": "add",
+      "kind": "synergy",
+      "id": "race",
+      "name": "종족",
+      "data": {
+        "id": "race",
+        "name": "종족",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "1"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "2"
+          },
+          {
+            "count": 4,
+            "battleRoyale": false,
+            "effect": "3"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 126,
+      "time": "2026-12-12T03:05:04",
+      "action": "add",
+      "kind": "augment",
+      "id": "new_mxjak6av",
+      "name": "슬라임 인간",
+      "data": {
+        "id": "new_mxjak6av",
+        "name": "슬라임 인간",
+        "tier": "gold",
+        "description": "죽음에 이르는 공격을 받았을 경우 사망하지 않고 크기가 50% 작아지고, 20%의 체력으로 부활하며 자신과 똑같이 생긴 분신과 나뉩니다. 분신은 10초가 지나거나 죽을때까지 유지됩니다. 최대 체력까지 회복하면 크기가 돌아옵니다. 쿨다운 300초",
+        "synergies": [
+          "race"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 127,
+      "time": "2026-12-12T03:06:40",
+      "action": "add",
+      "kind": "augment",
+      "id": "midas_touch",
+      "name": "미다스의 손",
+      "data": {
+        "id": "midas_touch",
+        "name": "미다스의 손",
+        "tier": "gold",
+        "description": "돌, 심층암 채광 시 일정 확률로 대신 금 원석을 획득합니다. (불타는 곡괭이 적용 가능)\n금 블록을 상점에 판매할 수 있습니다.",
+        "synergies": [
+          "miner",
+          "merchant"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 128,
+      "time": "2026-12-12T03:08:09",
+      "action": "add",
+      "kind": "augment",
+      "id": "chop_tree",
+      "name": "나무꾼",
+      "data": {
+        "id": "chop_tree",
+        "name": "나무꾼",
+        "tier": "iron",
+        "description": "나무 밑동을 캐면 나무 전체가 한 번에 캐집니다.",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 129,
+      "time": "2026-12-12T03:10:26",
+      "action": "add",
+      "kind": "augment",
+      "id": "nocturnal",
+      "name": "야행성",
+      "data": {
+        "id": "nocturnal",
+        "name": "야행성",
+        "tier": "iron",
+        "description": "밤에는 신속 I 성급함 I를  얻지만, 낮에는 나약함 I 피로 I를 얻습니다.",
+        "synergies": [
+          "wild"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 130,
+      "time": "2026-12-12T03:10:33",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "wild",
+      "name": "야생",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "날음식, 썩은 고기를 먹어도 디버프가 생기지 않습니다. 모든 음식 포만감 +50%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "밤이거나 어두운 곳에서 이동속도 +15%, 공격력 +15%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "독, 달콤한 열매 덤불, 선인장 피해 면역"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "날음식, 썩은 고기를 먹어도 디버프가 생기지 않습니다. 모든 음식 포만감 +50%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "밤이거나 어두운 곳에서 이동속도 +15%, 공격력 +15%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "독, 달콤한 열매 덤불, 선인장 피해 면역"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 131,
+      "time": "2026-12-12T03:11:00",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cheat",
+      "name": "치트",
+      "changes": {
+        "note": {
+          "before": "증강 선택 화면에 시너지 태그랑 H 증강 현황에서 치트 시너지는 붉은색 시너지로 표시해줘. 3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 관리자 = 벡스(체력 40·공격력 6·크기 1.5, 처치 시 조각 2개, 임시 수치).",
+          "after": "3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 관리자 = 벡스(체력 40·공격력 6·크기 1.5, 처치 시 조각 2개, 임시 수치)."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 132,
+      "time": "2026-12-12T03:11:03",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "warrior",
+      "name": "전사",
+      "changes": {
+        "note": {
+          "before": "5단계(배틀로얄)는 사용자 수정안으로 구현(스킬 rampage)",
+          "after": ""
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 133,
+      "time": "2026-12-12T03:13:28",
+      "action": "add",
+      "kind": "augment",
+      "id": "swimmer",
+      "name": "수영 선수",
+      "data": {
+        "id": "swimmer",
+        "name": "수영 선수",
+        "tier": "iron",
+        "description": "물 속에서 돌고래의 가호를 얻습니다.",
+        "synergies": [
+          "explorer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 134,
+      "time": "2026-12-12T03:14:38",
+      "action": "add",
+      "kind": "augment",
+      "id": "porter",
+      "name": "짐꾼",
+      "data": {
+        "id": "porter",
+        "name": "짐꾼",
+        "tier": "gold",
+        "description": "보관함 크기가 한 줄 늘어납니다.",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 135,
+      "time": "2026-12-12T03:15:49",
+      "action": "add",
+      "kind": "augment",
+      "id": "iron_wall",
+      "name": "철벽",
+      "data": {
+        "id": "iron_wall",
+        "name": "철벽",
+        "tier": "iron",
+        "description": "방패로 막을 때마다 흡수 하트가 반 칸씩 생깁니다. 계속 유지, 최대 6칸",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 136,
+      "time": "2026-12-12T03:16:06",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "archer",
+      "name": "궁수",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "화살 피해 +15%, 화살 속도 +15%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "화살 중력 50% 감소"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "활을 끝까지 당기면 화살 3발 발사"
+            }
+          ],
+          "after": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "활 1개, 화살 16개 지급"
+            },
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "화살 피해 +15%, 화살 속도 +15%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "화살 중력 50% 감소"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "활을 끝까지 당기면 화살 3발 발사"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 137,
+      "time": "2026-12-12T03:16:20",
+      "action": "edit",
+      "kind": "augment",
+      "id": "material_pouch",
+      "name": "재료 주머니",
+      "changes": {
+        "tier": {
+          "before": "iron",
+          "after": "gold"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 138,
+      "time": "2026-12-12T03:18:09",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "guardian",
+      "name": "수호자",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "방어력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "최대 체력 +6"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "크기 +25%, 밀치기 저항 +50%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "체력 50% 미만에서 방어 강도 +4"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "방어력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "최대 체력 +6"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "크기 +25%, 밀치기 저항 +50%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "보조 손에 방패가 있을 경우 방어력 +4, 방패가 도끼에 의해 무력화되지 않음"
+            },
+            {
+              "count": 6,
+              "battleRoyale": true,
+              "effect": "체력 50% 미만에서 방어 강도 +4"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 139,
+      "time": "2026-12-12T03:19:38",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "guardian",
+      "name": "수호자",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "방어력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "최대 체력 +6"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "크기 +25%, 밀치기 저항 +50%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "보조 손에 방패가 있을 경우 방어력 +4, 방패가 도끼에 의해 무력화되지 않음"
+            },
+            {
+              "count": 6,
+              "battleRoyale": true,
+              "effect": "체력 50% 미만에서 방어 강도 +4"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "방어력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "최대 체력 +6"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "크기 +25%, 밀치기 저항 +50%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "보조 손에 방패가 있을 경우 방어력 +4, 방패가 도끼에 의해 무력화되지 않음"
+            },
+            {
+              "count": 6,
+              "battleRoyale": true,
+              "effect": "체력 50% 미만에서 방어 강도 +6"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 140,
+      "time": "2026-12-12T03:24:14",
+      "action": "add",
+      "kind": "augment",
+      "id": "healing_factor",
+      "name": "힐링 팩터",
+      "data": {
+        "id": "healing_factor",
+        "name": "힐링 팩터",
+        "tier": "gold",
+        "description": "영구 재생 II 효과를 얻습니다.",
+        "synergies": [
+          "warrior",
+          "guardian"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "전투 중 재생 I 로 하향됩니다."
+      },
+      "applied": true
+    },
+    {
+      "seq": 141,
+      "time": "2026-12-12T03:24:35",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "warrior",
+      "name": "전사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "공격력 +1, 최대 체력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "공격 속도 +25%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "처치 시 6초 동안 이동속도 +30%, 재생 II 부여, 쿨다운 10초"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "공격력 +1, 최대 체력 +2"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "공격 속도 +25%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
+            },
+            {
+              "count": 7,
+              "battleRoyale": true,
+              "effect": "처치 시 6초 동안 이동속도 +30%, 재생 II 부여, 쿨다운 10초"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 142,
+      "time": "2026-12-12T03:25:41",
+      "action": "add",
+      "kind": "augment",
+      "id": "sword_specialist",
+      "name": "도검 전문가",
+      "data": {
+        "id": "sword_specialist",
+        "name": "도검 전문가",
+        "tier": "iron",
+        "description": "검의 공격력이 3 증가합니다. 대신 다른 무기의 피해가 3 감소합니다.",
+        "synergies": [
+          "warrior"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 143,
+      "time": "2026-12-12T03:25:52",
+      "action": "edit",
+      "kind": "augment",
+      "id": "sword_specialist",
+      "name": "도검 전문가",
+      "changes": {
+        "description": {
+          "before": "검의 공격력이 3 증가합니다. 대신 다른 무기의 피해가 3 감소합니다.",
+          "after": "검의 공격력이 2 증가합니다. 대신 다른 무기의 피해가 2 감소합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 144,
+      "time": "2026-12-12T03:29:54",
+      "action": "add",
+      "kind": "augment",
+      "id": "caveman",
+      "name": "원시인",
+      "data": {
+        "id": "caveman",
+        "name": "원시인",
+        "tier": "gold",
+        "description": "돌 티어 이하 장비와 가죽 방어구만 사용할 수 있습니다. \n대신, 공격력 +4, 방어력 +6, 최대 체력 +4",
+        "synergies": [
+          "wild",
+          "warrior"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 145,
+      "time": "2026-12-12T03:30:50",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "explorer",
+      "name": "탐험가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "."
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급, 근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "."
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 146,
+      "time": "2026-12-12T03:31:25",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "explorer",
+      "name": "탐험가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "."
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급, 근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "."
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "."
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 147,
+      "time": "2026-12-12T03:32:08",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "gambler",
+      "name": "도박꾼",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "증강 선택 기회마다 무료 리롤 +1"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "무작위 다이아몬드 등급 증강 1개 획득"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "증강 선택 기회마다 무료 리롤 +1"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "무작위 다이아몬드 등급 증강 1개 획득"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "모든 시너지에 +1 가산"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 148,
+      "time": "2026-12-12T03:33:11",
+      "action": "edit",
+      "kind": "augment",
+      "id": "caveman",
+      "name": "원시인",
+      "changes": {
+        "description": {
+          "before": "돌 티어 이하 장비와 가죽 방어구만 사용할 수 있습니다. \n대신, 공격력 +4, 방어력 +6, 최대 체력 +4",
+          "after": "돌 티어 이하 장비와 가죽 방어구만 사용할 수 있습니다. \n대신, 공격력 +2, 방어력 +3, 최대 체력 +2"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 149,
+      "time": "2026-12-12T03:33:33",
+      "action": "edit",
+      "kind": "augment",
+      "id": "caveman",
+      "name": "원시인",
+      "changes": {
+        "description": {
+          "before": "돌 티어 이하 장비와 가죽 방어구만 사용할 수 있습니다. \n대신, 공격력 +2, 방어력 +3, 최대 체력 +2",
+          "after": "돌 티어 이하 장비와 가죽 방어구만 사용할 수 있습니다. \n대신, 공격력 +2, 방어력 +3, 최대 체력 +2를 얻습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 150,
+      "time": "2026-12-12T03:35:11",
+      "action": "add",
+      "kind": "augment",
+      "id": "retaliation",
+      "name": "보복",
+      "data": {
+        "id": "retaliation",
+        "name": "보복",
+        "tier": "iron",
+        "description": "피해를 입으면 공격한 대상에게 다음 공격 한 번의 피해량이 20% 증가합니다.",
+        "synergies": [
+          "warrior"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 151,
+      "time": "2026-12-12T03:37:00",
+      "action": "edit",
+      "kind": "augment",
+      "id": "fever_time",
+      "name": "피버 타임",
+      "changes": {
+        "description": {
+          "before": "블록 파괴 시 2% 확률로 피버 타임\n피버 타임: 5초 동안 성급함 II",
+          "after": "블록 파괴 시 2% 확률로 피버 타임\n피버 타임: 5초 동안 성급함 III"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 152,
+      "time": "2026-12-12T03:37:26",
+      "action": "edit",
+      "kind": "augment",
+      "id": "ore_god",
+      "name": "광(鑛)신",
+      "changes": {
+        "description": {
+          "before": "블록 파괴 속도 +100%, 채광 행운 +2\n돌, 심층암 즉시 채굴",
+          "after": "블록 파괴 속도 +100%, 채광 행운 +2\n돌, 심층암 즉시 채굴. 곡괭이의 내구도가 닳지 않게됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 153,
+      "time": "2026-12-12T03:37:31",
+      "action": "edit",
+      "kind": "augment",
+      "id": "ore_god",
+      "name": "광(鑛)신",
+      "changes": {
+        "description": {
+          "before": "블록 파괴 속도 +100%, 채광 행운 +2\n돌, 심층암 즉시 채굴. 곡괭이의 내구도가 닳지 않게됩니다.",
+          "after": "블록 파괴 속도 +150%, 채광 행운 +2\n돌, 심층암 즉시 채굴. 곡괭이의 내구도가 닳지 않게됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 154,
+      "time": "2026-12-12T03:37:47",
+      "action": "add",
+      "kind": "augment",
+      "id": "steady_pick_3",
+      "name": "단단한 곡괭이 III",
+      "data": {
+        "id": "steady_pick_3",
+        "name": "단단한 곡괭이 III",
+        "tier": "diamond",
+        "description": "블록 파괴 속도 +100%",
+        "synergies": [
+          "miner"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 155,
+      "time": "2026-12-12T03:37:51",
+      "action": "edit",
+      "kind": "augment",
+      "id": "ore_god",
+      "name": "광(鑛)신",
+      "changes": {
+        "description": {
+          "before": "블록 파괴 속도 +150%, 채광 행운 +2\n돌, 심층암 즉시 채굴. 곡괭이의 내구도가 닳지 않게됩니다.",
+          "after": "블록 파괴 속도 +200%, 채광 행운 +2\n돌, 심층암 즉시 채굴. 곡괭이의 내구도가 닳지 않게됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 156,
+      "time": "2026-12-12T03:46:23",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "miner",
+      "name": "광부",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 30% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 25% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 157,
+      "time": "2026-12-12T03:48:47",
+      "action": "add",
+      "kind": "augment",
+      "id": "snowman",
+      "name": "눈 사람",
+      "data": {
+        "id": "snowman",
+        "name": "눈 사람",
+        "tier": "iron",
+        "description": "지나가는 길 바닥에 눈이 쌓이고, 주변 적에게 빙결 I 를 부여합니다.\n대신 받는 화염 피해가 2배가 됩니다.",
+        "synergies": [
+          "race"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 158,
+      "time": "2026-12-12T03:49:35",
+      "action": "edit",
+      "kind": "augment",
+      "id": "new_mxjak6av",
+      "name": "슬라임 인간",
+      "changes": {
+        "description": {
+          "before": "죽음에 이르는 공격을 받았을 경우 사망하지 않고 크기가 50% 작아지고, 20%의 체력으로 부활하며 자신과 똑같이 생긴 분신과 나뉩니다. 분신은 10초가 지나거나 죽을때까지 유지됩니다. 최대 체력까지 회복하면 크기가 돌아옵니다. 쿨다운 300초",
+          "after": "사망 시 크기가 50% 작아지고, 20%의 체력으로 부활하며 자신과 똑같이 생긴 분신과 나뉩니다. 분신은 10초가 지나거나 죽을때까지 유지됩니다. 최대 체력까지 회복하면 크기가 돌아옵니다. 쿨다운 300초"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 159,
+      "time": "2026-12-12T03:50:14",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "miner",
+      "name": "광부",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 25% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 25% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+            },
+            {
+              "count": 10,
+              "battleRoyale": true,
+              "effect": "곡괭이 공격력 +6"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 160,
+      "time": "2026-12-12T03:50:28",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "miner",
+      "name": "광부",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 25% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+            },
+            {
+              "count": 10,
+              "battleRoyale": true,
+              "effect": "곡괭이 공격력 +6"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 25% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+            },
+            {
+              "count": 10,
+              "battleRoyale": true,
+              "effect": "곡괭이 공격력 +6, 공격 속도 +50%"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 161,
+      "time": "2026-12-12T03:51:10",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "miner",
+      "name": "광부",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 25% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+            },
+            {
+              "count": 10,
+              "battleRoyale": true,
+              "effect": "곡괭이 공격력 +6, 공격 속도 +50%"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 25% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+            },
+            {
+              "count": 10,
+              "battleRoyale": true,
+              "effect": "곡괭이의 공격력 +5 공격 속도 +50%"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 162,
+      "time": "2026-12-12T03:54:24",
+      "action": "add",
+      "kind": "augment",
+      "id": "collector",
+      "name": "수집가",
+      "data": {
+        "id": "collector",
+        "name": "수집가",
+        "tier": "diamond",
+        "description": "처음 얻는 종류의 아이템을 획득할 때마다 증강 경험치를 얻습니다. (아이템의 희귀도에 비례)",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 163,
+      "time": "2026-12-12T03:58:51",
+      "action": "edit",
+      "kind": "augment",
+      "id": "caveman",
+      "name": "원시인",
+      "changes": {
+        "description": {
+          "before": "돌 티어 이하 장비와 가죽 방어구만 사용할 수 있습니다. \n대신, 공격력 +2, 방어력 +3, 최대 체력 +2를 얻습니다.",
+          "after": "돌 티어 이하 무기와 가죽 방어구만 사용할 수 있습니다. (도구는 모든 티어 사용 가능)\n대신, 공격력 +4, 방어력 +6, 최대 체력 +4를 얻습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 164,
+      "time": "2026-12-12T03:59:18",
+      "action": "edit",
+      "kind": "augment",
+      "id": "nocturnal",
+      "name": "야행성",
+      "changes": {
+        "description": {
+          "before": "밤에는 신속 I 성급함 I를  얻지만, 낮에는 나약함 I 피로 I를 얻습니다.",
+          "after": "밤에는 신속 I 성급함 I를  얻지만, 낮에는 나약함 I과 이동속도 -10%를 얻습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 165,
+      "time": "2026-12-12T04:00:42",
+      "action": "edit",
+      "kind": "augment",
+      "id": "potion_dice",
+      "name": "포션 주사위",
+      "changes": {
+        "description": {
+          "before": "10초마다 5초씩 랜덤 포션 효과를 얻습니다. (디버프 효과 포함)\n즉시 효과는 한 번씩만 적용됩니다.",
+          "after": "10초마다 5초씩 랜덤 포션 효과 I를 얻습니다.\n즉시 효과는 한 번씩만 적용됩니다.\n흉조, 공중 부양, 즉시 피해, 위더는 목록에서 제외됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 166,
+      "time": "2026-12-12T04:00:57",
+      "action": "edit",
+      "kind": "augment",
+      "id": "iron_wall",
+      "name": "철벽",
+      "changes": {
+        "description": {
+          "before": "방패로 막을 때마다 흡수 하트가 반 칸씩 생깁니다. 계속 유지, 최대 6칸",
+          "after": "방패로 막을 때마다 흡수 하트가 반 칸씩 생깁니다. 계속 유지, 최대 3칸"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 167,
+      "time": "2026-12-12T04:01:12",
+      "action": "edit",
+      "kind": "augment",
+      "id": "iron_wall",
+      "name": "철벽",
+      "changes": {
+        "description": {
+          "before": "방패로 막을 때마다 흡수 하트가 반 칸씩 생깁니다. 계속 유지, 최대 3칸",
+          "after": "방패로 막을 때마다 흡수 하트가 반 칸씩 생깁니다. 계속 유지, 최대 3칸. 전투가 끝나면 서서히 감소합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 168,
+      "time": "2026-12-12T04:01:26",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "gambler",
+      "name": "도박꾼",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "증강 선택 기회마다 무료 리롤 +1"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "무작위 다이아몬드 등급 증강 1개 획득"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "모든 시너지에 +1 가산"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "증강 선택 기회마다 무료 리롤 +1"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "무작위 다이아몬드 등급 증강 1개 획득"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "보유 중인 모든 시너지에 +1 가산"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 169,
+      "time": "2026-12-12T04:03:21",
+      "action": "edit",
+      "kind": "augment",
+      "id": "porter",
+      "name": "짐꾼",
+      "changes": {
+        "description": {
+          "before": "보관함 크기가 한 줄 늘어납니다.",
+          "after": "18칸 짜리 귀속 배낭 아이템을 얻습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 170,
+      "time": "2026-12-12T04:03:26",
+      "action": "delete",
+      "kind": "augment",
+      "id": "new_mxjak6av",
+      "name": "슬라임 인간",
+      "data": {
+        "id": "new_mxjak6av",
+        "name": "슬라임 인간",
+        "tier": "gold",
+        "description": "사망 시 크기가 50% 작아지고, 20%의 체력으로 부활하며 자신과 똑같이 생긴 분신과 나뉩니다. 분신은 10초가 지나거나 죽을때까지 유지됩니다. 최대 체력까지 회복하면 크기가 돌아옵니다. 쿨다운 300초",
+        "synergies": [
+          "race"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 171,
+      "time": "2026-12-12T04:05:02",
+      "action": "edit",
+      "kind": "augment",
+      "id": "midas_touch",
+      "name": "미다스의 손",
+      "changes": {
+        "description": {
+          "before": "돌, 심층암 채광 시 일정 확률로 대신 금 원석을 획득합니다. (불타는 곡괭이 적용 가능)\n금 블록을 상점에 판매할 수 있습니다.",
+          "after": "돌, 심층암 채광 시 3% 확률로 대신 금 원석을 획득합니다. (불타는 곡괭이 적용 가능)\n금 블록을 상점에 판매할 수 있습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 172,
+      "time": "2026-12-12T04:05:16",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "miner",
+      "name": "광부",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 25% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+            },
+            {
+              "count": 10,
+              "battleRoyale": true,
+              "effect": "곡괭이의 공격력 +5 공격 속도 +50%"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 5% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "곡괭이로 블록을 캐면 바라보는 면 기준 3x3을 한 번에 캡니다. 웅크리고 캘 시 하나만 캡니다."
+            },
+            {
+              "count": 10,
+              "battleRoyale": true,
+              "effect": "곡괭이의 공격력 +5 공격 속도 +50%"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 173,
+      "time": "2026-12-12T04:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "porter",
+      "name": "짐꾼",
+      "changes": {
+        "description": {
+          "before": "18칸 짜리 귀속 배낭 아이템을 얻습니다.",
+          "after": "27칸 짜리 귀속 배낭 아이템을 얻습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 174,
+      "time": "2026-12-12T04:07:27",
+      "action": "add",
+      "kind": "augment",
+      "id": "blaze_human",
+      "name": "블레이즈 인간",
+      "data": {
+        "id": "blaze_human",
+        "name": "블레이즈 인간",
+        "tier": "gold",
+        "description": "화염 피해, 영구 느린 낙하 I / 물, 비에 피해를 입습니다.",
+        "synergies": [
+          "race"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 175,
+      "time": "2026-12-12T04:08:42",
+      "action": "add",
+      "kind": "augment",
+      "id": "spider_legs",
+      "name": "거미 다리",
+      "data": {
+        "id": "spider_legs",
+        "name": "거미 다리",
+        "tier": "iron",
+        "description": "벽을 타고 오를 수 있고, 거미줄에 영향을 받지 않습니다.",
+        "synergies": [
+          "race"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 176,
+      "time": "2026-12-12T04:10:30",
+      "action": "add",
+      "kind": "augment",
+      "id": "creeper_heart",
+      "name": "크리퍼의 심장",
+      "data": {
+        "id": "creeper_heart",
+        "name": "크리퍼의 심장",
+        "tier": "diamond",
+        "description": "사망 시 폭발을 일으킵니다. 폭발력은 최대 체력이 높을수록 증가합니다. (체력 20에서 3)",
+        "synergies": [
+          "race"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 177,
+      "time": "2026-12-12T04:11:41",
+      "action": "add",
+      "kind": "augment",
+      "id": "golem_body",
+      "name": "골렘의 신체",
+      "data": {
+        "id": "golem_body",
+        "name": "골렘의 신체",
+        "tier": "diamond",
+        "description": "방어력 +6, 방어 강도 +2, 밀치기에 면역 / 이동 속도 -15%, 물 속으로 빠르게 가라앉음",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 178,
+      "time": "2026-12-12T04:11:49",
+      "action": "edit",
+      "kind": "augment",
+      "id": "golem_body",
+      "name": "골렘의 신체",
+      "changes": {
+        "synergies": {
+          "before": [],
+          "after": [
+            "race"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 179,
+      "time": "2026-12-12T04:15:30",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "race",
+      "name": "종족",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "1"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "2"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "3"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "같은 종족 몹이 공격하지 않습니다."
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "최대 체력 +4"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "종족 증강의 단점을 제거합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 180,
+      "time": "2026-12-12T04:15:38",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "race",
+      "name": "종족",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "같은 종족 몹이 공격하지 않습니다."
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "최대 체력 +4"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "종족 증강의 단점을 제거합니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "같은 종족 몹이 공격하지 않습니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "종족 증강의 단점을 제거합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 181,
+      "time": "2026-12-12T04:16:14",
+      "action": "add",
+      "kind": "synergy",
+      "id": "lumberjack",
+      "name": "나무꾼",
+      "data": {
+        "id": "lumberjack",
+        "name": "나무꾼",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "도끼 피해량 +15%"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "도끼 공격속도 +30%"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 182,
+      "time": "2026-12-12T04:16:36",
+      "action": "edit",
+      "kind": "augment",
+      "id": "chop_tree",
+      "name": "챱트리",
+      "changes": {
+        "name": {
+          "before": "나무꾼",
+          "after": "챱트리"
+        },
+        "synergies": {
+          "before": [],
+          "after": [
+            "lumberjack"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 183,
+      "time": "2026-12-12T04:16:50",
+      "action": "edit",
+      "kind": "augment",
+      "id": "chop_tree",
+      "name": "찹트리",
+      "changes": {
+        "name": {
+          "before": "챱트리",
+          "after": "찹트리"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 184,
+      "time": "2026-12-12T04:16:59",
+      "action": "edit",
+      "kind": "augment",
+      "id": "chop_tree",
+      "name": "찹트리",
+      "changes": {
+        "description": {
+          "before": "나무 밑동을 캐면 나무 전체가 한 번에 캐집니다.",
+          "after": "도끼로 나무 밑동을 캐면 나무 전체가 한 번에 캐집니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 185,
+      "time": "2026-12-12T04:18:30",
+      "action": "edit",
+      "kind": "augment",
+      "id": "sword_specialist",
+      "name": "도검 전문가",
+      "changes": {
+        "description": {
+          "before": "검의 공격력이 2 증가합니다. 대신 다른 무기의 피해가 2 감소합니다.",
+          "after": "검의 공격력이 2 증가합니다. 대신 다른 무기(창, 삼지창, 철퇴, 도끼)의 피해가 2 감소합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 186,
+      "time": "2026-12-12T04:19:03",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "warrior",
+      "name": "전사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "공격력 +1, 최대 체력 +2"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "공격 속도 +25%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
+            },
+            {
+              "count": 7,
+              "battleRoyale": true,
+              "effect": "처치 시 6초 동안 이동속도 +30%, 재생 II 부여, 쿨다운 10초"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "공격력 +1, 최대 체력 +2"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "공격 속도 +25%, 최대 체력 +2"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "피해를 주고받으면 3초 동안 이동 속도 +30%"
+            },
+            {
+              "count": 7,
+              "battleRoyale": true,
+              "effect": "처치 시 6초 동안 이동속도 +30%, 재생 II 부여, 쿨다운 10초"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 187,
+      "time": "2026-12-12T04:23:09",
+      "action": "add",
+      "kind": "synergy",
+      "id": "swordsman",
+      "name": "검사",
+      "data": {
+        "id": "swordsman",
+        "name": "검사",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "검 피해 +2, 휩쓸기 피해가 25% 증가합니다."
+          },
+          {
+            "count": 4,
+            "battleRoyale": false,
+            "effect": "검 공격속도 +50%, 검을 허공에 휘둘러도 휩쓸기가 발동합니다."
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 188,
+      "time": "2026-12-12T04:23:20",
+      "action": "edit",
+      "kind": "augment",
+      "id": "sword_specialist",
+      "name": "도검 전문가",
+      "changes": {
+        "synergies": {
+          "before": [
+            "warrior"
+          ],
+          "after": [
+            "swordsman"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 189,
+      "time": "2026-12-12T04:23:28",
+      "action": "edit",
+      "kind": "augment",
+      "id": "sharp_edge",
+      "name": "날 선 칼날",
+      "changes": {
+        "synergies": {
+          "before": [
+            "warrior"
+          ],
+          "after": [
+            "swordsman",
+            "warrior"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 190,
+      "time": "2026-12-12T04:23:43",
+      "action": "edit",
+      "kind": "augment",
+      "id": "warlord",
+      "name": "전쟁군주",
+      "changes": {
+        "synergies": {
+          "before": [
+            "warrior"
+          ],
+          "after": [
+            "warrior",
+            "swordsman"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 191,
+      "time": "2026-12-12T04:25:10",
+      "action": "add",
+      "kind": "augment",
+      "id": "spin_slash",
+      "name": "회전 베기",
+      "data": {
+        "id": "spin_slash",
+        "name": "회전 베기",
+        "tier": "gold",
+        "description": "[액티브] 검으로 주변을 베어 검 공격력만큼의 피해를 입힙니다. *검을 들고있어야합니다. 쿨다운 10초",
+        "synergies": [
+          "swordsman"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 192,
+      "time": "2026-12-12T04:26:36",
+      "action": "add",
+      "kind": "synergy",
+      "id": "thunder",
+      "name": "천둥",
+      "data": {
+        "id": "thunder",
+        "name": "천둥",
+        "levels": [
+          {
+            "count": 1,
+            "battleRoyale": false,
+            "effect": "자신이 사용한 번개 효과에 면역됩니다."
+          },
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "번개로 입히는 피해 +15%"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 193,
+      "time": "2026-12-12T04:28:21",
+      "action": "add",
+      "kind": "augment",
+      "id": "thunder_blade",
+      "name": "천둥검",
+      "data": {
+        "id": "thunder_blade",
+        "name": "천둥검",
+        "tier": "diamond",
+        "description": "적에게 검으로 피해를 입힐 시 5% 확률로 대상에게 낙뢰가 쳐 번개 피해를 입힙니다.\n발동 시 4초 동안 이동속도 +40%",
+        "synergies": [
+          "swordsman",
+          "thunder"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 194,
+      "time": "2026-12-12T04:28:29",
+      "action": "edit",
+      "kind": "augment",
+      "id": "thunder_blade",
+      "name": "천둥검",
+      "changes": {
+        "description": {
+          "before": "적에게 검으로 피해를 입힐 시 5% 확률로 대상에게 낙뢰가 쳐 번개 피해를 입힙니다.\n발동 시 4초 동안 이동속도 +40%",
+          "after": "검으로 피해를 입힐 시 5% 확률로 대상에게 낙뢰가 쳐 번개 피해를 입힙니다.\n발동 시 4초 동안 이동속도 +40%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 195,
+      "time": "2026-12-12T04:29:26",
+      "action": "add",
+      "kind": "augment",
+      "id": "swordsmanship_1",
+      "name": "검술 숙련 I",
+      "data": {
+        "id": "swordsmanship_1",
+        "name": "검술 숙련 I",
+        "tier": "iron",
+        "description": "검 공격력 +1, 검 공격속도 +10%",
+        "synergies": [
+          "swordsman"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 196,
+      "time": "2026-12-12T04:29:42",
+      "action": "add",
+      "kind": "augment",
+      "id": "swordsmanship_2",
+      "name": "검술 숙련 II",
+      "data": {
+        "id": "swordsmanship_2",
+        "name": "검술 숙련 II",
+        "tier": "gold",
+        "description": "검 공격력 +2, 검 공격속도 +20%",
+        "synergies": [
+          "swordsman"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 197,
+      "time": "2026-12-12T04:30:01",
+      "action": "edit",
+      "kind": "augment",
+      "id": "swordsmanship_2",
+      "name": "검술 숙련 II",
+      "changes": {
+        "description": {
+          "before": "검 공격력 +2, 검 공격속도 +20%",
+          "after": "검 공격력 +1, 검 공격속도 +30%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 198,
+      "time": "2026-12-12T04:30:19",
+      "action": "edit",
+      "kind": "augment",
+      "id": "sharp_edge",
+      "name": "날 선 칼날",
+      "changes": {
+        "description": {
+          "before": "공격력 +2",
+          "after": "공격력 +1, 검 공격력 +1"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 199,
+      "time": "2026-12-12T04:30:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "swordsmanship_2",
+      "name": "검술 숙련 II",
+      "changes": {
+        "battleRoyale": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 200,
+      "time": "2026-12-12T04:30:46",
+      "action": "edit",
+      "kind": "augment",
+      "id": "swordsmanship_1",
+      "name": "검술 숙련 I",
+      "changes": {
+        "battleRoyale": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 201,
+      "time": "2026-12-12T04:33:30",
+      "action": "add",
+      "kind": "augment",
+      "id": "master_angler",
+      "name": "강태공",
+      "data": {
+        "id": "master_angler",
+        "name": "강태공",
+        "tier": "gold",
+        "description": "낚시 행운 +2, 가끔 특별한 물고기가 낚입니다. 특별한 물고기를 상점에 판매 시 증강 조각 +1",
+        "synergies": [
+          "merchant"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 202,
+      "time": "2026-12-12T04:36:27",
+      "action": "add",
+      "kind": "synergy",
+      "id": "wanderer",
+      "name": "방랑자",
+      "data": {
+        "id": "wanderer",
+        "name": "방랑자",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "주변(100블록)에 아무 플레이어도 없을 경우 이동속도 +30%"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "방랑자 효과 범위를 50 블록으로 낮춥니다."
+          },
+          {
+            "count": 4,
+            "battleRoyale": true,
+            "effect": "방랑자 효과 범위를 제거합니다. 대신 플레이어와 전투 중일 경우 효과가 꺼집니다."
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 203,
+      "time": "2026-12-12T04:36:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "master_angler",
+      "name": "강태공",
+      "changes": {
+        "synergies": {
+          "before": [
+            "merchant"
+          ],
+          "after": [
+            "merchant",
+            "wanderer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 204,
+      "time": "2026-12-12T04:36:59",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "thunder",
+      "name": "천둥",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "자신이 사용한 번개 효과에 면역됩니다."
+            },
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "번개로 입히는 피해 +15%"
+            }
+          ],
+          "after": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "자신이 사용한 번개 효과에 면역됩니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 205,
+      "time": "2026-12-12T04:40:21",
+      "action": "add",
+      "kind": "augment",
+      "id": "axe_throw",
+      "name": "도끼 투척",
+      "data": {
+        "id": "axe_throw",
+        "name": "도끼 투척",
+        "tier": "gold",
+        "description": "도끼를 들고 웅크린 채 우클릭하면 손에 들고 있는 도끼를 던집니다. 투척한 도끼는 25% 증가한 도끼 피해를 입힙니다.",
+        "synergies": [
+          "lumberjack",
+          "warrior"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "8초 이내에 도끼를 줍지 않으면 다른 플레이어도 도끼를 주울 수 있게됩니다."
+      },
+      "applied": true
+    },
+    {
+      "seq": 206,
+      "time": "2026-12-12T04:46:32",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "explorer",
+      "name": "탐험가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "."
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 다시 방문해야 반영됩니다."
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 207,
+      "time": "2026-12-12T04:46:48",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "explorer",
+      "name": "탐험가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 다시 방문해야 반영됩니다."
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
     }
   ]
 }

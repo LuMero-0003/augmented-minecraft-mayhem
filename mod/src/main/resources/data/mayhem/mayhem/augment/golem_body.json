@@ -1,0 +1,36 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "race"
+  ],
+  "icon": "minecraft:iron_block",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:armor",
+      "amount": 6
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:armor_toughness",
+      "amount": 2
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:knockback_resistance",
+      "amount": 1
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": -0.15,
+      "operation": "add_multiplied_base",
+      "source": "drawback"
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:heavy",
+      "amount": 1
+    }
+  ]
+}

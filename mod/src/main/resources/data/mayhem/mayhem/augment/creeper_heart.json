@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "race"
+  ],
+  "icon": "minecraft:gunpowder",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:death_explosion",
+      "amount": 1
+    }
+  ]
+}

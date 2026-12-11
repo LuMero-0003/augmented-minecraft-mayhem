@@ -16,7 +16,7 @@ public abstract class LivingEntityEffectMixin {
 	@Inject(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z",
 			at = @At("HEAD"), cancellable = true)
 	private void mayhem$selfImmune(MobEffectInstance effect, Entity source, CallbackInfoReturnable<Boolean> cir) {
-		if (!Alchemy.allow((LivingEntity) (Object) this, effect)) {
+		if (!Alchemy.allow((LivingEntity) (Object) this, effect) || !com.mayhem.wild.Wild.allow((LivingEntity) (Object) this, effect)) {
 			cir.setReturnValue(false);
 		}
 	}

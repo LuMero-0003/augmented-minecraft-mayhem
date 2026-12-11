@@ -33,6 +33,7 @@ public class MayhemClient implements ClientModInitializer {
 		ClientSettings.load();
 		AugmentKeys.init();
 		com.mayhem.client.forge.ForgeScrollClient.init();
+		com.mayhem.client.combat.CombatClient.init();
 		// 접속 시 버전 확인: 서버가 묻으면 자기 버전을 답한다(판정은 서버)
 		net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking.registerGlobalReceiver(
 				com.mayhem.network.VersionCheckPayload.TYPE, (payload, context) -> context.responseSender()
@@ -84,6 +85,7 @@ public class MayhemClient implements ClientModInitializer {
 			ClientSkillState.tick();
 			ClientGameResult.tick(client);
 			com.mayhem.client.mobility.AirJumpClient.tick(client);
+			com.mayhem.client.combat.CombatClient.tick(client);
 			LootSenseClient.tick(client);
 			OreSenseClient.tick(client);
 		});

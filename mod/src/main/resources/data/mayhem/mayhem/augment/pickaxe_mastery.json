@@ -1,0 +1,20 @@
+{
+  "tier": "iron",
+  "tags": [
+    "miner"
+  ],
+  "icon": "minecraft:iron_pickaxe",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:block_break_speed",
+      "amount": 0.1,
+      "operation": "add_multiplied_base"
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:mining_fortune",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "alchemist"
+  ],
+  "icon": "minecraft:brewing_stand",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:potion_dice",
+      "amount": 1
+    }
+  ]
+}

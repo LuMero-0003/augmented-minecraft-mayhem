@@ -1,0 +1,30 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:attack_damage",
+          "amount": 0.15,
+          "operation": "add_multiplied_base",
+          "source": "always",
+          "held": "#minecraft:axes"
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:attack_speed",
+          "amount": 0.3,
+          "operation": "add_multiplied_base",
+          "source": "always",
+          "held": "#minecraft:axes"
+        }
+      ]
+    }
+  ]
+}

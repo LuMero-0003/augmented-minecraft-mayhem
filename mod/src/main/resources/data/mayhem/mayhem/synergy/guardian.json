@@ -38,12 +38,30 @@
     },
     {
       "count": 5,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:armor",
+          "amount": 4,
+          "source": "always",
+          "held": "minecraft:shield",
+          "hand": "off_hand"
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:shield_unbreakable",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 6,
       "mode": "battle_royale",
       "effects": [
         {
           "type": "scaled_attribute",
           "attribute": "minecraft:armor_toughness",
-          "amount": 4,
+          "amount": 6,
           "source": "health_below",
           "threshold": 0.5
         }

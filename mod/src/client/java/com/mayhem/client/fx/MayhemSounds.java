@@ -75,6 +75,15 @@ public final class MayhemSounds {
 		play(SoundEvents.AMETHYST_BLOCK_CHIME, 1.6F, 0.8F);
 	}
 
+	/** 액티브 보관함: 장착·해제·선택 */
+	public static void equip() {
+		play(SoundEvents.ARMOR_EQUIP_GENERIC, 1.2F, 0.7F);
+	}
+
+	public static void select() {
+		play(SoundEvents.UI_BUTTON_CLICK, 1.4F, 0.4F);
+	}
+
 	public static void denied() {
 		play(com.mayhem.skill.ModSounds.UI_SKILL_DENIED, 1F, 0.8F);
 	}

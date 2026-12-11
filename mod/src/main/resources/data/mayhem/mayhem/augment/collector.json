@@ -1,0 +1,12 @@
+{
+  "tier": "diamond",
+  "tags": [],
+  "icon": "minecraft:item_frame",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:collector",
+      "amount": 1
+    }
+  ]
+}

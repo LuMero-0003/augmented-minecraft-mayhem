@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "lumberjack"
+  ],
+  "icon": "minecraft:iron_axe",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:tree_fell",
+      "amount": 256
+    }
+  ]
+}

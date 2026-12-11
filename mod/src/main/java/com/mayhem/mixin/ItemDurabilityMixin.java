@@ -14,6 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class ItemDurabilityMixin {
 	@Inject(method = "processDurabilityChange", at = @At("RETURN"), cancellable = true)
 	private void mayhem$saveDurability(int amount, ServerLevel level, ServerPlayer player, CallbackInfoReturnable<Integer> cir) {
+		if (player != null && ((ItemStack) (Object) this).is(net.minecraft.tags.ItemTags.PICKAXES)
+				&& com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.PICKAXE_UNBREAKABLE) > 0) {
+			cir.setReturnValue(0); // 광신: 곡괭이 내구도가 닳지 않음
+			return;
+		}
 		int saved = Blacksmith.saveDurability(cir.getReturnValue(), player, level.getRandom());
 		if (saved != cir.getReturnValue()) {
 			cir.setReturnValue(saved);

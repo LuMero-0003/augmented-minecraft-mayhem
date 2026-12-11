@@ -122,6 +122,17 @@ public final class ScaledEffects {
 	}
 
 	static float factor(ServerPlayer player, ScaledAttributeEffect effect, Identifier modifierId, Set<Identifier> rampSeen) {
+		if (effect.held().isPresent()) {
+			net.minecraft.world.item.ItemStack stack = effect.hand() == ScaledAttributeEffect.Hand.OFF_HAND
+					? player.getOffhandItem() : player.getMainHandItem();
+			if (stack.isEmpty() || !effect.held().get().matches(stack)) {
+				return 0;
+			}
+		}
+		Conditions.When condition = effect.source().condition();
+		if (condition != null) {
+			return condition.test(player) ? 1 : 0;
+		}
 		float healthRatio = player.getMaxHealth() <= 0 ? 1 : player.getHealth() / player.getMaxHealth();
 		return switch (effect.source()) {
 			case MISSING_HEALTH -> Math.clamp(1 - healthRatio, 0F, 1F);
@@ -129,6 +140,7 @@ public final class ScaledEffects {
 			case SCALE -> (float) Math.max(0, player.getAttributeValue(Attributes.SCALE) - 1);
 			case COMBAT -> CombatTracker.ticksSince(player) <= effect.seconds() * 20 ? 1 : 0;
 			case RAMPAGE -> BuffTimers.ticksSince(player, "rampage") <= effect.seconds() * 20 ? 1 : 0;
+			case ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK -> 0;
 			case SPRINT -> {
 				rampSeen.add(modifierId);
 				Map<Identifier, Float> ramp = RAMP.computeIfAbsent(player.getUUID(), id -> new HashMap<>());

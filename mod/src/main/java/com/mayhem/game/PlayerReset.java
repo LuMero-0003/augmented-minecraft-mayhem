@@ -43,6 +43,7 @@ public final class PlayerReset {
 		resetStats(player);
 		BoundItems.clear(player);
 		ItemGrants.clearPending(player);
+		com.mayhem.item.BackpackItem.clear(player);
 		player.inventoryMenu.broadcastFullState();
 		Mayhem.LOGGER.info("Reset {} for the new game", player.getPlainTextName());
 	}

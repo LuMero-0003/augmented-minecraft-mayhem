@@ -1,0 +1,23 @@
+{
+  "tier": "iron",
+  "tags": [
+    "swordsman"
+  ],
+  "icon": "minecraft:iron_sword",
+  "effects": [
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 2,
+      "source": "always",
+      "held": "#minecraft:swords"
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": -2,
+      "source": "always",
+      "held": "#mayhem:non_sword_weapons"
+    }
+  ]
+}

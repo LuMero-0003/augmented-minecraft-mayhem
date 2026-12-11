@@ -1,6 +1,8 @@
 {
   "tier": "iron",
-  "tags": [],
+  "tags": [
+    "wild"
+  ],
   "icon": "minecraft:bread",
   "effects": [
     {

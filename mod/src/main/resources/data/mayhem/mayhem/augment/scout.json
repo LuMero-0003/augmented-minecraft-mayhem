@@ -1,6 +1,8 @@
 {
   "tier": "emerald",
-  "tags": [],
+  "tags": [
+    "wild"
+  ],
   "icon": "minecraft:spyglass",
   "unlock": {
     "type": "collect_item",

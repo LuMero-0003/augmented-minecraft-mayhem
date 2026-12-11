@@ -1,6 +1,7 @@
 {
   "tier": "gold",
   "tags": [
+    "swordsman",
     "warrior"
   ],
   "icon": "minecraft:iron_sword",
@@ -8,7 +9,14 @@
     {
       "type": "attribute",
       "attribute": "minecraft:attack_damage",
-      "amount": 2
+      "amount": 1
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 1,
+      "source": "always",
+      "held": "#minecraft:swords"
     }
   ]
 }

@@ -55,11 +55,13 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.takeScreenshot(TestScreenshotOptions.of("augment_rerolled"));
 
 			// 3) 선택: 카드를 클릭하면 화면 닫힘, 서버에 1개 보유
-			String pickName = context.computeOnClient(mc -> com.mayhem.client.screen.AugmentCard.name(
-					ClientAugmentState.offer().orElseThrow().slots().get(1).augment()).getString());
+			net.minecraft.resources.Identifier pickId = context.computeOnClient(mc ->
+					ClientAugmentState.offer().orElseThrow().slots().get(1).augment());
+			String pickName = context.computeOnClient(mc -> com.mayhem.client.screen.AugmentCard.name(pickId).getString());
 			context.clickScreenButton(pickName);
 			context.waitFor(mc -> mc.gui.screen() == null);
-			require(world.getServer().computeOnServer(s -> data(s).owned().size() == 1), "one augment owned after pick");
+			// 주사위류는 고르면 증강을 더 주므로 개수가 아니라 고른 증강 보유로 확인
+			require(world.getServer().computeOnServer(s -> data(s).owned().containsKey(pickId)), "picked augment owned");
 
 			// 4) 연출 OFF + 다시 열기 → 내려놓기: 후보는 서버에 남는다
 			context.waitFor(mc -> appliedMayhemEffects(mc).isEmpty());
@@ -355,7 +357,7 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 				com.mayhem.skill.SkillService.sync(p);
 				p.getInventory().setSelectedSlot(0);
 			});
-			context.waitFor(mc -> com.mayhem.client.ClientSkillState.slots().size() == 3);
+			context.waitFor(mc -> com.mayhem.client.ClientSkillState.filledSlots() == 3);
 			context.waitTicks(2);
 			context.takeScreenshot(TestScreenshotOptions.of("active_bar"));
 			context.getInput().pressKey(AugmentKeys.ACTIVE[0]);
@@ -383,6 +385,48 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 					|| id.getPath().startsWith("skill/second_wind")));
 			context.waitTicks(8);
 			context.takeScreenshot(TestScreenshotOptions.of("skill_second_wind"));
+
+			// 13-2) 액티브 보관함: 4번째 액티브는 보관함으로, 클릭 장착(교체)·끌어서 해제
+			world.getServer().runOnServer(s -> {
+				net.minecraft.server.level.ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
+				p.setAttached(com.mayhem.augment.ModAttachments.PLAYER_AUGMENTS,
+						AugmentService.data(p).withAddedStack(Mayhem.id("teleport")));
+				// 앞 단계 충격파의 전투 상태·쿨다운을 비운다(전투 중·쿨다운 중에는 교체 불가)
+				com.mayhem.augment.CombatTracker.clear(p);
+				com.mayhem.skill.SkillService.resetCooldowns(p);
+			});
+			context.waitFor(mc -> com.mayhem.client.ClientSkillState.storage().size() == 1
+					&& com.mayhem.client.ClientSkillState.remaining(0) == 0 && !com.mayhem.client.ClientSkillState.inCombat());
+			context.getInput().pressKey(AugmentKeys.LOADOUT);
+			context.waitFor(mc -> mc.gui.screen() instanceof com.mayhem.client.screen.ActiveLoadoutScreen);
+			context.waitTicks(2);
+			context.takeScreenshot(TestScreenshotOptions.of("active_loadout"));
+			double loadoutGui = context.computeOnClient(mc -> mc.getWindow().getGuiScale());
+			int[] stored = context.computeOnClient(mc -> ((com.mayhem.client.screen.ActiveLoadoutScreen) mc.gui.screen()).storageCenter(0));
+			int[] third = context.computeOnClient(mc -> ((com.mayhem.client.screen.ActiveLoadoutScreen) mc.gui.screen()).slotCenter(2));
+			context.getInput().setCursorPos(stored[0] * loadoutGui, stored[1] * loadoutGui);
+			context.getInput().pressMouse(0);
+			context.getInput().setCursorPos(third[0] * loadoutGui, third[1] * loadoutGui);
+			context.getInput().pressMouse(0);
+			context.waitFor(mc -> com.mayhem.client.ClientSkillState.slots().get(2).augment().equals(Mayhem.id("teleport"))
+					&& com.mayhem.client.ClientSkillState.storage().stream().anyMatch(e -> e.augment().equals(Mayhem.id("berserk"))));
+			int[] first = context.computeOnClient(mc -> ((com.mayhem.client.screen.ActiveLoadoutScreen) mc.gui.screen()).slotCenter(0));
+			int[] end = context.computeOnClient(mc -> ((com.mayhem.client.screen.ActiveLoadoutScreen) mc.gui.screen()).storageEnd());
+			context.getInput().setCursorPos(first[0] * loadoutGui, first[1] * loadoutGui);
+			context.getInput().holdMouse(0);
+			context.waitTicks(1);
+			context.getInput().setCursorPos((first[0] + 10) * loadoutGui, (first[1] + 10) * loadoutGui);
+			context.waitTicks(1);
+			context.getInput().setCursorPos(end[0] * loadoutGui, end[1] * loadoutGui);
+			context.waitTicks(1);
+			context.getInput().releaseMouse(0);
+			context.waitFor(mc -> com.mayhem.client.ClientSkillState.slots().get(0).isEmpty()
+					&& com.mayhem.client.ClientSkillState.storage().size() == 2);
+			context.waitTicks(2);
+			context.takeScreenshot(TestScreenshotOptions.of("active_loadout_after"));
+			context.runOnClient(mc -> mc.gui.setScreen(null));
+			context.waitTicks(2);
+			context.takeScreenshot(TestScreenshotOptions.of("active_bar_empty_slot"));
 
 			// 14) 정예 몹 표시: 강화 1·2·3개 몹의 색별 입자 오라 + 이름 ★
 			world.getServer().runOnServer(s -> {

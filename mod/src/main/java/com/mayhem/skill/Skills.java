@@ -45,7 +45,9 @@ public final class Skills {
 			Map.entry("fragment", Skills::fragment),
 			Map.entry("rampage", Skills::rampage),
 			Map.entry("vanish", com.mayhem.stealth.Assassin::vanish),
-			Map.entry("shadow_step", com.mayhem.stealth.Assassin::shadowStep));
+			Map.entry("shadow_step", com.mayhem.stealth.Assassin::shadowStep),
+			Map.entry("spin_slash", com.mayhem.combat.Swordsman::spinSlash),
+			Map.entry("lightning", com.mayhem.combat.Swordsman::lightning));
 	/** 순간이동 최대 거리(power 1 기준) */
 	public static final double TELEPORT_RANGE = 20;
 
@@ -249,10 +251,10 @@ public final class Skills {
 		return true;
 	}
 
-	/** 피버 타임: 성급함 II 5 × power초. */
+	/** 피버 타임: 성급함 III 5 × power초. */
 	private static boolean fever(Skill.Context c) {
 		ServerPlayer player = c.player();
-		player.addEffect(new MobEffectInstance(MobEffects.HASTE, Math.round(100 * c.power()), 1));
+		player.addEffect(new MobEffectInstance(MobEffects.HASTE, Math.round(100 * c.power()), 2));
 		particles(player.level(), ParticleTypes.WAX_ON, player.getX(), player.getY() + 1, player.getZ(), 20, 0.5);
 		sound(player, ModSounds.SKILL_FEVER, 1F);
 		return true;

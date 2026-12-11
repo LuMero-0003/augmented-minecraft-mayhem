@@ -77,6 +77,14 @@ public final class ModItems {
 	public static final Item PORTABLE_FORGE = register("portable_forge",
 			new Item.Properties().stacksTo(1).component(FORGE_MODE, 0), com.mayhem.forge.PortableForgeItem::new);
 
+	/** 짐꾼: 27칸 귀속 배낭(내용은 플레이어 첨부 mayhem:backpack) */
+	public static final Item BACKPACK = register("backpack",
+			new Item.Properties().stacksTo(1).component(BOUND, net.minecraft.util.Unit.INSTANCE), BackpackItem::new);
+	/** 강태공: 특별한 물고기(상점 판매용) */
+	public static final Item LEGENDARY_FISH = register("legendary_fish",
+			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)
+					.component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true), Item::new);
+
 	private static Item armor(String path, net.minecraft.world.item.equipment.ArmorType type) {
 		return register(path, new Item.Properties().humanoidArmor(STEEL_ARMOR, type), Item::new);
 	}

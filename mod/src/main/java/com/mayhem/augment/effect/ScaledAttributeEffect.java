@@ -18,10 +18,13 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
  * <li>scale: 크기 속성 - 1(크기 +100%당 amount)</li>
  * <li>sprint: 달리는 동안 seconds초에 걸쳐 0→1, 달리지 않으면 같은 속도로 감소</li>
  * <li>combat: 생명체와 피해를 주고받은 뒤 seconds초 동안 1</li>
+ * <li>always / out_of_combat / night / day / dark / night_or_dark / alone / drawback: 조건이 맞으면 1({@link com.mayhem.augment.Conditions})</li>
  * </ul>
+ * held(선택): 손에 든 아이템이 필터("#ns:tag" 또는 "ns:id")와 맞을 때만 켜진다. hand는 main_hand(기본)·off_hand.
  */
 public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation,
-		Source source, float threshold, float seconds, AugmentDefinition.Mode mode) implements AugmentEffect {
+		Source source, float threshold, float seconds, AugmentDefinition.Mode mode,
+		java.util.Optional<RegistryFilter> held, Hand hand) implements AugmentEffect {
 	public static final String TYPE = "scaled_attribute";
 
 	public static final MapCodec<ScaledAttributeEffect> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -33,8 +36,21 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 			Codec.floatRange(0F, 1F).optionalFieldOf("threshold", 0.5F).forGetter(ScaledAttributeEffect::threshold),
 			Codec.floatRange(0.05F, 600F).optionalFieldOf("seconds", 3F).forGetter(ScaledAttributeEffect::seconds),
 			AugmentDefinition.Mode.CODEC.optionalFieldOf("mode", AugmentDefinition.Mode.ANY)
-					.forGetter(ScaledAttributeEffect::mode)
+					.forGetter(ScaledAttributeEffect::mode),
+			RegistryFilter.CODEC.optionalFieldOf("held").forGetter(ScaledAttributeEffect::held),
+			Hand.CODEC.optionalFieldOf("hand", Hand.MAIN_HAND).forGetter(ScaledAttributeEffect::hand)
 	).apply(instance, ScaledAttributeEffect::new));
+
+	public enum Hand implements StringRepresentable {
+		MAIN_HAND, OFF_HAND;
+
+		public static final Codec<Hand> CODEC = StringRepresentable.fromEnum(Hand::values);
+
+		@Override
+		public String getSerializedName() {
+			return name().toLowerCase(Locale.ROOT);
+		}
+	}
 
 	@Override
 	public String type() {
@@ -48,7 +64,23 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 		SPRINT,
 		COMBAT,
 		/** 스킬 rampage가 켜진 뒤 seconds초 동안 1 */
-		RAMPAGE;
+		RAMPAGE,
+		ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK;
+
+		/** 조건형 source면 해당 조건, 아니면 null */
+		public com.mayhem.augment.Conditions.@org.jspecify.annotations.Nullable When condition() {
+			return switch (this) {
+				case ALWAYS -> com.mayhem.augment.Conditions.When.ALWAYS;
+				case OUT_OF_COMBAT -> com.mayhem.augment.Conditions.When.OUT_OF_COMBAT;
+				case NIGHT -> com.mayhem.augment.Conditions.When.NIGHT;
+				case DAY -> com.mayhem.augment.Conditions.When.DAY;
+				case DARK -> com.mayhem.augment.Conditions.When.DARK;
+				case NIGHT_OR_DARK -> com.mayhem.augment.Conditions.When.NIGHT_OR_DARK;
+				case ALONE -> com.mayhem.augment.Conditions.When.ALONE;
+				case DRAWBACK -> com.mayhem.augment.Conditions.When.DRAWBACK;
+				default -> null;
+			};
+		}
 
 		public static final Codec<Source> CODEC = StringRepresentable.fromEnum(Source::values);
 

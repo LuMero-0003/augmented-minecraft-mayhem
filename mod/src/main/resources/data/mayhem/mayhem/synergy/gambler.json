@@ -17,6 +17,15 @@
           "tier": "diamond"
         }
       ]
+    },
+    {
+      "count": 6,
+      "effects": [
+        {
+          "type": "synergy_bonus",
+          "amount": 1
+        }
+      ]
     }
   ]
 }

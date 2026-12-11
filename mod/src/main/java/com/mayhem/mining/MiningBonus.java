@@ -44,6 +44,8 @@ public final class MiningBonus {
 	public static final Holder<Attribute> AUTO_SMELT = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE,
 			Mayhem.id("auto_smelt"), new RangedAttribute("attribute.name.mayhem.auto_smelt", 0.0, 0.0, 1.0));
 	public static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores"));
+	/** 미다스의 손이 금 원석으로 바꾸는 블록(돌·심층암) */
+	public static final TagKey<Block> MIDAS_BLOCKS = TagKey.create(Registries.BLOCK, Mayhem.id("midas_blocks"));
 
 	private MiningBonus() {
 	}
@@ -111,6 +113,13 @@ public final class MiningBonus {
 	public static List<ItemStack> drops(BlockState state, ServerLevel level, BlockPos pos, ServerPlayer player,
 			ItemStack tool, java.util.function.Function<ItemStack, List<ItemStack>> original) {
 		List<ItemStack> drops = original.apply(withFortune(tool, fortuneOf(player), level));
+		double midas = com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.MIDAS);
+		if (midas > 0 && state.is(MIDAS_BLOCKS) && !drops.isEmpty() && !hasSilkTouch(tool, level)
+				&& level.getRandom().nextDouble() < midas) {
+			// 미다스의 손: 돌·심층암 대신 금 원석(자동 제련이면 금 주괴)
+			List<ItemStack> gold = List.of(new ItemStack(net.minecraft.world.item.Items.RAW_GOLD));
+			return autoSmelt(player) ? smelt(gold, level, pos) : gold;
+		}
 		if (autoSmelt(player) && state.is(ORES) && !hasSilkTouch(tool, level)) {
 			return smelt(drops, level, pos);
 		}

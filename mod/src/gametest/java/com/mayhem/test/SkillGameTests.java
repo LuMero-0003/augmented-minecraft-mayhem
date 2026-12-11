@@ -5,6 +5,7 @@ import com.mayhem.augment.AugmentService;
 import com.mayhem.augment.ModAttachments;
 import com.mayhem.augment.effect.TriggerEffect;
 import com.mayhem.game.GameState;
+import com.mayhem.skill.ActiveLoadout;
 import com.mayhem.skill.SkillService;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -87,7 +88,7 @@ public class SkillGameTests {
 	}
 
 	@GameTest
-	public void noActiveOffersWhenSlotsFull(GameTestHelper helper) {
+	public void activeOffersContinuePastSlots(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
 		running(server);
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
@@ -96,21 +97,69 @@ public class SkillGameTests {
 		give(player, "shockwave");
 		give(player, "berserk");
 		check(helper, AugmentService.ownedActiveCount(server, AugmentService.data(player)) == 3, "three actives owned");
-		// 제시된 단일 증강은 다시 안 나오므로, 후보가 바닥날 때까지 반복해 모든 등급을 훑는다
-		for (int round = 0; round < 12; round++) {
+		// 액티브 수 제한이 없으므로 슬롯이 다 차도 액티브 증강이 후보에 나올 수 있다
+		boolean offered = false;
+		// 제시된 증강은 다시 안 나오므로 후보가 바닥날 때까지 돌리면 모든 증강이 한 번씩 나온다
+		for (int round = 0; round < 200 && !offered; round++) {
 			player.setAttached(ModAttachments.PLAYER_AUGMENTS, AugmentService.data(player).withTokens(1));
 			AugmentService.Result result = AugmentService.open(player);
 			if (result == AugmentService.Result.NO_CANDIDATES) {
 				break;
 			}
-			check(helper, result == AugmentService.Result.OK, "offer opened: " + result);
 			for (var slot : AugmentService.data(player).offer().orElseThrow().slots()) {
-				boolean active = com.mayhem.augment.AugmentRegistry.get(server, slot.augment())
+				offered |= com.mayhem.augment.AugmentRegistry.get(server, slot.augment())
 						.map(com.mayhem.augment.AugmentDefinition::isActive).orElse(false);
-				check(helper, !active, "active augment offered with full slots: " + slot.augment());
 			}
 			AugmentService.forfeit(player);
 		}
+		check(helper, offered, "active augments still offered with full slots");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void activeLoadoutStashAndSwap(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		running(server);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		AugmentService.resetIfNewGame(player);
+		SkillService.resetCooldowns(player);
+		for (String id : new String[] {"dash", "shockwave", "berserk", "teleport"}) {
+			give(player, id);
+		}
+		var dash = Mayhem.id("dash");
+		var berserk = Mayhem.id("berserk");
+		var teleport = Mayhem.id("teleport");
+		var slots = ActiveLoadout.slots(player);
+		check(helper, slots[0].equals(dash) && slots[2].equals(berserk), "first three in acquisition order");
+		check(helper, ActiveLoadout.storage(player).equals(java.util.List.of(teleport)), "fourth goes to stash");
+		// 보관함 → 슬롯 2: 광폭화는 보관함으로
+		check(helper, ActiveLoadout.move(player, teleport, 2) == ActiveLoadout.Result.OK, "equip from stash");
+		check(helper, ActiveLoadout.slots(player)[2].equals(teleport) && ActiveLoadout.storage(player).contains(berserk), "swapped out");
+		// 슬롯 ↔ 슬롯 교환
+		check(helper, ActiveLoadout.move(player, teleport, 0) == ActiveLoadout.Result.OK, "slot swap");
+		slots = ActiveLoadout.slots(player);
+		check(helper, slots[0].equals(teleport) && slots[2].equals(dash), "slots exchanged");
+		// 해제 → 빈 칸은 사용 불가, 새 액티브는 빈 칸으로
+		check(helper, ActiveLoadout.move(player, dash, -1) == ActiveLoadout.Result.OK, "unequip");
+		check(helper, ActiveLoadout.slots(player)[2] == null, "slot emptied");
+		check(helper, SkillService.useActive(player, 2) == SkillService.Result.NO_SLOT, "empty slot unusable");
+		give(player, "shadow_step");
+		check(helper, Mayhem.id("shadow_step").equals(ActiveLoadout.slots(player)[2]), "new active fills empty slot");
+		// 쿨다운 중인 스킬은(밀려나는 것 포함) 교체 불가
+		var shockwave = Mayhem.id("shockwave");
+		check(helper, SkillService.useActive(player, 1) == SkillService.Result.OK, "shockwave used");
+		check(helper, SkillService.onCooldown(player, shockwave), "shockwave cooling");
+		check(helper, ActiveLoadout.move(player, dash, 1) == ActiveLoadout.Result.COOLDOWN, "displacing cooling skill refused");
+		check(helper, ActiveLoadout.move(player, shockwave, -1) == ActiveLoadout.Result.COOLDOWN, "cooling skill stays");
+		check(helper, ActiveLoadout.move(player, dash, 0) == ActiveLoadout.Result.OK, "other slots still swap");
+		SkillService.resetCooldowns(player);
+		// 전투 중 교체 불가(mock 플레이어는 무적이라 피해 대신 전투 기록을 직접 남긴다)
+		com.mayhem.augment.CombatTracker.mark(player);
+		check(helper, ActiveLoadout.move(player, berserk, 0) == ActiveLoadout.Result.IN_COMBAT, "combat lock");
+		com.mayhem.augment.CombatTracker.clear(player);
+		check(helper, ActiveLoadout.move(player, berserk, 0) == ActiveLoadout.Result.OK, "swap after combat");
+		check(helper, ActiveLoadout.move(player, Mayhem.id("not_owned"), 0) == ActiveLoadout.Result.NOT_OWNED, "not owned");
+		AugmentService.clear(player);
 		helper.succeed();
 	}
 

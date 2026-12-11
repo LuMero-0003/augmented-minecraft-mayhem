@@ -1,0 +1,31 @@
+{
+  "tier": "iron",
+  "tags": [
+    "wild"
+  ],
+  "icon": "minecraft:clock",
+  "effects": [
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:speed",
+      "when": "night"
+    },
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:haste",
+      "when": "night"
+    },
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:weakness",
+      "when": "day"
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": -0.1,
+      "operation": "add_multiplied_base",
+      "source": "day"
+    }
+  ]
+}

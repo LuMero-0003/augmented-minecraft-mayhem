@@ -1,0 +1,25 @@
+{
+  "tier": "gold",
+  "tags": [
+    "merchant",
+    "wanderer"
+  ],
+  "icon": "minecraft:fishing_rod",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:luck",
+      "amount": 2
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:special_fish",
+      "amount": 0.05
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:sell_fish",
+      "amount": 1
+    }
+  ]
+}

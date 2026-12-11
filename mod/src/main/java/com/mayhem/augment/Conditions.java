@@ -1,0 +1,82 @@
+package com.mayhem.augment;
+
+import com.mojang.serialization.Codec;
+import java.util.Locale;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.StringRepresentable;
+
+/**
+ * 조건부 효과(scaled_attribute의 source, mob_effect의 when)가 함께 쓰는 상태 판정. 서버 전용.
+ * <ul>
+ * <li>night / day: 낮밤이 있는 차원(하늘빛·고정 시간 없음)에서만. 네더·엔드는 둘 다 아님</li>
+ * <li>dark: 머리 위치 밝기(블록·하늘빛 중 큰 값, 하늘빛은 시간 반영) {@link #DARK_LIGHT} 이하</li>
+ * <li>in_combat / out_of_combat: {@link CombatTracker}</li>
+ * <li>alone: 반경({@link #ALONE_RADIUS} - wanderer_radius_cut) 안에 다른 생존 플레이어가 없음.
+ * wanderer_unlimited가 있으면 반경을 보지 않고 "플레이어와 전투 중이 아님"</li>
+ * <li>drawback: 종족 증강 단점이 켜져 있음(종족 시너지 4단계가 없음)</li>
+ * </ul>
+ */
+public final class Conditions {
+	public static final int DARK_LIGHT = 7;
+	public static final double ALONE_RADIUS = 100;
+
+	private Conditions() {
+	}
+
+	public enum When implements StringRepresentable {
+		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK;
+
+		public static final Codec<When> CODEC = StringRepresentable.fromEnum(When::values);
+
+		@Override
+		public String getSerializedName() {
+			return name().toLowerCase(Locale.ROOT);
+		}
+
+		public boolean test(ServerPlayer player) {
+			return switch (this) {
+				case ALWAYS -> true;
+				case IN_COMBAT -> CombatTracker.inCombat(player);
+				case OUT_OF_COMBAT -> !CombatTracker.inCombat(player);
+				case NIGHT -> night(player);
+				case DAY -> day(player);
+				case DARK -> dark(player);
+				case NIGHT_OR_DARK -> night(player) || dark(player);
+				case ALONE -> alone(player);
+				case DRAWBACK -> ModAttributes.drawback(player);
+			};
+		}
+	}
+
+	private static boolean hasDayCycle(ServerLevel level) {
+		return level.dimensionType().hasSkyLight() && !level.dimensionType().hasFixedTime();
+	}
+
+	public static boolean night(ServerPlayer player) {
+		return hasDayCycle(player.level()) && player.level().isDarkOutside();
+	}
+
+	public static boolean day(ServerPlayer player) {
+		return hasDayCycle(player.level()) && player.level().isBrightOutside();
+	}
+
+	public static boolean dark(ServerPlayer player) {
+		return player.level().getMaxLocalRawBrightness(net.minecraft.core.BlockPos.containing(player.getEyePosition()))
+				<= DARK_LIGHT;
+	}
+
+	public static boolean alone(ServerPlayer player) {
+		if (ModAttributes.value(player, ModAttributes.WANDERER_UNLIMITED) > 0) {
+			return !CombatTracker.inPlayerCombat(player);
+		}
+		double radius = Math.max(0, ALONE_RADIUS - ModAttributes.value(player, ModAttributes.WANDERER_RADIUS_CUT));
+		double radiusSq = radius * radius;
+		for (ServerPlayer other : player.level().players()) {
+			if (other != player && other.isAlive() && !other.isSpectator() && other.distanceToSqr(player) <= radiusSq) {
+				return false;
+			}
+		}
+		return true;
+	}
+}

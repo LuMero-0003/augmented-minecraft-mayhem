@@ -1,0 +1,28 @@
+{
+  "tier": "gold",
+  "tags": [
+    "wild"
+  ],
+  "icon": "minecraft:phantom_membrane",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:blind_immune",
+      "amount": 1
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": 0.3,
+      "operation": "add_multiplied_base",
+      "source": "dark"
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 0.15,
+      "operation": "add_multiplied_base",
+      "source": "dark"
+    }
+  ]
+}

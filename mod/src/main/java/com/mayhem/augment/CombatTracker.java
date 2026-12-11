@@ -15,6 +15,8 @@ public final class CombatTracker {
 	/** 5초(임시 값) */
 	public static final int COMBAT_TICKS = 100;
 	private static final Map<UUID, Integer> LAST_COMBAT = new HashMap<>();
+	/** 다른 플레이어와 주고받은 마지막 피해(방랑자 배틀로얄 단계) */
+	private static final Map<UUID, Integer> LAST_PLAYER_COMBAT = new HashMap<>();
 
 	private CombatTracker() {
 	}
@@ -29,6 +31,11 @@ public final class CombatTracker {
 			}
 			if (attacker instanceof ServerPlayer player) {
 				mark(player);
+			}
+			if (entity instanceof ServerPlayer victim && attacker instanceof ServerPlayer player) {
+				int now = player.level().getServer().getTickCount();
+				LAST_PLAYER_COMBAT.put(victim.getUUID(), now);
+				LAST_PLAYER_COMBAT.put(player.getUUID(), now);
 			}
 		});
 	}
@@ -56,7 +63,14 @@ public final class CombatTracker {
 		return remaining(player) > 0;
 	}
 
+	/** 다른 플레이어와 피해를 주고받은 뒤 {@link #COMBAT_TICKS} 안인지 */
+	public static boolean inPlayerCombat(ServerPlayer player) {
+		Integer last = LAST_PLAYER_COMBAT.get(player.getUUID());
+		return last != null && player.level().getServer().getTickCount() - last < COMBAT_TICKS;
+	}
+
 	public static void clear(ServerPlayer player) {
+		LAST_PLAYER_COMBAT.remove(player.getUUID());
 		LAST_COMBAT.remove(player.getUUID());
 	}
 }

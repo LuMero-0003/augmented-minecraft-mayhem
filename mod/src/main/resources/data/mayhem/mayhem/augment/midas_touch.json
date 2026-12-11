@@ -1,0 +1,20 @@
+{
+  "tier": "gold",
+  "tags": [
+    "miner",
+    "merchant"
+  ],
+  "icon": "minecraft:raw_gold",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:midas",
+      "amount": 0.03
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:sell_gold",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [],
+  "icon": "minecraft:chest",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "mayhem:backpack",
+      "components": {
+        "mayhem:bound": {}
+      }
+    }
+  ]
+}

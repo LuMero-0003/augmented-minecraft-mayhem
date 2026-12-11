@@ -10,7 +10,7 @@ import java.util.Map;
  */
 public sealed interface AugmentEffect permits AttributeEffect, RerollTicketsEffect, TriggerEffect, ActiveEffect,
 		ScaledAttributeEffect, GrantItemEffect, RandomAugmentEffect, AlchemyEffect, PolymorphEffect, FreeRerollsEffect,
-		MobEffectEffect {
+		MobEffectEffect, SynergyBonusEffect {
 	Map<String, MapCodec<? extends AugmentEffect>> TYPES = Map.ofEntries(
 			Map.entry(AttributeEffect.TYPE, AttributeEffect.MAP_CODEC),
 			Map.entry(RerollTicketsEffect.TYPE, RerollTicketsEffect.MAP_CODEC),
@@ -22,7 +22,8 @@ public sealed interface AugmentEffect permits AttributeEffect, RerollTicketsEffe
 			Map.entry(AlchemyEffect.TYPE, AlchemyEffect.MAP_CODEC),
 			Map.entry(PolymorphEffect.TYPE, PolymorphEffect.MAP_CODEC),
 			Map.entry(FreeRerollsEffect.TYPE, FreeRerollsEffect.MAP_CODEC),
-			Map.entry(MobEffectEffect.TYPE, MobEffectEffect.MAP_CODEC));
+			Map.entry(MobEffectEffect.TYPE, MobEffectEffect.MAP_CODEC),
+			Map.entry(SynergyBonusEffect.TYPE, SynergyBonusEffect.MAP_CODEC));
 
 	Codec<AugmentEffect> CODEC = Codec.STRING.dispatch("type", AugmentEffect::type, type -> {
 		MapCodec<? extends AugmentEffect> codec = TYPES.get(type);

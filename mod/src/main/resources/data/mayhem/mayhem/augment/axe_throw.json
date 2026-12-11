@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "lumberjack",
+    "warrior"
+  ],
+  "icon": "minecraft:golden_axe",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:axe_throw",
+      "amount": 0.25
+    }
+  ]
+}

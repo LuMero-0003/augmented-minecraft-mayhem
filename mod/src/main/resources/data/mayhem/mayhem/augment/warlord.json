@@ -1,7 +1,8 @@
 {
   "tier": "diamond",
   "tags": [
-    "warrior"
+    "warrior",
+    "swordsman"
   ],
   "icon": "minecraft:netherite_sword",
   "effects": [

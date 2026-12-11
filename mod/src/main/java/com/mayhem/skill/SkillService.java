@@ -36,6 +36,7 @@ import org.jspecify.annotations.Nullable;
  * 쿨다운은 서버 tick 기준이며 저장하지 않는다(재접속·재시작 시 초기화).
  */
 public final class SkillService {
+	/** 액티브 슬롯(키) 수. 보유 액티브 수에는 제한이 없다(나머지는 보관함, ActiveLoadout). */
 	public static final int MAX_ACTIVE_SLOTS = 3;
 	/** player → (키 → 사용 가능해지는 서버 tick). 키: 액티브 "증강id", 트리거 "증강id#순번" */
 	private static final Map<UUID, Map<String, Integer>> READY_AT = new HashMap<>();
@@ -56,6 +57,22 @@ public final class SkillService {
 		PayloadTypeRegistry.serverboundPlay().register(UseActivePayload.TYPE, UseActivePayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(UseActivePayload.TYPE,
 				(payload, context) -> useActive(context.player(), payload.slot()));
+		PayloadTypeRegistry.serverboundPlay().register(com.mayhem.network.ActiveLoadoutPayload.TYPE,
+				com.mayhem.network.ActiveLoadoutPayload.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(com.mayhem.network.ActiveLoadoutPayload.TYPE, (payload, context) -> {
+			ServerPlayer player = context.player();
+			if (payload.slot() == com.mayhem.network.ActiveLoadoutPayload.REFRESH) {
+				sync(player);
+				return;
+			}
+			ActiveLoadout.Result result = ActiveLoadout.move(player, payload.augment(), payload.slot());
+			if (result != ActiveLoadout.Result.OK) {
+				Mayhem.LOGGER.debug("Rejected active loadout change from {}: {}", player.getPlainTextName(), result);
+				player.sendSystemMessage(net.minecraft.network.chat.Component.translatable(
+						"mayhem.active.loadout." + result.name().toLowerCase(java.util.Locale.ROOT)), true);
+				sync(player);
+			}
+		});
 		ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((level, killer, killed, source) -> {
 			if (killer instanceof ServerPlayer player) {
 				fire(player, TriggerEffect.Event.KILL, killed, 0);
@@ -205,19 +222,34 @@ public final class SkillService {
 		}
 	}
 
-	/** 액티브 슬롯 = 보유 증강 중 active 효과가 있는 것, 획득 순서대로 최대 3개. */
+	/** 장착된 액티브(빈 칸 제외, 칸 순서). 칸 위치가 필요하면 {@link #loadout}. */
 	public static List<Map.Entry<Identifier, ActiveEffect>> activeSlots(ServerPlayer player) {
-		MinecraftServer server = player.level().getServer();
 		List<Map.Entry<Identifier, ActiveEffect>> slots = new ArrayList<>();
-		for (Identifier id : AugmentService.data(player).owned().keySet()) {
-			AugmentRegistry.get(server, id).flatMap(def -> def.effects().stream()
-					.filter(e -> e instanceof ActiveEffect).map(e -> (ActiveEffect) e).findFirst())
-					.ifPresent(effect -> slots.add(Map.entry(id, effect)));
-			if (slots.size() == MAX_ACTIVE_SLOTS) {
-				break;
+		for (Map.Entry<Identifier, ActiveEffect> entry : loadout(player)) {
+			if (entry != null) {
+				slots.add(entry);
 			}
 		}
 		return slots;
+	}
+
+	/** 액티브 슬롯 3칸(빈 칸 null). 배치는 ActiveLoadout(보관함)이 정한다. */
+	public static List<Map.@Nullable Entry<Identifier, ActiveEffect>> loadout(ServerPlayer player) {
+		List<Map.@Nullable Entry<Identifier, ActiveEffect>> slots = new ArrayList<>();
+		for (Identifier id : ActiveLoadout.slots(player)) {
+			slots.add(id == null ? null : activeEffect(player.level().getServer(), id).map(e -> Map.entry(id, e)).orElse(null));
+		}
+		return slots;
+	}
+
+	private static java.util.Optional<ActiveEffect> activeEffect(MinecraftServer server, Identifier id) {
+		return AugmentRegistry.get(server, id).flatMap(def -> def.effects().stream()
+				.filter(e -> e instanceof ActiveEffect).map(e -> (ActiveEffect) e).findFirst());
+	}
+
+	/** 그 액티브 증강이 쿨다운 중인가 */
+	public static boolean onCooldown(ServerPlayer player, Identifier augment) {
+		return cooldowns(player).getOrDefault(augment.toString(), 0) > now(player);
 	}
 
 	public enum Result {
@@ -229,8 +261,8 @@ public final class SkillService {
 		if (!active(player)) {
 			return Result.NOT_RUNNING;
 		}
-		List<Map.Entry<Identifier, ActiveEffect>> slots = activeSlots(player);
-		if (slot < 0 || slot >= slots.size()) {
+		List<Map.@Nullable Entry<Identifier, ActiveEffect>> slots = loadout(player);
+		if (slot < 0 || slot >= slots.size() || slots.get(slot) == null) {
 			Mayhem.LOGGER.debug("{} used invalid active slot {}", player.getName().getString(), slot);
 			return Result.NO_SLOT;
 		}
@@ -256,13 +288,22 @@ public final class SkillService {
 	public static ActiveStatePayload view(ServerPlayer player) {
 		MinecraftServer server = player.level().getServer();
 		List<ActiveStatePayload.Slot> slots = new ArrayList<>();
-		for (Map.Entry<Identifier, ActiveEffect> entry : activeSlots(player)) {
-			int remaining = Math.max(0, cooldowns(player).getOrDefault(entry.getKey().toString(), 0) - now(player));
-			ItemStack icon = AugmentRegistry.get(server, entry.getKey()).flatMap(AugmentDefinition::icon)
-					.flatMap(BuiltInRegistries.ITEM::getOptional).map(ItemStack::new).orElse(ItemStack.EMPTY);
-			slots.add(new ActiveStatePayload.Slot(entry.getKey(), icon, entry.getValue().cooldown(), remaining));
+		for (Map.Entry<Identifier, ActiveEffect> entry : loadout(player)) {
+			slots.add(entry == null ? ActiveStatePayload.Slot.EMPTY : slotView(player, server, entry.getKey(), entry.getValue()));
 		}
-		return new ActiveStatePayload(slots);
+		List<ActiveStatePayload.Slot> storage = new ArrayList<>();
+		for (Identifier id : ActiveLoadout.storage(player)) {
+			activeEffect(server, id).ifPresent(effect -> storage.add(slotView(player, server, id, effect)));
+		}
+		return new ActiveStatePayload(slots, storage, com.mayhem.augment.CombatTracker.inCombat(player));
+	}
+
+	private static ActiveStatePayload.Slot slotView(ServerPlayer player, MinecraftServer server, Identifier id,
+			ActiveEffect effect) {
+		int remaining = Math.max(0, cooldowns(player).getOrDefault(id.toString(), 0) - now(player));
+		ItemStack icon = AugmentRegistry.get(server, id).flatMap(AugmentDefinition::icon)
+				.flatMap(BuiltInRegistries.ITEM::getOptional).map(ItemStack::new).orElse(ItemStack.EMPTY);
+		return new ActiveStatePayload.Slot(id, icon, effect.cooldown(), remaining);
 	}
 
 	public static void sync(ServerPlayer player) {

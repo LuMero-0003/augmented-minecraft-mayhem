@@ -49,5 +49,6 @@ public abstract class PlayerAttributesMixin {
 				.add(com.mayhem.gear.Blacksmith.REPAIR_DISCOUNT).add(com.mayhem.gear.Blacksmith.AUTO_REPAIR)
 				.add(com.mayhem.gear.Blacksmith.STEEL).add(com.mayhem.stealth.Scout.ATTRIBUTE)
 				.add(com.mayhem.shop.ShopService.SELL_HAY).add(com.mayhem.shop.ShopService.SELL_POTIONS);
+		com.mayhem.augment.ModAttributes.addTo(cir.getReturnValue());
 	}
 }

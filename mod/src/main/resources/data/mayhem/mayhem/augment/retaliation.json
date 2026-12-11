@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "warrior"
+  ],
+  "icon": "minecraft:redstone",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:retaliation",
+      "amount": 0.2
+    }
+  ]
+}

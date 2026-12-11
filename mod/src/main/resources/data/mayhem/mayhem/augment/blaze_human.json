@@ -1,0 +1,22 @@
+{
+  "tier": "gold",
+  "tags": [
+    "race"
+  ],
+  "icon": "minecraft:blaze_rod",
+  "effects": [
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:fire_resistance"
+    },
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:slow_falling"
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:water_weakness",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "tier": "iron",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "minecraft:tropical_fish_bucket",
+  "effects": [
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:dolphins_grace"
+    }
+  ]
+}

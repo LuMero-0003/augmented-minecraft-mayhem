@@ -1,0 +1,13 @@
+{
+  "cost": 0,
+  "sort": 120,
+  "sell": {
+    "item": "mayhem:legendary_fish",
+    "count": 1,
+    "requires": "mayhem:sell_fish"
+  },
+  "reward": {
+    "type": "fragment",
+    "amount": 1
+  }
+}
