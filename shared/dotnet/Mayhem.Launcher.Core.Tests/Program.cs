@@ -20,6 +20,7 @@ var tests = new List<(string Name, Func<Task> Body)>
 	("launcher manifest example valid, bad entries rejected", Tests.LauncherManifestRules),
 	("launcher update: newer only, verified replace, cleanup", Tests.LauncherSelfUpdate),
 	("launcher update keeps exe on hash mismatch", Tests.LauncherUpdateMismatch),
+	("world reset backs up the world and sets the seed", Tests.WorldReset),
 };
 // --online: 실제 meta.fabricmc.net·Java로 점검(EULA는 동의하지 않는다). 인자: --online <mayhem JAR> <fabric-api JAR>
 if (args.Length == 3 && args[0] == "--online")
@@ -319,6 +320,29 @@ static class Tests
 		File.WriteAllText(path, "old launcher");
 		Require(await ThrowsAsync(() => LauncherUpdate.ApplyAsync(http, found!.Value.File, path)), "mismatch throws");
 		Require(File.ReadAllText(path) == "old launcher" && !File.Exists(path + ".new") && !File.Exists(path + ".old"), "untouched");
+	}
+
+	public static Task WorldReset()
+	{
+		string dir = TempDir();
+		File.WriteAllText(Path.Combine(dir, "server.properties"), "#Minecraft server properties\nlevel-name=arena\nlevel-seed=123\nmotd=hi\n");
+		Directory.CreateDirectory(Path.Combine(dir, "arena", "region"));
+		File.WriteAllText(Path.Combine(dir, "arena", "level.dat"), "old");
+		var now = new DateTime(2026, 12, 12, 10, 20, 30);
+		var first = ServerWorld.Reset(dir, "my-seed", now);
+		Require(first.LevelName == "arena" && first.Seed == "my-seed", "level name and seed");
+		Require(!Directory.Exists(Path.Combine(dir, "arena")), "world moved away");
+		Require(File.ReadAllText(Path.Combine(dir, "arena-backup-20261212-102030", "level.dat")) == "old", "backup kept");
+		string props = File.ReadAllText(Path.Combine(dir, "server.properties"));
+		Require(props.Contains("level-seed=my-seed") && !props.Contains("level-seed=123") && props.Contains("motd=hi"), "only seed line changed");
+		Directory.CreateDirectory(Path.Combine(dir, "arena"));
+		var second = ServerWorld.Reset(dir, "", now);
+		Require(second.BackupPath!.EndsWith("-2") && ServerWorld.IsValidSeed(second.Seed) && second.Seed != "my-seed", "random seed, unique backup");
+		Require(ServerWorld.Reset(TempDir(), "1", now) is { BackupPath: null, LevelName: "world" }, "no world yet: only seed");
+		Require(Throws(() => ServerWorld.Reset(dir, "bad seed!", now)), "bad seed rejected");
+		File.WriteAllText(Path.Combine(dir, "server.properties"), "level-name=../escape\n");
+		Require(Throws(() => ServerWorld.Reset(dir, "1", now)), "path in level-name rejected");
+		return Task.CompletedTask;
 	}
 
 	static HttpClient Fake(Dictionary<string, byte[]> responses) => new(new FakeHandler(responses));

@@ -629,5 +629,9 @@
 	"mayhem.augment.result.not_enough_items": "판매할 아이템이 부족합니다",
 	"shop.mayhem.sell_hay": "건초 더미 판매",
 	"shop.mayhem.sell_potion": "물약 판매",
-	"shop.mayhem.sell_strong_potion": "강화 물약 판매"
+	"shop.mayhem.sell_strong_potion": "강화 물약 판매",
+	"mayhem.item.bound_tooltip": "귀속: 버리거나 다른 곳에 보관할 수 없고, 사망해도 유지됩니다",
+	"mayhem.item.bound_blocked": "귀속 아이템은 버리거나 다른 곳에 넣을 수 없습니다",
+	"mayhem.item.queued": "인벤토리가 가득 차 %s ×%s 지급이 대기 중입니다. 칸을 비우면 들어옵니다.",
+	"mayhem.item.delivered": "대기 중이던 %s ×%s 지급됨"
 }

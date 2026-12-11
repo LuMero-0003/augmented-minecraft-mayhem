@@ -13,7 +13,8 @@
         "mayhem:growing_pickaxe": {},
         "minecraft:item_name": {
           "translate": "item.mayhem.growing_pickaxe"
-        }
+        },
+        "mayhem:bound": {}
       }
     }
   ]

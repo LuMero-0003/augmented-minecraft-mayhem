@@ -31,7 +31,10 @@ public class PortableForgeItem extends Item {
 			if (player instanceof ServerPlayer serverPlayer) {
 				serverPlayer.sendSystemMessage(Component.translatable("mayhem.forge.mode", next.title()), true);
 			}
-			player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.4F, 1.2F);
+			if (level.isClientSide()) {
+				// 서버에서 부르면 본인을 뺀 주변 모두에게 들린다: 누른 사람에게만
+				player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.4F, 1.2F);
+			}
 			return InteractionResult.SUCCESS;
 		}
 		if (player instanceof ServerPlayer serverPlayer) {

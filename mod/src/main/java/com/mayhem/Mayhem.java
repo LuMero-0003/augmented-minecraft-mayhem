@@ -34,6 +34,7 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.item.ModItems.register();
 		com.mayhem.mining.GrowingPickaxe.register();
 		com.mayhem.augment.ItemGrants.register();
+		com.mayhem.item.BoundItems.register();
 		com.mayhem.mobility.AirJump.register();
 		com.mayhem.stealth.SilentSneak.register();
 		com.mayhem.loot.LootSense.register();
@@ -82,6 +83,7 @@ public class Mayhem implements ModInitializer {
 			// 진행 중인 게임과 다른 게임의 데이터면 초기화(대기실에서는 지난 게임 결과를 그대로 둔다)
 			if (GameState.get(player.level().getServer()).phase() != GamePhase.LOBBY
 					&& AugmentService.resetIfNewGame(player)) {
+				com.mayhem.game.PlayerReset.reset(player);
 				// 진행 중 새로 들어온 플레이어는 평균 경험치까지 따라잡기(A13)
 				AugmentService.catchUp(player);
 			}

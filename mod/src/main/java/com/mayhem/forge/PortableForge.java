@@ -57,6 +57,10 @@ public final class PortableForge {
 			return of(ordinal() + 1);
 		}
 
+		public Mode previous() {
+			return of(ordinal() - 1);
+		}
+
 		public Component title() {
 			return Component.translatable("mayhem.forge.mode." + name().toLowerCase(java.util.Locale.ROOT));
 		}
@@ -69,20 +73,24 @@ public final class PortableForge {
 		int litTotal;
 		int cook;
 		int cookTotal;
+		/** 지금 타는 연료의 굽기 속도 배율(26.4 연료 컴포넌트, 바닐라 화로와 같다) */
+		float speed = 1F;
 
 		static final Codec<Furnace> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 				ItemStack.OPTIONAL_CODEC.listOf().optionalFieldOf("items", List.of()).forGetter(f -> f.items.getItems()),
 				Codec.INT.optionalFieldOf("lit", 0).forGetter(f -> f.lit),
 				Codec.INT.optionalFieldOf("lit_total", 0).forGetter(f -> f.litTotal),
 				Codec.INT.optionalFieldOf("cook", 0).forGetter(f -> f.cook),
-				Codec.INT.optionalFieldOf("cook_total", 0).forGetter(f -> f.cookTotal)
-		).apply(instance, (items, lit, litTotal, cook, cookTotal) -> {
+				Codec.INT.optionalFieldOf("cook_total", 0).forGetter(f -> f.cookTotal),
+				Codec.FLOAT.optionalFieldOf("speed", 1F).forGetter(f -> f.speed)
+		).apply(instance, (items, lit, litTotal, cook, cookTotal, speed) -> {
 			Furnace furnace = new Furnace();
 			fill(furnace.items, items);
 			furnace.lit = lit;
 			furnace.litTotal = litTotal;
 			furnace.cook = cook;
 			furnace.cookTotal = cookTotal;
+			furnace.speed = speed;
 			return furnace;
 		}));
 
@@ -154,6 +162,11 @@ public final class PortableForge {
 
 	/** 지금 열린 간이 대장간 모루 화면(손상 판정용) */
 	private static final Map<AbstractContainerMenu, Boolean> FORGE_ANVILS = Collections.synchronizedMap(new WeakHashMap<>());
+	/** 지금 열린 간이 대장간 화면 전부(휠 전환 검증용) */
+	private static final Map<AbstractContainerMenu, Boolean> FORGE_MENUS = Collections.synchronizedMap(new WeakHashMap<>());
+	/** 휠 전환 최소 간격(tick) */
+	private static final int SWITCH_COOLDOWN = 4;
+	private static final Map<java.util.UUID, Long> LAST_SWITCH = new java.util.HashMap<>();
 	private static BlastFurnaceBlockEntity fuelProbe;
 
 	private PortableForge() {
@@ -166,6 +179,16 @@ public final class PortableForge {
 	}
 
 	public static void register() {
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+				.register(com.mayhem.network.ForgeSwitchPayload.TYPE, com.mayhem.network.ForgeSwitchPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+				com.mayhem.network.ForgeSwitchPayload.TYPE, (payload, context) -> {
+					if (!switchMode(context.player(), payload.next())) {
+						Mayhem.LOGGER.debug("Rejected forge switch from {}", context.player().getPlainTextName());
+					}
+				});
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register(
+				(handler, server) -> LAST_SWITCH.remove(handler.player.getUUID()));
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				Data data = player.getAttached(ATTACHMENT);
@@ -182,6 +205,49 @@ public final class PortableForge {
 		return player.getAttachedOrCreate(ATTACHMENT);
 	}
 
+	/** 휠 전환: 간이 대장간 화면이 열려 있을 때만, 그 아이템의 기능을 앞뒤로 바꿔 연다. @return 처리했으면 true */
+	public static boolean switchMode(ServerPlayer player, boolean next) {
+		if (!FORGE_MENUS.containsKey(player.containerMenu)) {
+			return false;
+		}
+		long now = player.level().getGameTime();
+		Long last = LAST_SWITCH.get(player.getUUID());
+		if (last != null && now - last < SWITCH_COOLDOWN && now >= last) {
+			return false;
+		}
+		ItemStack stack = forgeStack(player);
+		if (stack.isEmpty()) {
+			return false;
+		}
+		LAST_SWITCH.put(player.getUUID(), now);
+		Mode current = Mode.of(stack.getOrDefault(ModItems.FORGE_MODE, 0));
+		Mode mode = next ? current.next() : current.previous();
+		stack.set(ModItems.FORGE_MODE, mode.ordinal());
+		open(player, mode);
+		return true;
+	}
+
+	/** 손(주·보조)에 든 간이 대장간, 없으면 인벤토리의 첫 번째 것 */
+	private static ItemStack forgeStack(ServerPlayer player) {
+		for (ItemStack stack : List.of(player.getMainHandItem(), player.getOffhandItem())) {
+			if (stack.is(ModItems.PORTABLE_FORGE)) {
+				return stack;
+			}
+		}
+		var inventory = player.getInventory();
+		for (int i = 0; i < inventory.getContainerSize(); i++) {
+			if (inventory.getItem(i).is(ModItems.PORTABLE_FORGE)) {
+				return inventory.getItem(i);
+			}
+		}
+		return ItemStack.EMPTY;
+	}
+
+	private static AbstractContainerMenu track(AbstractContainerMenu menu) {
+		FORGE_MENUS.put(menu, Boolean.TRUE);
+		return menu;
+	}
+
 	public static void open(ServerPlayer player, Mode mode) {
 		Data data = data(player);
 		switch (mode) {
@@ -195,18 +261,18 @@ public final class PortableForge {
 				player.openMenu(new SimpleMenuProvider((id, inventory, p) -> {
 					AnvilMenu menu = new AnvilMenu(id, inventory);
 					FORGE_ANVILS.put(menu, Boolean.TRUE);
-					return menu;
-				}, Component.translatable("container.repair")));
+					return track(menu);
+				}, mode.title()));
 			}
-			case SMITHING -> player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new SmithingMenu(id, inventory),
-					Component.translatable("container.upgrade")));
+			case SMITHING -> player.openMenu(new SimpleMenuProvider((id, inventory, p) -> track(new SmithingMenu(id, inventory)),
+					mode.title()));
 			case FURNACE_1, FURNACE_2 -> {
 				Furnace furnace = data.furnaces[mode == Mode.FURNACE_1 ? 0 : 1];
 				player.openMenu(new SimpleMenuProvider(
-						(id, inventory, p) -> new BlastFurnaceMenu(id, inventory, furnace.items, furnace), mode.title()));
+						(id, inventory, p) -> track(new BlastFurnaceMenu(id, inventory, furnace.items, furnace)), mode.title()));
 			}
 			case CHEST -> player.openMenu(new SimpleMenuProvider(
-					(id, inventory, p) -> ChestMenu.threeRows(id, inventory, data.chest), mode.title()));
+					(id, inventory, p) -> track(ChestMenu.threeRows(id, inventory, data.chest)), mode.title()));
 		}
 	}
 
@@ -225,10 +291,19 @@ public final class PortableForge {
 	}
 
 	private static int burnDuration(ServerLevel level, ItemStack fuel) {
+		return ((FurnaceInvoker) fuelProbe()).mayhem$burnDuration(level, fuel);
+	}
+
+	private static float speedMultiplier(ServerLevel level, ItemStack fuel) {
+		return ((FurnaceInvoker) fuelProbe()).mayhem$speedMultiplier(level, fuel);
+	}
+
+	/** 연료 규칙 계산용 용광로(월드에 두지 않음) */
+	private static BlastFurnaceBlockEntity fuelProbe() {
 		if (fuelProbe == null) {
 			fuelProbe = new BlastFurnaceBlockEntity(BlockPos.ZERO, Blocks.BLAST_FURNACE.defaultBlockState());
 		}
-		return ((FurnaceInvoker) fuelProbe).mayhem$burnDuration(level, fuel);
+		return fuelProbe;
 	}
 
 	/** 바닐라 용광로와 같은 규칙으로 1 tick 진행 */
@@ -241,7 +316,7 @@ public final class PortableForge {
 		ItemStack input = furnace.items.getItem(0);
 		ItemStack fuel = furnace.items.getItem(1);
 		Optional<ItemStack> result = Optional.empty();
-		int cookTime = 100;
+		int cookTime = 200;
 		float xp = 0;
 		if (!input.isEmpty() && !(Blacksmith.isSteelInput(input) && !Blacksmith.canSmeltSteel(player, fuel))) {
 			SingleRecipeInput recipeInput = new SingleRecipeInput(input);
@@ -249,6 +324,9 @@ public final class PortableForge {
 			if (holder.isPresent()) {
 				result = Optional.of(holder.get().value().assemble(recipeInput));
 				cookTime = holder.get().value().cookingTime();
+				if (furnace.speed > 0) {
+					cookTime = (int) Math.ceil(cookTime / furnace.speed);
+				}
 				xp = holder.get().value().experience();
 			}
 		}
@@ -260,6 +338,7 @@ public final class PortableForge {
 			int duration = burnDuration(level, fuel);
 			if (duration > 0) {
 				furnace.lit = furnace.litTotal = duration;
+				furnace.speed = speedMultiplier(level, fuel);
 				ItemStack remainder = fuel.getItem().getCraftingRemainder() == null ? ItemStack.EMPTY
 						: fuel.getItem().getCraftingRemainder().create();
 				fuel.shrink(1);

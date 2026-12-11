@@ -59,8 +59,19 @@ public final class BattleRoyaleHud implements HudElement {
 		}
 		Font font = minecraft.font;
 		BattleRoyaleStatePayload s = state;
-		int width = 120;
 		boolean peace = !s.ended() && s.peaceSeconds() > 0;
+		// 폭: 가장 긴 문구에 맞춘다(최소 120, 화면 1/3 이하)
+		int width = 120;
+		for (Component text : java.util.List.of(
+				Component.translatable(s.shrinking() ? "mayhem.br.hud.shrinking_short" : "mayhem.br.hud.wait_short",
+						s.stage(), s.phases()),
+				Component.translatable("mayhem.br.hud.border", s.borderSize()),
+				Component.translatable("mayhem.br.hud.peace", time(s.peaceSeconds())))) {
+			width = Math.max(width, font.width(text) + 12);
+		}
+		width = Math.max(width, 19 + font.width(Component.translatable("mayhem.br.hud.spectating"))
+				+ font.width(Component.translatable("mayhem.br.hud.alive", s.alive())) + 12);
+		width = Math.min(width, Math.max(120, graphics.guiWidth() / 3));
 		int height = s.ended() ? 36 : 58 + (peace ? 12 : 0);
 		int x = graphics.guiWidth() - width - 4;
 		int y = Math.max(40, graphics.guiHeight() / 2 - height / 2 - 20);

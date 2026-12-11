@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -298,7 +299,13 @@ public final class BattleRoyale {
 		for (int attempt = 0; attempt < SCATTER_ATTEMPTS; attempt++) {
 			int x = (int) Math.floor(centerX + (random.nextDouble() * 2 - 1) * r);
 			int z = (int) Math.floor(centerZ + (random.nextDouble() * 2 - 1) * r);
+			// getHeight는 로드되지 않은 청크에서 월드 최저 높이를 돌려준다(야생 월드에서 전원이 바닥 아래로 떨어지던 원인).
+			// 청크를 먼저 불러온다(없으면 생성).
+			level.getChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z));
 			int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+			if (y <= level.getMinY()) {
+				continue; // 디딜 블록이 없는 기둥(공허)
+			}
 			BlockPos pos = new BlockPos(x, y, z);
 			if (fallback == null) {
 				fallback = pos;
@@ -308,6 +315,13 @@ public final class BattleRoyale {
 			if (dry && spaced) {
 				return pos;
 			}
+		}
+		if (fallback == null) {
+			// 끝까지 디딜 곳이 없으면 월드 스폰(바닐라가 안전한 위치를 정해 둔 곳)
+			BlockPos spawn = level.getRespawnData().pos();
+			level.getChunk(SectionPos.blockToSectionCoord(spawn.getX()), SectionPos.blockToSectionCoord(spawn.getZ()));
+			fallback = new BlockPos(spawn.getX(), Math.max(spawn.getY(),
+					level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn.getX(), spawn.getZ())), spawn.getZ());
 		}
 		return fallback;
 	}

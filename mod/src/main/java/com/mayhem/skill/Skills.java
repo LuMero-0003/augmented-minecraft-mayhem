@@ -70,7 +70,7 @@ public final class Skills {
 		}
 		Vec3 push = flat.normalize().scale(1.9 * c.power()).add(0, 0.25, 0);
 		player.setDeltaMovement(push);
-		player.resetFallDistance();
+		FallGuard.protect(player);
 		player.connection.send(new ClientboundSetEntityMotionPacket(player));
 		player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 12, 0, false, false, false));
 		ServerLevel level = player.level();

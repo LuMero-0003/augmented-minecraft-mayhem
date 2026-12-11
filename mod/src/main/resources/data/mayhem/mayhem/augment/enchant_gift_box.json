@@ -9,7 +9,10 @@
     {
       "type": "grant_item",
       "item": "mayhem:portable_anvil",
-      "count": 1
+      "count": 1,
+      "components": {
+        "mayhem:bound": {}
+      }
     },
     {
       "type": "grant_item",

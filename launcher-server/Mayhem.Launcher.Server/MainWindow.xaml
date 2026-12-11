@@ -26,6 +26,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <TextBlock Text="매니페스트" VerticalAlignment="Center"/>
             <TextBox x:Name="ManifestBox" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,3"
@@ -38,6 +39,13 @@
             <Button Grid.Row="2" Grid.Column="2" Content="자동 찾기" Margin="6,3,0,3" Click="DetectJava"/>
             <TextBlock Grid.Row="3" Text="메모리 (MB)" VerticalAlignment="Center"/>
             <TextBox x:Name="MemoryBox" Grid.Row="3" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,3"/>
+            <TextBlock Grid.Row="4" Text="새 월드 시드" VerticalAlignment="Center"/>
+            <DockPanel Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,3">
+                <Button x:Name="ResetWorldButton" DockPanel.Dock="Right" Content="월드 초기화" Margin="6,0,0,0" Click="ResetWorld"
+                        ToolTip="지금 월드를 백업 폴더로 옮기고, 다음 시작 때 이 시드로 새 월드를 만듭니다"/>
+                <TextBox x:Name="SeedBox" Width="220" HorizontalAlignment="Left"
+                         ToolTip="비우면 무작위 시드 (영문·숫자·_ . -, 최대 64자)"/>
+            </DockPanel>
         </Grid>
         <WrapPanel Grid.Row="2" Margin="0,4,0,10">
             <Button x:Name="InstallButton" Content="설치·업데이트" Click="Install"/>

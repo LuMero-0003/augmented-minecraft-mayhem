@@ -8,7 +8,10 @@
     {
       "type": "grant_item",
       "item": "mayhem:portable_forge",
-      "count": 1
+      "count": 1,
+      "components": {
+        "mayhem:bound": {}
+      }
     }
   ]
 }

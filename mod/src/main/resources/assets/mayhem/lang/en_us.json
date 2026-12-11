@@ -629,5 +629,9 @@
 	"mayhem.augment.result.not_enough_items": "Not enough items to sell",
 	"shop.mayhem.sell_hay": "Sell Hay Bales",
 	"shop.mayhem.sell_potion": "Sell Potions",
-	"shop.mayhem.sell_strong_potion": "Sell Enhanced Potions"
+	"shop.mayhem.sell_strong_potion": "Sell Enhanced Potions",
+	"mayhem.item.bound_tooltip": "Bound: can't be dropped or stored elsewhere, kept on death",
+	"mayhem.item.bound_blocked": "Bound items can't be dropped or stored elsewhere",
+	"mayhem.item.queued": "Inventory full: %s ×%s is queued and will arrive when a slot frees up.",
+	"mayhem.item.delivered": "Delivered queued %s ×%s"
 }

@@ -14,3 +14,5 @@ dotnet run --project launcher-server/Mayhem.Launcher.Server
 ```
 
 **자기 업데이트**: 단일 EXE로 실행하면 시작할 때 Release의 `launcher.json`을 확인해 새 버전이 있으면 묻고, 수락하면 SHA-256 확인 뒤 EXE를 교체하고 다시 시작한다(`shared/README.md` §5). 버전은 창 제목에 표시된다.
+
+**월드 초기화**: 서버가 멈춰 있을 때 "월드 초기화"를 누르면 지금 월드(`server.properties`의 `level-name`)를 지우지 않고 `<이름>-backup-날짜` 폴더로 옮기고, `level-seed`를 "새 월드 시드" 칸 값(비우면 무작위)으로 바꾼다. 다음 시작 때 새 월드가 만들어진다(`Core/ServerWorld`). 백업 폴더는 자동으로 지우지 않는다.

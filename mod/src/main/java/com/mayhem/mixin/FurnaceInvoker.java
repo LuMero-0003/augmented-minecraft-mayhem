@@ -11,4 +11,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface FurnaceInvoker {
 	@Invoker("getBurnDuration")
 	int mayhem$burnDuration(ServerLevel level, ItemStack fuel);
+
+	@Invoker("getSpeedMultiplier")
+	float mayhem$speedMultiplier(ServerLevel level, ItemStack fuel);
 }

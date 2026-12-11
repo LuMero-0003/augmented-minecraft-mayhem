@@ -24,6 +24,11 @@ public final class ModItems {
 			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("infinite"),
 			DataComponentType.<net.minecraft.util.Unit>builder().persistent(net.minecraft.util.Unit.CODEC)
 					.networkSynchronized(net.minecraft.util.Unit.STREAM_CODEC).build());
+	/** 귀속 표식(item/BoundItems): 버리기·다른 보관함에 넣기 불가, 사망해도 유지. 증강 grant_item의 components로 붙인다. */
+	public static final DataComponentType<net.minecraft.util.Unit> BOUND = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("bound"),
+			DataComponentType.<net.minecraft.util.Unit>builder().persistent(net.minecraft.util.Unit.CODEC)
+					.networkSynchronized(net.minecraft.util.Unit.STREAM_CODEC).build());
 	public static final DataComponentType<net.minecraft.util.Unit> GROWING_PICKAXE = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("growing_pickaxe"),
 			DataComponentType.<net.minecraft.util.Unit>builder().persistent(net.minecraft.util.Unit.CODEC)

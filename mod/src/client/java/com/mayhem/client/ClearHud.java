@@ -43,11 +43,17 @@ public final class ClearHud implements HudElement {
 				: Component.translatable("mayhem.clear.hud.title", Component.translatable(state.mode().translationKey()));
 		int width = 20 + font.width(header);
 		for (ClearProgressPayload.Entry entry : state.entries()) {
-			width = Math.max(width, 14 + font.width(entry.label()) + (entry.goal() > 1 ? 34 : 0));
+			width = Math.max(width, 23 + font.width(entry.label()) + countWidth(font, entry));
 		}
-		width = Math.min(width + 10, graphics.guiWidth() / 3);
-		int rowHeight = 13;
-		int height = 18 + state.entries().size() * rowHeight + 2;
+		width = Math.min(width, graphics.guiWidth() / 3);
+		// 이름이 칸보다 길면 자르지 않고 여러 줄로 넘긴다(개수 칸 폭은 가장 긴 "목표/목표" 기준)
+		java.util.List<java.util.List<net.minecraft.util.FormattedCharSequence>> labels = new java.util.ArrayList<>();
+		int height = 18 + 2;
+		for (ClearProgressPayload.Entry entry : state.entries()) {
+			var lines = font.split(entry.label(), Math.max(20, width - 23 - countWidth(font, entry)));
+			labels.add(lines);
+			height += rowHeight(lines.size());
+		}
 		int x = graphics.guiWidth() - width - 4;
 		int y = Math.max(40, graphics.guiHeight() / 2 - height / 2 - 20);
 		int accent = ended ? MayhemUi.SUCCESS : MayhemUi.GOLD;
@@ -56,7 +62,9 @@ public final class ClearHud implements HudElement {
 		graphics.text(font, header, x + 20, y + 5, accent);
 		graphics.fill(x + 4, y + 16, x + width - 4, y + 17, 0x30FFFFFF);
 		int rowY = y + 19;
-		for (ClearProgressPayload.Entry entry : state.entries()) {
+		for (int index = 0; index < state.entries().size(); index++) {
+			ClearProgressPayload.Entry entry = state.entries().get(index);
+			var lines = labels.get(index);
 			boolean done = entry.progress() >= entry.goal();
 			// 체크 상자
 			graphics.fill(x + 6, rowY + 1, x + 13, rowY + 8, done ? MayhemUi.SUCCESS : MayhemUi.PANEL_INSET);
@@ -65,28 +73,43 @@ public final class ClearHud implements HudElement {
 			if (entry.goal() > 1) {
 				String count = entry.progress() + "/" + entry.goal();
 				graphics.text(font, count, textRight - font.width(count), rowY, done ? MayhemUi.SUCCESS : MayhemUi.TEXT_DIM);
-				textRight -= font.width(count) + 4;
 			}
-			String label = font.plainSubstrByWidth(entry.label().getString(), textRight - (x + 17));
-			graphics.text(font, label, x + 17, rowY, done ? MayhemUi.TEXT_MUTED : MayhemUi.TEXT);
+			for (int line = 0; line < lines.size(); line++) {
+				graphics.text(font, lines.get(line), x + 17, rowY + line * LINE_HEIGHT, done ? MayhemUi.TEXT_MUTED : MayhemUi.TEXT);
+			}
+			int barY = rowY + (lines.size() - 1) * LINE_HEIGHT + 9;
 			if (entry.goal() > 1 && !done) {
-				MayhemUi.bar(graphics, x + 17, rowY + 9, width - 23, 2, (float) entry.progress() / entry.goal(),
+				MayhemUi.bar(graphics, x + 17, barY, width - 23, 2, (float) entry.progress() / entry.goal(),
 						MayhemUi.GOLD);
 			}
-			rowY += rowHeight;
+			rowY += rowHeight(lines.size());
 		}
+	}
+
+	private static final int LINE_HEIGHT = 10;
+
+	private static int rowHeight(int lines) {
+		return 13 + (Math.max(1, lines) - 1) * LINE_HEIGHT;
+	}
+
+	/** 개수 칸 폭(가장 긴 "목표/목표" + 간격). 목표가 1이면 칸 없음 */
+	private static int countWidth(Font font, ClearProgressPayload.Entry entry) {
+		return entry.goal() > 1 ? font.width(entry.goal() + "/" + entry.goal()) + 4 : 0;
 	}
 
 	private static void drawStatus(GuiGraphicsExtractor graphics, Font font, Component status) {
 		Component header = Component.translatable("mayhem.clear.hud.header");
 		int width = Math.min(Math.max(20 + font.width(header), 12 + font.width(status)) + 10, graphics.guiWidth() / 3);
-		int height = 32;
+		var lines = font.split(status, width - 12);
+		int height = 22 + lines.size() * LINE_HEIGHT;
 		int x = graphics.guiWidth() - width - 4;
 		int y = Math.max(40, graphics.guiHeight() / 2 - height / 2 - 20);
 		MayhemUi.accentPanel(graphics, x, y, width, height, MayhemUi.TEXT_MUTED);
 		MayhemUi.icon(graphics, MayhemUi.ICON_GOAL, x + 5, y + 3, 12);
 		graphics.text(font, header, x + 20, y + 5, MayhemUi.TEXT_DIM);
 		graphics.fill(x + 4, y + 16, x + width - 4, y + 17, 0x30FFFFFF);
-		graphics.text(font, font.plainSubstrByWidth(status.getString(), width - 12), x + 6, y + 20, MayhemUi.TEXT_MUTED);
+		for (int line = 0; line < lines.size(); line++) {
+			graphics.text(font, lines.get(line), x + 6, y + 20 + line * LINE_HEIGHT, MayhemUi.TEXT_MUTED);
+		}
 	}
 }

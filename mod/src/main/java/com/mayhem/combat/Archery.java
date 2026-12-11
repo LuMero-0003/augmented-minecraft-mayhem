@@ -82,9 +82,14 @@ public final class Archery {
 			.persistent(Codec.FLOAT)
 			.syncWith(ByteBufCodecs.FLOAT.cast(), AttachmentSyncPredicate.all())
 			.buildAndRegister(Mayhem.id("arrow_gravity"));
-	/** 남은 튕김 횟수(서버 전용) */
+	/**
+	 * 남은 튕김 횟수(동기화: 클라이언트도 같은 반사를 예측해야 화살이 벽에 꽂혔다가 순간이동해 빨라 보이지 않는다).
+	 * 이 표식이 있는 화살(튕기는 화살)은 쏜 사람을 맞히지 않는다.
+	 */
 	public static final AttachmentType<Integer> BOUNCES = AttachmentRegistry.<Integer>builder()
-			.persistent(Codec.INT).buildAndRegister(Mayhem.id("arrow_bounces"));
+			.persistent(Codec.INT)
+			.syncWith(ByteBufCodecs.VAR_INT.cast(), AttachmentSyncPredicate.all())
+			.buildAndRegister(Mayhem.id("arrow_bounces"));
 	/** 유도 화살 표식(서버 전용). 대상은 메모리 {@link #TARGETS} */
 	public static final AttachmentType<Boolean> HOMING_ARROW = AttachmentRegistry.<Boolean>builder()
 			.persistent(Codec.BOOL).buildAndRegister(Mayhem.id("arrow_homing"));
@@ -247,15 +252,21 @@ public final class Archery {
 	 */
 	public static boolean bounce(AbstractArrow arrow, BlockHitResult hit) {
 		Integer left = arrow.getAttached(BOUNCES);
-		if (left == null || left <= 0 || !(arrow.level() instanceof ServerLevel level)) {
+		if (left == null || left <= 0) {
 			return false;
 		}
-		arrow.setAttached(BOUNCES, left - 1);
 		Vec3 motion = arrow.getDeltaMovement();
 		Vec3 normal = Vec3.atLowerCornerOf(hit.getDirection().getUnitVec3i());
 		Vec3 mirror = motion.subtract(normal.scale(2 * motion.dot(normal)));
 		Vec3 reflected = mirror;
 		Vec3 at = hit.getLocation().add(normal.scale(0.1));
+		if (!(arrow.level() instanceof ServerLevel level)) {
+			// 클라이언트 예측: 같은 거울 반사만(횟수는 서버가 줄여 동기화한다, 배틀로얄 보정은 서버 위치로 맞춰진다)
+			arrow.setPos(at.x, at.y, at.z);
+			arrow.setDeltaMovement(mirror);
+			return true;
+		}
+		arrow.setAttached(BOUNCES, left - 1);
 		if (GameState.get(level.getServer()).battleRoyale() && arrow.getOwner() instanceof ServerPlayer owner) {
 			ServerPlayer aim = level.getEntitiesOfClass(ServerPlayer.class, new AABB(at, at).inflate(BOUNCE_AIM_RANGE),
 					p -> p != owner && p.isAlive() && !p.isSpectator() && owner.canHarmPlayer(p)
@@ -279,6 +290,12 @@ public final class Archery {
 			}
 		}
 		return true;
+	}
+
+	/** 튕기는 화살은 쏜 사람(과 그가 탄 것)을 맞히지 않는다(양쪽 사이드, AbstractArrowMixin). */
+	public static boolean ignoresOwner(AbstractArrow arrow, Entity entity) {
+		Entity owner = arrow.getOwner();
+		return owner != null && arrow.getAttached(BOUNCES) != null && (entity == owner || entity == owner.getVehicle());
 	}
 
 	/** 조준선 근처(각도 {@link #HOMING_ANGLE} 안) 대상 중 가장 가까운 각도. 배틀로얄에서는 플레이어를 먼저 고른다. */

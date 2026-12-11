@@ -24,10 +24,15 @@ public class MayhemClient implements ClientModInitializer {
 				lines.add(net.minecraft.network.chat.Component.translatable("mayhem.netherite.ingot_tooltip",
 						ClientAugmentState.nextIngotCost()).withStyle(style -> style.withColor(0xC77DFF)));
 			}
+			if (com.mayhem.item.BoundItems.isBound(stack)) {
+				lines.add(net.minecraft.network.chat.Component.translatable("mayhem.item.bound_tooltip")
+						.withStyle(style -> style.withColor(0xFF6B6B)));
+			}
 		});
 		Mayhem.LOGGER.info("[{}] client init", Mayhem.MOD_ID);
 		ClientSettings.load();
 		AugmentKeys.init();
+		com.mayhem.client.forge.ForgeScrollClient.init();
 		// 접속 시 버전 확인: 서버가 묻으면 자기 버전을 답한다(판정은 서버)
 		net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking.registerGlobalReceiver(
 				com.mayhem.network.VersionCheckPayload.TYPE, (payload, context) -> context.responseSender()

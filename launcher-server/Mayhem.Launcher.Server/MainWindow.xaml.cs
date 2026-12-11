@@ -129,6 +129,7 @@ public partial class MainWindow : Window
 		StartButton.IsEnabled = !running && EulaBox.IsChecked == true;
 		StopButton.IsEnabled = running;
 		InstallButton.IsEnabled = !running;
+		ResetWorldButton.IsEnabled = !running;
 		EulaBox.IsEnabled = !running;
 		StatusText.Text = running ? "실행 중" : "정지됨";
 	}
@@ -157,6 +158,40 @@ public partial class MainWindow : Window
 	}
 
 	void EulaChanged(object sender, RoutedEventArgs e) => UpdateButtons();
+
+	void ResetWorld(object sender, RoutedEventArgs e)
+	{
+		if (server?.Running == true || !SaveSettings())
+		{
+			return;
+		}
+		string dir = settings.ServerDir;
+		string seed = SeedBox.Text.Trim();
+		if (seed.Length > 0 && !ServerWorld.IsValidSeed(seed))
+		{
+			Print("시드는 영문·숫자·_ . - 만 쓸 수 있습니다(최대 64자).");
+			return;
+		}
+		try
+		{
+			string level = ServerWorld.LevelName(dir);
+			if (MessageBox.Show(this,
+					$"월드 '{level}'을(를) 초기화할까요?\n\n지금 월드는 지우지 않고 '{level}-backup-날짜' 폴더로 옮깁니다.\n"
+					+ $"다음 시작 때 {(seed.Length > 0 ? $"시드 {seed}" : "무작위 시드")}로 새 월드를 만듭니다.",
+					"월드 초기화", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+			{
+				return;
+			}
+			var result = ServerWorld.Reset(dir, seed, DateTime.Now);
+			Print(result.BackupPath is null
+					? $"월드 '{result.LevelName}'이(가) 아직 없습니다. 다음 시작 때 시드 {result.Seed}로 만듭니다."
+					: $"월드를 {result.BackupPath}로 옮겼습니다. 다음 시작 때 시드 {result.Seed}로 새 월드를 만듭니다.");
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+		{
+			Print($"월드 초기화 실패: {ex.Message}");
+		}
+	}
 
 	async void Install(object sender, RoutedEventArgs e)
 	{

@@ -175,8 +175,12 @@ public final class MayhemCommand {
 			return false;
 		}
 		state.start();
-		// 새 게임: 접속자 전원의 증강 상태 초기화(미접속자는 다음 접속 시)
-		server.getPlayerList().getPlayers().forEach(AugmentService::resetIfNewGame);
+		// 새 게임: 접속자 전원의 증강 상태·인벤토리·상태 초기화(미접속자는 진행 중 처음 접속할 때)
+		server.getPlayerList().getPlayers().forEach(player -> {
+			if (AugmentService.resetIfNewGame(player)) {
+				com.mayhem.game.PlayerReset.reset(player);
+			}
+		});
 		if (state.battleRoyale()) {
 			BattleRoyale.onStart(server);
 		}

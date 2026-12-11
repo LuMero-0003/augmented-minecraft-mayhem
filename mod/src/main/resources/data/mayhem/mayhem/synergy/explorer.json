@@ -21,7 +21,10 @@
       "effects": [
         {
           "type": "grant_item",
-          "item": "mayhem:explorer_compass"
+          "item": "mayhem:explorer_compass",
+          "components": {
+            "mayhem:bound": {}
+          }
         }
       ]
     },
@@ -47,14 +50,16 @@
           "type": "grant_item",
           "item": "minecraft:elytra",
           "components": {
-            "minecraft:unbreakable": {}
+            "minecraft:unbreakable": {},
+            "mayhem:bound": {}
           }
         },
         {
           "type": "grant_item",
           "item": "minecraft:firework_rocket",
           "components": {
-            "mayhem:infinite": {}
+            "mayhem:infinite": {},
+            "mayhem:bound": {}
           }
         }
       ]

@@ -4,6 +4,11 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"AbstractArrowAccessor",
+		"StatsCounterAccessor",
+		"ContainerMenuBoundMixin",
+		"ServerPlayerBoundMixin",
+		"PlayerDeathBoundMixin",
+		"BundleBoundMixin",
 		"AbstractArrowMixin",
 		"AmmoUseMixin",
 		"AreaEffectCloudMixin",

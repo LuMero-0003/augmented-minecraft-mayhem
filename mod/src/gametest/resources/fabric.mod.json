@@ -26,7 +26,8 @@
 			"com.mayhem.test.CheatTamerGameTests",
 			"com.mayhem.test.EmeraldGameTests",
 			"com.mayhem.test.EnchantFarmGameTests",
-			"com.mayhem.test.ArcheryCraftGameTests"
+			"com.mayhem.test.ArcheryCraftGameTests",
+			"com.mayhem.test.PlaytestFixGameTests"
 		]
 	},
 	"depends": {

@@ -68,7 +68,8 @@ public final class GrowingPickaxe {
 			options.add(fortune);
 		}
 		if (options.isEmpty()) {
-			return false;
+			// 상한을 이미 채운 다이아 곡괭이(예: 이전 버전에서 모루로 붙인 경우)는 바로 네더라이트로
+			return !netherite && upgrade(player, stack, efficiency, fortune);
 		}
 		Holder<Enchantment> chosen = options.get(player.getRandom().nextInt(options.size()));
 		int next = (chosen == efficiency ? eff : fort) + 1;
@@ -76,7 +77,16 @@ public final class GrowingPickaxe {
 		player.sendSystemMessage(Component.translatable("mayhem.pickaxe.grew",
 				Enchantment.getFullname(chosen, next)), true);
 		player.level().playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.8F, 1.2F);
-		if (!netherite && EnchantmentHelper.getItemEnchantmentLevel(efficiency, stack) >= DIAMOND_EFFICIENCY
+		if (!netherite) {
+			upgrade(player, stack, efficiency, fortune);
+		}
+		return true;
+	}
+
+	/** 다이아 상한(효율 5·행운 3)을 채웠으면 컴포넌트를 유지한 채 네더라이트로 바꾼다. */
+	private static boolean upgrade(ServerPlayer player, ItemStack stack, Holder<Enchantment> efficiency,
+			Holder<Enchantment> fortune) {
+		if (EnchantmentHelper.getItemEnchantmentLevel(efficiency, stack) >= DIAMOND_EFFICIENCY
 				&& EnchantmentHelper.getItemEnchantmentLevel(fortune, stack) >= DIAMOND_FORTUNE) {
 			player.setItemInHand(InteractionHand.MAIN_HAND, stack.transmuteCopy(Items.NETHERITE_PICKAXE));
 			player.sendSystemMessage(Component.translatable("mayhem.pickaxe.upgraded"), true);
@@ -84,8 +94,9 @@ public final class GrowingPickaxe {
 			player.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1, player.getZ(),
 					30, 0.5, 0.5, 0.5, 0.1);
 			Mayhem.LOGGER.info("{}'s growing pickaxe became netherite", player.getPlainTextName());
+			return true;
 		}
-		return true;
+		return false;
 	}
 
 	private static Holder<Enchantment> enchantment(ServerPlayer player, ResourceKey<Enchantment> key) {

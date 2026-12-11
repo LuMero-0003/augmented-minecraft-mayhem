@@ -1,6 +1,6 @@
 <Project>
   <!-- 런처 버전(두 런처 공통). 올리면 launcher.json도 같은 값으로 만들어 Release에 올린다(shared/README.md §5). -->
   <PropertyGroup>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
   </PropertyGroup>
 </Project>

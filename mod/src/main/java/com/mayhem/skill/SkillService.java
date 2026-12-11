@@ -41,6 +41,10 @@ public final class SkillService {
 	private static final Map<UUID, Map<String, Integer>> READY_AT = new HashMap<>();
 	/** 스킬이 낸 피해로 다시 트리거가 발동하는 연쇄를 막는다. */
 	private static boolean running;
+	/** 스킬 피해로 발동하는 중: {@link #CHAIN_SAFE} 스킬만 */
+	private static boolean chainSafeOnly;
+	/** 스킬 피해로도 발동해도 되는 스킬(피해를 주지 않아 연쇄가 없다) */
+	private static final java.util.Set<String> CHAIN_SAFE = java.util.Set.of("lifesteal");
 
 	private SkillService() {
 	}
@@ -57,8 +61,22 @@ public final class SkillService {
 				fire(player, TriggerEffect.Event.KILL, killed, 0);
 			}
 		});
+		FallGuard.register();
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
-			if (damageTaken <= 0 || running) {
+			if (damageTaken <= 0) {
+				return;
+			}
+			if (running) {
+				// 스킬 피해: 연쇄를 막되, 피해를 주지 않아 연쇄가 생기지 않는 스킬(흡혈)만 적용한다
+				if (source.getEntity() instanceof ServerPlayer attacker && attacker != entity) {
+					chainSafeOnly = true;
+					try {
+						fire(attacker, TriggerEffect.Event.HIT, null,
+								new Skill.Context(attacker, 1, entity, damageTaken, source, null, null));
+					} finally {
+						chainSafeOnly = false;
+					}
+				}
 				return;
 			}
 			if (source.getEntity() instanceof ServerPlayer attacker && attacker != entity) {
@@ -135,6 +153,9 @@ public final class SkillService {
 					|| !trigger.mode().allows(battleRoyale)) {
 				continue;
 			}
+			if (chainSafeOnly && !CHAIN_SAFE.contains(trigger.skill())) {
+				continue;
+			}
 			if (event == TriggerEffect.Event.LOW_HEALTH
 					&& player.getHealth() > player.getMaxHealth() * trigger.threshold()) {
 				continue;
@@ -175,11 +196,12 @@ public final class SkillService {
 			Mayhem.LOGGER.warn("Unknown skill '{}'", skillId);
 			return false;
 		}
+		boolean previous = running;
 		running = true;
 		try {
 			return skill.run(context);
 		} finally {
-			running = false;
+			running = previous;
 		}
 	}
 
