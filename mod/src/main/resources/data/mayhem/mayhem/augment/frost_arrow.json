@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "archer"
+  ],
+  "icon": "minecraft:packed_ice",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:arrow_freeze",
+      "amount": 4
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:sneak_detection",
+          "amount": 0.5
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:sneaking_speed",
+          "amount": 0.2,
+          "operation": "add_multiplied_base"
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:backstab",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "trigger",
+          "event": "kill",
+          "skill": "vanish",
+          "cooldown": 400
+        }
+      ],
+      "mode": "battle_royale"
+    }
+  ]
+}

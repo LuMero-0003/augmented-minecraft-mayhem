@@ -34,6 +34,48 @@ public final class ModItems {
 	public static final Item PORTABLE_ANVIL = register("portable_anvil", new Item.Properties().stacksTo(1),
 			PortableAnvilItem::new);
 
+	/** 포션 합성(모루): 무기·방어구에 합성한 물약 효과(alchemy/ImbuedGear) */
+	public static final DataComponentType<net.minecraft.world.item.alchemy.PotionContents> IMBUED_POTION = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("imbued_potion"),
+			DataComponentType.<net.minecraft.world.item.alchemy.PotionContents>builder()
+					.persistent(net.minecraft.world.item.alchemy.PotionContents.CODEC)
+					.networkSynchronized(net.minecraft.world.item.alchemy.PotionContents.STREAM_CODEC).build());
+	/** 간이 대장간 현재 기능 순번(forge/PortableForge.Mode) */
+	public static final DataComponentType<Integer> FORGE_MODE = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("forge_mode"),
+			DataComponentType.<Integer>builder().persistent(Codec.intRange(0, 15)).networkSynchronized(ByteBufCodecs.VAR_INT)
+					.build());
+
+	// ---- 강철(대장장이): 다이아몬드와 같은 성능, 내구도 1.5배 ----
+	public static final net.minecraft.tags.TagKey<Item> STEEL_TOOL_MATERIALS = net.minecraft.tags.TagKey.create(
+			Registries.ITEM, Mayhem.id("steel_tool_materials"));
+	public static final net.minecraft.world.item.ToolMaterial STEEL_TOOL = new net.minecraft.world.item.ToolMaterial(
+			net.minecraft.tags.BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 2342, 8.0F, 3.0F, 10, STEEL_TOOL_MATERIALS);
+	public static final net.minecraft.world.item.equipment.ArmorMaterial STEEL_ARMOR = new net.minecraft.world.item.equipment.ArmorMaterial(
+			50, net.minecraft.world.item.equipment.ArmorMaterials.DIAMOND.defense(), 10,
+			net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_DIAMOND, 2.0F, 0.0F, STEEL_TOOL_MATERIALS,
+			ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID, Mayhem.id("steel")));
+	public static final Item STEEL_INGOT = register("steel_ingot", new Item.Properties(), Item::new);
+	public static final Item STEEL_SWORD = register("steel_sword", new Item.Properties().sword(STEEL_TOOL, 3.0F, -2.4F), Item::new);
+	public static final Item STEEL_PICKAXE = register("steel_pickaxe", new Item.Properties().pickaxe(STEEL_TOOL, 1.0F, -2.8F), Item::new);
+	public static final Item STEEL_AXE = register("steel_axe", new Item.Properties().axe(STEEL_TOOL, 5.0F, -3.0F),
+			Item::new);
+	public static final Item STEEL_SHOVEL = register("steel_shovel", new Item.Properties().shovel(STEEL_TOOL, 1.5F, -3.0F),
+			Item::new);
+	public static final Item STEEL_HOE = register("steel_hoe", new Item.Properties().hoe(STEEL_TOOL, -3.0F, 0.0F),
+			Item::new);
+	public static final Item STEEL_HELMET = armor("steel_helmet", net.minecraft.world.item.equipment.ArmorType.HELMET);
+	public static final Item STEEL_CHESTPLATE = armor("steel_chestplate", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
+	public static final Item STEEL_LEGGINGS = armor("steel_leggings", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
+	public static final Item STEEL_BOOTS = armor("steel_boots", net.minecraft.world.item.equipment.ArmorType.BOOTS);
+
+	public static final Item PORTABLE_FORGE = register("portable_forge",
+			new Item.Properties().stacksTo(1).component(FORGE_MODE, 0), com.mayhem.forge.PortableForgeItem::new);
+
+	private static Item armor(String path, net.minecraft.world.item.equipment.ArmorType type) {
+		return register(path, new Item.Properties().humanoidArmor(STEEL_ARMOR, type), Item::new);
+	}
+
 	private ModItems() {
 	}
 

@@ -7,6 +7,12 @@
           "type": "attribute",
           "attribute": "mayhem:mining_fortune",
           "amount": 1
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:block_break_speed",
+          "amount": 0.2,
+          "operation": "add_multiplied_base"
         }
       ]
     },
@@ -21,7 +27,7 @@
         {
           "type": "attribute",
           "attribute": "minecraft:block_break_speed",
-          "amount": 0.2,
+          "amount": 0.3,
           "operation": "add_multiplied_base"
         }
       ]

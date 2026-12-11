@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "alchemist",
+    "enchanter"
+  ],
+  "icon": "minecraft:brewing_stand",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:potion_imbue",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "archer",
+    "alchemist"
+  ],
+  "icon": "minecraft:spectral_arrow",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:infinite_arrows",
+      "amount": 1
+    }
+  ]
+}

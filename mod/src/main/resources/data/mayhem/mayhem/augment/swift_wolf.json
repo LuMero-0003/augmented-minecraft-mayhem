@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "tamer"
+  ],
+  "icon": "minecraft:wolf_spawn_egg",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:summon_swift_wolf",
+      "amount": 1
+    }
+  ]
+}

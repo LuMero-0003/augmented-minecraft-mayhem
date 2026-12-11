@@ -1,0 +1,44 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:potion_duration",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:potion_radius",
+          "amount": 0.5
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:potion_self_immune",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:potion_amplify",
+          "amount": 1
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:potion_save",
+          "amount": 0.5
+        }
+      ]
+    }
+  ]
+}

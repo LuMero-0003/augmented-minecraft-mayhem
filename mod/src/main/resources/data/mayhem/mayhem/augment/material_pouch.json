@@ -1,0 +1,24 @@
+{
+  "tier": "iron",
+  "tags": [
+    "blacksmith"
+  ],
+  "icon": "minecraft:bundle",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:iron_ingot",
+      "count": 32
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:oak_log",
+      "count": 16
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:cobblestone",
+      "count": 64
+    }
+  ]
+}

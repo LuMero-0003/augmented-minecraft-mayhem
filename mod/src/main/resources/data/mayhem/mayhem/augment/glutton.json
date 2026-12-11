@@ -1,0 +1,31 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "minecraft:cooked_beef",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:hunger_rate",
+      "amount": 1.0
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": 0.2,
+      "operation": "add_multiplied_base"
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 10
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:scale",
+      "amount": 0.25,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

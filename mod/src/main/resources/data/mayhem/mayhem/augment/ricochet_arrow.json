@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "archer"
+  ],
+  "icon": "minecraft:target",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:arrow_bounce",
+      "amount": 2
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "blacksmith"
+  ],
+  "icon": "mayhem:steel_ingot",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:steel_smelting",
+      "amount": 1
+    }
+  ]
+}

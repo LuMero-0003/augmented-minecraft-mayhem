@@ -3,6 +3,7 @@
 	"package": "com.mayhem.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"EntityTeamColorMixin",
 		"LavaFogMixin",
 		"LocalPlayerPostEffectsMixin",
 		"MinecraftGlowingMixin",

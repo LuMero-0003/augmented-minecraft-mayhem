@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "blacksmith"
+  ],
+  "icon": "mayhem:portable_forge",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "mayhem:portable_forge",
+      "count": 1
+    }
+  ]
+}

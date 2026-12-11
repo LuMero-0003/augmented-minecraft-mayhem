@@ -1,0 +1,39 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:arrow_damage",
+          "amount": 0.15
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:arrow_speed",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:arrow_gravity",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 6,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:arrow_volley",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

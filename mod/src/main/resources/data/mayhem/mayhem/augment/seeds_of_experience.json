@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "farmer",
+    "enchanter"
+  ],
+  "icon": "minecraft:wheat_seeds",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:harvest_xp",
+      "amount": 0.1
+    }
+  ]
+}

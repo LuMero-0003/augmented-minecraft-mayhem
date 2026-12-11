@@ -47,7 +47,8 @@ public final class AugmentService {
 		UNKNOWN_ITEM,
 		IN_COMBAT,
 		TOKEN_CAP,
-		CANNOT_REROLL;
+		CANNOT_REROLL,
+		NOT_ENOUGH_ITEMS;
 
 		public String translationKey() {
 			return "mayhem.augment.result." + name().toLowerCase(java.util.Locale.ROOT);

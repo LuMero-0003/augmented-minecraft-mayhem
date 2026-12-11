@@ -28,6 +28,26 @@ public abstract class PlayerAttributesMixin {
 				.add(com.mayhem.pet.Companions.Kind.WOLF.attribute).add(com.mayhem.pet.Companions.Kind.POLAR_BEAR.attribute)
 				.add(com.mayhem.pet.TamerBonus.HEALTH).add(com.mayhem.pet.TamerBonus.DAMAGE).add(com.mayhem.cheat.BanWave.ATTRIBUTE)
 				.add(com.mayhem.enchant.Enchanting.XP_PAYBACK).add(com.mayhem.gear.LowTierBoost.ATTRIBUTE)
-				.add(com.mayhem.farm.CropGrowth.ATTRIBUTE);
+				.add(com.mayhem.farm.CropGrowth.ATTRIBUTE).add(com.mayhem.farm.CropGrowth.FARM_RANGE)
+				.add(com.mayhem.pet.Companions.Kind.SWIFT_WOLF.attribute).add(com.mayhem.pet.TamerBonus.PEACE)
+				.add(com.mayhem.farm.Appetite.HUNGER_RATE).add(com.mayhem.farm.FarmerSkills.TWERK)
+				.add(com.mayhem.farm.FarmerSkills.HARVEST_XP)
+				.add(com.mayhem.combat.Archery.DAMAGE).add(com.mayhem.combat.Archery.SPEED)
+				.add(com.mayhem.combat.Archery.GRAVITY).add(com.mayhem.combat.Archery.DRAW_TIME)
+				.add(com.mayhem.combat.Archery.VOLLEY).add(com.mayhem.combat.Archery.SPLIT)
+				.add(com.mayhem.combat.Archery.BOUNCE).add(com.mayhem.combat.Archery.HOMING)
+				.add(com.mayhem.combat.Archery.FREEZE).add(com.mayhem.combat.Archery.INFINITE)
+				.add(com.mayhem.combat.Archery.CROSSBOW).add(com.mayhem.combat.Archery.MOUNTED)
+				.add(com.mayhem.stealth.Assassin.DETECTION).add(com.mayhem.stealth.Assassin.SNEAK_DETECTION)
+				.add(com.mayhem.stealth.Assassin.BACKSTAB).add(com.mayhem.stealth.Assassin.ARMOR_PIERCE)
+				.add(com.mayhem.stealth.Assassin.SNEAK_VANISH)
+				.add(com.mayhem.alchemy.Alchemy.DURATION).add(com.mayhem.alchemy.Alchemy.RADIUS)
+				.add(com.mayhem.alchemy.Alchemy.SELF_IMMUNE).add(com.mayhem.alchemy.Alchemy.AMPLIFY)
+				.add(com.mayhem.alchemy.Alchemy.SAVE).add(com.mayhem.alchemy.Alchemy.CAULDRON)
+				.add(com.mayhem.alchemy.ImbuedGear.ATTRIBUTE)
+				.add(com.mayhem.gear.Blacksmith.DURABILITY_SAVING).add(com.mayhem.gear.Blacksmith.ANVIL_PROTECT)
+				.add(com.mayhem.gear.Blacksmith.REPAIR_DISCOUNT).add(com.mayhem.gear.Blacksmith.AUTO_REPAIR)
+				.add(com.mayhem.gear.Blacksmith.STEEL).add(com.mayhem.stealth.Scout.ATTRIBUTE)
+				.add(com.mayhem.shop.ShopService.SELL_HAY).add(com.mayhem.shop.ShopService.SELL_POTIONS);
 	}
 }

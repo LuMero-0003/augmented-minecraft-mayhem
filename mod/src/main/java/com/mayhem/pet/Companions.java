@@ -49,7 +49,9 @@ public final class Companions {
 
 	public enum Kind {
 		WOLF("wolf"),
-		POLAR_BEAR("polar_bear");
+		POLAR_BEAR("polar_bear"),
+		/** 늑구: 보통 크기 늑대, 이동 속도 1.5배 */
+		SWIFT_WOLF("swift_wolf");
 
 		public final String id;
 		public final Holder<Attribute> attribute;
@@ -153,6 +155,13 @@ public final class Companions {
 			wolf.getAttribute(Attributes.SCALE).setBaseValue(1.6);
 			wolf.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.35);
 			mob = wolf;
+		} else if (kind == Kind.SWIFT_WOLF) {
+			Wolf wolf = EntityTypes.WOLF.create(level, EntitySpawnReason.MOB_SUMMONED);
+			wolf.tame(player);
+			wolf.setOrderedToSit(false);
+			wolf.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+			wolf.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.45);
+			mob = wolf;
 		} else {
 			PolarBear bear = EntityTypes.POLAR_BEAR.create(level, EntitySpawnReason.MOB_SUMMONED);
 			bear.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60);
@@ -213,7 +222,7 @@ public final class Companions {
 			targets.removeAllGoals(goal -> true);
 		}
 		targets.removeAllGoals(goal -> goal instanceof EnemyTargetGoal);
-		targets.addGoal(kind == Kind.WOLF ? 5 : 1, new EnemyTargetGoal(mob));
+		targets.addGoal(kind == Kind.POLAR_BEAR ? 1 : 5, new EnemyTargetGoal(mob));
 	}
 
 	private static void onDeath(LivingEntity entity) {

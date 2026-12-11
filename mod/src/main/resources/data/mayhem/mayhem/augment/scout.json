@@ -1,0 +1,17 @@
+{
+  "tier": "emerald",
+  "tags": [],
+  "icon": "minecraft:spyglass",
+  "unlock": {
+    "type": "collect_item",
+    "target": "minecraft:spyglass",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:scout",
+      "amount": 1
+    }
+  ]
+}

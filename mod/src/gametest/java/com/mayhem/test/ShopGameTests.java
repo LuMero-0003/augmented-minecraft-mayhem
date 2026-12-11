@@ -52,7 +52,8 @@ public class ShopGameTests {
 		GameState state = running(server);
 		state.setXpRules(XpRules.DEFAULT);
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
-		check(helper, ShopService.entries(server).size() == 4, "4 temporary shop entries");
+		check(helper, ShopService.entries(server).stream().filter(e -> e.value().sell().isEmpty()).count() == 4,
+				"4 temporary shop entries");
 
 		AugmentService.addFragments(player, 11);
 		check(helper, ShopService.buy(player, Mayhem.id("augment_token")) == AugmentService.Result.OK, "buy token");

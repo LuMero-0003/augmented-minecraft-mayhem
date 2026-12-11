@@ -1,0 +1,13 @@
+{
+  "cost": 0,
+  "sort": 100,
+  "sell": {
+    "item": "minecraft:hay_block",
+    "count": 32,
+    "requires": "mayhem:sell_hay"
+  },
+  "reward": {
+    "type": "fragment",
+    "amount": 1
+  }
+}

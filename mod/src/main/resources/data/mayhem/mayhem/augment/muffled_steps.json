@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "assassin",
+    "explorer"
+  ],
+  "icon": "minecraft:black_wool",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:detection",
+      "amount": 0.3
+    }
+  ]
+}

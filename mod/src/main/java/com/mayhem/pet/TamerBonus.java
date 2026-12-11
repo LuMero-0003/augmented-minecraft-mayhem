@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -30,6 +31,11 @@ public final class TamerBonus {
 	public static final double RANGE = 64;
 	public static final Holder<Attribute> HEALTH = attribute("pet_health");
 	public static final Holder<Attribute> DAMAGE = attribute("pet_damage");
+	/** 조련사 1단계: 길들인 동물끼리 싸우지 않음(어느 한쪽 주인에게 있으면) */
+	public static final Holder<Attribute> PEACE = attribute("pet_peace");
+	/** 주몽: 길들인 말의 이동 속도·점프력을 바닐라 최대치로 */
+	public static final double HORSE_MAX_SPEED = 0.3375;
+	public static final double HORSE_MAX_JUMP = 1.0;
 	private static final Identifier MODIFIER = Mayhem.id("tamer");
 
 	private TamerBonus() {
@@ -41,6 +47,16 @@ public final class TamerBonus {
 	}
 
 	public static void register() {
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			if (!(source.getEntity() instanceof LivingEntity attacker) || attacker == entity
+					|| attacker.level().getServer() == null || !peaceful(attacker.level().getServer(), attacker, entity)) {
+				return true;
+			}
+			if (attacker instanceof net.minecraft.world.entity.Mob mob && mob.getTarget() == entity) {
+				mob.setTarget(null);
+			}
+			return false;
+		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % PERIOD == 0) {
 				update(server);
@@ -71,11 +87,38 @@ public final class TamerBonus {
 		return null;
 	}
 
+	/** 두 개체가 모두 길들인 동물이고, 어느 한쪽 주인이 조련사 1단계(pet_peace)를 가졌으면 true */
+	public static boolean peaceful(MinecraftServer server, LivingEntity attacker, LivingEntity victim) {
+		UUID a = attacker instanceof Player ? null : owner(attacker);
+		UUID b = victim instanceof Player ? null : owner(victim);
+		if (a == null || b == null) {
+			return false;
+		}
+		return hasPeace(server, a) || hasPeace(server, b);
+	}
+
+	private static boolean hasPeace(MinecraftServer server, UUID owner) {
+		ServerPlayer player = server.getPlayerList().getPlayer(owner);
+		return player != null && player.getAttributeValue(PEACE) > 0;
+	}
+
 	public static void apply(MinecraftServer server, LivingEntity entity) {
 		UUID ownerId = owner(entity);
 		ServerPlayer owner = ownerId == null ? null : server.getPlayerList().getPlayer(ownerId);
+		if (owner != null && entity instanceof net.minecraft.world.entity.animal.equine.AbstractHorse horse
+				&& owner.getAttributeValue(com.mayhem.combat.Archery.MOUNTED) > 0) {
+			raise(horse, Attributes.MOVEMENT_SPEED, HORSE_MAX_SPEED);
+			raise(horse, Attributes.JUMP_STRENGTH, HORSE_MAX_JUMP);
+		}
 		set(entity, Attributes.MAX_HEALTH, owner == null ? 0 : owner.getAttributeValue(HEALTH));
 		set(entity, Attributes.ATTACK_DAMAGE, owner == null ? 0 : owner.getAttributeValue(DAMAGE));
+	}
+
+	private static void raise(LivingEntity entity, Holder<Attribute> attribute, double value) {
+		AttributeInstance instance = entity.getAttribute(attribute);
+		if (instance != null && instance.getBaseValue() < value) {
+			instance.setBaseValue(value);
+		}
 	}
 
 	private static void set(LivingEntity entity, Holder<Attribute> attribute, double amount) {

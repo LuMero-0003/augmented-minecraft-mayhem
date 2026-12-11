@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "farmer"
+  ],
+  "icon": "minecraft:bone_meal",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:twerk_growth",
+      "amount": 0.05
+    }
+  ]
+}

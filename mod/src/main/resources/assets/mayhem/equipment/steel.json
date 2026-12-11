@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mayhem:steel"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mayhem:steel"
+      }
+    ]
+  }
+}

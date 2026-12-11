@@ -1,0 +1,12 @@
+{
+  "tier": "iron",
+  "tags": [],
+  "icon": "minecraft:bread",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:hunger_rate",
+      "amount": -0.5
+    }
+  ]
+}

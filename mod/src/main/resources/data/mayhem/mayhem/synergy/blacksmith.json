@@ -1,0 +1,39 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:durability_saving",
+          "amount": 0.3
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:anvil_protect",
+          "amount": 1
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:anvil_repair_discount",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 5,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:auto_repair",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "assassin"
+  ],
+  "icon": "minecraft:shears",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:armor_pierce",
+      "amount": 2
+    }
+  ]
+}

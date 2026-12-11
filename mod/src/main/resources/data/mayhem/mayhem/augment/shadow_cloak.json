@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "assassin"
+  ],
+  "icon": "minecraft:phantom_membrane",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:sneak_vanish",
+      "amount": 1
+    }
+  ]
+}

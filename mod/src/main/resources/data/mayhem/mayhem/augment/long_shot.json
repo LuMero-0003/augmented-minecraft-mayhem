@@ -1,0 +1,29 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "archer"
+  ],
+  "icon": "minecraft:bow",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:draw_time",
+      "amount": 0.5
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:arrow_damage",
+      "amount": 0.25
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:arrow_speed",
+      "amount": 0.5
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:arrow_gravity",
+      "amount": 0.3
+    }
+  ]
+}

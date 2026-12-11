@@ -1,0 +1,13 @@
+{
+  "cost": 0,
+  "sort": 101,
+  "sell": {
+    "potion_grade": 1,
+    "count": 4,
+    "requires": "mayhem:sell_potions"
+  },
+  "reward": {
+    "type": "fragment",
+    "amount": 1
+  }
+}

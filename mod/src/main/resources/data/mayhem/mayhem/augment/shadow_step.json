@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "assassin"
+  ],
+  "icon": "minecraft:ender_pearl",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "shadow_step",
+      "cooldown": 400
+    }
+  ]
+}

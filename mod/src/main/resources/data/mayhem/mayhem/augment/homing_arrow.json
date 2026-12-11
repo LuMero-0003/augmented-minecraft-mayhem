@@ -1,0 +1,14 @@
+{
+  "tier": "netherite",
+  "tags": [
+    "archer"
+  ],
+  "icon": "minecraft:ender_eye",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:arrow_homing",
+      "amount": 1
+    }
+  ]
+}

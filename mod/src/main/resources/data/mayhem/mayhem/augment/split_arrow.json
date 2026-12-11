@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "archer"
+  ],
+  "icon": "minecraft:arrow",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:arrow_split",
+      "amount": 1
+    }
+  ]
+}

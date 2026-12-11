@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "miner"
+  ],
+  "icon": "minecraft:diamond_pickaxe",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:block_break_speed",
+      "amount": 0.5,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

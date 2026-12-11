@@ -165,8 +165,9 @@ public class AugmentCard extends Button {
 			int tx = cx - total / 2;
 			for (Component tag : row) {
 				int tw = font.width(tag) + 8;
-				g.fill(tx, tagY - 2, tx + tw, tagY + 9, 0x6030A050);
-				g.centeredText(font, tag, tx + tw / 2, tagY, 0xFFA8F0A8);
+				boolean penalty = com.mayhem.client.AugmentText.isPenaltySynergy(tag);
+				g.fill(tx, tagY - 2, tx + tw, tagY + 9, penalty ? 0x70A03030 : 0x6030A050);
+				g.centeredText(font, tag, tx + tw / 2, tagY, penalty ? com.mayhem.client.AugmentText.PENALTY : 0xFFA8F0A8);
 				tx += tw + TAG_GAP;
 			}
 			tagY -= 13;
@@ -183,6 +184,9 @@ public class AugmentCard extends Button {
 		int width = 0;
 		for (String tag : tags) {
 			Component name = Component.translatableWithFallback("synergy.mayhem." + tag, tag);
+			if (com.mayhem.client.AugmentText.PENALTY_SYNERGIES.contains(tag)) {
+				name = name.copy().withStyle(style -> style.withInsertion(com.mayhem.client.AugmentText.PENALTY_MARK));
+			}
 			int tw = font.width(name) + 8;
 			if (!row.isEmpty() && width + TAG_GAP + tw > maxWidth) {
 				rows.add(row);

@@ -56,6 +56,8 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> OreSenseClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.EspPayload.TYPE,
 				(payload, context) -> EspClient.apply(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.ScoutPayload.TYPE,
+				(payload, context) -> ScoutClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.EnchantRevealPayload.TYPE,
 				(payload, context) -> EnchantRevealClient.apply(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
@@ -68,6 +70,7 @@ public class MayhemClient implements ClientModInitializer {
 			LootSenseClient.reset();
 			OreSenseClient.reset();
 			EspClient.reset();
+			ScoutClient.reset();
 			EnchantRevealClient.reset();
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {

@@ -1,8 +1,7 @@
 {
   "tier": "iron",
   "tags": [
-    "miner",
-    "warrior"
+    "miner"
   ],
   "icon": "minecraft:spyglass",
   "effects": [

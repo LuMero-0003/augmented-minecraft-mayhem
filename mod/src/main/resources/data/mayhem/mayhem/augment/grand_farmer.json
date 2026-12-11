@@ -1,0 +1,20 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "farmer",
+    "merchant"
+  ],
+  "icon": "minecraft:hay_block",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:farm_range",
+      "amount": 9
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:sell_hay",
+      "amount": 1
+    }
+  ]
+}

@@ -1,6 +1,16 @@
 {
   "levels": [
     {
+      "count": 1,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:pet_peace",
+          "amount": 1
+        }
+      ]
+    },
+    {
       "count": 2,
       "effects": [
         {

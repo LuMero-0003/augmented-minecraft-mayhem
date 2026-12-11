@@ -9,12 +9,12 @@
         {
           "count": 2,
           "battleRoyale": false,
-          "effect": "채광 행운 +1"
+          "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
         },
         {
           "count": 4,
           "battleRoyale": false,
-          "effect": "블록 상호작용 거리 +1, 채굴 속도 +20%"
+          "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
         },
         {
           "count": 6,
@@ -147,7 +147,7 @@
           "effect": "밴 웨이브: 1분마다 10% 확률로 나만 쫓는 관리자 몬스터 등장(벽 통과)\n처치하면 증강 조각, 3분 지나거나 내가 죽으면 사라짐\n퇴장 후 10분 동안은 나오지 않음"
         }
       ],
-      "note": "불이익 시너지(2026-12-11 확정·구현). 3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 관리자 = 벡스(체력 40·공격력 6·크기 1.5, 처치 시 조각 2개, 임시 수치)."
+      "note": "증강 선택 화면에 시너지 태그랑 H 증강 현황에서 치트 시너지는 붉은색 시너지로 표시해줘. 3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 관리자 = 벡스(체력 40·공격력 6·크기 1.5, 처치 시 조각 2개, 임시 수치)."
     },
     {
       "id": "enchanter",
@@ -161,7 +161,7 @@
         {
           "count": 3,
           "battleRoyale": false,
-          "effect": "모루 비용 50% 할인"
+          "effect": "모루 인챈트 비용 50% 할인"
         },
         {
           "count": 4,
@@ -175,6 +175,11 @@
       "id": "tamer",
       "name": "조련사",
       "levels": [
+        {
+          "count": 1,
+          "battleRoyale": false,
+          "effect": "길들인 동물이 서로 싸우지 않습니다."
+        },
         {
           "count": 2,
           "battleRoyale": false,
@@ -221,6 +226,94 @@
         }
       ],
       "note": ""
+    },
+    {
+      "id": "archer",
+      "name": "궁수",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "화살 피해 +15%, 화살 속도 +15%"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "화살 중력 50% 감소"
+        },
+        {
+          "count": 6,
+          "battleRoyale": false,
+          "effect": "활을 끝까지 당기면 화살 3발 발사"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "alchemist",
+      "name": "연금술사",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "포션 효과 지속시간 +50% (적에게 사용한 디버프 포션 효과도 적용)"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "투척, 잔류형 물약 효과 범위 +50%. 자신이 사용한 포션으로는 디버프 효과가 걸리지 않음"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "적에게 사용한 포션의 디버프 효과가 한 단계 강해집니다. 50% 확률로 포션이 소모되지 않습니다."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "assassin",
+      "name": "암살자",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "웅크린 동안 몹 감지 범위 -50%, 웅크렸을 때 이동속도 +20%"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "뒤에서 공격하면 치명타 공격 발생"
+        },
+        {
+          "count": 4,
+          "battleRoyale": true,
+          "effect": "처치하면 완전 투명화 3초(쿨다운 20초)"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "blacksmith",
+      "name": "대장장이",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "장비 내구도 소모 -30%"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "모루가 손상되지 않습니다. 모루 수리 비용 -50%"
+        },
+        {
+          "count": 5,
+          "battleRoyale": false,
+          "effect": "인벤토리에 장비 내구도를 수리할 재료가 있다면 내구도 부족 시 재료를 소모하여 자동으로 수리합니다."
+        }
+      ],
+      "note": ""
     }
   ],
   "augments": [
@@ -240,8 +333,7 @@
       "name": "긴 팔",
       "tier": "iron",
       "synergies": [
-        "miner",
-        "warrior"
+        "miner"
       ],
       "battleRoyale": false,
       "description": "블록 상호작용 거리 +1\n엔티티 상호작용 거리 +0.5",
@@ -249,13 +341,13 @@
     },
     {
       "id": "steady_pick",
-      "name": "단단한 곡괭이",
+      "name": "단단한 곡괭이 I",
       "tier": "iron",
       "synergies": [
         "miner"
       ],
       "battleRoyale": false,
-      "description": "블록 파괴 속도 +20%",
+      "description": "블록 파괴 속도 +25%",
       "battleRoyaleExtra": ""
     },
     {
@@ -267,7 +359,7 @@
         "miner"
       ],
       "battleRoyale": false,
-      "description": "산소 +3\n수영 속도 +30%\n수중 채굴 속도 +50%",
+      "description": "산소 +3\n수영 속도 +30%\n수중 블록 파괴 속도 +50%",
       "battleRoyaleExtra": ""
     },
     {
@@ -418,7 +510,8 @@
       "name": "불타는 곡괭이",
       "tier": "gold",
       "synergies": [
-        "miner"
+        "miner",
+        "blacksmith"
       ],
       "battleRoyale": false,
       "description": "광석이 제련된 상태로 드롭\n제련 경험치 추가 드롭",
@@ -497,7 +590,7 @@
       "synergies": [
         "guardian"
       ],
-      "battleRoyale": true,
+      "battleRoyale": false,
       "description": "크기 +25%\n크기에 비례해 최대 체력 증가",
       "battleRoyaleExtra": ""
     },
@@ -550,7 +643,7 @@
     {
       "id": "double_jump",
       "name": "더블 점프",
-      "tier": "diamond",
+      "tier": "gold",
       "synergies": [
         "explorer"
       ],
@@ -587,7 +680,7 @@
       "synergies": [
         "warrior"
       ],
-      "battleRoyale": true,
+      "battleRoyale": false,
       "description": "[액티브] 반경 5칸에 피해 6과 띄우기\n쿨다운 20초",
       "battleRoyaleExtra": ""
     },
@@ -632,7 +725,7 @@
         "miner"
       ],
       "battleRoyale": false,
-      "description": "채굴 속도 +100%, 채광 행운 +2\n돌, 심층암 즉시 채굴",
+      "description": "블록 파괴 속도 +100%, 채광 행운 +2\n돌, 심층암 즉시 채굴",
       "battleRoyaleExtra": ""
     },
     {
@@ -735,7 +828,8 @@
       "tier": "diamond",
       "description": "휴대용 모루, 날카로움 V, 효율 V, 행운 III, 힘 V, 무한 인챈트 책 각 1개씩, 내구성 인챈트 책 3개, 경험치 병 64개를 얻습니다.",
       "synergies": [
-        "enchanter"
+        "enchanter",
+        "blacksmith"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -770,6 +864,297 @@
       "description": "마법 부여, 모루 합성 시 소모된 경험치의 50% 만큼의 경험치 구슬이 떨어집니다.",
       "synergies": [
         "enchanter"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "light_eater",
+      "name": "소식가",
+      "tier": "iron",
+      "description": "허기가 50% 느리게 닳습니다.",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "glutton",
+      "name": "대식가",
+      "tier": "diamond",
+      "description": "허기가 100% 빠르게 닳는 대신 이동속도 +20%, 최대 체력 +10, 크기 +25%",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "growth_exercise",
+      "name": "쑥쑥체조",
+      "tier": "iron",
+      "description": "웅크렸다 일어설 때마다 주변 작물이 5% 확률로 한 단계 자랍니다.",
+      "synergies": [
+        "farmer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "grand_farmer",
+      "name": "대농장주",
+      "tier": "diamond",
+      "description": "농부 증강과 시너지의 효과 범위가 10배 증가합니다.\n건초 더미를 상점에 판매할 수 있습니다. 건초 더미 32개 = 증각 조각 1개",
+      "synergies": [
+        "farmer",
+        "merchant"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "mounted_archer",
+      "name": "주몽",
+      "tier": "gold",
+      "description": "말을 길들이면 말의 속도와 점프력이 최대로 업그레이드 됩니다.\n\n길들인 동물에 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n탑승한 동물은 자신이 쏜 화살에 피해를 입지 않습니다.",
+      "synergies": [
+        "archer",
+        "tamer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "ricochet_arrow",
+      "name": "튕기는 화살",
+      "tier": "gold",
+      "description": "화살이 벽에 맞으면 속도를 유치한 채 튕겨나갑니다. 최대 2번까지 튕겨나갑니다.",
+      "synergies": [
+        "archer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "튕겨날 때 근처에 적 플레이어가 있다면 각도 보정이 생깁니다."
+    },
+    {
+      "id": "frost_arrow",
+      "name": "얼어붙은 화살",
+      "tier": "iron",
+      "description": "화살에 피격된 적은 4초 동안 빙결 I 효과에 걸립니다 (구속 I + 얼어붙음)",
+      "synergies": [
+        "archer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "long_shot",
+      "name": "초장거리 저격",
+      "tier": "diamond",
+      "description": "활 캐스팅 시간이 50% 증가하는 대신, 화살 피해 +25%, 화살 속도 +50%, 화살 중력 -30%",
+      "synergies": [
+        "archer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "infinity_two",
+      "name": "무한 II",
+      "tier": "gold",
+      "description": "활 사용 시 모든 종류의 화살이 소모되지 않습니다.",
+      "synergies": [
+        "archer",
+        "alchemist"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "split_arrow",
+      "name": "분열 화살",
+      "tier": "diamond",
+      "description": "화살 발사 시 발사된 화살이 분열되어 두 배가 됩니다.",
+      "synergies": [
+        "archer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "homing_arrow",
+      "name": "유도 화살",
+      "tier": "netherite",
+      "description": "화살이 조준점 근처의 대상에게 유도됩니다. 튕겨진 화살, 분열된 화살, 추가 발사된 화살도 유도됩니다.",
+      "synergies": [
+        "archer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "적 플레이어가 우선됩니다."
+    },
+    {
+      "id": "crossbowman",
+      "name": "쇠뇌수",
+      "tier": "emerald",
+      "description": "궁수 증강 및 시너지가 쇠뇌에도 적용됩니다. 무한 II 증강 획득 시 폭죽도 소모되지 않습니다.",
+      "synergies": [
+        "archer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "",
+      "unlock": "쇠뇌 제작 (획득 아님)"
+    },
+    {
+      "id": "steady_pick_2",
+      "name": "단단한 곡괭이 II",
+      "tier": "gold",
+      "description": "블록 파괴 속도 +50%",
+      "synergies": [
+        "miner"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "alchemist_cauldron",
+      "name": "연금술사의 가마솥",
+      "tier": "iron",
+      "description": "연금술사의 가마솥을 획득합니다. 가마솥에 포션 재료와 물을 넣어 포션을 제작할 수 있습니다. 빈 병을 들고 우클릭하면 가마솥의 물이 소모되고 제작된 포션을 획득합니다.",
+      "synergies": [
+        "alchemist"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "potion_merchant",
+      "name": "포션 상인",
+      "tier": "iron",
+      "description": "상점에 포션을 판매할 수 있습니다. 포션의 등급에 따라 증 조각을 얻습니다.",
+      "synergies": [
+        "alchemist",
+        "merchant"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "potion_infusion",
+      "name": "포션 합성",
+      "tier": "diamond",
+      "description": "모루에서 무기와 방어구에 포션을 합성할 수 있게됩니다.\n합성한 포션 효과는 장비하고 있는 동안 계속 적용됩니다.\n무기에 디버프 효과 포션을 합성하면 적중 시 대상에게 포션 효과를 5초 동안 적용합니다.\n(즉시 효과는 한 번)",
+      "synergies": [
+        "alchemist",
+        "enchanter"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "swift_wolf",
+      "name": "늑구",
+      "tier": "iron",
+      "description": "일반적인 늑대보다 속도가 50% 빠른 늑대 한 마리를 소환합니다.\n\n늑구는 사망 시 120초 후 부활합니다.",
+      "synergies": [
+        "tamer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "scout",
+      "name": "정찰병",
+      "tier": "emerald",
+      "description": "망원경으로 적을 보면 30초 동안 하이라이트되어 그 동안에는 벽 너머에서도 관측할 수 있습니다.",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "적 플레이어의 경우 붉은색으로 하이라이트 됩니다.",
+      "unlock": "망원경 획득"
+    },
+    {
+      "id": "shadow_cloak",
+      "name": "은신",
+      "tier": "gold",
+      "description": "2.5초 동안 웅크리고 있으면 투명화 상태가 됩니다.",
+      "synergies": [
+        "assassin"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "shadow_step",
+      "name": "그림자 밟기",
+      "tier": "diamond",
+      "description": "[액티브] 대상 뒤로 순간이동합니다. 쿨다운 20초",
+      "synergies": [
+        "assassin"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "muffled_steps",
+      "name": "소리 죽이기",
+      "tier": "iron",
+      "description": "몹 감지 범위 -30%",
+      "synergies": [
+        "assassin",
+        "explorer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "armor_shred",
+      "name": "방어구 찢기",
+      "tier": "gold",
+      "description": "대상 방어력을 2만큼 무시합니다. 대상이 착용한 방어구 내구도를 두 배로 감소시킵니다.",
+      "synergies": [
+        "assassin"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "seeds_of_experience",
+      "name": "경험의 씨앗",
+      "tier": "gold",
+      "description": "농작물 수확 시에 경험치를 떨어뜨리며, 10% 확률로 증강 경험치를 얻을 수 있습니다.",
+      "synergies": [
+        "farmer",
+        "enchanter"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "steel",
+      "name": "강철",
+      "tier": "diamond",
+      "description": "용광로에서 철 주괴를 석탄(석탄 블록)과 함께 녹여내면 강철 주괴를 획득합니다.\n강철 주괴로 다이아몬드 장비와 동일하나 내구성이 50% 더 뛰어난 장비를 제작할 수 있습니다.",
+      "synergies": [
+        "blacksmith"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "portable_forge",
+      "name": "간이 대장간",
+      "tier": "iron",
+      "description": "모루, 대장장이 작업대, 용광로 두 개, 상자가 합쳐진 \"간이 대장간\" 아이템을 획득합니다.\n간이 대장간의 모루는 손상될 수 있으며 5분 후 수리됩니다.",
+      "synergies": [
+        "blacksmith"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "material_pouch",
+      "name": "재료 주머니",
+      "tier": "iron",
+      "description": "철 32개, 참나무 원목 16개, 조약돌 64개를 획득합니다.",
+      "synergies": [
+        "blacksmith"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -1498,6 +1883,1726 @@
             }
           ]
         }
+      },
+      "applied": true
+    },
+    {
+      "seq": 30,
+      "time": "2026-12-11T16:42:28",
+      "action": "edit",
+      "kind": "augment",
+      "id": "behemoth",
+      "name": "거대괴수",
+      "changes": {
+        "battleRoyale": {
+          "before": true,
+          "after": false
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 31,
+      "time": "2026-12-11T16:44:39",
+      "action": "add",
+      "kind": "augment",
+      "id": "light_eater",
+      "name": "소식가",
+      "data": {
+        "id": "light_eater",
+        "name": "소식가",
+        "tier": "iron",
+        "description": "허기가 50% 느리게 닳습니다.",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 32,
+      "time": "2026-12-11T16:45:50",
+      "action": "add",
+      "kind": "augment",
+      "id": "glutton",
+      "name": "대식가",
+      "data": {
+        "id": "glutton",
+        "name": "대식가",
+        "tier": "diamond",
+        "description": "허기가 100% 빠르게 닳는 대신 이동속도 +20%, 최대 체력 +10, 공격력 +4, 크기 +25%",
+        "synergies": [
+          "guardian",
+          "warrior"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 33,
+      "time": "2026-12-11T16:46:48",
+      "action": "edit",
+      "kind": "augment",
+      "id": "glutton",
+      "name": "대식가",
+      "changes": {
+        "description": {
+          "before": "허기가 100% 빠르게 닳는 대신 이동속도 +20%, 최대 체력 +10, 공격력 +4, 크기 +25%",
+          "after": "허기가 100% 빠르게 닳는 대신 이동속도 +20%, 최대 체력 +10, 공격력 +2, 크기 +25%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 34,
+      "time": "2026-12-11T16:47:02",
+      "action": "edit",
+      "kind": "augment",
+      "id": "glutton",
+      "name": "대식가",
+      "changes": {
+        "description": {
+          "before": "허기가 100% 빠르게 닳는 대신 이동속도 +20%, 최대 체력 +10, 공격력 +2, 크기 +25%",
+          "after": "허기가 100% 빠르게 닳는 대신 이동속도 +20%, 최대 체력 +10, 크기 +25%"
+        },
+        "synergies": {
+          "before": [
+            "guardian",
+            "warrior"
+          ],
+          "after": [
+            "guardian"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 35,
+      "time": "2026-12-11T16:47:18",
+      "action": "edit",
+      "kind": "augment",
+      "id": "double_jump",
+      "name": "더블 점프",
+      "changes": {
+        "tier": {
+          "before": "diamond",
+          "after": "gold"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 36,
+      "time": "2026-12-11T16:48:19",
+      "action": "add",
+      "kind": "augment",
+      "id": "growth_exercise",
+      "name": "쑥쑥체조",
+      "data": {
+        "id": "growth_exercise",
+        "name": "쑥쑥체조",
+        "tier": "iron",
+        "description": "묘목, 농작물 근처에서 웅크렸다 일어나면 성장률이 5%씩 상승합니다.",
+        "synergies": [
+          "farmer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 37,
+      "time": "2026-12-11T16:51:16",
+      "action": "add",
+      "kind": "augment",
+      "id": "grand_farmer",
+      "name": "대농장주",
+      "data": {
+        "id": "grand_farmer",
+        "name": "대농장주",
+        "tier": "diamond",
+        "description": "농부 증강과 시너지의 효과 범위가 10배 증가합니다.\n건초 더미를 상점에 판매할 수 있습니다. 건초 더미 32개 = 증각 조각 1개",
+        "synergies": [
+          "farmer",
+          "merchant"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 38,
+      "time": "2026-12-11T16:59:40",
+      "action": "add",
+      "kind": "synergy",
+      "id": "archer",
+      "name": "궁수",
+      "data": {
+        "id": "archer",
+        "name": "궁수",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "화살 피해 +15%, 화살 속도 +15%"
+          },
+          {
+            "count": 4,
+            "battleRoyale": false,
+            "effect": "화살 중력 50% 감소"
+          },
+          {
+            "count": 6,
+            "battleRoyale": false,
+            "effect": "활을 끝까지 당기면 화살 3발 발사"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 39,
+      "time": "2026-12-11T17:01:27",
+      "action": "add",
+      "kind": "augment",
+      "id": "mounted_archer",
+      "name": "주몽",
+      "data": {
+        "id": "mounted_archer",
+        "name": "주몽",
+        "tier": "gold",
+        "description": "뛰어난 말 한 마리를 소환합니다. 말을 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%\n\n말은 사망 시 120초 후 부활합니다.",
+        "synergies": [
+          "archer",
+          "tamer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 40,
+      "time": "2026-12-11T17:02:14",
+      "action": "edit",
+      "kind": "augment",
+      "id": "mounted_archer",
+      "name": "주몽",
+      "changes": {
+        "description": {
+          "before": "뛰어난 말 한 마리를 소환합니다. 말을 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%\n\n말은 사망 시 120초 후 부활합니다.",
+          "after": "뛰어난 말 한 마리를 소환합니다. 말을 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%. 이 말은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 41,
+      "time": "2026-12-11T17:02:22",
+      "action": "edit",
+      "kind": "augment",
+      "id": "mounted_archer",
+      "name": "주몽",
+      "changes": {
+        "description": {
+          "before": "뛰어난 말 한 마리를 소환합니다. 말을 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%. 이 말은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다.",
+          "after": "뛰어난 말 한 마리를 소환합니다. 말을 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n이 말은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 42,
+      "time": "2026-12-11T17:04:30",
+      "action": "add",
+      "kind": "augment",
+      "id": "ricochet_arrow",
+      "name": "튕기는 화살",
+      "data": {
+        "id": "ricochet_arrow",
+        "name": "튕기는 화살",
+        "tier": "gold",
+        "description": "화살이 벽에 맞으면 속도를 유치한 채 튕겨나갑니다. 최대 2번까지 튕겨나갑니다.",
+        "synergies": [
+          "archer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 43,
+      "time": "2026-12-11T17:06:01",
+      "action": "edit",
+      "kind": "augment",
+      "id": "ricochet_arrow",
+      "name": "튕기는 화살",
+      "changes": {
+        "battleRoyale": {
+          "before": false,
+          "after": true
+        },
+        "battleRoyaleExtra": {
+          "before": "",
+          "after": "튕겨날 때 근처에 적 플레이어가 있다면 각도 보정이 생깁니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 44,
+      "time": "2026-12-11T17:06:04",
+      "action": "edit",
+      "kind": "augment",
+      "id": "ricochet_arrow",
+      "name": "튕기는 화살",
+      "changes": {
+        "battleRoyale": {
+          "before": true,
+          "after": false
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 45,
+      "time": "2026-12-11T17:06:47",
+      "action": "add",
+      "kind": "augment",
+      "id": "frost_arrow",
+      "name": "얼어붙은 화살",
+      "data": {
+        "id": "frost_arrow",
+        "name": "얼어붙은 화살",
+        "tier": "iron",
+        "description": "화살에 피격된 적은 4초 동안 빙결 I 효과에 걸립니다.",
+        "synergies": [
+          "archer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 46,
+      "time": "2026-12-11T17:07:26",
+      "action": "edit",
+      "kind": "augment",
+      "id": "mounted_archer",
+      "name": "주몽",
+      "changes": {
+        "description": {
+          "before": "뛰어난 말 한 마리를 소환합니다. 말을 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n이 말은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다.",
+          "after": "길들인 동물에 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n이 말은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 47,
+      "time": "2026-12-11T17:07:37",
+      "action": "edit",
+      "kind": "augment",
+      "id": "mounted_archer",
+      "name": "주몽",
+      "changes": {
+        "description": {
+          "before": "길들인 동물에 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n이 말은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다.",
+          "after": "길들인 동물에 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n탑승한 동물은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 48,
+      "time": "2026-12-11T17:09:26",
+      "action": "add",
+      "kind": "augment",
+      "id": "long_shot",
+      "name": "초장거리 저격",
+      "data": {
+        "id": "long_shot",
+        "name": "초장거리 저격",
+        "tier": "diamond",
+        "description": "활 캐스팅 시간이 50% 증가하는 대신, 화살 피해 +25%, 화살 속도 +50%, 화살 중력 -30%",
+        "synergies": [
+          "archer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 49,
+      "time": "2026-12-11T17:12:17",
+      "action": "add",
+      "kind": "synergy",
+      "id": "alchemist",
+      "name": "연금술사",
+      "data": {
+        "id": "alchemist",
+        "name": "연금술사",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "포션 효과 지속시간 +50%"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "투척, 잔류형 물약 효과 범위 +50%. 자신이 사용한 포션으로는 디버프 효과가 걸리지 않음"
+          },
+          {
+            "count": 5,
+            "battleRoyale": false,
+            "effect": "자신이 사용한 포션의 디버프 효과가 한 단계 강해집니다. 50% 확률로 포션이 소모되지 않습니다."
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 50,
+      "time": "2026-12-11T17:12:37",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "alchemist",
+      "name": "연금술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "포션 효과 지속시간 +50%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "투척, 잔류형 물약 효과 범위 +50%. 자신이 사용한 포션으로는 디버프 효과가 걸리지 않음"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "자신이 사용한 포션의 디버프 효과가 한 단계 강해집니다. 50% 확률로 포션이 소모되지 않습니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "포션 효과 지속시간 +50% (적에게 사용한 디버프 포션 효과도 적용)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "투척, 잔류형 물약 효과 범위 +50%. 자신이 사용한 포션으로는 디버프 효과가 걸리지 않음"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "자신이 사용한 포션의 디버프 효과가 한 단계 강해집니다. 50% 확률로 포션이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 51,
+      "time": "2026-12-11T17:12:56",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "alchemist",
+      "name": "연금술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "포션 효과 지속시간 +50% (적에게 사용한 디버프 포션 효과도 적용)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "투척, 잔류형 물약 효과 범위 +50%. 자신이 사용한 포션으로는 디버프 효과가 걸리지 않음"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "자신이 사용한 포션의 디버프 효과가 한 단계 강해집니다. 50% 확률로 포션이 소모되지 않습니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "포션 효과 지속시간 +50% (적에게 사용한 디버프 포션 효과도 적용)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "투척, 잔류형 물약 효과 범위 +50%. 자신이 사용한 포션으로는 디버프 효과가 걸리지 않음"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "적에게 사용한 포션의 디버프 효과가 한 단계 강해집니다. 50% 확률로 포션이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 52,
+      "time": "2026-12-11T17:13:41",
+      "action": "add",
+      "kind": "augment",
+      "id": "infinity_two",
+      "name": "무한 II",
+      "data": {
+        "id": "infinity_two",
+        "name": "무한 II",
+        "tier": "gold",
+        "description": "모든 종류의 화살이 소모되지 않습니다.",
+        "synergies": [
+          "archer",
+          "alchemist"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 53,
+      "time": "2026-12-11T17:15:45",
+      "action": "add",
+      "kind": "augment",
+      "id": "split_arrow",
+      "name": "분열 화살",
+      "data": {
+        "id": "split_arrow",
+        "name": "분열 화살",
+        "tier": "diamond",
+        "description": "화살 발사 시 발사된 화살이 분열되어 두 배가 됩니다.",
+        "synergies": [
+          "archer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 54,
+      "time": "2026-12-11T17:16:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "homing_arrow",
+      "name": "유도 화살",
+      "data": {
+        "id": "homing_arrow",
+        "name": "유도 화살",
+        "tier": "netherite",
+        "description": "화살이 조준점 근처의 대상에게 유도됩니다.",
+        "synergies": [
+          "archer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "적 플레이어가 우선됩니다."
+      },
+      "applied": true
+    },
+    {
+      "seq": 55,
+      "time": "2026-12-11T17:17:24",
+      "action": "edit",
+      "kind": "augment",
+      "id": "homing_arrow",
+      "name": "유도 화살",
+      "changes": {
+        "description": {
+          "before": "화살이 조준점 근처의 대상에게 유도됩니다.",
+          "after": "화살이 조준점 근처의 대상에게 유도됩니다. 튕겨진 화살, 분열된 화살, 추가 발사된 화살도 유도됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 56,
+      "time": "2026-12-11T17:18:52",
+      "action": "edit",
+      "kind": "augment",
+      "id": "mounted_archer",
+      "name": "주몽",
+      "changes": {
+        "description": {
+          "before": "길들인 동물에 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n탑승한 동물은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다.",
+          "after": "말을 길들이면 말의 속도와 점프력이 최대로 업그레이드 됩니다.\n\n길들인 동물에 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n탑승한 동물은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 57,
+      "time": "2026-12-11T17:19:05",
+      "action": "edit",
+      "kind": "augment",
+      "id": "mounted_archer",
+      "name": "주몽",
+      "changes": {
+        "description": {
+          "before": "말을 길들이면 말의 속도와 점프력이 최대로 업그레이드 됩니다.\n\n길들인 동물에 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n탑승한 동물은 자신이 쏜 화살에 피해를 입지 않습니다.\n\n말은 사망 시 120초 후 부활합니다.",
+          "after": "말을 길들이면 말의 속도와 점프력이 최대로 업그레이드 됩니다.\n\n길들인 동물에 탑승한 상태에서 활 캐스팅 시간 -50%, 화살 피해 및 속도 +15%.\n탑승한 동물은 자신이 쏜 화살에 피해를 입지 않습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 58,
+      "time": "2026-12-11T17:21:12",
+      "action": "edit",
+      "kind": "augment",
+      "id": "infinity_two",
+      "name": "무한 II",
+      "changes": {
+        "description": {
+          "before": "모든 종류의 화살이 소모되지 않습니다.",
+          "after": "활 사용 시 모든 종류의 화살이 소모되지 않습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 59,
+      "time": "2026-12-11T17:26:11",
+      "action": "add",
+      "kind": "augment",
+      "id": "crossbowman",
+      "name": "쇠뇌수",
+      "data": {
+        "id": "crossbowman",
+        "name": "쇠뇌수",
+        "tier": "emerald",
+        "description": "궁수 증강 및 시너지가 쇠뇌에도 적용됩니다. 무한 II 획득 시 폭죽도 소모되지 않습니다.",
+        "synergies": [
+          "archer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "",
+        "unlock": "쇠뇌 제작 (획득 아님)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 60,
+      "time": "2026-12-11T17:26:26",
+      "action": "edit",
+      "kind": "augment",
+      "id": "crossbowman",
+      "name": "쇠뇌수",
+      "changes": {
+        "description": {
+          "before": "궁수 증강 및 시너지가 쇠뇌에도 적용됩니다. 무한 II 획득 시 폭죽도 소모되지 않습니다.",
+          "after": "궁수 증강 및 시너지가 쇠뇌에도 적용됩니다. 무한 II 증강 획득 시 폭죽도 소모되지 않습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 61,
+      "time": "2026-12-11T18:47:37",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "miner",
+      "name": "광부",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 채굴 속도 +20%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 30% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 채굴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 채굴 속도 +20%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 30% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 62,
+      "time": "2026-12-11T18:47:41",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "miner",
+      "name": "광부",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 채굴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 채굴 속도 +20%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 30% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 채굴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 채굴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 30% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 63,
+      "time": "2026-12-11T18:47:52",
+      "action": "edit",
+      "kind": "augment",
+      "id": "steady_pick",
+      "name": "단단한 곡괭이",
+      "changes": {
+        "description": {
+          "before": "블록 파괴 속도 +20%",
+          "after": "블록 파괴 속도 +25%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 64,
+      "time": "2026-12-11T19:14:21",
+      "action": "add",
+      "kind": "augment",
+      "id": "steady_pick_2",
+      "name": "단단한 곡괭이 II",
+      "data": {
+        "id": "steady_pick_2",
+        "name": "단단한 곡괭이 II",
+        "tier": "gold",
+        "description": "채굴 속도 +50%",
+        "synergies": [
+          "miner"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 65,
+      "time": "2026-12-11T19:14:24",
+      "action": "edit",
+      "kind": "augment",
+      "id": "steady_pick",
+      "name": "단단한 곡괭이 I",
+      "changes": {
+        "name": {
+          "before": "단단한 곡괭이",
+          "after": "단단한 곡괭이 I"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 66,
+      "time": "2026-12-11T19:14:28",
+      "action": "edit",
+      "kind": "augment",
+      "id": "steady_pick_2",
+      "name": "단단한 곡괭이 II",
+      "changes": {
+        "description": {
+          "before": "채굴 속도 +50%",
+          "after": "블록 파괴 속도 +25%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 67,
+      "time": "2026-12-11T19:15:00",
+      "action": "edit",
+      "kind": "augment",
+      "id": "sea_blessing",
+      "name": "바다의 축복",
+      "changes": {
+        "description": {
+          "before": "산소 +3\n수영 속도 +30%\n수중 채굴 속도 +50%",
+          "after": "산소 +3\n수영 속도 +30%\n수중 블록 파괴 속도 +50%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 68,
+      "time": "2026-12-11T19:15:07",
+      "action": "edit",
+      "kind": "augment",
+      "id": "ore_god",
+      "name": "광(鑛)신",
+      "changes": {
+        "description": {
+          "before": "채굴 속도 +100%, 채광 행운 +2\n돌, 심층암 즉시 채굴",
+          "after": "블록 파괴 속도 +100%, 채광 행운 +2\n돌, 심층암 즉시 채굴"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 69,
+      "time": "2026-12-11T19:15:17",
+      "action": "edit",
+      "kind": "augment",
+      "id": "steady_pick_2",
+      "name": "단단한 곡괭이 II",
+      "changes": {
+        "description": {
+          "before": "블록 파괴 속도 +25%",
+          "after": "블록 파괴 속도 +50%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 70,
+      "time": "2026-12-11T19:15:28",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "miner",
+      "name": "광부",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 채굴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 채굴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 30% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "채광 행운 +1, 블록 파괴 속도 +20%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "블록 상호작용 거리 +1, 블록 파괴 속도 +30%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "광석 채광 시 30% 확률로 다이아몬드 1~3개"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "다이아·에메랄드 광석 5%, 고대 잔해 30% 확률로 증강 조각 1개"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 71,
+      "time": "2026-12-11T19:30:49",
+      "action": "add",
+      "kind": "augment",
+      "id": "alchemist_cauldron",
+      "name": "포션 제작",
+      "data": {
+        "id": "alchemist_cauldron",
+        "name": "포션 제작",
+        "tier": "iron",
+        "description": "연금술사의 가마솥을 획득합니다. 가마솥에 포션 재료와 물을 넣어 포션을 제작할 수 있습니다. 빈 병을 들고 우클릭하면 가마솥의 물이 소모되고 제작된 포션을 획득합니다.",
+        "synergies": [
+          "alchemist"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 72,
+      "time": "2026-12-11T19:32:19",
+      "action": "add",
+      "kind": "augment",
+      "id": "potion_merchant",
+      "name": "포션 상",
+      "data": {
+        "id": "potion_merchant",
+        "name": "포션 상",
+        "tier": "iron",
+        "description": "상점에 포션을 판매할 수 있습니다. 포션의 등급에 따라 증 조각을 얻습니다.",
+        "synergies": [
+          "alchemist",
+          "merchant"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 73,
+      "time": "2026-12-11T19:32:31",
+      "action": "edit",
+      "kind": "augment",
+      "id": "potion_merchant",
+      "name": "포션 상인",
+      "changes": {
+        "name": {
+          "before": "포션 상",
+          "after": "포션 상인"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 74,
+      "time": "2026-12-11T19:32:38",
+      "action": "edit",
+      "kind": "augment",
+      "id": "alchemist_cauldron",
+      "name": "연금술사의 가마솥",
+      "changes": {
+        "name": {
+          "before": "포션 제작",
+          "after": "연금술사의 가마솥"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 75,
+      "time": "2026-12-11T19:34:58",
+      "action": "add",
+      "kind": "augment",
+      "id": "potion_infusion",
+      "name": "포션 합성",
+      "data": {
+        "id": "potion_infusion",
+        "name": "포션 합성",
+        "tier": "diamond",
+        "description": "모루에서 무기와 방어구에 포션을 합성할 수 있게됩니다.\n합성한 포션 효과는 장비하고 있는 동안 계속 적용됩니다.",
+        "synergies": [
+          "alchemist",
+          "enchanter"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 76,
+      "time": "2026-12-11T19:36:54",
+      "action": "edit",
+      "kind": "augment",
+      "id": "potion_infusion",
+      "name": "포션 합성",
+      "changes": {
+        "description": {
+          "before": "모루에서 무기와 방어구에 포션을 합성할 수 있게됩니다.\n합성한 포션 효과는 장비하고 있는 동안 계속 적용됩니다.",
+          "after": "모루에서 무기와 방어구에 포션을 합성할 수 있게됩니다.\n합성한 포션 효과는 장비하고 있는 동안 계속 적용됩니다.\n무기에 디버프 효과 포션을 합성하면 적중 시 대상에게 포션 효과를 5초 동안 적용합니다.\n(즉시 효과는 한 번)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 77,
+      "time": "2026-12-11T19:40:14",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "tamer",
+      "name": "조련사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "길들인 동물 체력 +50%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "길들인 동물 공격력 2배"
+            }
+          ],
+          "after": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "길들인 동물이 서로 싸우지 않습니다."
+            },
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "길들인 동물 체력 +50%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "길들인 동물 공격력 2배"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 78,
+      "time": "2026-12-11T19:41:54",
+      "action": "add",
+      "kind": "augment",
+      "id": "swift_wolf",
+      "name": "늑구",
+      "data": {
+        "id": "swift_wolf",
+        "name": "늑구",
+        "tier": "iron",
+        "description": "일반적인 늑대보다 속도가 50% 빠른 늑대 한 마리를 소환합니다.\n\n늑구는 사망 시 120초 후 부활합니다.",
+        "synergies": [
+          "tamer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 79,
+      "time": "2026-12-11T19:45:01",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "warrior",
+      "name": "광전사",
+      "changes": {
+        "name": {
+          "before": "전사",
+          "after": "광전사"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 80,
+      "time": "2026-12-11T19:45:12",
+      "action": "edit",
+      "kind": "augment",
+      "id": "long_reach",
+      "name": "긴 팔",
+      "changes": {
+        "synergies": {
+          "before": [
+            "miner",
+            "warrior"
+          ],
+          "after": [
+            "miner"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 81,
+      "time": "2026-12-11T19:48:05",
+      "action": "edit",
+      "kind": "augment",
+      "id": "shockwave",
+      "name": "충격파",
+      "changes": {
+        "battleRoyale": {
+          "before": true,
+          "after": false
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 82,
+      "time": "2026-12-11T21:40:10",
+      "action": "add",
+      "kind": "augment",
+      "id": "scout",
+      "name": "정찰병",
+      "data": {
+        "id": "scout",
+        "name": "정찰병",
+        "tier": "emerald",
+        "description": "망원경으로 적을 보면 10초 동안 하이라이트되어 그 동안에는 벽 너머에서도 관측할 수 있습니다.",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "적 플레이어의 경우 붉은색으로 하이라이트 됩니다.",
+        "unlock": "망원경 획득"
+      },
+      "applied": true
+    },
+    {
+      "seq": 83,
+      "time": "2026-12-11T21:40:23",
+      "action": "edit",
+      "kind": "augment",
+      "id": "scout",
+      "name": "정찰병",
+      "changes": {
+        "description": {
+          "before": "망원경으로 적을 보면 10초 동안 하이라이트되어 그 동안에는 벽 너머에서도 관측할 수 있습니다.",
+          "after": "망원경으로 적을 보면 30초 동안 하이라이트되어 그 동안에는 벽 너머에서도 관측할 수 있습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 84,
+      "time": "2026-12-11T21:42:04",
+      "action": "add",
+      "kind": "synergy",
+      "id": "assassin",
+      "name": "암살자",
+      "data": {
+        "id": "assassin",
+        "name": "암살자",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "웅크린 동안 몹 감지 범위 -80%, 웅크렸을 때 이동속도 +20%"
+          },
+          {
+            "count": 2,
+            "battleRoyale": true,
+            "effect": "test"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 85,
+      "time": "2026-12-11T21:48:43",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "assassin",
+      "name": "암살자",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "웅크린 동안 몹 감지 범위 -80%, 웅크렸을 때 이동속도 +20%"
+            },
+            {
+              "count": 2,
+              "battleRoyale": true,
+              "effect": "test"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "웅크린 동안 몹 감지 범위 -50%, 웅크렸을 때 이동속도 +20%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "뒤에서 공격하면 치명타 공격 발생"
+            },
+            {
+              "count": 4,
+              "battleRoyale": true,
+              "effect": "처치하면 완전 투명화 3초(쿨다운 20초)"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 86,
+      "time": "2026-12-11T21:50:15",
+      "action": "add",
+      "kind": "augment",
+      "id": "shadow_cloak",
+      "name": "은신",
+      "data": {
+        "id": "shadow_cloak",
+        "name": "은신",
+        "tier": "gold",
+        "description": "[액티브] 2.5초 동안 완전 투명화 상태가 됩니다. 쿨다운 30초",
+        "synergies": [
+          "assassin"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 87,
+      "time": "2026-12-11T21:50:54",
+      "action": "add",
+      "kind": "augment",
+      "id": "shadow_step",
+      "name": "그림자 밟기",
+      "data": {
+        "id": "shadow_step",
+        "name": "그림자 밟기",
+        "tier": "diamond",
+        "description": "[액티브] 대상 뒤로 순간이동 합니다. 쿨다운 20초",
+        "synergies": [
+          "assassin"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 88,
+      "time": "2026-12-11T21:51:03",
+      "action": "edit",
+      "kind": "augment",
+      "id": "shadow_step",
+      "name": "그림자 밟기",
+      "changes": {
+        "description": {
+          "before": "[액티브] 대상 뒤로 순간이동 합니다. 쿨다운 20초",
+          "after": "[액티브] 대상 뒤로 순간이동합니다. 쿨다운 20초"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 89,
+      "time": "2026-12-11T21:51:38",
+      "action": "edit",
+      "kind": "augment",
+      "id": "shadow_cloak",
+      "name": "은신",
+      "changes": {
+        "description": {
+          "before": "[액티브] 2.5초 동안 완전 투명화 상태가 됩니다. 쿨다운 30초",
+          "after": "2.5초 동안 웅크리고 있으면 투명화 상태가 됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 90,
+      "time": "2026-12-11T21:51:45",
+      "action": "edit",
+      "kind": "augment",
+      "id": "shadow_step",
+      "name": "그림자 밟기",
+      "changes": {
+        "battleRoyale": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 91,
+      "time": "2026-12-11T21:51:50",
+      "action": "edit",
+      "kind": "augment",
+      "id": "shadow_step",
+      "name": "그림자 밟기",
+      "changes": {
+        "battleRoyale": {
+          "before": true,
+          "after": false
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 92,
+      "time": "2026-12-11T21:52:28",
+      "action": "add",
+      "kind": "augment",
+      "id": "muffled_steps",
+      "name": "소리 죽이기",
+      "data": {
+        "id": "muffled_steps",
+        "name": "소리 죽이기",
+        "tier": "iron",
+        "description": "몸 감지 범위 -30%",
+        "synergies": [
+          "assassin",
+          "explorer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 93,
+      "time": "2026-12-11T21:56:21",
+      "action": "add",
+      "kind": "augment",
+      "id": "armor_shred",
+      "name": "방어구 찢기",
+      "data": {
+        "id": "armor_shred",
+        "name": "방어구 찢기",
+        "tier": "iron",
+        "description": "대상 방어력을 3만큼 무시하고, 대상이 착용한 방어구 내구도를 두 배로 감소시킵니다.",
+        "synergies": [
+          "assassin"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 94,
+      "time": "2026-12-11T21:59:58",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cheat",
+      "name": "치트",
+      "changes": {
+        "note": {
+          "before": "불이익 시너지(2026-12-11 확정·구현). 3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 관리자 = 벡스(체력 40·공격력 6·크기 1.5, 처치 시 조각 2개, 임시 수치).",
+          "after": "증강 선택 화면에 시너지 태그랑 H 증강 현황에서 치트 시너지는 붉은색 시너지로 표시해줘. 3단계는 몬스터 강화가 꺼지는 배틀로얄에서 효과 없음 — 배틀로얄 전용 3단계(예: 신고 누적·위치 공개)는 미정. 관리자 = 벡스(체력 40·공격력 6·크기 1.5, 처치 시 조각 2개, 임시 수치)."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 95,
+      "time": "2026-12-11T22:00:45",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "alchemist",
+      "name": "연금술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "포션 효과 지속시간 +50% (적에게 사용한 디버프 포션 효과도 적용)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "투척, 잔류형 물약 효과 범위 +50%. 자신이 사용한 포션으로는 디버프 효과가 걸리지 않음"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "적에게 사용한 포션의 디버프 효과가 한 단계 강해집니다. 50% 확률로 포션이 소모되지 않습니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "포션 효과 지속시간 +50% (적에게 사용한 디버프 포션 효과도 적용)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "투척, 잔류형 물약 효과 범위 +50%. 자신이 사용한 포션으로는 디버프 효과가 걸리지 않음"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "적에게 사용한 포션의 디버프 효과가 한 단계 강해집니다. 50% 확률로 포션이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 96,
+      "time": "2026-12-11T22:03:52",
+      "action": "add",
+      "kind": "augment",
+      "id": "seeds_of_experience",
+      "name": "증강의 씨앗",
+      "data": {
+        "id": "seeds_of_experience",
+        "name": "증강의 씨앗",
+        "tier": "gold",
+        "description": "농작물 수확 시에 10% 확률로 증강 경험치를 얻을 수 있습니다.",
+        "synergies": [
+          "farmer",
+          "enchanter"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 97,
+      "time": "2026-12-11T22:04:26",
+      "action": "edit",
+      "kind": "augment",
+      "id": "seeds_of_experience",
+      "name": "경험의 씨앗",
+      "changes": {
+        "name": {
+          "before": "증강의 씨앗",
+          "after": "경험의 씨앗"
+        },
+        "description": {
+          "before": "농작물 수확 시에 10% 확률로 증강 경험치를 얻을 수 있습니다.",
+          "after": "농작물 수확 시에 경험치를 떨어뜨리며, 10% 확률로 증강 경험치를 얻을 수 있습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 98,
+      "time": "2026-12-11T22:06:04",
+      "action": "add",
+      "kind": "synergy",
+      "id": "blacksmith",
+      "name": "대장장이",
+      "data": {
+        "id": "blacksmith",
+        "name": "대장장이",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "장비 내구도 소모 -30%"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "모루가 손상되지 않습니다. 모루 수리 비용 -50%"
+          },
+          {
+            "count": 5,
+            "battleRoyale": false,
+            "effect": "인벤토리에 장비 내구도를 수리할 재료가 있다면 내구도 부족 시 재료를 소모하여 자동으로 수리합니다."
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 99,
+      "time": "2026-12-11T22:06:18",
+      "action": "edit",
+      "kind": "augment",
+      "id": "enchant_gift_box",
+      "name": "강화 선물상자",
+      "changes": {
+        "synergies": {
+          "before": [
+            "enchanter"
+          ],
+          "after": [
+            "enchanter",
+            "blacksmith"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 100,
+      "time": "2026-12-11T22:06:46",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "enchanter",
+      "name": "마법부여사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "마법 부여 소모 레벨·청금석 -1 (요구 레벨은 그대로)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "모루 비용 50% 할인"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "마법 부여가 항상 최적의 결과(같은 칸에서 가장 좋은 묶음). 상황 한정 인챈트(폭발·화염·발사체 보호, 강타, 살충, 찌르기)는 나오지 않음"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "마법 부여 소모 레벨·청금석 -1 (요구 레벨은 그대로)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "모루 인챈트 비용 50% 할인"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "마법 부여가 항상 최적의 결과(같은 칸에서 가장 좋은 묶음). 상황 한정 인챈트(폭발·화염·발사체 보호, 강타, 살충, 찌르기)는 나오지 않음"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 101,
+      "time": "2026-12-11T22:10:13",
+      "action": "add",
+      "kind": "augment",
+      "id": "steel",
+      "name": "강철",
+      "data": {
+        "id": "steel",
+        "name": "강철",
+        "tier": "diamond",
+        "description": "용광로에서 철 주괴를 석탄(석탄 블록)과 함께 녹여내면 강철 주괴를 획득합니다.\n강철 주괴로 다이아몬드 장비와 동일하나 내구성이 50% 더 뛰어난 장비를 제작할 수 있습니다.",
+        "synergies": [
+          "blacksmith"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 102,
+      "time": "2026-12-11T22:11:11",
+      "action": "edit",
+      "kind": "augment",
+      "id": "burning_pick",
+      "name": "불타는 곡괭이",
+      "changes": {
+        "synergies": {
+          "before": [
+            "miner"
+          ],
+          "after": [
+            "miner",
+            "blacksmith"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 103,
+      "time": "2026-12-11T22:18:48",
+      "action": "add",
+      "kind": "augment",
+      "id": "portable_forge",
+      "name": "간이 대장간",
+      "data": {
+        "id": "portable_forge",
+        "name": "간이 대장간",
+        "tier": "iron",
+        "description": "모루, 대장장이 작업대, 용광로를 획득합니다.",
+        "synergies": [
+          "blacksmith"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 104,
+      "time": "2026-12-11T22:19:13",
+      "action": "edit",
+      "kind": "augment",
+      "id": "armor_shred",
+      "name": "방어구 찢기",
+      "changes": {
+        "description": {
+          "before": "대상 방어력을 3만큼 무시하고, 대상이 착용한 방어구 내구도를 두 배로 감소시킵니다.",
+          "after": "대상 방어력을 2만큼 무시합니다. 대상이 착용한 방어구 내구도를 두 배로 감소시킵니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 105,
+      "time": "2026-12-11T22:19:20",
+      "action": "edit",
+      "kind": "augment",
+      "id": "armor_shred",
+      "name": "방어구 찢기",
+      "changes": {
+        "tier": {
+          "before": "iron",
+          "after": "gold"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 106,
+      "time": "2026-12-11T22:21:32",
+      "action": "edit",
+      "kind": "augment",
+      "id": "portable_forge",
+      "name": "간이 대장간",
+      "changes": {
+        "description": {
+          "before": "모루, 대장장이 작업대, 용광로를 획득합니다.",
+          "after": "모루, 대장장이 작업대, 용광로 두 개, 상자가 합쳐진 \"간이 대장간\" 아이템을 획득합니다.\n간이 대장간의 모루는 손상될 수 있으며 5분 후 수리됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 107,
+      "time": "2026-12-11T22:21:57",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "warrior",
+      "name": "전사",
+      "changes": {
+        "name": {
+          "before": "광전사",
+          "after": "전사"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 108,
+      "time": "2026-12-11T22:25:49",
+      "action": "add",
+      "kind": "augment",
+      "id": "material_pouch",
+      "name": "재료 주머니",
+      "data": {
+        "id": "material_pouch",
+        "name": "재료 주머니",
+        "tier": "iron",
+        "description": "철 32개, 참나무 원목 16개, 조약돌 64개를 획득합니다.",
+        "synergies": [
+          "blacksmith"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
       },
       "applied": true
     }

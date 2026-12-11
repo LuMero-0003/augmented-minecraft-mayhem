@@ -159,9 +159,12 @@ public class AugmentStatusScreen extends Screen {
 				line.append(Component.literal((i > 0 ? " / " : "") + step.count() + mark)
 						.withColor(step.active() ? com.mayhem.client.AugmentText.STEP_ACTIVE : 0xFF707070));
 			}
-			graphics.text(font, line, synergyLeft, y, active ? 0xFF8FD18F : 0xFFA0A0A0);
+			boolean penalty = com.mayhem.client.AugmentText.PENALTY_SYNERGIES.contains(id.getPath());
+			graphics.text(font, line, synergyLeft, y, penalty ? com.mayhem.client.AugmentText.PENALTY
+					: active ? 0xFF8FD18F : 0xFFA0A0A0);
 			List<Component> tip = new java.util.ArrayList<>();
-			tip.add(Component.translatable(key).append(" (" + synergy.count() + ")").withColor(0xFFFFFFFF));
+			tip.add(Component.translatable(key).append(" (" + synergy.count() + ")")
+					.withColor(penalty ? com.mayhem.client.AugmentText.PENALTY : 0xFFFFFFFF));
 			tip.addAll(com.mayhem.client.AugmentText.synergyLines(synergy, ClientAugmentState.roster().battleRoyale()));
 			hoverTooltip(graphics, synergyLeft, y, columnWidth, tip);
 			y += LINE;

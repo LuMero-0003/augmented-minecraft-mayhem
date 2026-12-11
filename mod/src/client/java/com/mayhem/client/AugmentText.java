@@ -13,6 +13,15 @@ import net.minecraft.resources.Identifier;
  * {@code .desc.br}(배틀로얄 모드에서만 표시). 시너지 단계는 {@code synergy.<ns>.<id>.step.<i>}.
  */
 public final class AugmentText {
+	/** 불이익 시너지(치트): 카드 태그·현황에서 붉게 표시 */
+	public static final java.util.Set<String> PENALTY_SYNERGIES = java.util.Set.of("cheat");
+	public static final int PENALTY = 0xFFFF5A5A;
+	public static final String PENALTY_MARK = "mayhem:penalty";
+
+	public static boolean isPenaltySynergy(net.minecraft.network.chat.Component tag) {
+		return PENALTY_MARK.equals(tag.getStyle().getInsertion());
+	}
+
 	public static final int DESC = 0xFFE0E0E0;
 	public static final int BR_BONUS = 0xFFFF7A5C;
 	/** 시너지 색(현황 화면 제목·활성 시너지와 같은 초록) */

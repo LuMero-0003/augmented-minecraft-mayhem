@@ -13,12 +13,28 @@ import net.minecraft.util.StringRepresentable;
  *
  * @param sort 목록 정렬(작을수록 위, 같으면 id 순)
  */
-public record ShopEntry(int cost, Reward reward, int sort) {
+public record ShopEntry(int cost, Reward reward, int sort, Optional<Sell> sell) {
 	public static final Codec<ShopEntry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Codec.intRange(0, 100_000).fieldOf("cost").forGetter(ShopEntry::cost),
 			Reward.CODEC.fieldOf("reward").forGetter(ShopEntry::reward),
-			Codec.INT.optionalFieldOf("sort", 0).forGetter(ShopEntry::sort)
+			Codec.INT.optionalFieldOf("sort", 0).forGetter(ShopEntry::sort),
+			Sell.CODEC.optionalFieldOf("sell").forGetter(ShopEntry::sell)
 	).apply(instance, ShopEntry::new));
+
+	/**
+	 * 판매 품목: 인벤토리에서 item(또는 등급 potion_grade 이상인 물약) count개를 내고 reward를 받는다(cost는 쓰지 않음).
+	 * requires 속성이 0보다 큰 플레이어에게만 보이고 팔 수 있다.
+	 *
+	 * @param potionGrade 0이면 item으로 판정, 1 = 효과 있는 물약, 2 = 강화·연장 물약(alchemy/Alchemy.grade)
+	 */
+	public record Sell(Optional<Identifier> item, int potionGrade, int count, Identifier requires) {
+		public static final Codec<Sell> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+				Identifier.CODEC.optionalFieldOf("item").forGetter(Sell::item),
+				Codec.intRange(0, 2).optionalFieldOf("potion_grade", 0).forGetter(Sell::potionGrade),
+				Codec.intRange(1, 10_000).fieldOf("count").forGetter(Sell::count),
+				Identifier.CODEC.fieldOf("requires").forGetter(Sell::requires)
+		).apply(instance, Sell::new));
+	}
 
 	/**
 	 * 구매 보상. 새 종류는 Type에 추가하고 ShopService.give·describe를 함께 고친다.
@@ -42,7 +58,9 @@ public record ShopEntry(int cost, Reward reward, int sort) {
 		/** 리롤권 */
 		REROLL,
 		/** 바닐라 아이템 */
-		ITEM;
+		ITEM,
+		/** 증강 조각(판매 품목 보상) */
+		FRAGMENT;
 
 		public static final Codec<Type> CODEC = StringRepresentable.fromEnum(Type::values);
 

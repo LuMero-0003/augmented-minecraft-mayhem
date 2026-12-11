@@ -43,7 +43,9 @@ public final class Skills {
 			Map.entry("fever", Skills::fever),
 			Map.entry("drop_item", Skills::dropItem),
 			Map.entry("fragment", Skills::fragment),
-			Map.entry("rampage", Skills::rampage));
+			Map.entry("rampage", Skills::rampage),
+			Map.entry("vanish", com.mayhem.stealth.Assassin::vanish),
+			Map.entry("shadow_step", com.mayhem.stealth.Assassin::shadowStep));
 	/** 순간이동 최대 거리(power 1 기준) */
 	public static final double TELEPORT_RANGE = 20;
 

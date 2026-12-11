@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "archer",
+    "tamer"
+  ],
+  "icon": "minecraft:saddle",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:mounted_archery",
+      "amount": 1
+    }
+  ]
+}

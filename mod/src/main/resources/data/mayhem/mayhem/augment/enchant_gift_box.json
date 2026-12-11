@@ -1,7 +1,8 @@
 {
   "tier": "diamond",
   "tags": [
-    "enchanter"
+    "enchanter",
+    "blacksmith"
   ],
   "icon": "minecraft:anvil",
   "effects": [

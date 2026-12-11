@@ -1,0 +1,19 @@
+{
+  "tier": "emerald",
+  "tags": [
+    "archer"
+  ],
+  "icon": "minecraft:crossbow",
+  "unlock": {
+    "type": "craft_item",
+    "target": "minecraft:crossbow",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:crossbow_archery",
+      "amount": 1
+    }
+  ]
+}

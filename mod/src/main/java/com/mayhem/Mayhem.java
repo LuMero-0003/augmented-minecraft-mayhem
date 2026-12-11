@@ -48,6 +48,15 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.augment.EmeraldUnlocks.register();
 		com.mayhem.gear.LowTierBoost.register();
 		com.mayhem.farm.CropGrowth.register();
+		com.mayhem.farm.FarmerSkills.register();
+		com.mayhem.farm.Appetite.init();
+		com.mayhem.combat.Archery.register();
+		com.mayhem.stealth.Assassin.register();
+		com.mayhem.alchemy.Alchemy.register();
+		com.mayhem.alchemy.ImbuedGear.register();
+		com.mayhem.gear.Blacksmith.register();
+		com.mayhem.forge.PortableForge.register();
+		com.mayhem.stealth.Scout.register();
 		AugmentRegistry.register();
 		ModAttachments.init();
 		com.mayhem.network.VersionCheck.register();

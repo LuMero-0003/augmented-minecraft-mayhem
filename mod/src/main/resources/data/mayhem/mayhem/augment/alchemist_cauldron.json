@@ -1,0 +1,30 @@
+{
+  "tier": "iron",
+  "tags": [
+    "alchemist"
+  ],
+  "icon": "minecraft:cauldron",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:alchemy_cauldron",
+      "amount": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:cauldron",
+      "count": 1,
+      "components": {
+        "minecraft:custom_name": {
+          "translate": "item.mayhem.alchemist_cauldron",
+          "italic": false
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:water_bucket",
+      "count": 1
+    }
+  ]
+}

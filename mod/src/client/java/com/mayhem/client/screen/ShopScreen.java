@@ -1,5 +1,7 @@
 package com.mayhem.client.screen;
 
+import com.mayhem.shop.ShopEntry;
+
 import com.mayhem.client.fx.MayhemSounds;
 import com.mayhem.client.ui.MayhemButton;
 import com.mayhem.client.ui.MayhemUi;
@@ -50,7 +52,9 @@ public class ShopScreen extends Screen {
 		int y = top() + 46;
 		for (ShopStatePayload.Entry entry : state.entries()) {
 			Identifier id = entry.id();
-			MayhemButton buy = MayhemButton.builder(Component.translatable("mayhem.shop.buy", entry.cost()),
+			boolean selling = entry.rewardType() == ShopEntry.Type.FRAGMENT;
+			MayhemButton buy = MayhemButton.builder(selling ? Component.translatable("mayhem.shop.sell")
+									: Component.translatable("mayhem.shop.buy", entry.cost()),
 							b -> ClientPlayNetworking.send(new ShopActionPayload(ShopActionPayload.Action.BUY, id)))
 					.bounds(left() + PANEL_WIDTH - 74, y + 4, 66, 20).icon(MayhemUi.ICON_FRAGMENT)
 					.style(MayhemButton.Style.PRIMARY).accent(MayhemUi.FRAGMENT).build();
@@ -95,7 +99,7 @@ public class ShopScreen extends Screen {
 					case TOKEN -> MayhemUi.ICON_TOKEN;
 					case XP -> MayhemUi.ICON_XP;
 					case REROLL -> MayhemUi.ICON_TICKET;
-					case ITEM -> MayhemUi.ICON_FRAGMENT;
+					case ITEM, FRAGMENT -> MayhemUi.ICON_FRAGMENT;
 				}, x + 13, y + 6);
 			}
 			graphics.text(font, entry.name(), x + 38, y + 5, affordable ? MayhemUi.TEXT : MayhemUi.TEXT_DIM);

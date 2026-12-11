@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "alchemist",
+    "merchant"
+  ],
+  "icon": "minecraft:potion",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:sell_potions",
+      "amount": 1
+    }
+  ]
+}
