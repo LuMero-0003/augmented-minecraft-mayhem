@@ -3,7 +3,7 @@
   "tags": [
     "wanderer"
   ],
-  "icon": "minecraft:filled_map",
+  "icon": "mayhem:augment_icon/cartographer",
   "effects": [
     {
       "type": "attribute",

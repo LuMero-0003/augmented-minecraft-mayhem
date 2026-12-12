@@ -69,6 +69,13 @@ public final class MoreSkills {
 	public static final double METEOR_RANGE = 32;
 	public static final double METEOR_RADIUS = 4;
 	public static final double SONIC_RANGE = 10;
+	/**
+	 * 운석이 떨어지기 시작하는 위치(목표 기준)와 낙하 tick. 효과음(sounds/ai/skill/meteor.ogg)의 폭발이 0.94초에 터지므로
+	 * 19 tick째에 착지한다(효과음을 바꾸면 같이 맞출 것). 클라이언트 이펙트(SkillFxExtra)도 같은 값으로 그린다.
+	 */
+	public static final Vec3 METEOR_OFFSET = new Vec3(-6, 24, -6);
+	public static final int METEOR_FALL_TICKS = 19;
+	public static final double METEOR_SPEED = METEOR_OFFSET.length() / METEOR_FALL_TICKS;
 	public static final double SONIC_COS = Math.cos(Math.toRadians(30));
 	public static final double SMOKE_RADIUS = 6;
 	public static final double STORM_RADIUS = 12;
@@ -94,7 +101,7 @@ public final class MoreSkills {
 			this.owner = owner;
 			this.level = level;
 			this.target = target;
-			this.pos = target.add(-6, 24, -6);
+			this.pos = target.add(METEOR_OFFSET);
 			this.power = power;
 		}
 	}
@@ -187,6 +194,8 @@ public final class MoreSkills {
 		ServerPlayer player = c.player();
 		player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, false, false, true));
 		TRAILS.add(new Trail(player.getUUID(), player.level().getServer().getTickCount() + 10));
+		player.level().sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.8, player.getZ(), 30, 0.4, 0.5, 0.4, 0.12);
+		ring(player.level(), player.position(), 1.5, ParticleTypes.SMALL_FLAME);
 		Skills.sound(player, ModSounds.SKILL_FLAME_DASH, 1F);
 		return true;
 	}
@@ -217,7 +226,10 @@ public final class MoreSkills {
 				ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
 		Vec3 target = hit.getType() == HitResult.Type.MISS ? eye.add(player.getLookAngle().scale(METEOR_RANGE)) : hit.getLocation();
 		METEORS.add(new Meteor(player.getUUID(), player.level(), target, c.power()));
-		Skills.sound(player, ModSounds.SKILL_METEOR, 1F);
+		com.mayhem.fx.SkillFx.spawn(player.level(), target, "meteor", (float) METEOR_RADIUS,
+				METEOR_FALL_TICKS + 26, null);
+		// 낙하음과 폭발이 한 파일: 착지 지점에서 재생해 폭발 순간이 착지와 겹친다
+		player.level().playSound(null, target.x, target.y, target.z, ModSounds.SKILL_METEOR, SoundSource.PLAYERS, 1F, 1F);
 		Skills.cue(player, "breath", 10);
 		return true;
 	}
@@ -227,14 +239,15 @@ public final class MoreSkills {
 			Meteor meteor = it.next();
 			Vec3 step = meteor.target.subtract(meteor.pos);
 			double distance = step.length();
-			Vec3 next = distance <= 1.4 ? meteor.target : meteor.pos.add(step.scale(1.4 / distance));
+			boolean landing = distance <= METEOR_SPEED + 1.0E-6;
+			Vec3 next = landing ? meteor.target : meteor.pos.add(step.scale(METEOR_SPEED / distance));
 			for (int i = 0; i < 3; i++) {
 				Vec3 p = meteor.pos.lerp(next, i / 3.0);
 				meteor.level.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 6, 0.35, 0.35, 0.35, 0.02);
 				meteor.level.sendParticles(ParticleTypes.LARGE_SMOKE, p.x, p.y, p.z, 2, 0.3, 0.3, 0.3, 0.01);
 			}
 			meteor.pos = next;
-			if (distance > 1.4) {
+			if (!landing) {
 				continue;
 			}
 			it.remove();
@@ -243,7 +256,6 @@ public final class MoreSkills {
 			meteor.level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
 			meteor.level.sendParticles(ParticleTypes.LAVA, at.x, at.y + 0.5, at.z, 30, METEOR_RADIUS / 2, 0.5, METEOR_RADIUS / 2, 0);
 			ring(meteor.level, at, METEOR_RADIUS, ParticleTypes.FLAME);
-			meteor.level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.4F, 0.8F);
 			if (owner == null || owner.level() != meteor.level) {
 				continue;
 			}
@@ -273,10 +285,28 @@ public final class MoreSkills {
 		return true;
 	}
 
+	// ---- 얘가 초대형거인이야. ----
+
+	/** 6×power초 동안 크기 +500%, 이동 속도 -70%. 끝나면 TimedModifiers가 되돌린다. */
+	public static boolean titan(Skill.Context c) {
+		ServerPlayer player = c.player();
+		int ticks = Math.round(120 * c.power());
+		TimedModifiers.apply(player, Attributes.SCALE, Mayhem.id("titan_scale"), 5, AttributeModifier.Operation.ADD_VALUE, ticks);
+		TimedModifiers.apply(player, Attributes.MOVEMENT_SPEED, Mayhem.id("titan_speed"), -0.7,
+				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ticks);
+		player.level().sendParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 1, player.getZ(), 6, 1.5, 1, 1.5, 0);
+		ring(player.level(), player.position(), 3, ParticleTypes.CLOUD);
+		player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+				net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, net.minecraft.sounds.SoundSource.PLAYERS, 1.5F, 0.6F);
+		Skills.cue(player, "rage", 20);
+		return true;
+	}
+
 	// ---- 음파 폭발 ----
 
 	public static boolean sonicBlast(Skill.Context c) {
 		ServerPlayer player = c.player();
+		com.mayhem.fx.SkillFx.spawn(player.level(), player.position(), "sonic_blast", (float) SONIC_RANGE, 12, player);
 		Vec3 eye = player.getEyePosition();
 		Vec3 look = player.getLookAngle();
 		for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(SONIC_RANGE),
@@ -330,6 +360,15 @@ public final class MoreSkills {
 		STORMS.removeIf(s -> s.owner.equals(player.getUUID()));
 		STORMS.add(new Storm(player.getUUID(), player.level().getServer().getTickCount(), STORM_STRIKES, c.power()));
 		Skills.sound(player, ModSounds.SKILL_STORM, 1.2F);
+		// 낙뢰 범위(STORM_RADIUS)를 그리는 먹구름 고리 + 시전자 주변 전기
+		int points = (int) Math.ceil(STORM_RADIUS * 3);
+		for (int i = 0; i < points; i++) {
+			double angle = Math.PI * 2 * i / points;
+			player.level().sendParticles(ParticleTypes.LARGE_SMOKE, player.getX() + Math.cos(angle) * STORM_RADIUS, player.getY() + 4,
+					player.getZ() + Math.sin(angle) * STORM_RADIUS, 2, 0.4, 0.2, 0.4, 0.01);
+		}
+		player.level().sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1, player.getZ(), 30, 0.5, 0.8, 0.5,
+				0.2);
 		Skills.cue(player, "lightning", 10);
 		return true;
 	}
@@ -385,6 +424,7 @@ public final class MoreSkills {
 		trader.setDespawnDelay(6000);
 		player.level().addFreshEntity(trader);
 		player.level().sendParticles(ParticleTypes.HAPPY_VILLAGER, at.x, player.getY() + 1, at.z, 20, 0.4, 0.8, 0.4, 0);
+		player.level().sendParticles(ParticleTypes.POOF, at.x, player.getY() + 0.5, at.z, 15, 0.3, 0.5, 0.3, 0.05);
 		Skills.sound(player, ModSounds.SKILL_TRADER, 1F);
 		return true;
 	}
@@ -404,6 +444,7 @@ public final class MoreSkills {
 		player.setHealth(Math.min(player.getMaxHealth(), Math.max(player.getHealth(), past.health())));
 		player.fallDistance = 0;
 		level.sendParticles(ParticleTypes.REVERSE_PORTAL, past.pos().x, past.pos().y + 1, past.pos().z, 40, 0.4, 0.8, 0.4, 0.05);
+		com.mayhem.fx.SkillFx.spawn(level, past.pos(), "rewind", 1.6F, 16, null);
 		history.clear();
 		Skills.sound(player, ModSounds.SKILL_REWIND, 1F);
 		Skills.cue(player, "teleport", 12);
@@ -431,6 +472,10 @@ public final class MoreSkills {
 			return false;
 		}
 		SWARMS.add(new Swarm(player.getUUID(), bees, player.level().getServer().getTickCount() + BEE_TICKS));
+		for (Bee bee : bees) {
+			player.level().sendParticles(ParticleTypes.WAX_ON, bee.getX(), bee.getY() + 0.3, bee.getZ(), 6, 0.2, 0.2, 0.2, 0.5);
+		}
+		player.level().sendParticles(ParticleTypes.FALLING_HONEY, player.getX(), player.getY() + 2, player.getZ(), 12, 0.6, 0.2, 0.6, 0);
 		Skills.sound(player, ModSounds.SKILL_SUMMON, 1F);
 		return true;
 	}

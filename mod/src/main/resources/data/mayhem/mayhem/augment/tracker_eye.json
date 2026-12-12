@@ -3,7 +3,7 @@
   "tags": [
     "hunter"
   ],
-  "icon": "minecraft:spyglass",
+  "icon": "mayhem:augment_icon/tracker_eye",
   "effects": [
     {
       "type": "attribute",

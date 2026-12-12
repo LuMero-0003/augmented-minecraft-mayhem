@@ -3,7 +3,7 @@
   "tags": [
     "merchant"
   ],
-  "icon": "minecraft:emerald",
+  "icon": "mayhem:augment_icon/regular_customer",
   "effects": [
     {
       "type": "attribute",

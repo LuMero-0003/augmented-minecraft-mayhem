@@ -3,7 +3,7 @@
   "tags": [
     "farmer"
   ],
-  "icon": "minecraft:carved_pumpkin",
+  "icon": "mayhem:augment_icon/scarecrow",
   "effects": [
     {
       "type": "attribute",

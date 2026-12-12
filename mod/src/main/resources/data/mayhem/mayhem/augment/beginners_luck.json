@@ -1,6 +1,6 @@
 {
   "tier": "iron",
-  "icon": "minecraft:rabbit_foot",
+  "icon": "mayhem:augment_icon/beginners_luck",
   "effects": [
     {
       "type": "one_shot",

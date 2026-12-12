@@ -3,7 +3,7 @@
   "tags": [
     "engineer"
   ],
-  "icon": "minecraft:tripwire_hook",
+  "icon": "mayhem:augment_icon/grappling_hook",
   "effects": [
     {
       "type": "grant_item",

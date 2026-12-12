@@ -91,6 +91,11 @@ public final class MiscPassives {
 				if (seconds > 0 && com.mayhem.stealth.Assassin.behind(attacker, entity)) {
 					entity.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,
 							(int) Math.round(seconds * 20), 1), attacker);
+					attacker.level().sendParticles(net.minecraft.core.particles.ColorParticleOption.create(
+							net.minecraft.core.particles.ParticleTypes.ENTITY_EFFECT, 0xFF4E9331), entity.getX(),
+							entity.getY() + entity.getBbHeight() * 0.6, entity.getZ(), 14, 0.25, 0.3, 0.25, 1);
+					attacker.level().sendParticles(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME, entity.getX(),
+							entity.getY() + entity.getBbHeight() * 0.6, entity.getZ(), 6, 0.2, 0.2, 0.2, 0.05);
 				}
 			}
 		});

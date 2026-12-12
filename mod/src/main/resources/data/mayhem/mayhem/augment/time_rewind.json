@@ -3,7 +3,7 @@
   "tags": [
     "mystic"
   ],
-  "icon": "minecraft:clock",
+  "icon": "mayhem:augment_icon/time_rewind",
   "effects": [
     {
       "type": "active",

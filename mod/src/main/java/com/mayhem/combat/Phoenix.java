@@ -50,7 +50,7 @@ public final class Phoenix {
 					.clientTrackingRange(8).build(KEY));
 	public static final float EGG_HEALTH = 50;
 	public static final float EGG_ARMOR = 10;
-	public static final int HATCH_TICKS = 40;
+	public static final int HATCH_TICKS = 80;
 	public static final double BURN_RADIUS = 3;
 	public static final float REVIVE_HEALTH = 0.5F;
 	public static final int COOLDOWN_TICKS = 6000;

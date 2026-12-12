@@ -3,7 +3,7 @@
   "tags": [
     "summoner"
   ],
-  "icon": "minecraft:golden_helmet",
+  "icon": "mayhem:augment_icon/skeleton_knights",
   "effects": [
     {
       "type": "attribute",

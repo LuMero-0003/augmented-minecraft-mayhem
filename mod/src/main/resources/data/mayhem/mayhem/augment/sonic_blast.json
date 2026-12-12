@@ -3,7 +3,7 @@
   "tags": [
     "musician"
   ],
-  "icon": "minecraft:echo_shard",
+  "icon": "mayhem:augment_icon/sonic_blast",
   "effects": [
     {
       "type": "active",

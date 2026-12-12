@@ -1,6 +1,6 @@
 {
   "tier": "gold",
-  "icon": "minecraft:recovery_compass",
+  "icon": "mayhem:augment_icon/rewind_death",
   "effects": [
     {
       "type": "one_shot",

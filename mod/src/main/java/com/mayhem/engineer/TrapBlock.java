@@ -61,5 +61,8 @@ public class TrapBlock extends Block {
 		serverLevel.removeBlock(pos, false);
 		serverLevel.playSound(null, pos, ModSounds.SKILL_TRAP, SoundSource.BLOCKS, 1F, 0.8F);
 		serverLevel.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 12, 0.3, 0.1, 0.3, 0.1);
+		serverLevel.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,
+				net.minecraft.world.level.block.Blocks.IRON_BARS.defaultBlockState()), pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5,
+				16, 0.3, 0.1, 0.3, 0.1);
 	}
 }

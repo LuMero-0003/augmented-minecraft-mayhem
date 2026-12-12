@@ -3,7 +3,7 @@
   "tags": [
     "merchant"
   ],
-  "icon": "minecraft:gold_nugget",
+  "icon": "mayhem:augment_icon/interest",
   "effects": [
     {
       "type": "attribute",

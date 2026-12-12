@@ -3,7 +3,7 @@
   "tags": [
     "merchant"
   ],
-  "icon": "minecraft:lead",
+  "icon": "mayhem:augment_icon/call_trader",
   "effects": [
     {
       "type": "active",

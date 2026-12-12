@@ -3,7 +3,7 @@
   "tags": [
     "cleric"
   ],
-  "icon": "minecraft:bell",
+  "icon": "mayhem:augment_icon/healing_touch",
   "effects": [
     {
       "type": "active",

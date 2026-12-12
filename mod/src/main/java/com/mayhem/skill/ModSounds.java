@@ -40,6 +40,8 @@ public final class ModSounds {
 	public static final Holder<SoundEvent> SKILL_FIRE_ZONE = register("skill.fire_zone");
 	// 2026-12-13: 새 스킬(전부 바닐라 이벤트를 가리킨다)
 	public static final Holder<SoundEvent> SKILL_FROST = register("skill.frost");
+	public static final Holder<SoundEvent> SKILL_BLIZZARD = register("skill.blizzard");
+	public static final Holder<SoundEvent> SKILL_BLIZZARD_BED = register("skill.blizzard_bed");
 	public static final Holder<SoundEvent> SKILL_SONIC_BLAST = register("skill.sonic_blast");
 	public static final Holder<SoundEvent> SKILL_WAR_DRUM = register("skill.war_drum");
 	public static final Holder<SoundEvent> SKILL_HEAL_BELL = register("skill.heal_bell");

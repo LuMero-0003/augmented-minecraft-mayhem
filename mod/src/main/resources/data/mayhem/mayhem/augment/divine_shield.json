@@ -3,7 +3,7 @@
   "tags": [
     "cleric"
   ],
-  "icon": "minecraft:totem_of_undying",
+  "icon": "mayhem:augment_icon/divine_shield",
   "effects": [
     {
       "type": "attribute",

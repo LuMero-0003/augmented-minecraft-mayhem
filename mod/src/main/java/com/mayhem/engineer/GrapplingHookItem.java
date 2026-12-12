@@ -19,9 +19,11 @@ public class GrapplingHookItem extends Item {
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		if (player instanceof ServerPlayer serverPlayer) {
-			Engineer.grapple(serverPlayer);
+			if (!Engineer.grapple(serverPlayer)) {
+				return InteractionResult.FAIL;
+			}
+			player.getCooldowns().addCooldown(player.getItemInHand(hand), COOLDOWN);
 		}
-		player.getCooldowns().addCooldown(player.getItemInHand(hand), COOLDOWN);
 		return InteractionResult.SUCCESS;
 	}
 }

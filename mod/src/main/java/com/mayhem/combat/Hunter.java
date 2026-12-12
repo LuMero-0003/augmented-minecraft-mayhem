@@ -61,6 +61,11 @@ public final class Hunter {
 				double seconds = ModAttributes.value(player, ModAttributes.TRACKER_EYE);
 				if (seconds > 0 && entity.isAlive()) {
 					Entity previous = TRACKED.put(player.getUUID(), entity);
+					if (previous != entity) {
+						// 새로 표시한 대상: 본인에게만 보이는 표식 입자
+						player.level().sendParticles(player, net.minecraft.core.particles.ParticleTypes.END_ROD, true, false, entity.getX(),
+								entity.getY() + entity.getBbHeight() + 0.5, entity.getZ(), 8, 0.15, 0.15, 0.15, 0.02);
+					}
 					if (previous != null && previous != entity) {
 						Scout.unmark(player, previous);
 					}

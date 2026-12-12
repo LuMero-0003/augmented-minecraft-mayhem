@@ -28,6 +28,24 @@ public final class AugmentDamage {
 	private AugmentDamage() {
 	}
 
+	/** 지속 피해(장판·눈보라·브레스 등)의 넉백 비율: 바닐라 넉백의 이만큼만 남긴다(2026-12-13 요청: 아주 약간만). */
+	public static final double DOT_KNOCKBACK = 0.15;
+
+	/** 지속 피해: 넉백을 {@link #DOT_KNOCKBACK}배로 줄인다. */
+	public static boolean dealOverTime(ServerPlayer attacker, LivingEntity target, DamageSource source, float amount) {
+		net.minecraft.world.phys.Vec3 before = target.getDeltaMovement();
+		boolean hurt = deal(attacker, target, source, amount, false);
+		if (hurt && target.isAlive()) {
+			net.minecraft.world.phys.Vec3 after = target.getDeltaMovement();
+			target.setDeltaMovement(before.add(after.subtract(before).scale(DOT_KNOCKBACK)));
+			target.needsSync = true;
+			if (target instanceof ServerPlayer player) {
+				player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(player));
+			}
+		}
+		return hurt;
+	}
+
 	/** @return 피해가 들어갔으면 true */
 	public static boolean deal(ServerPlayer attacker, LivingEntity target, DamageSource source, float amount,
 			boolean normalAttack) {

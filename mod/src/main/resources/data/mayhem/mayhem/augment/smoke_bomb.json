@@ -3,7 +3,7 @@
   "tags": [
     "assassin"
   ],
-  "icon": "minecraft:gunpowder",
+  "icon": "mayhem:augment_icon/smoke_bomb",
   "effects": [
     {
       "type": "active",

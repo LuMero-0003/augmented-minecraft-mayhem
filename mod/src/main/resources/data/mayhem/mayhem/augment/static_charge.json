@@ -3,7 +3,7 @@
   "tags": [
     "thunder"
   ],
-  "icon": "minecraft:copper_ingot",
+  "icon": "mayhem:augment_icon/static_charge",
   "effects": [
     {
       "type": "attribute",

@@ -3,7 +3,7 @@
   "tags": [
     "summoner"
   ],
-  "icon": "minecraft:iron_block",
+  "icon": "mayhem:augment_icon/golem_guard",
   "effects": [
     {
       "type": "attribute",

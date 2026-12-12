@@ -3,7 +3,7 @@
   "tags": [
     "cryomancer"
   ],
-  "icon": "minecraft:chainmail_chestplate",
+  "icon": "mayhem:augment_icon/frost_armor",
   "effects": [
     {
       "type": "trigger",

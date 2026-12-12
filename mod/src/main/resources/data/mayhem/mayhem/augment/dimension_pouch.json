@@ -3,7 +3,7 @@
   "tags": [
     "mystic"
   ],
-  "icon": "minecraft:ender_chest",
+  "icon": "mayhem:augment_icon/dimension_pouch",
   "effects": [
     {
       "type": "attribute",

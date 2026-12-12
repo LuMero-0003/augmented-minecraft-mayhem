@@ -63,6 +63,7 @@ public final class Skills {
 			Map.entry("flame_dash", MoreSkills::flameDash),
 			Map.entry("meteor", MoreSkills::meteor),
 			Map.entry("war_drum", MoreSkills::warDrum),
+			Map.entry("titan", MoreSkills::titan),
 			Map.entry("sonic_blast", MoreSkills::sonicBlast),
 			Map.entry("smoke_bomb", MoreSkills::smokeBomb),
 			Map.entry("summon_storm", MoreSkills::summonStorm),

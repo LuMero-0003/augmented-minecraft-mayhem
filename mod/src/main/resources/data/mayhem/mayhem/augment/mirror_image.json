@@ -1,6 +1,6 @@
 {
   "tier": "diamond",
-  "icon": "minecraft:glass_pane",
+  "icon": "mayhem:augment_icon/mirror_image",
   "effects": [
     {
       "type": "one_shot",

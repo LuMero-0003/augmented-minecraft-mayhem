@@ -39,7 +39,7 @@ public class Turret extends Entity {
 	public static final EntityType<Turret> TYPE = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
 			EntityType.Builder.<Turret>of(Turret::new, MobCategory.MISC).sized(0.9F, 0.9F).noSave().noSummon()
 					.fireImmune().clientTrackingRange(8).updateInterval(2).build(KEY));
-	public static final int LIFETIME = 1200;
+	public static final int LIFETIME = 400;
 	public static final int PERIOD = 20;
 	public static final double RANGE = 16;
 	public static final double ARROW_DAMAGE = 3;

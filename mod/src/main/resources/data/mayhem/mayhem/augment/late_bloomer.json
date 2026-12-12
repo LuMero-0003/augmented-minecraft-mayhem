@@ -1,6 +1,6 @@
 {
   "tier": "gold",
-  "icon": "minecraft:glow_berries",
+  "icon": "mayhem:augment_icon/late_bloomer",
   "effects": [
     {
       "type": "attribute",

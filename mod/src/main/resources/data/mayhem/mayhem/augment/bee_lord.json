@@ -3,7 +3,7 @@
   "tags": [
     "summoner"
   ],
-  "icon": "minecraft:honeycomb",
+  "icon": "mayhem:augment_icon/bee_lord",
   "effects": [
     {
       "type": "active",

@@ -4,7 +4,7 @@
     "mystic",
     "gambler"
   ],
-  "icon": "minecraft:amethyst_shard",
+  "icon": "mayhem:augment_icon/fortune_teller",
   "effects": [
     {
       "type": "free_rerolls",

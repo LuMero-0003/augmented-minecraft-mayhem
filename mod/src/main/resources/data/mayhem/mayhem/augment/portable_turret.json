@@ -3,7 +3,7 @@
   "tags": [
     "engineer"
   ],
-  "icon": "minecraft:dispenser",
+  "icon": "mayhem:augment_icon/portable_turret",
   "effects": [
     {
       "type": "active",

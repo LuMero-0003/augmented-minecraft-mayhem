@@ -1,6 +1,6 @@
 {
   "tier": "iron",
-  "icon": "minecraft:paper",
+  "icon": "mayhem:augment_icon/insurance",
   "effects": [
     {
       "type": "one_shot",

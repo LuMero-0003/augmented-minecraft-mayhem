@@ -3,7 +3,7 @@
   "tags": [
     "cryomancer"
   ],
-  "icon": "minecraft:packed_ice",
+  "icon": "mayhem:augment_icon/frost_zone",
   "effects": [
     {
       "type": "active",

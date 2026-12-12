@@ -3,7 +3,7 @@
   "tags": [
     "pyromancer"
   ],
-  "icon": "minecraft:fire_charge",
+  "icon": "mayhem:augment_icon/meteor",
   "effects": [
     {
       "type": "active",

@@ -3,7 +3,7 @@
   "tags": [
     "farmer"
   ],
-  "icon": "minecraft:hay_block",
+  "icon": "mayhem:augment_icon/bumper_harvest",
   "effects": [
     {
       "type": "attribute",

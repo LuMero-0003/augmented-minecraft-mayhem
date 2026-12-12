@@ -138,6 +138,7 @@ public final class Cleric {
 				0.5, 0.2);
 		Skills.sound(player, ModSounds.SKILL_DIVINE, 1.2F);
 		Skills.cue(player, "second_wind", 20);
+		com.mayhem.fx.SkillFx.spawn(player.level(), player.position(), "divine", 1.15F, 20, player);
 		player.sendSystemMessage(Component.translatable("mayhem.cleric.divine_will"), true);
 	}
 
@@ -167,6 +168,7 @@ public final class Cleric {
 		player.level().sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.2, player.getZ(), 20, 1.5, 0.6,
 				1.5, 0);
 		Skills.sound(player, ModSounds.SKILL_HEAL_BELL, 1.4F);
+		com.mayhem.fx.SkillFx.spawn(player.level(), player.position(), "heal_bell", (float) BELL_RADIUS, 24, player);
 		Skills.cue(player, "second_wind", 16);
 		return true;
 	}

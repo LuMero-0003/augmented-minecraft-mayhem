@@ -3,7 +3,7 @@
   "tags": [
     "assassin"
   ],
-  "icon": "minecraft:spider_eye",
+  "icon": "mayhem:augment_icon/poison_blade",
   "effects": [
     {
       "type": "attribute",

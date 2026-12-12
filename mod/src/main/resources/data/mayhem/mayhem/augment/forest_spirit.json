@@ -3,7 +3,7 @@
   "tags": [
     "lumberjack"
   ],
-  "icon": "minecraft:oak_leaves",
+  "icon": "mayhem:augment_icon/forest_spirit",
   "effects": [
     {
       "type": "mob_effect",

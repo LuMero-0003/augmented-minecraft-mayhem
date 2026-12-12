@@ -1,6 +1,6 @@
 {
   "tier": "diamond",
-  "icon": "minecraft:chest",
+  "icon": "mayhem:augment_icon/cursed_treasure",
   "effects": [
     {
       "type": "random_augment",

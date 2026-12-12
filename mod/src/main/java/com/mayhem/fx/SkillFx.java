@@ -87,7 +87,8 @@ public class SkillFx extends Entity {
 	public void tick() {
 		super.tick();
 		Entity follow = followed();
-		if (follow != null && follow.isAlive()) {
+		// 갈고리는 걸린 지점에 고정하고 따라갈 대상은 밧줄 시작점(손)으로만 쓴다
+		if (follow != null && follow.isAlive() && !"grapple".equals(kind())) {
 			setPos(follow.position());
 		}
 		if (!level().isClientSide() && tickCount >= lifetime()) {

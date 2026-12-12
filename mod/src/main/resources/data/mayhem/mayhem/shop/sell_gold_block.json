@@ -3,7 +3,7 @@
   "sort": 110,
   "sell": {
     "item": "minecraft:gold_block",
-    "count": 3,
+    "count": 5,
     "requires": "mayhem:sell_gold"
   },
   "reward": {

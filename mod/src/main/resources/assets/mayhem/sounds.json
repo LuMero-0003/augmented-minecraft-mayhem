@@ -333,10 +333,9 @@
   "skill.meteor": {
     "sounds": [
       {
-        "name": "minecraft:entity.ghast.shoot",
-        "type": "event",
+        "name": "mayhem:ai/skill/meteor",
         "volume": 1.0,
-        "pitch": 1.0
+        "attenuation_distance": 48
       }
     ],
     "subtitle": "subtitles.mayhem.skill.meteor"
@@ -377,10 +376,8 @@
   "skill.rewind": {
     "sounds": [
       {
-        "name": "minecraft:block.beacon.deactivate",
-        "type": "event",
-        "volume": 1.0,
-        "pitch": 1.0
+        "name": "mayhem:ai/skill/rewind",
+        "volume": 1.0
       }
     ],
     "subtitle": "subtitles.mayhem.skill.rewind"
@@ -472,5 +469,25 @@
       }
     ],
     "subtitle": "subtitles.mayhem.skill.lyre"
+  },
+  "skill.blizzard": {
+    "sounds": [
+      {
+        "name": "mayhem:ai/skill/blizzard",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.blizzard"
+  },
+  "skill.blizzard_bed": {
+    "sounds": [
+      {
+        "name": "mayhem:ai/skill/blizzard_bed",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.blizzard"
   }
 }

@@ -811,14 +811,27 @@ public final class AugmentService {
 				player.sendSystemMessage(Component.translatable("mayhem.augment.bonus_tokens", tokens));
 			}
 			case "mirror" -> {
-				List<Identifier> stackable = data(player).owned().entrySet().stream()
-						.filter(e -> AugmentRegistry.get(server, e.getKey()).map(d -> e.getValue() < d.maxStacks()).orElse(false))
-						.map(Map.Entry::getKey).sorted().toList();
-				if (stackable.isEmpty()) {
+				// 거울상(2026-12-13 변경): 보유 증강이 가장 많은 시너지에서 아직 없는 증강 1개(다이아 이하, 에메랄드·네더라이트 제외).
+				// 그 시너지에 남은 증강이 없으면 다음으로 많은 시너지로 넘어간다.
+				PlayerAugmentData owned = data(player);
+				List<Identifier> pool = acquirablePool(server, owned, Optional.empty());
+				List<Map.Entry<String, Integer>> ranked = new ArrayList<>(tagCounts(server, owned).entrySet());
+				ranked.removeIf(e -> e.getValue() <= 0);
+				java.util.Collections.shuffle(ranked, new java.util.Random(player.getRandom().nextLong()));
+				ranked.sort(Map.Entry.<String, Integer>comparingByValue().reversed());
+				List<Identifier> candidates = List.of();
+				for (Map.Entry<String, Integer> tag : ranked) {
+					candidates = pool.stream().filter(id -> AugmentRegistry.get(server, id)
+							.map(d -> d.tags().contains(tag.getKey())).orElse(false)).sorted().toList();
+					if (!candidates.isEmpty()) {
+						break;
+					}
+				}
+				if (candidates.isEmpty()) {
 					player.sendSystemMessage(Component.translatable("mayhem.augment.mirror_none"));
 					return;
 				}
-				Identifier pick = stackable.get(player.getRandom().nextInt(stackable.size()));
+				Identifier pick = candidates.get(player.getRandom().nextInt(candidates.size()));
 				giveAugment(player, pick, 1);
 				player.sendSystemMessage(Component.translatable("mayhem.augment.mirror", Component.translatable(
 						"augment." + pick.getNamespace() + "." + pick.getPath())));

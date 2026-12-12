@@ -40,6 +40,13 @@ PROMPTS = {
     "skill/crit_b": ("powerful critical sword strike, crisp shing of steel cutting with heavy bass impact, anime action game crit hit, tight and short, " + COMMON, 0.6),
     "skill/crit_c": ("RPG critical damage hit, punchy impact with sparkling high metallic ring and crunchy slice, satisfying combat feedback, dry, " + COMMON, 0.6),
     "skill/crit_d": ("brutal critical blow, fast slicing swish ending in a hard metallic clang and low boom, arcade combat crit, short, no reverb, " + COMMON, 0.6),
+    # 2026-12-13 새 스킬: 바닐라에 맞는 소리가 없는 세 가지
+    "skill/meteor": ("huge flaming meteor falling from the sky, rising roaring fire whoosh ending in a massive explosive impact boom, fantasy spell, " + COMMON, 2.5),
+    "skill/meteor_b": ("fireball spell crashing down, descending burning whistle then heavy fiery explosion with crackling embers, epic magic, " + COMMON, 2.5),
+    "skill/blizzard": ("magical blizzard storm, howling icy wind gust with crackling frost and swirling snow, ice spell, " + COMMON, 3.0),
+    "skill/blizzard_b": ("winter storm spell cast, cold whooshing wind vortex with sharp ice crystal shimmer, frosty, " + COMMON, 3.0),
+    "skill/rewind": ("time rewind magic, reversed whoosh with ticking clock and warping shimmer sucking backwards, sci-fi fantasy, " + COMMON, 2.0),
+    "skill/rewind_b": ("rewinding time spell, tape rewind warble with ethereal reverse chime and clock tick, " + COMMON, 2.0),
     "skill/frenzy": ("quick electric power up, energetic rising zap with crackle, speed boost, " + COMMON, 1.2),
     "ui/cooldown_ready": ("short bright magical ding, crystal bell ping, ability ready notification, UI, " + COMMON, 0.8),
     "ui/skill_denied": ("short dull error buzz, muted low thud, action denied, UI interface, " + COMMON, 0.6),

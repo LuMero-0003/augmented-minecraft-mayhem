@@ -3,7 +3,7 @@
   "tags": [
     "lumberjack"
   ],
-  "icon": "minecraft:golden_axe",
+  "icon": "mayhem:augment_icon/boomerang_axe",
   "requires": [
     "mayhem:axe_throw"
   ],

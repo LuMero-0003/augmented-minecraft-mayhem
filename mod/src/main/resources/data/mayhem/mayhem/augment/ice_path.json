@@ -3,7 +3,7 @@
   "tags": [
     "cryomancer"
   ],
-  "icon": "minecraft:ice",
+  "icon": "mayhem:augment_icon/ice_path",
   "effects": [
     {
       "type": "attribute",

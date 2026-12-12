@@ -184,6 +184,8 @@ public final class Engineer {
 		try {
 			level.explode(player, pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5, MINE_POWER, false,
 					Level.ExplosionInteraction.NONE);
+			level.sendParticles(ParticleTypes.LAVA, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 12, 0.6, 0.2, 0.6, 0);
+			level.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 16, 0.8, 0.4, 0.8, 0.02);
 		} finally {
 			DEVICE.remove();
 		}
@@ -216,29 +218,48 @@ public final class Engineer {
 		tnt.setFuse(TNT_FUSE);
 		tnt.setDeltaMovement(player.getLookAngle().scale(1.1).add(0, 0.25, 0));
 		player.level().addFreshEntity(tnt);
+		player.level().sendParticles(ParticleTypes.SMOKE, eye.x, eye.y - 0.3, eye.z, 8, 0.15, 0.15, 0.15, 0.03);
 		Skills.sound(player, ModSounds.SKILL_TNT_TOSS, 1F);
 		return true;
 	}
 
-	/** 갈고리 총: 블록 쪽으로 끌려간다 */
-	public static void grapple(ServerPlayer player) {
+	/**
+	 * 갈고리 총: 맞힌 블록 또는 생명체 쪽으로 끌려간다. 플레이어 이동은 클라이언트가 계산하므로
+	 * 속도를 바꾼 뒤 이동 패킷을 보내야 한다(빠지면 아무 일도 일어나지 않는다 — 0.13.0 버그).
+	 * @return 걸렸으면 true(빗나가면 재사용 대기 없음)
+	 */
+	public static boolean grapple(ServerPlayer player) {
 		Vec3 eye = player.getEyePosition();
-		BlockHitResult hit = player.level().clip(new ClipContext(eye, eye.add(player.getLookAngle().scale(GrapplingHookItem.RANGE)),
-				ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-		if (hit.getType() == HitResult.Type.MISS) {
-			return;
+		Vec3 end = eye.add(player.getLookAngle().scale(GrapplingHookItem.RANGE));
+		BlockHitResult blockHit = player.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+		Vec3 target = blockHit.getType() == HitResult.Type.MISS ? null : blockHit.getLocation();
+		Vec3 reach = target == null ? end : target;
+		net.minecraft.world.phys.EntityHitResult entityHit = net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(
+				player, eye, reach, player.getBoundingBox().expandTowards(reach.subtract(eye)).inflate(1),
+				e -> e instanceof net.minecraft.world.entity.LivingEntity && e.isAlive() && !e.isSpectator() && e != player,
+				eye.distanceToSqr(reach));
+		if (entityHit != null) {
+			target = entityHit.getEntity().getBoundingBox().getCenter();
 		}
-		Vec3 delta = hit.getLocation().subtract(player.position());
+		if (target == null) {
+			return false;
+		}
+		Vec3 delta = target.subtract(player.position());
 		double speed = Math.min(2.6, 0.6 + delta.length() * 0.12);
 		player.setDeltaMovement(delta.normalize().scale(speed).add(0, 0.35, 0));
 		player.needsSync = true;
+		player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(player));
 		FallGuard.protect(player);
 		int steps = (int) Math.ceil(delta.length() * 2);
 		for (int i = 0; i < steps; i++) {
-			Vec3 p = eye.add(hit.getLocation().subtract(eye).scale(i / (double) steps));
+			Vec3 p = eye.add(target.subtract(eye).scale(i / (double) steps));
 			player.level().sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 1, 0, 0, 0, 0);
 		}
 		Skills.sound(player, ModSounds.SKILL_GRAPPLE, 1F);
+		// 밧줄: 걸린 지점에 고정, 손(따라가는 대상)에서 뻗는다
+		com.mayhem.fx.SkillFx.spawn(player.level(), target, "grapple", 0.3F, 14, player);
+		player.level().sendParticles(ParticleTypes.CRIT, target.x, target.y, target.z, 8, 0.15, 0.15, 0.15, 0.2);
+		return true;
 	}
 
 	/** 지뢰 설치 기록(차원별, 위치 → 설치자). 설치자별 상한을 넘으면 가장 오래된 지뢰를 없앤다. */

@@ -3,7 +3,7 @@
   "tags": [
     "musician"
   ],
-  "icon": "minecraft:music_disc_cat",
+  "icon": "mayhem:augment_icon/lullaby",
   "mode": "survival",
   "effects": [
     {

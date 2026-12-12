@@ -1,6 +1,6 @@
 {
   "tier": "iron",
-  "icon": "minecraft:map",
+  "icon": "mayhem:augment_icon/recall_scroll",
   "effects": [
     {
       "type": "grant_item",

@@ -266,7 +266,7 @@ public final class Pyromancer {
 				if (entity == owner) {
 					owner.heal(1);
 				} else if (enemy(owner, entity)) {
-					AugmentDamage.deal(owner, entity, source(owner, DamageTypes.IN_FIRE), 2, false);
+					AugmentDamage.dealOverTime(owner, entity, source(owner, DamageTypes.IN_FIRE), 2);
 				}
 			}
 		}
@@ -314,8 +314,8 @@ public final class Pyromancer {
 						&& e.getBoundingBox().getCenter().distanceToSqr(eye) <= BREATH_RANGE * BREATH_RANGE
 						&& e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > Math.cos(Math.toRadians(30))
 						&& owner.hasLineOfSight(e) && !owner.getUUID().equals(TamerBonus.owner(e)))) {
-			AugmentDamage.deal(owner, entity, source(owner, DamageTypes.DRAGON_BREATH),
-					BREATH_HIT_DAMAGE * breath.power() * (entity instanceof net.minecraft.world.entity.monster.Enemy ? BREATH_MONSTER_MULTIPLIER : 1F), false);
+			AugmentDamage.dealOverTime(owner, entity, source(owner, DamageTypes.DRAGON_BREATH),
+					BREATH_HIT_DAMAGE * breath.power() * (entity instanceof net.minecraft.world.entity.monster.Enemy ? BREATH_MONSTER_MULTIPLIER : 1F));
 		}
 	}
 }

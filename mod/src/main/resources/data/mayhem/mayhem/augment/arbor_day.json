@@ -4,7 +4,7 @@
     "lumberjack",
     "farmer"
   ],
-  "icon": "minecraft:oak_sapling",
+  "icon": "mayhem:augment_icon/arbor_day",
   "effects": [
     {
       "type": "attribute",

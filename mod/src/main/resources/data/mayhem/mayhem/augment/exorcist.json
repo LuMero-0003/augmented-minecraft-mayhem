@@ -3,7 +3,7 @@
   "tags": [
     "cleric"
   ],
-  "icon": "minecraft:golden_sword",
+  "icon": "mayhem:augment_icon/exorcist",
   "effects": [
     {
       "type": "attribute",

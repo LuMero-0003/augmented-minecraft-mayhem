@@ -137,7 +137,15 @@ public final class Frost {
 		if (target == null || !target.isAlive()) {
 			return false;
 		}
-		return freeze(target, Math.round(20 * c.power()), 0, c.player());
+		boolean frozen = freeze(target, Math.round(20 * c.power()), 0, c.player());
+		if (frozen && target.level() instanceof ServerLevel level) {
+			// 얼음 조각이 튀는 발동 연출(서리 갑옷·냉기 적중 공통)
+			Vec3 at = target.getBoundingBox().getCenter();
+			level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.PACKED_ICE.defaultBlockState()), at.x, at.y, at.z, 18, 0.3, 0.4, 0.3, 0.15);
+			level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, 10, 0.3, 0.4, 0.3, 0.08);
+		}
+		return frozen;
 	}
 
 	/** 근접 공격일 때만 대상에게 빙결 I을 power초(냉기술사 3) */
@@ -157,6 +165,8 @@ public final class Frost {
 		Skills.sound(player, ModSounds.SKILL_FROST, 1.2F);
 		Skills.cue(player, "frenzy", 12);
 		ring(player.level(), player.position(), ZONE_RADIUS, 1.5);
+		com.mayhem.fx.SkillFx.spawn(player.level(), player.position(), "frost_zone", (float) ZONE_RADIUS,
+				Math.round(ZONE_TICKS * c.power()), player);
 		return true;
 	}
 
@@ -170,9 +180,13 @@ public final class Frost {
 		ZONES.add(new Zone(player.getUUID(), player.level(), center, BLIZZARD_RADIUS,
 				player.level().getServer().getTickCount() + BLIZZARD_TICKS, BLIZZARD_PERIOD, BLIZZARD_DAMAGE * c.power(), 0,
 				false));
-		player.level().playSound(null, center.x, center.y, center.z, ModSounds.SKILL_FROST, net.minecraft.sounds.SoundSource.PLAYERS,
-				1.4F, 0.8F);
+		// 메인 시전음 + 3초 동안 깔리는 바람(눈보라 지속 시간과 같은 길이)
+		player.level().playSound(null, center.x, center.y, center.z, ModSounds.SKILL_BLIZZARD, net.minecraft.sounds.SoundSource.PLAYERS,
+				1F, 1F);
+		player.level().playSound(null, center.x, center.y, center.z, ModSounds.SKILL_BLIZZARD_BED,
+				net.minecraft.sounds.SoundSource.PLAYERS, 0.7F, 1F);
 		Skills.cue(player, "frenzy", 10);
+		com.mayhem.fx.SkillFx.spawn(player.level(), center, "blizzard", (float) BLIZZARD_RADIUS, BLIZZARD_TICKS, null);
 		return true;
 	}
 
@@ -214,10 +228,6 @@ public final class Frost {
 						zone.radius() * 0.6, 0.15);
 				level.sendParticles(ParticleTypes.CLOUD, center.x, center.y + 2.5, center.z, 4, zone.radius() * 0.5, 0.3,
 						zone.radius() * 0.5, 0.01);
-				if (now % 20 == 0) {
-					level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_FROST, net.minecraft.sounds.SoundSource.PLAYERS,
-							0.6F, 1.2F);
-				}
 			}
 			if ((zone.endTick() - now) % zone.period() != 0) {
 				return false;
@@ -226,7 +236,7 @@ public final class Frost {
 			boolean hit = false;
 			for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(zone.radius(), 4,
 					zone.radius()), e -> e.distanceToSqr(center.x, e.getY(), center.z) <= r2 && enemy(owner, e))) {
-				hit |= AugmentDamage.deal(owner, target, owner.damageSources().indirectMagic(owner, owner), zone.damage(), false);
+				hit |= AugmentDamage.dealOverTime(owner, target, owner.damageSources().indirectMagic(owner, owner), zone.damage());
 				freeze(target, zone.period() + 20, zone.amplifier(), owner);
 			}
 			if (hit && !zone.follow() && (zone.endTick() - now) % 20 == 0) {

@@ -4,7 +4,7 @@
     "cryomancer",
     "pyromancer"
   ],
-  "icon": "minecraft:magma_cream",
+  "icon": "mayhem:augment_icon/ice_and_fire",
   "unlock": {
     "type": "synergy",
     "target": "mayhem:cryomancer",

@@ -4,7 +4,7 @@
     "cleric",
     "alchemist"
   ],
-  "icon": "minecraft:splash_potion",
+  "icon": "mayhem:augment_icon/holy_water",
   "effects": [
     {
       "type": "attribute",

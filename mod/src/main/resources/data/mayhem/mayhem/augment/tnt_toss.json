@@ -3,7 +3,7 @@
   "tags": [
     "engineer"
   ],
-  "icon": "minecraft:tnt",
+  "icon": "mayhem:augment_icon/tnt_toss",
   "effects": [
     {
       "type": "active",

@@ -3,7 +3,7 @@
   "tags": [
     "musician"
   ],
-  "icon": "minecraft:note_block",
+  "icon": "mayhem:augment_icon/war_drum",
   "effects": [
     {
       "type": "active",

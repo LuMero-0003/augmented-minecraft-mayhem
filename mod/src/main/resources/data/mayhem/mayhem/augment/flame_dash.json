@@ -3,7 +3,7 @@
   "tags": [
     "pyromancer"
   ],
-  "icon": "minecraft:blaze_powder",
+  "icon": "mayhem:augment_icon/flame_dash",
   "effects": [
     {
       "type": "active",

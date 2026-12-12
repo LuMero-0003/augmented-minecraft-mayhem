@@ -3,7 +3,7 @@
   "tags": [
     "cryomancer"
   ],
-  "icon": "minecraft:snowball",
+  "icon": "mayhem:augment_icon/blizzard",
   "effects": [
     {
       "type": "active",

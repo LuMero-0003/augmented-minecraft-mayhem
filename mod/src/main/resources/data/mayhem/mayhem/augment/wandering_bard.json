@@ -4,7 +4,7 @@
     "wanderer",
     "musician"
   ],
-  "icon": "minecraft:goat_horn",
+  "icon": "mayhem:augment_icon/wandering_bard",
   "effects": [
     {
       "type": "grant_item",

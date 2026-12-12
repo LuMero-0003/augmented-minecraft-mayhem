@@ -3,7 +3,7 @@
   "tags": [
     "engineer"
   ],
-  "icon": "minecraft:stone_pressure_plate",
+  "icon": "mayhem:augment_icon/landmine",
   "effects": [
     {
       "type": "attribute",

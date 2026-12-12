@@ -144,8 +144,7 @@ public class SkillFxRenderer extends EntityRenderer<SkillFx, SkillFxRenderer.Sta
 						(pose, buffer) -> critStar(state, pose, buffer));
 				poseStack.popPose();
 			}
-			default -> {
-			}
+			default -> SkillFxExtra.submit(state, poseStack, collector, camera);
 		}
 		super.submit(state, poseStack, collector, camera);
 	}

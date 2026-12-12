@@ -3,7 +3,7 @@
   "tags": [
     "thunder"
   ],
-  "icon": "minecraft:lightning_rod",
+  "icon": "mayhem:augment_icon/summon_storm",
   "effects": [
     {
       "type": "active",

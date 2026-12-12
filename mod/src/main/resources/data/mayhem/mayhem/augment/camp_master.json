@@ -3,7 +3,7 @@
   "tags": [
     "wanderer"
   ],
-  "icon": "minecraft:campfire",
+  "icon": "mayhem:augment_icon/camp_master",
   "effects": [
     {
       "type": "attribute",

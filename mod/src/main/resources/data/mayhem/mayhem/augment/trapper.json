@@ -4,7 +4,7 @@
     "hunter",
     "wild"
   ],
-  "icon": "minecraft:heavy_weighted_pressure_plate",
+  "icon": "mayhem:augment_icon/trapper",
   "effects": [
     {
       "type": "attribute",

@@ -3,7 +3,7 @@
   "tags": [
     "hunter"
   ],
-  "icon": "minecraft:leather",
+  "icon": "mayhem:augment_icon/tanner",
   "effects": [
     {
       "type": "attribute",
