@@ -67,6 +67,7 @@ public final class AugmentService {
 	/** 저장과 동시에 클라이언트에 상태를 동기화한다. */
 	private static void save(ServerPlayer player, PlayerAugmentData data) {
 		player.setAttached(ModAttachments.PLAYER_AUGMENTS, data);
+		ModAdvancements.check(player, data);
 		AugmentNetworking.sync(player);
 		// 보유 증강이 바뀌면 액티브 슬롯도 다시 보낸다
 		com.mayhem.skill.SkillService.sync(player);
@@ -86,6 +87,14 @@ public final class AugmentService {
 	public static void grantTokens(ServerPlayer player, int count) {
 		PlayerAugmentData data = data(player);
 		save(player, data.withTokens(data.tokens() + count));
+	}
+
+	/** 시작 선택권(xp_rules.start_tokens): 게임 시작 때 접속자 전원, 진행 중 처음 들어온 플레이어. 상한 무시. */
+	public static void grantStartTokens(ServerPlayer player) {
+		int count = GameState.get(player.level().getServer()).xpRules().startTokens();
+		if (count > 0) {
+			grantTokens(player, count);
+		}
 	}
 
 	/**

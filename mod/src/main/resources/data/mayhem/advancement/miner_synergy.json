@@ -1,0 +1,24 @@
+{
+  "parent": "mayhem:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.mayhem.miner_synergy.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.miner_synergy.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -35,6 +35,8 @@ public class ShopGameTests {
 		GameState state = running(server);
 		state.setFragmentRules(new FragmentRules(1, 2, 4));
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		// 진행 중 접속한 mock 플레이어가 받은 시작 선택권은 빼고 시작
+		AugmentService.update(player, data -> data.withTokens(0));
 		AugmentService.grantTokens(player, 1);
 		check(helper, AugmentService.open(player) == AugmentService.Result.OK, "offer opened");
 		var tier = AugmentService.data(player).offer().orElseThrow().tier();
@@ -52,6 +54,8 @@ public class ShopGameTests {
 		GameState state = running(server);
 		state.setXpRules(XpRules.DEFAULT);
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		// 진행 중 접속한 mock 플레이어가 받은 시작 선택권은 빼고 시작
+		AugmentService.update(player, data -> data.withTokens(0));
 		check(helper, ShopService.entries(server).stream().filter(e -> e.value().sell().isEmpty()).count() == 4,
 				"4 temporary shop entries");
 

@@ -1,0 +1,22 @@
+package com.mayhem.mixin;
+
+import com.mayhem.mining.PlacedOres;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** 플레이어가 놓은 광석을 기록한다(PlacedOres: 다시 캐도 증강 경험치 없음). */
+@Mixin(BlockItem.class)
+public abstract class BlockItemPlaceMixin {
+	@Inject(method = "place", at = @At("RETURN"))
+	private void mayhem$recordPlacedOre(BlockPlaceContext context, CallbackInfoReturnable<InteractionResult> cir) {
+		if (cir.getReturnValue().consumesAction() && context.getLevel() instanceof ServerLevel level) {
+			PlacedOres.onPlaced(level, context.getClickedPos(), level.getBlockState(context.getClickedPos()));
+		}
+	}
+}

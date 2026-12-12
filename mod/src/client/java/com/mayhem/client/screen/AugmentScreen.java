@@ -191,4 +191,10 @@ public class AugmentScreen extends Screen {
 	public boolean isPauseScreen() {
 		return false;
 	}
+
+	/** 연 단축키를 한 번 더 누르면 닫는다. */
+	@Override
+	public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+		return ScreenToggle.closeOnKey(this, event, com.mayhem.client.AugmentKeys.OPEN) || super.keyPressed(event);
+	}
 }

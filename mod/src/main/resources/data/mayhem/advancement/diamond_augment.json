@@ -1,0 +1,25 @@
+{
+  "parent": "mayhem:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.mayhem.diamond_augment.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.diamond_augment.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

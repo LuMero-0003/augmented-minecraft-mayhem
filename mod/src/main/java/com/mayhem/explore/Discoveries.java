@@ -110,8 +110,9 @@ public final class Discoveries {
 			if (id == null || data.structures().contains(id)) {
 				continue;
 			}
+			// 26.4: 구조물 범위 안이어도 조각 위가 아니면 null을 돌려준다
 			StructureStart start = level.structureManager().getStructureWithPieceAt(pos.getX(), pos.getY(), pos.getZ(), structure);
-			if (!start.getPieces().isEmpty()) {
+			if (start != null && !start.getPieces().isEmpty()) {
 				data.structures().add(id);
 				changed = true;
 			}

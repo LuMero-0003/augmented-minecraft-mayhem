@@ -37,7 +37,8 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			// 임시 증강은 다이아가 3개뿐이라 리롤 후보가 없을 수 있다 → 철(5개)만 나오게 고정
 			world.getServer().runOnServer(s -> GameState.get(s).setTierWeights(new com.mayhem.augment.TierWeights(1, 0, 0)));
 			world.getServer().runCommand("mayhem augment grant @a 3");
-			context.waitFor(mc -> ClientAugmentState.tokens() == 3);
+			// 시작 선택권 1개 + 지급 3개
+			context.waitFor(mc -> ClientAugmentState.tokens() == 4);
 
 			// 1) 키로 열기 → 서버가 후보 제시 → 화면 + 등장 연출
 			context.getInput().pressKey(AugmentKeys.OPEN);
@@ -114,7 +115,9 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 				context.waitTicks(3);
 				context.takeScreenshot(TestScreenshotOptions.of("status_tooltip_synergy_" + row));
 			}
-			context.setScreen(() -> null);
+			// 연 단축키(H)를 한 번 더 누르면 닫힌다
+			context.getInput().pressKey(AugmentKeys.STATUS);
+			context.waitFor(mc -> mc.gui.screen() == null);
 			for (String id : List.of("burning_pick", "sharp_edge", "vampiric_strike")) {
 				world.getServer().runCommand("mayhem augment remove @a mayhem:" + id);
 			}
@@ -192,8 +195,35 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 				}
 			});
 			int ownedBefore = world.getServer().computeOnServer(s -> data(s).owned().size());
+			// 증강 선택기: 선택 버튼(플레이어 탭 y=78, 폭 176) → 시너지 카테고리 → 검색 → 클릭으로 선택
+			double pickerGui = context.computeOnClient(mc -> mc.getWindow().getGuiScale());
+			// (테스트 마우스 입력은 바닐라 버튼에 왼쪽 클릭으로 인식되지 않아 이름으로 누른다)
+			String pickerLabel = context.computeOnClient(mc -> mc.gui.screen().children().stream()
+					.filter(w -> w instanceof net.minecraft.client.gui.components.Button b && b.getY() == 78 && b.getWidth() == 176)
+					.map(w -> ((net.minecraft.client.gui.components.Button) w).getMessage().getString())
+					.findFirst().orElseThrow());
+			context.clickScreenButton(pickerLabel);
+			context.waitForScreen(com.mayhem.client.screen.AugmentPickerScreen.class);
+			context.runOnClient(mc -> ((com.mayhem.client.screen.AugmentPickerScreen) mc.gui.screen()).selectCategory("miner"));
+			context.waitTicks(2);
+			context.takeScreenshot(TestScreenshotOptions.of("admin_picker_miner"));
+			require(context.computeOnClient(mc -> {
+				var visible = ((com.mayhem.client.screen.AugmentPickerScreen) mc.gui.screen()).visible();
+				return !visible.isEmpty() && visible.stream().allMatch(e -> e.tags().contains("miner"));
+			}), "miner category lists only miner augments");
+			context.runOnClient(mc -> ((com.mayhem.client.screen.AugmentPickerScreen) mc.gui.screen()).selectCategory(""));
+			context.getInput().typeChars("vampiric");
+			context.waitFor(mc -> mc.gui.screen() instanceof com.mayhem.client.screen.AugmentPickerScreen picker
+					&& picker.visible().size() == 1);
+			context.takeScreenshot(TestScreenshotOptions.of("admin_picker_search"));
+			// 첫 줄 클릭(목록 x = 왼쪽 + 148, y = 위 16 + 44)
+			int[] firstRow = context.computeOnClient(mc -> new int[] {(mc.gui.screen().width - 420) / 2 + 160, 16 + 44 + 5});
+			context.getInput().setCursorPos(firstRow[0] * pickerGui, firstRow[1] * pickerGui);
+			context.getInput().pressMouse(0);
+			context.waitForScreen(AdminScreen.class);
 			context.clickScreenButton("+A");
-			require(waitServer(context, world, s -> data(s).owned().size() == ownedBefore + 1), "admin gave an augment");
+			require(waitServer(context, world, s -> data(s).owned().size() == ownedBefore + 1
+					&& data(s).owned().containsKey(Mayhem.id("vampiric_strike"))), "admin gave the picked augment");
 			context.clickScreenButton("-A");
 			require(waitServer(context, world, s -> data(s).owned().size() == ownedBefore), "admin removed the augment");
 			context.clickScreenButton("Offer");
@@ -292,9 +322,10 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			world.getServer().runCommand("mayhem start");
 			require(waitServer(context, world, s -> GameState.get(s).phase() == com.mayhem.game.GamePhase.RUNNING), "running");
 			// 새 게임 시작 시 이전 게임의 증강·선택권·경험치·조각이 모두 초기화된다
-			require(world.getServer().computeOnServer(s -> data(s).owned().isEmpty() && data(s).tokens() == 0
+			// (시작 선택권 1개는 새로 받는다)
+			require(world.getServer().computeOnServer(s -> data(s).owned().isEmpty() && data(s).tokens() == 1
 					&& data(s).xp() == 0 && data(s).fragments() == 0), "new game reset player data");
-			context.waitFor(mc -> ClientAugmentState.tokens() == 0 && ClientAugmentState.xp().xp() == 0);
+			context.waitFor(mc -> ClientAugmentState.tokens() == 1 && ClientAugmentState.xp().xp() == 0);
 			int fragmentsBefore = world.getServer().computeOnServer(s -> data(s).fragments());
 			world.getServer().runOnServer(s -> AugmentService.addFragments(s.getPlayerList().getPlayers().getFirst(), 8));
 			context.getInput().pressKey(AugmentKeys.SHOP);
@@ -303,7 +334,8 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.takeScreenshot(TestScreenshotOptions.of("shop"));
 			context.clickScreenButton("2");
 			require(waitServer(context, world, s -> data(s).fragments() == fragmentsBefore + 6), "bought xp bundle");
-			context.setScreen(() -> null);
+			context.getInput().pressKey(AugmentKeys.SHOP);
+			context.waitFor(mc -> mc.gui.screen() == null);
 
 			world.getServer().runOnServer(s -> AugmentService.grantTokens(s.getPlayerList().getPlayers().getFirst(), 1));
 			context.waitFor(mc -> ClientAugmentState.tokens() > 0 || ClientAugmentState.offer().isPresent());
@@ -424,7 +456,8 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 					&& com.mayhem.client.ClientSkillState.storage().size() == 2);
 			context.waitTicks(2);
 			context.takeScreenshot(TestScreenshotOptions.of("active_loadout_after"));
-			context.runOnClient(mc -> mc.gui.setScreen(null));
+			context.getInput().pressKey(AugmentKeys.LOADOUT);
+			context.waitFor(mc -> mc.gui.screen() == null);
 			context.waitTicks(2);
 			context.takeScreenshot(TestScreenshotOptions.of("active_bar_empty_slot"));
 

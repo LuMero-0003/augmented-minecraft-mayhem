@@ -13,7 +13,8 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 
 /**
- * 증강 경험치 획득 경로: 적대 몹 처치(강화 몹은 강화 수만큼 보너스), 광석 채굴(c:ores), 발전과제 달성(표시되는 것만),
+ * 증강 경험치 획득 경로: 몹 처치(MobXp: 최대 체력 비례, 평화·중립은 자연 스폰만, 강화 몹은 강화 수만큼 보너스),
+ * 광석 채굴(OreXp: 광석별 값, 플레이어가 놓은 광석 제외), 발전과제 달성(표시되는 것만, 도전은 더 많이),
  * 전리품 상자 첫 열기.
  * 발전과제는 Fabric 이벤트가 없어 PlayerAdvancementsMixin이 onAdvancementDone을 호출한다.
  */
@@ -42,11 +43,14 @@ public final class AugmentXpSources {
 
 	public static void register() {
 		ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((level, killer, killed, source) -> {
-			if (killer instanceof ServerPlayer player && killed instanceof Enemy) {
+			if (killer instanceof ServerPlayer player && killed instanceof Mob mob) {
 				GameState state = GameState.get(level.getServer());
-				// 강화 몹은 강화 수만큼 추가 경험치
-				int augments = killed instanceof Mob mob ? MonsterAugments.applied(mob).size() : 0;
-				AugmentService.addXp(player, state.xpRules().hostileKill() + augments * state.monsterRules().xpPerAugment());
+				// 처치 난이도(최대 체력) 비례 + 강화 몹은 강화 수만큼 추가 경험치
+				int augments = MonsterAugments.applied(mob).size();
+				AugmentService.addXp(player, MobXp.xp(level.getServer(), mob) + augments * state.monsterRules().xpPerAugment());
+				if (!(killed instanceof Enemy)) {
+					return;
+				}
 				// 강화 몹은 강화 수가 많을수록 높은 확률로 증강 조각 1개
 				if (state.phase() == GamePhase.RUNNING
 						&& player.getRandom().nextDouble() < state.monsterRules().fragmentChance(augments)) {
@@ -56,16 +60,23 @@ public final class AugmentXpSources {
 			}
 		});
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
-			if (player instanceof ServerPlayer serverPlayer && state.is(ConventionalBlockTags.ORES)) {
-				AugmentService.addXp(serverPlayer, GameState.get(serverPlayer.level().getServer()).xpRules().oreMined());
+			// 플레이어가 놓은 광석은 경험치 없음(섬세한 손길·고대 잔해 복사 방지)
+			if (player instanceof ServerPlayer serverPlayer && state.is(ConventionalBlockTags.ORES)
+					&& !com.mayhem.mining.PlacedOres.consume(serverPlayer.level(), pos)) {
+				AugmentService.addXp(serverPlayer, OreXp.xp(serverPlayer.level().getServer(), state));
 			}
 		});
 	}
 
 	public static void onAdvancementDone(ServerPlayer player, AdvancementHolder advancement) {
-		// 레시피 해금 등 화면에 표시되지 않는 발전과제는 제외한다.
-		if (advancement.value().display().isPresent()) {
-			AugmentService.addXp(player, GameState.get(player.level().getServer()).xpRules().advancement());
+		// 레시피 해금 등 화면에 표시되지 않는 발전과제와 모드 탭의 뿌리(시작하면 바로 달성)는 제외한다.
+		var display = advancement.value().display();
+		if (display.isEmpty() || advancement.id().equals(ModAdvancements.ROOT)) {
+			return;
 		}
+		XpRules rules = GameState.get(player.level().getServer()).xpRules();
+		// 도전(보라색) 발전과제는 더 많이
+		AugmentService.addXp(player, display.get().type() == net.minecraft.advancements.AdvancementType.CHALLENGE
+				? rules.advancementChallenge() : rules.advancement());
 	}
 }

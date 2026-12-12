@@ -64,6 +64,8 @@ public class AugmentGameTests {
 		MinecraftServer server = helper.getLevel().getServer();
 		GameState state = GameState.get(server);
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		// 진행 중 접속한 mock 플레이어가 받은 시작 선택권은 빼고 시작
+		AugmentService.update(player, data -> data.withTokens(0));
 
 		// 대기실에서는 선택 불가
 		state.reset();
@@ -249,14 +251,15 @@ public class AugmentGameTests {
 		check(helper, AugmentService.data(player).xp() == XpRules.DEFAULT.hostileKill(),
 				"hostile kill only, got " + AugmentService.data(player).xp());
 
-		// 광석 채굴 +3, 일반 돌 0
+		// 광석 채굴(철 2), 일반 돌 0
 		BlockPos ore = new BlockPos(0, 1, 0);
 		BlockPos stone = new BlockPos(0, 1, 1);
 		helper.setBlock(ore, Blocks.IRON_ORE);
 		helper.setBlock(stone, Blocks.STONE);
 		player.gameMode.destroyBlock(helper.absolutePos(ore));
 		player.gameMode.destroyBlock(helper.absolutePos(stone));
-		int afterOre = XpRules.DEFAULT.hostileKill() + XpRules.DEFAULT.oreMined();
+		// 철광석은 데이터팩 ore_xp 값 2
+		int afterOre = XpRules.DEFAULT.hostileKill() + 2;
 		check(helper, AugmentService.data(player).xp() == afterOre,
 				"ore gives xp, stone does not, got " + AugmentService.data(player).xp());
 

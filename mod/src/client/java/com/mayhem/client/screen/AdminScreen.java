@@ -62,9 +62,12 @@ public class AdminScreen extends Screen {
 			new Field("fragment.iron", Tab.AUGMENT, 0, s -> str(s.fragmentRules().iron())),
 			new Field("fragment.gold", Tab.AUGMENT, 0, s -> str(s.fragmentRules().gold())),
 			new Field("fragment.diamond", Tab.AUGMENT, 0, s -> str(s.fragmentRules().diamond())),
+			new Field("xp.start_tokens", Tab.AUGMENT, 0, s -> str(s.xpRules().startTokens())),
 			new Field("xp.hostile_kill", Tab.AUGMENT, 1, s -> str(s.xpRules().hostileKill())),
+			new Field("xp.passive_kill", Tab.AUGMENT, 1, s -> str(s.xpRules().passiveKill())),
 			new Field("xp.ore_mined", Tab.AUGMENT, 1, s -> str(s.xpRules().oreMined())),
 			new Field("xp.advancement", Tab.AUGMENT, 1, s -> str(s.xpRules().advancement())),
+			new Field("xp.advancement_challenge", Tab.AUGMENT, 1, s -> str(s.xpRules().advancementChallenge())),
 			new Field("xp.chest_opened", Tab.AUGMENT, 1, s -> str(s.xpRules().chestOpened())),
 			new Field("xp.level_base", Tab.AUGMENT, 1, s -> str(s.xpRules().levelBase())),
 			new Field("xp.level_step", Tab.AUGMENT, 1, s -> str(s.xpRules().levelStep())),
@@ -104,7 +107,7 @@ public class AdminScreen extends Screen {
 	private EditBox threatBox;
 	private EditBox presetBox;
 	/** G4: 플레이어 탭에서 고른 증강·후보 등급(화면 재구성 사이 유지) */
-	private int augmentIndex;
+	private net.minecraft.resources.@org.jspecify.annotations.Nullable Identifier selectedAugment;
 	private int offerTier = com.mayhem.augment.AugmentTier.DIAMOND.ordinal();
 	private String presetName = "";
 	private int presetIndex;
@@ -429,29 +432,23 @@ public class AdminScreen extends Screen {
 		amountBox.setValue("1");
 		addRenderableWidget(amountBox);
 
-		// G4 디버그: 지급·제거할 증강 선택(◀ ▶), 강제 후보 등급 순환
-		List<net.minecraft.resources.Identifier> augments = state.augments();
-		augmentIndex = augments.isEmpty() ? 0 : Math.floorMod(augmentIndex, augments.size());
-		addRenderableWidget(MayhemButton.builder(Component.literal("<"), b -> {
-			augmentIndex--;
-			rebuildWidgets();
-		}).bounds(left() + 40, 78, 16, 18).build());
-		Component augmentLabel = augments.isEmpty() ? Component.translatable("mayhem.admin.preset.none")
-				: augmentName(augments.get(augmentIndex));
-		Button selected = MayhemButton.builder(augmentLabel, b -> {
-			augmentIndex++;
-			rebuildWidgets();
-		}).bounds(left() + 58, 78, 140, 18).build();
-		if (!augments.isEmpty()) {
-			net.minecraft.resources.Identifier id = augments.get(augmentIndex);
+		// G4 디버그: 지급·제거할 증강 선택(선택기: 검색·시너지 카테고리), 강제 후보 등급 순환
+		List<com.mayhem.network.AdminStatePayload.AugmentEntry> augments = state.augments();
+		if (selectedAugment == null || augments.stream().noneMatch(e -> e.id().equals(selectedAugment))) {
+			selectedAugment = augments.isEmpty() ? null : augments.getFirst().id();
+		}
+		Component augmentLabel = selectedAugment == null ? Component.translatable("mayhem.admin.preset.none")
+				: augmentName(selectedAugment);
+		Button selected = MayhemButton.builder(augmentLabel, b -> minecraft.gui.setScreen(
+				new AugmentPickerScreen(this, augments, selectedAugment, id -> selectedAugment = id)))
+				.bounds(left() + 40, 78, 176, 18).build();
+		if (selectedAugment != null) {
+			net.minecraft.resources.Identifier id = selectedAugment;
 			selected.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(id.toString() + "\n")
 					.append(com.mayhem.client.AugmentText.description(id, com.mayhem.client.ClientAugmentState.battleRoyale()))));
 		}
+		selected.active = !augments.isEmpty();
 		addRenderableWidget(selected);
-		addRenderableWidget(MayhemButton.builder(Component.literal(">"), b -> {
-			augmentIndex++;
-			rebuildWidgets();
-		}).bounds(left() + 200, 78, 16, 18).build());
 		com.mayhem.augment.AugmentTier tier = com.mayhem.augment.AugmentTier.values()[offerTier];
 		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.debug.offer_tier",
 				Component.translatable(tier.translationKey())), b -> {
@@ -493,14 +490,14 @@ public class AdminScreen extends Screen {
 	}
 
 	private void sendAugment(Action action, String player) {
-		List<net.minecraft.resources.Identifier> augments = state.augments();
-		if (augments.isEmpty()) {
+		net.minecraft.resources.Identifier augment = selectedAugment;
+		if (augment == null) {
 			return;
 		}
 		parseInt(amountBox.getValue(), 1, 99).ifPresentOrElse(v -> {
 			message = Component.empty();
 			ClientPlayNetworking.send(new AdminActionPayload(action, v, player, Optional.empty(), Optional.empty(),
-					Optional.of(augments.get(augmentIndex))));
+					Optional.of(augment)));
 		}, () -> error("mayhem.admin.error.number"));
 	}
 
@@ -514,7 +511,8 @@ public class AdminScreen extends Screen {
 			AdminSettings settings = new AdminSettings(
 					new TierWeights(num("tier.iron"), num("tier.gold"), num("tier.diamond")),
 					new XpRules(num("xp.hostile_kill"), num("xp.ore_mined"), num("xp.advancement"),
-							num("xp.level_base"), num("xp.level_step"), num("xp.chest_opened")),
+							num("xp.level_base"), num("xp.level_step"), num("xp.chest_opened"),
+							num("xp.passive_kill"), num("xp.advancement_challenge"), num("xp.start_tokens")),
 					new MonsterRules(monsterEnabledDraft,
 							(int) Math.round(Double.parseDouble(drafts.get("monster.minutes_per_threat").trim()) * 1200),
 							num("monster.max_augments"), num("monster.chance_percent") / 100F,
@@ -625,5 +623,11 @@ public class AdminScreen extends Screen {
 	@Override
 	public boolean isPauseScreen() {
 		return false;
+	}
+
+	/** 연 단축키를 한 번 더 누르면 닫는다. */
+	@Override
+	public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+		return ScreenToggle.closeOnKey(this, event, com.mayhem.client.AugmentKeys.ADMIN) || super.keyPressed(event);
 	}
 }

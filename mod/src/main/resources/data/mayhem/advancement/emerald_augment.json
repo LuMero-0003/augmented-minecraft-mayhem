@@ -1,0 +1,26 @@
+{
+  "parent": "mayhem:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.mayhem.emerald_augment.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.emerald_augment.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

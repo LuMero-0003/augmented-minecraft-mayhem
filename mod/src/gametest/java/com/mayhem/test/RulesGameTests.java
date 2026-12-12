@@ -68,6 +68,8 @@ public class RulesGameTests {
 		running(server);
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		AugmentService.resetIfNewGame(player);
+		// 진행 중 접속한 mock 플레이어가 받은 시작 선택권은 빼고 시작
+		AugmentService.update(player, data -> data.withTokens(0));
 		AugmentService.grantTokens(player, 1);
 		AugmentService.grantNetheriteTokens(player, 1);
 		check(helper, AugmentService.open(player) == Result.OK, "open");

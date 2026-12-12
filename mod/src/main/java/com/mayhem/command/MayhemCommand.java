@@ -181,6 +181,8 @@ public final class MayhemCommand {
 				com.mayhem.game.PlayerReset.reset(player);
 			}
 		});
+		// 시작 선택권: 시작 시점 접속자 전원
+		server.getPlayerList().getPlayers().forEach(AugmentService::grantStartTokens);
 		if (state.battleRoyale()) {
 			BattleRoyale.onStart(server);
 		}

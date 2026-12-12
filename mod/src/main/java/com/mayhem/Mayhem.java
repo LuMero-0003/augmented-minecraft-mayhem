@@ -74,6 +74,8 @@ public class Mayhem implements ModInitializer {
 		AugmentNetworking.register();
 		AdminNetworking.register();
 		AugmentXpSources.register();
+		com.mayhem.augment.OreXp.register();
+		com.mayhem.augment.MobXp.register();
 		MonsterAugments.register();
 		// 통계는 종료 판정(클리어 처치 조건·배틀로얄 마지막 사망)보다 먼저 기록해야 결과에 포함된다
 		com.mayhem.game.GameResults.register();
@@ -94,6 +96,8 @@ public class Mayhem implements ModInitializer {
 			if (GameState.get(player.level().getServer()).phase() != GamePhase.LOBBY
 					&& AugmentService.resetIfNewGame(player)) {
 				com.mayhem.game.PlayerReset.reset(player);
+				// 늦게 들어온 플레이어도 시작 선택권을 받는다
+				AugmentService.grantStartTokens(player);
 				// 진행 중 새로 들어온 플레이어는 평균 경험치까지 따라잡기(A13)
 				AugmentService.catchUp(player);
 			}

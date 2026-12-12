@@ -28,6 +28,7 @@
 			"com.mayhem.test.EnchantFarmGameTests",
 			"com.mayhem.test.ArcheryCraftGameTests",
 			"com.mayhem.test.WildRaceGameTests",
+			"com.mayhem.test.XpSourceGameTests",
 			"com.mayhem.test.PlaytestFixGameTests"
 		]
 	},

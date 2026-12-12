@@ -27,6 +27,11 @@ public record RegistryFilter(Identifier id, boolean tag) {
 				: state.typeHolder().unwrapKey().map(key -> key.identifier().equals(id)).orElse(false);
 	}
 
+	public boolean matches(net.minecraft.world.entity.EntityType<?> type) {
+		return tag ? type.builtInRegistryHolder().is(TagKey.create(Registries.ENTITY_TYPE, id))
+				: net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).equals(id);
+	}
+
 	public boolean matches(ItemStack stack) {
 		return tag ? stack.is(TagKey.create(Registries.ITEM, id))
 				: stack.typeHolder().unwrapKey().map(key -> key.identifier().equals(id)).orElse(false);

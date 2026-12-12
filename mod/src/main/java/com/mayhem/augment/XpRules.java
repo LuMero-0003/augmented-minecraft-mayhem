@@ -6,9 +6,13 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 /**
  * 증강 경험치 획득량과 레벨 곡선(임시 수치). 관리자 설정 값이므로 GameState에 저장한다.
  * 레벨 L → L+1에 필요한 경험치 = levelBase + levelStep × L. chestOpened는 전리품 상자를 처음 열 때.
+ * 몹 처치 경험치 = 기본 최대 체력 / 20 × hostileKill(적대) 또는 passiveKill(평화·중립, 자연 스폰만), 최소 1.
+ * 광석은 데이터팩 {@code ore_xp}에 적힌 값, 없으면 oreMined(작물 수확 경험치도 이 값). advancementChallenge는
+ * 도전(보라색) 발전과제. startTokens는 게임 시작 시 참가자 전원에게 주는 일반 선택권.
  */
-public record XpRules(int hostileKill, int oreMined, int advancement, int levelBase, int levelStep, int chestOpened) {
-	public static final XpRules DEFAULT = new XpRules(10, 3, 25, 50, 25, 15);
+public record XpRules(int hostileKill, int oreMined, int advancement, int levelBase, int levelStep, int chestOpened,
+		int passiveKill, int advancementChallenge, int startTokens) {
+	public static final XpRules DEFAULT = new XpRules(10, 3, 25, 50, 25, 15, 2, 100, 1);
 
 	public static final Codec<XpRules> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Codec.intRange(0, 10_000).optionalFieldOf("hostile_kill", DEFAULT.hostileKill).forGetter(XpRules::hostileKill),
@@ -16,10 +20,19 @@ public record XpRules(int hostileKill, int oreMined, int advancement, int levelB
 			Codec.intRange(0, 10_000).optionalFieldOf("advancement", DEFAULT.advancement).forGetter(XpRules::advancement),
 			Codec.intRange(1, 100_000).optionalFieldOf("level_base", DEFAULT.levelBase).forGetter(XpRules::levelBase),
 			Codec.intRange(0, 100_000).optionalFieldOf("level_step", DEFAULT.levelStep).forGetter(XpRules::levelStep),
-			Codec.intRange(0, 10_000).optionalFieldOf("chest_opened", DEFAULT.chestOpened).forGetter(XpRules::chestOpened)
+			Codec.intRange(0, 10_000).optionalFieldOf("chest_opened", DEFAULT.chestOpened).forGetter(XpRules::chestOpened),
+			Codec.intRange(0, 10_000).optionalFieldOf("passive_kill", DEFAULT.passiveKill).forGetter(XpRules::passiveKill),
+			Codec.intRange(0, 10_000).optionalFieldOf("advancement_challenge", DEFAULT.advancementChallenge)
+					.forGetter(XpRules::advancementChallenge),
+			Codec.intRange(0, 3).optionalFieldOf("start_tokens", DEFAULT.startTokens).forGetter(XpRules::startTokens)
 	).apply(instance, XpRules::new));
 
-	/** 상자 경험치는 기본값(이전 저장 데이터·테스트 호환). */
+	/** 새 항목은 기본값(이전 호출·테스트 호환). */
+	public XpRules(int hostileKill, int oreMined, int advancement, int levelBase, int levelStep, int chestOpened) {
+		this(hostileKill, oreMined, advancement, levelBase, levelStep, chestOpened,
+				DEFAULT.passiveKill, DEFAULT.advancementChallenge, DEFAULT.startTokens);
+	}
+
 	public XpRules(int hostileKill, int oreMined, int advancement, int levelBase, int levelStep) {
 		this(hostileKill, oreMined, advancement, levelBase, levelStep, 15);
 	}

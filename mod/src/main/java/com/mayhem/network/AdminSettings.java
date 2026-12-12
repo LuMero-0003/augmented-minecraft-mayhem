@@ -34,6 +34,9 @@ public record AdminSettings(TierWeights tierWeights, XpRules xpRules, MonsterRul
 			ByteBufCodecs.VAR_INT, XpRules::levelBase,
 			ByteBufCodecs.VAR_INT, XpRules::levelStep,
 			ByteBufCodecs.VAR_INT, XpRules::chestOpened,
+			ByteBufCodecs.VAR_INT, XpRules::passiveKill,
+			ByteBufCodecs.VAR_INT, XpRules::advancementChallenge,
+			ByteBufCodecs.VAR_INT, XpRules::startTokens,
 			XpRules::new);
 
 	private static final StreamCodec<ByteBuf, MonsterRules> MONSTER_RULES = StreamCodec.composite(

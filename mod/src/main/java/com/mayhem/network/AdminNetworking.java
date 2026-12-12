@@ -44,7 +44,8 @@ public final class AdminNetworking {
 				com.mayhem.augment.AugmentRegistry.lookup(server).listElements()
 						.sorted(java.util.Comparator.comparing((net.minecraft.core.Holder.Reference<com.mayhem.augment.AugmentDefinition> h)
 								-> h.value().tier()).thenComparing(h -> h.key().identifier().toString()))
-						.map(h -> h.key().identifier()).toList()));
+						.map(h -> new AdminStatePayload.AugmentEntry(h.key().identifier(), h.value().tier(), h.value().tags()))
+						.toList()));
 	}
 
 	static void handle(ServerPlayer admin, AdminActionPayload payload) {
