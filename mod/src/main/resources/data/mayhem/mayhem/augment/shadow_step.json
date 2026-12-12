@@ -3,7 +3,7 @@
   "tags": [
     "assassin"
   ],
-  "icon": "minecraft:ender_pearl",
+  "icon": "mayhem:augment_icon/shadow_step",
   "effects": [
     {
       "type": "active",

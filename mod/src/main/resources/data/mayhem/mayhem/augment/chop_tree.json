@@ -3,7 +3,7 @@
   "tags": [
     "lumberjack"
   ],
-  "icon": "minecraft:iron_axe",
+  "icon": "mayhem:augment_icon/chop_tree",
   "effects": [
     {
       "type": "attribute",

@@ -3,7 +3,7 @@
   "tags": [
     "cheat"
   ],
-  "icon": "minecraft:name_tag",
+  "icon": "mayhem:augment_icon/status_window",
   "effects": [
     {
       "type": "attribute",

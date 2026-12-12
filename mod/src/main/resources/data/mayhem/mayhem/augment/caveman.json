@@ -4,7 +4,7 @@
     "wild",
     "warrior"
   ],
-  "icon": "minecraft:stone_axe",
+  "icon": "mayhem:augment_icon/caveman",
   "effects": [
     {
       "type": "attribute",

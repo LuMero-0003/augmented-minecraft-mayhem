@@ -3,7 +3,7 @@
   "tags": [
     "explorer"
   ],
-  "icon": "minecraft:wind_charge",
+  "icon": "mayhem:augment_icon/dash",
   "effects": [
     {
       "type": "active",

@@ -3,7 +3,7 @@
   "tags": [
     "gambler"
   ],
-  "icon": "minecraft:brewing_stand",
+  "icon": "mayhem:augment_icon/alchemy_1",
   "effects": [
     {
       "type": "alchemy",

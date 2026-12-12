@@ -3,7 +3,7 @@
   "tags": [
     "race"
   ],
-  "icon": "minecraft:gunpowder",
+  "icon": "mayhem:augment_icon/creeper_heart",
   "effects": [
     {
       "type": "attribute",

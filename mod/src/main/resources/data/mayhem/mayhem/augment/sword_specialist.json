@@ -3,7 +3,7 @@
   "tags": [
     "swordsman"
   ],
-  "icon": "minecraft:iron_sword",
+  "icon": "mayhem:augment_icon/sword_specialist",
   "effects": [
     {
       "type": "scaled_attribute",

@@ -3,7 +3,7 @@
   "tags": [
     "gambler"
   ],
-  "icon": "minecraft:chorus_fruit",
+  "icon": "mayhem:augment_icon/polymorph",
   "effects": [
     {
       "type": "polymorph",

@@ -3,7 +3,7 @@
   "tags": [
     "tamer"
   ],
-  "icon": "minecraft:wolf_spawn_egg",
+  "icon": "mayhem:augment_icon/swift_wolf",
   "effects": [
     {
       "type": "attribute",

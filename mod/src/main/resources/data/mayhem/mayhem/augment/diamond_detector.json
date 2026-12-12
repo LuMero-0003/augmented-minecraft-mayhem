@@ -4,7 +4,7 @@
     "miner",
     "cheat"
   ],
-  "icon": "minecraft:diamond",
+  "icon": "mayhem:augment_icon/diamond_detector",
   "effects": [
     {
       "type": "attribute",

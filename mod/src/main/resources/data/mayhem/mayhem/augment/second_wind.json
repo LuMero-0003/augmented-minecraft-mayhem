@@ -3,7 +3,7 @@
   "tags": [
     "guardian"
   ],
-  "icon": "minecraft:totem_of_undying",
+  "icon": "mayhem:augment_icon/second_wind",
   "effects": [
     {
       "type": "trigger",

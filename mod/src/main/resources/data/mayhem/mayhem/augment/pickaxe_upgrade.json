@@ -3,7 +3,7 @@
   "tags": [
     "miner"
   ],
-  "icon": "minecraft:diamond_pickaxe",
+  "icon": "mayhem:augment_icon/pickaxe_upgrade",
   "effects": [
     {
       "type": "grant_item",

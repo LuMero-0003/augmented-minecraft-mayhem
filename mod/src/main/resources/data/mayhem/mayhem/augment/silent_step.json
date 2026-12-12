@@ -3,7 +3,7 @@
   "tags": [
     "explorer"
   ],
-  "icon": "minecraft:white_wool",
+  "icon": "mayhem:augment_icon/silent_step",
   "effects": [
     {
       "type": "attribute",

@@ -3,7 +3,7 @@
   "tags": [
     "enchanter"
   ],
-  "icon": "minecraft:enchanting_table",
+  "icon": "mayhem:augment_icon/enchanting_starter_pack",
   "effects": [
     {
       "type": "grant_item",

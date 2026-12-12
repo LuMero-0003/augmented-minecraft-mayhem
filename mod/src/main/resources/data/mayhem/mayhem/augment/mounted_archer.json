@@ -4,7 +4,7 @@
     "archer",
     "tamer"
   ],
-  "icon": "minecraft:saddle",
+  "icon": "mayhem:augment_icon/mounted_archer",
   "effects": [
     {
       "type": "attribute",

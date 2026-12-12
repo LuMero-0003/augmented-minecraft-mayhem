@@ -3,7 +3,7 @@
   "tags": [
     "archer"
   ],
-  "icon": "minecraft:arrow",
+  "icon": "mayhem:augment_icon/split_arrow",
   "effects": [
     {
       "type": "attribute",

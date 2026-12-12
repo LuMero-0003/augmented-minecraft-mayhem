@@ -3,7 +3,7 @@
   "tags": [
     "swordsman"
   ],
-  "icon": "minecraft:golden_sword",
+  "icon": "mayhem:augment_icon/spin_slash",
   "effects": [
     {
       "type": "active",

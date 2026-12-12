@@ -4,7 +4,7 @@
     "assassin",
     "explorer"
   ],
-  "icon": "minecraft:black_wool",
+  "icon": "mayhem:augment_icon/muffled_steps",
   "effects": [
     {
       "type": "attribute",

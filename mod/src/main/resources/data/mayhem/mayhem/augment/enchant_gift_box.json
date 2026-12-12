@@ -4,7 +4,7 @@
     "enchanter",
     "blacksmith"
   ],
-  "icon": "minecraft:anvil",
+  "icon": "mayhem:augment_icon/enchant_gift_box",
   "effects": [
     {
       "type": "grant_item",

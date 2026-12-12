@@ -3,7 +3,7 @@
   "tags": [
     "tamer"
   ],
-  "icon": "minecraft:polar_bear_spawn_egg",
+  "icon": "mayhem:augment_icon/fierce_polar_bear",
   "effects": [
     {
       "type": "attribute",

@@ -5,7 +5,7 @@
     "blacksmith",
     "pyromancer"
   ],
-  "icon": "minecraft:fire_charge",
+  "icon": "mayhem:augment_icon/burning_pick",
   "effects": [
     {
       "type": "attribute",

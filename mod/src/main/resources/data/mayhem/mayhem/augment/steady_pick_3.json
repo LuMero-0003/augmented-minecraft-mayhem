@@ -3,7 +3,7 @@
   "tags": [
     "miner"
   ],
-  "icon": "minecraft:netherite_pickaxe",
+  "icon": "mayhem:augment_icon/steady_pick_3",
   "effects": [
     {
       "type": "attribute",

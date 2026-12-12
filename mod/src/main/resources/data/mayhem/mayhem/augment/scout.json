@@ -3,7 +3,7 @@
   "tags": [
     "wild"
   ],
-  "icon": "minecraft:spyglass",
+  "icon": "mayhem:augment_icon/scout",
   "unlock": {
     "type": "collect_item",
     "target": "minecraft:spyglass",

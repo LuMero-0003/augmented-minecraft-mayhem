@@ -4,7 +4,7 @@
     "guardian",
     "wild"
   ],
-  "icon": "minecraft:cooked_beef",
+  "icon": "mayhem:augment_icon/glutton",
   "effects": [
     {
       "type": "attribute",

@@ -3,7 +3,7 @@
   "tags": [
     "explorer"
   ],
-  "icon": "minecraft:feather",
+  "icon": "mayhem:augment_icon/leap_of_faith",
   "effects": [
     {
       "type": "attribute",

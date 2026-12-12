@@ -4,7 +4,7 @@
     "alchemist",
     "enchanter"
   ],
-  "icon": "minecraft:brewing_stand",
+  "icon": "mayhem:augment_icon/potion_infusion",
   "effects": [
     {
       "type": "attribute",

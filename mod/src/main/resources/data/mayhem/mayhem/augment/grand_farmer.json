@@ -4,7 +4,7 @@
     "farmer",
     "merchant"
   ],
-  "icon": "minecraft:hay_block",
+  "icon": "mayhem:augment_icon/grand_farmer",
   "effects": [
     {
       "type": "attribute",

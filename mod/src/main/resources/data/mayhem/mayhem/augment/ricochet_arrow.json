@@ -3,7 +3,7 @@
   "tags": [
     "archer"
   ],
-  "icon": "minecraft:target",
+  "icon": "mayhem:augment_icon/ricochet_arrow",
   "effects": [
     {
       "type": "attribute",

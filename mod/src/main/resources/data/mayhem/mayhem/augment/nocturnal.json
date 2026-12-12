@@ -3,7 +3,7 @@
   "tags": [
     "wild"
   ],
-  "icon": "minecraft:clock",
+  "icon": "mayhem:augment_icon/nocturnal",
   "effects": [
     {
       "type": "mob_effect",

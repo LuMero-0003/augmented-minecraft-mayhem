@@ -3,7 +3,7 @@
   "tags": [
     "alchemist"
   ],
-  "icon": "minecraft:brewing_stand",
+  "icon": "mayhem:augment_icon/potion_dice",
   "effects": [
     {
       "type": "attribute",

@@ -3,7 +3,7 @@
   "tags": [
     "enchanter"
   ],
-  "icon": "minecraft:experience_bottle",
+  "icon": "mayhem:augment_icon/xp_payback",
   "effects": [
     {
       "type": "attribute",

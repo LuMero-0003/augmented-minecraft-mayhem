@@ -3,7 +3,7 @@
   "tags": [
     "explorer"
   ],
-  "icon": "minecraft:leather_boots",
+  "icon": "mayhem:augment_icon/quick_step",
   "effects": [
     {
       "type": "attribute",

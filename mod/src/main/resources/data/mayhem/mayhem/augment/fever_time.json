@@ -3,7 +3,7 @@
   "tags": [
     "miner"
   ],
-  "icon": "minecraft:golden_pickaxe",
+  "icon": "mayhem:augment_icon/fever_time",
   "effects": [
     {
       "type": "trigger",

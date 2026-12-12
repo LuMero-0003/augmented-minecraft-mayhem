@@ -3,7 +3,7 @@
   "tags": [
     "archer"
   ],
-  "icon": "minecraft:packed_ice",
+  "icon": "mayhem:augment_icon/frost_arrow",
   "effects": [
     {
       "type": "attribute",

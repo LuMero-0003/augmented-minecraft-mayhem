@@ -5,7 +5,7 @@
     "explorer",
     "pyromancer"
   ],
-  "icon": "minecraft:magma_cream",
+  "icon": "mayhem:augment_icon/volcano_born",
   "effects": [
     {
       "type": "attribute",

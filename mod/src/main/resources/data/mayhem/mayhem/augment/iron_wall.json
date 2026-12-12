@@ -3,7 +3,7 @@
   "tags": [
     "guardian"
   ],
-  "icon": "minecraft:shield",
+  "icon": "mayhem:augment_icon/iron_wall",
   "effects": [
     {
       "type": "attribute",

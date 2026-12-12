@@ -3,7 +3,7 @@
   "tags": [
     "enchanter"
   ],
-  "icon": "minecraft:iron_sword",
+  "icon": "mayhem:augment_icon/trash_to_treasure",
   "unlock": {
     "type": "stat",
     "target": "mayhem:low_tier_enchant",

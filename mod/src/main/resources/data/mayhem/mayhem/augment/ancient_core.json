@@ -3,7 +3,7 @@
   "tags": [
     "guardian"
   ],
-  "icon": "minecraft:heavy_core",
+  "icon": "mayhem:augment_icon/ancient_core",
   "effects": [
     {
       "type": "attribute",

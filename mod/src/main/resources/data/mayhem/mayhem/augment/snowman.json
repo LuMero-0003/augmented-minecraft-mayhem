@@ -3,7 +3,7 @@
   "tags": [
     "race"
   ],
-  "icon": "minecraft:snowball",
+  "icon": "mayhem:augment_icon/snowman",
   "effects": [
     {
       "type": "attribute",

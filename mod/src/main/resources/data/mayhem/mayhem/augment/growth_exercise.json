@@ -3,7 +3,7 @@
   "tags": [
     "farmer"
   ],
-  "icon": "minecraft:bone_meal",
+  "icon": "mayhem:augment_icon/growth_exercise",
   "effects": [
     {
       "type": "attribute",

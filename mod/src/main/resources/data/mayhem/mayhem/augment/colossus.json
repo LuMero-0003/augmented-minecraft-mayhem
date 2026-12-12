@@ -4,7 +4,7 @@
     "guardian",
     "warrior"
   ],
-  "icon": "minecraft:anvil",
+  "icon": "mayhem:augment_icon/colossus",
   "effects": [
     {
       "type": "attribute",

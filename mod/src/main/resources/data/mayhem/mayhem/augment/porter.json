@@ -1,7 +1,7 @@
 {
   "tier": "gold",
   "tags": [],
-  "icon": "minecraft:chest",
+  "icon": "mayhem:augment_icon/porter",
   "effects": [
     {
       "type": "grant_item",

@@ -4,7 +4,7 @@
     "explorer",
     "miner"
   ],
-  "icon": "minecraft:heart_of_the_sea",
+  "icon": "mayhem:augment_icon/sea_blessing",
   "effects": [
     {
       "type": "attribute",

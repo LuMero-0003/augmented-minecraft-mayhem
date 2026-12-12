@@ -3,7 +3,7 @@
   "tags": [
     "explorer"
   ],
-  "icon": "minecraft:sugar",
+  "icon": "mayhem:augment_icon/overdrive",
   "effects": [
     {
       "type": "scaled_attribute",

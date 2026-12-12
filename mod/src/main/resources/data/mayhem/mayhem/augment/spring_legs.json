@@ -3,7 +3,7 @@
   "tags": [
     "explorer"
   ],
-  "icon": "minecraft:rabbit_foot",
+  "icon": "mayhem:augment_icon/spring_legs",
   "effects": [
     {
       "type": "attribute",

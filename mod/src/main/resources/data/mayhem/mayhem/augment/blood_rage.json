@@ -4,7 +4,7 @@
   "tags": [
     "warrior"
   ],
-  "icon": "minecraft:fermented_spider_eye",
+  "icon": "mayhem:augment_icon/blood_rage",
   "effects": [
     {
       "type": "scaled_attribute",

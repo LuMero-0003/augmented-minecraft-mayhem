@@ -3,7 +3,7 @@
   "tags": [
     "guardian"
   ],
-  "icon": "minecraft:glistering_melon_slice",
+  "icon": "mayhem:augment_icon/sturdy_heart",
   "effects": [
     {
       "type": "attribute",

@@ -1,7 +1,7 @@
 {
   "tier": "diamond",
   "tags": [],
-  "icon": "minecraft:item_frame",
+  "icon": "mayhem:augment_icon/collector",
   "effects": [
     {
       "type": "attribute",

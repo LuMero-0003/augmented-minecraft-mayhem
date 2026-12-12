@@ -3,7 +3,7 @@
   "tags": [
     "guardian"
   ],
-  "icon": "minecraft:iron_chestplate",
+  "icon": "mayhem:augment_icon/iron_skin",
   "effects": [
     {
       "type": "attribute",

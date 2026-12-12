@@ -3,7 +3,7 @@
   "tags": [
     "wild"
   ],
-  "icon": "minecraft:golden_carrot",
+  "icon": "mayhem:augment_icon/cat_eyes",
   "effects": [
     {
       "type": "mob_effect",

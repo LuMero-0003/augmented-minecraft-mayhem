@@ -4,7 +4,7 @@
   "tags": [
     "swordsman"
   ],
-  "icon": "minecraft:diamond_sword",
+  "icon": "mayhem:augment_icon/swordsmanship_2",
   "effects": [
     {
       "type": "scaled_attribute",

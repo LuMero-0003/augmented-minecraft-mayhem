@@ -3,7 +3,7 @@
   "tags": [
     "warrior"
   ],
-  "icon": "minecraft:mace",
+  "icon": "mayhem:augment_icon/shockwave",
   "effects": [
     {
       "type": "active",

@@ -3,7 +3,7 @@
   "tags": [
     "assassin"
   ],
-  "icon": "minecraft:phantom_membrane",
+  "icon": "mayhem:augment_icon/shadow_cloak",
   "effects": [
     {
       "type": "attribute",

@@ -3,7 +3,7 @@
   "tags": [
     "race"
   ],
-  "icon": "minecraft:blaze_rod",
+  "icon": "mayhem:augment_icon/blaze_human",
   "effects": [
     {
       "type": "mob_effect",

@@ -4,7 +4,7 @@
     "merchant",
     "wanderer"
   ],
-  "icon": "minecraft:fishing_rod",
+  "icon": "mayhem:augment_icon/master_angler",
   "effects": [
     {
       "type": "attribute",

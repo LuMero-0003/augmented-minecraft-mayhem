@@ -4,7 +4,7 @@
     "cheat",
     "explorer"
   ],
-  "icon": "minecraft:spyglass",
+  "icon": "mayhem:augment_icon/esp",
   "effects": [
     {
       "type": "attribute",

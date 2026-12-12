@@ -3,7 +3,7 @@
   "tags": [
     "assassin"
   ],
-  "icon": "minecraft:shears",
+  "icon": "mayhem:augment_icon/armor_shred",
   "effects": [
     {
       "type": "attribute",

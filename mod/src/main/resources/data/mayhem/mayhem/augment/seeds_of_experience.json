@@ -4,7 +4,7 @@
     "farmer",
     "enchanter"
   ],
-  "icon": "minecraft:wheat_seeds",
+  "icon": "mayhem:augment_icon/seeds_of_experience",
   "effects": [
     {
       "type": "attribute",

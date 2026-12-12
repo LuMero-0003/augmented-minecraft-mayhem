@@ -3,7 +3,7 @@
   "tags": [
     "miner"
   ],
-  "icon": "minecraft:iron_pickaxe",
+  "icon": "mayhem:augment_icon/steady_pick",
   "effects": [
     {
       "type": "attribute",

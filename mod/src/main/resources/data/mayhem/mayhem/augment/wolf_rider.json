@@ -4,7 +4,7 @@
     "tamer",
     "explorer"
   ],
-  "icon": "minecraft:bone",
+  "icon": "mayhem:augment_icon/wolf_rider",
   "effects": [
     {
       "type": "attribute",

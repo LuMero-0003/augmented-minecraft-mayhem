@@ -3,7 +3,7 @@
   "tags": [
     "race"
   ],
-  "icon": "minecraft:cobweb",
+  "icon": "mayhem:augment_icon/spider_legs",
   "effects": [
     {
       "type": "attribute",

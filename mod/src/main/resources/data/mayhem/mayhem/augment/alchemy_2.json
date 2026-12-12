@@ -3,7 +3,7 @@
   "tags": [
     "gambler"
   ],
-  "icon": "minecraft:dragon_breath",
+  "icon": "mayhem:augment_icon/alchemy_2",
   "effects": [
     {
       "type": "alchemy",

@@ -3,7 +3,7 @@
   "tags": [
     "archer"
   ],
-  "icon": "minecraft:ender_eye",
+  "icon": "mayhem:augment_icon/homing_arrow",
   "effects": [
     {
       "type": "attribute",

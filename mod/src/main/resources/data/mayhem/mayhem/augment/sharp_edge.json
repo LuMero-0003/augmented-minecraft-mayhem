@@ -4,7 +4,7 @@
     "swordsman",
     "warrior"
   ],
-  "icon": "minecraft:iron_sword",
+  "icon": "mayhem:augment_icon/sharp_edge",
   "effects": [
     {
       "type": "attribute",

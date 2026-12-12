@@ -3,7 +3,7 @@
   "tags": [
     "race"
   ],
-  "icon": "minecraft:iron_block",
+  "icon": "mayhem:augment_icon/golem_body",
   "effects": [
     {
       "type": "attribute",

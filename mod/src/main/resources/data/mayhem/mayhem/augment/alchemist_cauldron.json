@@ -3,7 +3,7 @@
   "tags": [
     "alchemist"
   ],
-  "icon": "minecraft:cauldron",
+  "icon": "mayhem:augment_icon/alchemist_cauldron",
   "effects": [
     {
       "type": "attribute",

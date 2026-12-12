@@ -3,7 +3,7 @@
   "tags": [
     "archer"
   ],
-  "icon": "minecraft:crossbow",
+  "icon": "mayhem:augment_icon/crossbowman",
   "unlock": {
     "type": "craft_item",
     "target": "minecraft:crossbow",

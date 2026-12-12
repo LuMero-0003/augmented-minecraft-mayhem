@@ -3,7 +3,7 @@
   "tags": [
     "blacksmith"
   ],
-  "icon": "minecraft:bundle",
+  "icon": "mayhem:augment_icon/material_pouch",
   "effects": [
     {
       "type": "grant_item",

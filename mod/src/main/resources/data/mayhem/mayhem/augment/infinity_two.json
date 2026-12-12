@@ -4,7 +4,7 @@
     "archer",
     "alchemist"
   ],
-  "icon": "minecraft:spectral_arrow",
+  "icon": "mayhem:augment_icon/infinity_two",
   "effects": [
     {
       "type": "attribute",

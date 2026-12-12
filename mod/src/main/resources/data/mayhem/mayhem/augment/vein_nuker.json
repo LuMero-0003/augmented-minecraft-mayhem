@@ -4,7 +4,7 @@
     "miner",
     "cheat"
   ],
-  "icon": "minecraft:tnt",
+  "icon": "mayhem:augment_icon/vein_nuker",
   "effects": [
     {
       "type": "attribute",

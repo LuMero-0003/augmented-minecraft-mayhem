@@ -3,7 +3,7 @@
   "tags": [
     "wild"
   ],
-  "icon": "minecraft:bread",
+  "icon": "mayhem:augment_icon/light_eater",
   "effects": [
     {
       "type": "attribute",

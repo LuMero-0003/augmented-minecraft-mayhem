@@ -3,7 +3,7 @@
   "tags": [
     "archer"
   ],
-  "icon": "minecraft:bow",
+  "icon": "mayhem:augment_icon/long_shot",
   "effects": [
     {
       "type": "attribute",

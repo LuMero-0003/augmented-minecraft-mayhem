@@ -3,7 +3,7 @@
   "tags": [
     "explorer"
   ],
-  "icon": "minecraft:slime_ball",
+  "icon": "mayhem:augment_icon/double_jump",
   "effects": [
     {
       "type": "attribute",

@@ -3,7 +3,7 @@
   "tags": [
     "gambler"
   ],
-  "icon": "minecraft:bundle",
+  "icon": "mayhem:augment_icon/augment_bundle",
   "effects": [
     {
       "type": "random_augment",

@@ -3,7 +3,7 @@
   "tags": [
     "miner"
   ],
-  "icon": "minecraft:netherite_pickaxe",
+  "icon": "mayhem:augment_icon/ore_god",
   "effects": [
     {
       "type": "attribute",

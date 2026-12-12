@@ -3,7 +3,7 @@
   "tags": [
     "explorer"
   ],
-  "icon": "minecraft:chest",
+  "icon": "mayhem:augment_icon/treasure_hunter",
   "effects": [
     {
       "type": "attribute",

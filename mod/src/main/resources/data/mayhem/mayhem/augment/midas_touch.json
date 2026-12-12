@@ -4,7 +4,7 @@
     "miner",
     "merchant"
   ],
-  "icon": "minecraft:raw_gold",
+  "icon": "mayhem:augment_icon/midas_touch",
   "effects": [
     {
       "type": "attribute",

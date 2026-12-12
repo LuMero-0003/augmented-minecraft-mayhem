@@ -3,7 +3,7 @@
   "tags": [
     "wild"
   ],
-  "icon": "minecraft:phantom_membrane",
+  "icon": "mayhem:augment_icon/owl",
   "effects": [
     {
       "type": "attribute",
