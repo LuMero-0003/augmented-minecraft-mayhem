@@ -4,7 +4,16 @@ import com.mayhem.Mayhem;
 import com.mayhem.skill.MoreSkills;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -53,15 +62,64 @@ final class SkillFxExtra {
 		return RenderTypes.energySwirl(texture, 0F, 0F);
 	}
 
+	/**
+	 * 바닥 고리·원판이 지형을 따라가게(2026-12-13): 평평한 원은 경사·계단에서 블록에 파묻히거나 떠서 깨져 보였다.
+	 * 이펙트 위치 기준 (x, z) 칸의 지면 높이(충돌 상자 윗면, 눈 층은 모양 윗면)를 위 1.5칸 ~ 아래 3칸에서 찾는다.
+	 * 칸마다 한 번만 찾고(프레임마다 새로 만든다), 못 찾으면 이펙트 높이 그대로.
+	 */
+	static final class Ground {
+		private static final double UP = 1.5;
+		private static final double DOWN = 3;
+		private final ClientLevel level;
+		private final double ox, oy, oz;
+		private final Map<Long, Float> cache = new HashMap<>();
+		private final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+
+		Ground(SkillFxRenderer.State s) {
+			level = Minecraft.getInstance().level;
+			ox = s.x;
+			oy = s.y;
+			oz = s.z;
+		}
+
+		/** 이펙트 기준 상대 좌표 (x, z)의 지면 높이(상대 y) + lift. */
+		float y(float x, float z, float lift) {
+			if (level == null) {
+				return lift;
+			}
+			int bx = (int) Math.floor(ox + x);
+			int bz = (int) Math.floor(oz + z);
+			return cache.computeIfAbsent(BlockPos.asLong(bx, 0, bz), k -> surface(bx, bz)) + lift;
+		}
+
+		private float surface(int bx, int bz) {
+			int top = (int) Math.floor(oy + UP);
+			int bottom = (int) Math.floor(oy - DOWN);
+			for (int by = top; by >= bottom; by--) {
+				pos.set(bx, by, bz);
+				BlockState state = level.getBlockState(pos);
+				VoxelShape shape = state.getCollisionShape(level, pos);
+				if (shape.isEmpty() && state.getBlock() instanceof SnowLayerBlock) {
+					shape = state.getShape(level, pos);
+				}
+				if (!shape.isEmpty()) {
+					return (float) Math.min(UP, by + shape.max(Direction.Axis.Y) - oy);
+				}
+			}
+			return 0F;
+		}
+	}
+
 	static void submit(SkillFxRenderer.State s, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
 		switch (s.kind) {
 			case "blizzard" -> {
 				float fade = fadeInOut(s, 5F, 12F);
+				Ground g = new Ground(s);
 				// 밝은 지형(눈·모래) 위에서도 보이게 바닥 범위를 진하게, 눈 소용돌이는 6칸 높이까지
-				collector.submitCustomGeometry(poseStack, additive(FROST_GROUND), (p, b) -> disc(p, b, s.radius, 0.06F, 0.5F * fade));
+				collector.submitCustomGeometry(poseStack, additive(FROST_GROUND), (p, b) -> disc(p, b, g, s.radius, 0.06F, 0.5F * fade));
 				collector.submitCustomGeometry(poseStack, additive(FROST_RING), (p, b) -> {
-					ring(p, b, s.radius - 1.1F, s.radius + 0.1F, 0.08F, 0.95F * fade);
-					ring(p, b, s.radius - 0.35F, s.radius + 0.05F, 0.1F, 0.8F * fade);
+					ring(p, b, g, s.radius - 1.1F, s.radius + 0.1F, 0.08F, 0.95F * fade);
+					ring(p, b, g, s.radius - 0.35F, s.radius + 0.05F, 0.1F, 0.8F * fade);
 				});
 				collector.submitCustomGeometry(poseStack, additive(SNOW_SWIRL), (p, b) -> {
 					float spin = s.time * 0.32F;
@@ -77,9 +135,10 @@ final class SkillFxExtra {
 			case "aim_ring" -> {
 				// 조준 범위(SkillAimClient, 클라이언트 전용): 블리자드 바닥 테두리 고리만 그대로
 				float pulse = 0.85F + 0.15F * (float) Math.sin(s.time * 0.25F);
+				Ground g = new Ground(s);
 				collector.submitCustomGeometry(poseStack, additive(FROST_RING), (p, b) -> {
-					ring(p, b, s.radius - 1.1F, s.radius + 0.1F, 0.08F, 0.95F * pulse);
-					ring(p, b, s.radius - 0.35F, s.radius + 0.05F, 0.1F, 0.8F * pulse);
+					ring(p, b, g, s.radius - 1.1F, s.radius + 0.1F, 0.08F, 0.95F * pulse);
+					ring(p, b, g, s.radius - 0.35F, s.radius + 0.05F, 0.1F, 0.8F * pulse);
 				});
 			}
 			case "frost_zone" -> {
@@ -87,9 +146,10 @@ final class SkillFxExtra {
 				float grow = easeOut(s.time / 12F);
 				float r = s.radius * grow;
 				float pulse = 0.8F + 0.2F * (float) Math.sin(s.time * 0.3F);
+				Ground g = new Ground(s);
 				// 가장자리 선만(2026-12-13 요청)
 				collector.submitCustomGeometry(poseStack, additive(FROST_RING),
-						(p, b) -> ring(p, b, Math.max(0F, r - 0.3F), r + 0.05F, 0.09F, 0.85F * fade * pulse));
+						(p, b) -> ring(p, b, g, Math.max(0F, r - 0.3F), r + 0.05F, 0.09F, 0.85F * fade * pulse));
 			}
 			case "meteor" -> meteor(s, poseStack, collector, camera);
 			case "sonic_blast" -> {
@@ -97,7 +157,9 @@ final class SkillFxExtra {
 					collector.submitCustomGeometry(poseStack, additive(SONIC_RING), (p, b) -> sonic(s, p, b));
 				}
 			}
-			case "heal_bell" -> collector.submitCustomGeometry(poseStack, additive(GOLD_RING), (p, b) -> {
+			case "heal_bell" -> {
+				Ground g = new Ground(s);
+				collector.submitCustomGeometry(poseStack, additive(GOLD_RING), (p, b) -> {
 				for (int i = 0; i < 2; i++) {
 					float t = (s.time - i * 2F) / 9F;
 					if (t <= 0F) {
@@ -105,23 +167,27 @@ final class SkillFxExtra {
 					}
 					float r = s.radius * easeOut(t);
 					float bright = (t < 1F ? 0.75F : Math.max(0F, 0.75F - (s.time - i * 2F - 9F) / 10F)) * (i == 0 ? 1F : 0.6F);
-					ring(p, b, Math.max(0F, r - 1.4F), r + 0.1F, i == 0 ? 0.1F : 1.0F, bright);
+					ring(p, b, i == 0 ? g : null, Math.max(0F, r - 1.4F), r + 0.1F, i == 0 ? 0.1F : 1.0F, bright);
 				}
-			});
+				});
+			}
 			case "divine" -> {
 				float fade = fadeInOut(s, 2F, 6F);
 				float pulse = 0.85F + 0.15F * (float) Math.sin(s.time * 0.8F);
 				collector.submitCustomGeometry(poseStack, additive(DIVINE_SHELL),
 						(p, b) -> sphere(p, b, 1.15F, 0.95F, s.time * 0.05F, 0.45F * fade * pulse));
 			}
-			case "rewind" -> collector.submitCustomGeometry(poseStack, additive(REWIND_RING), (p, b) -> {
-				float t = Math.clamp(s.time / s.lifetime, 0F, 1F);
-				float r = 1.6F * (1F - easeOut(t)) + 0.3F;
-				float bright = 0.7F * (1F - t);
-				ring(p, b, Math.max(0F, r - 0.6F), r + 0.05F, 0.1F, bright);
-				ring(p, b, Math.max(0F, r - 0.6F), r + 0.05F, 1.0F, bright * 0.7F);
-				ring(p, b, Math.max(0F, r - 0.6F), r + 0.05F, 1.9F, bright * 0.5F);
-			});
+			case "rewind" -> {
+				Ground g = new Ground(s);
+				collector.submitCustomGeometry(poseStack, additive(REWIND_RING), (p, b) -> {
+					float t = Math.clamp(s.time / s.lifetime, 0F, 1F);
+					float r = 1.6F * (1F - easeOut(t)) + 0.3F;
+					float bright = 0.7F * (1F - t);
+					ring(p, b, g, Math.max(0F, r - 0.6F), r + 0.05F, 0.1F, bright);
+					ring(p, b, null, Math.max(0F, r - 0.6F), r + 0.05F, 1.0F, bright * 0.7F);
+					ring(p, b, null, Math.max(0F, r - 0.6F), r + 0.05F, 1.9F, bright * 0.5F);
+				});
+			}
 			case "grapple" -> {
 				if (s.hasMouth) {
 					Vec3 start = s.mouth;
@@ -187,10 +253,11 @@ final class SkillFxExtra {
 		float ringT = easeOut(te / 5F);
 		float ringFade = te < 8F ? 1F : Math.max(0F, 1F - (te - 8F) / 12F);
 		float r = s.radius * ringT;
+		Ground g = new Ground(s);
 		collector.submitCustomGeometry(poseStack, additive(SHOCK_RING),
-				(p, b) -> ring(p, b, Math.max(0F, r - 1.4F), r + 0.15F, 0.08F, 0.7F * ringFade));
+				(p, b) -> ring(p, b, g, Math.max(0F, r - 1.4F), r + 0.15F, 0.08F, 0.7F * ringFade));
 		float crack = Math.max(0F, 1F - te / 24F);
-		collector.submitCustomGeometry(poseStack, additive(GROUND_CRACK), (p, b) -> disc(p, b, s.radius, 0.05F, 0.8F * crack));
+		collector.submitCustomGeometry(poseStack, additive(GROUND_CRACK), (p, b) -> disc(p, b, g, s.radius, 0.05F, 0.8F * crack));
 	}
 
 	// ---------------------------------------------------------------- 음파 폭발
@@ -249,8 +316,13 @@ final class SkillFxExtra {
 		return Math.min(Math.min(1F, s.time / in), Math.max(0F, (s.lifetime - s.time) / out));
 	}
 
-	/** 수평 고리(양면). v: 0 안쪽 → 1 바깥. */
-	private static void ring(PoseStack.Pose pose, VertexConsumer buffer, float inner, float outer, float y, float bright) {
+	/** 지형을 따르면 지면 + y, 아니면(g == null) 이펙트 기준 y. */
+	private static float yAt(Ground g, float x, float z, float y) {
+		return g == null ? y : g.y(x, z, y);
+	}
+
+	/** 수평 고리(양면). v: 0 안쪽 → 1 바깥. g가 있으면 지형을 따라간다(y = 지면 위 높이). */
+	private static void ring(PoseStack.Pose pose, VertexConsumer buffer, Ground g, float inner, float outer, float y, float bright) {
 		if (bright <= 0.01F || outer <= 0.01F) {
 			return;
 		}
@@ -261,19 +333,21 @@ final class SkillFxExtra {
 			float f0 = i / (float) segments;
 			float f1 = (i + 1) / (float) segments;
 			float c0 = (float) Math.cos(a0), s0 = (float) Math.sin(a0), c1 = (float) Math.cos(a1), s1 = (float) Math.sin(a1);
-			vertex(pose, buffer, c0 * inner, y, s0 * inner, f0, 0, bright, 0, 1, 0);
-			vertex(pose, buffer, c1 * inner, y, s1 * inner, f1, 0, bright, 0, 1, 0);
-			vertex(pose, buffer, c1 * outer, y, s1 * outer, f1, 1, bright, 0, 1, 0);
-			vertex(pose, buffer, c0 * outer, y, s0 * outer, f0, 1, bright, 0, 1, 0);
-			vertex(pose, buffer, c0 * outer, y, s0 * outer, f0, 1, bright, 0, -1, 0);
-			vertex(pose, buffer, c1 * outer, y, s1 * outer, f1, 1, bright, 0, -1, 0);
-			vertex(pose, buffer, c1 * inner, y, s1 * inner, f1, 0, bright, 0, -1, 0);
-			vertex(pose, buffer, c0 * inner, y, s0 * inner, f0, 0, bright, 0, -1, 0);
+			float yi0 = yAt(g, c0 * inner, s0 * inner, y), yi1 = yAt(g, c1 * inner, s1 * inner, y);
+			float yo0 = yAt(g, c0 * outer, s0 * outer, y), yo1 = yAt(g, c1 * outer, s1 * outer, y);
+			vertex(pose, buffer, c0 * inner, yi0, s0 * inner, f0, 0, bright, 0, 1, 0);
+			vertex(pose, buffer, c1 * inner, yi1, s1 * inner, f1, 0, bright, 0, 1, 0);
+			vertex(pose, buffer, c1 * outer, yo1, s1 * outer, f1, 1, bright, 0, 1, 0);
+			vertex(pose, buffer, c0 * outer, yo0, s0 * outer, f0, 1, bright, 0, 1, 0);
+			vertex(pose, buffer, c0 * outer, yo0, s0 * outer, f0, 1, bright, 0, -1, 0);
+			vertex(pose, buffer, c1 * outer, yo1, s1 * outer, f1, 1, bright, 0, -1, 0);
+			vertex(pose, buffer, c1 * inner, yi1, s1 * inner, f1, 0, bright, 0, -1, 0);
+			vertex(pose, buffer, c0 * inner, yi0, s0 * inner, f0, 0, bright, 0, -1, 0);
 		}
 	}
 
-	/** 수평 원판(양면), 평면 uv로 텍스처를 그대로 깐다. */
-	private static void disc(PoseStack.Pose pose, VertexConsumer buffer, float radius, float y, float bright) {
+	/** 수평 원판(양면), 평면 uv로 텍스처를 그대로 깐다. g가 있으면 지형을 따라간다. */
+	private static void disc(PoseStack.Pose pose, VertexConsumer buffer, Ground g, float radius, float y, float bright) {
 		if (bright <= 0.01F || radius <= 0.01F) {
 			return;
 		}
@@ -291,7 +365,7 @@ final class SkillFxExtra {
 						float[] pt = pts[side == 0 ? q : 3 - q];
 						float x = (float) Math.cos(pt[1]) * pt[0];
 						float z = (float) Math.sin(pt[1]) * pt[0];
-						vertex(pose, buffer, x, y, z, 0.5F + x / (2 * radius), 0.5F + z / (2 * radius), bright, 0, side == 0 ? 1 : -1, 0);
+						vertex(pose, buffer, x, yAt(g, x, z, y), z, 0.5F + x / (2 * radius), 0.5F + z / (2 * radius), bright, 0, side == 0 ? 1 : -1, 0);
 					}
 				}
 			}

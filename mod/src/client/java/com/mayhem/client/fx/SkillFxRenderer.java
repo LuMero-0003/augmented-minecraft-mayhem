@@ -89,6 +89,13 @@ public class SkillFxRenderer extends EntityRenderer<SkillFx, SkillFxRenderer.Sta
 		state.seed = entity.getId();
 		Entity owner = entity.followed();
 		state.hasMouth = owner != null;
+		if (owner != null && !"grapple".equals(state.kind)) {
+			// 따라가는 이펙트는 대상의 보간 위치에 그린다: 서버 위치 동기화와 클라이언트 tick 이동이 엇갈려 떨리던 문제(2026-12-13)
+			Vec3 at = owner.getPosition(partialTick);
+			state.x = at.x;
+			state.y = at.y;
+			state.z = at.z;
+		}
 		if (owner != null) {
 			Vec3 look = owner.getViewVector(partialTick);
 			Vec3 eye = owner.getEyePosition(partialTick);
