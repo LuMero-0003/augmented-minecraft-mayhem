@@ -42,7 +42,8 @@ public class RulesGameTests {
 		Set<Identifier> shown = new HashSet<>();
 		int offers = 0;
 		// 선택권 상한(3) 때문에 열 때마다 1개씩 채운다. 리롤도 섞어서 제시된 모든 카드를 기록한다.
-		while (AugmentService.open(player) == Result.OK) {
+		while (AugmentService.open(player) == Result.OK
+				&& !AugmentService.data(player).offer().orElseThrow().slots().getFirst().augment().equals(AugmentService.NO_AUGMENT)) {
 			AugmentOffer offer = AugmentService.data(player).offer().orElseThrow();
 			for (AugmentOffer.Slot slot : offer.slots()) {
 				check(helper, shown.add(slot.augment()), "augment offered twice: " + slot.augment());
@@ -55,8 +56,14 @@ public class RulesGameTests {
 			AugmentService.grantTokens(player, 1);
 			check(helper, ++offers < 200, "offers never ran out");
 		}
-		check(helper, AugmentService.open(player) == Result.NO_CANDIDATES, "pool exhausted");
-		check(helper, AugmentService.data(player).tokens() > 0, "token kept when nothing left to offer");
+		// 후보가 다 떨어지면 "증강이 없습니다!!!" 1장: 골라도 지급되지 않고 다음에도 다시 나온다
+		AugmentOffer empty = AugmentService.data(player).offer().orElseThrow();
+		check(helper, empty.slots().size() == 1 && !empty.canReroll(), "single no-augment card: " + empty);
+		check(helper, AugmentService.pick(player, 0) == Result.OK, "pick no-augment");
+		check(helper, AugmentService.data(player).stacks(AugmentService.NO_AUGMENT) == 0, "no-augment not granted");
+		AugmentService.grantTokens(player, 1);
+		check(helper, AugmentService.open(player) == Result.OK && AugmentService.data(player).offer().orElseThrow()
+				.slots().getFirst().augment().equals(AugmentService.NO_AUGMENT), "no-augment again");
 		check(helper, offers >= 5, "several offers before running out: " + offers);
 		AugmentService.clear(player);
 		helper.succeed();

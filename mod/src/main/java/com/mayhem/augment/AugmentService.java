@@ -54,8 +54,13 @@ public final class AugmentService {
 		}
 	}
 
-	/** A6: 쌓아 둘 수 있는 선택권 상한. 넘친 선택권은 철 등급 포기 보상만큼 조각으로 바꿔 준다. (임시 값) */
-	public static final int MAX_TOKENS = 3;
+	/**
+	 * "증강이 없습니다!!!": 제시할 수 있는 증강이 하나도 없을 때만 1장 나오는 카드. 추첨·무작위 획득·묘지에 나오지 않고,
+	 * 골라도 지급되지 않으며 이미 제시된 증강(seen)으로 기록하지 않는다.
+	 */
+	public static final Identifier NO_AUGMENT = Mayhem.id("no_augment");
+	/** 보유 증강(중첩 포함)이 이 수 이상이면 폴리모프 효과가 있는 증강은 추첨·무작위 획득에서 빠진다. */
+	public static final int POLYMORPH_MAX_OWNED = 10;
 	/** A5: 철 등급이 이 횟수만큼 연속으로 나오면 다음은 금 이상. (임시 값) */
 	public static final int PITY_STREAK = 3;
 
@@ -114,13 +119,8 @@ public final class AugmentService {
 			level++;
 		}
 		int gained = level - data.level();
-		int kept = Math.min(gained, Math.max(0, MAX_TOKENS - data.tokens()));
-		int overflow = (gained - kept) * state.fragmentRules().forTier(AugmentTier.IRON);
-		save(player, data.withXp(xp, level).withTokens(data.tokens() + kept)
-				.withFragments(addClamped(data.fragments(), overflow)));
-		if (overflow > 0) {
-			player.sendSystemMessage(Component.translatable("mayhem.augment.token_overflow", MAX_TOKENS, overflow));
-		}
+		// 선택권 보유 상한 없음(2026-12-13 결정)
+		save(player, data.withXp(xp, level).withTokens(addClamped(data.tokens(), gained)));
 		if (gained > 0) {
 			player.sendSystemMessage(Component.translatable("mayhem.augment.level_up", level, gained), true);
 			player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS,
@@ -158,7 +158,7 @@ public final class AugmentService {
 					return Result.OK;
 				}
 			}
-			return Result.NO_CANDIDATES;
+			return openNoAugment(player, data.withNetheriteTokens(data.netheriteTokens() - 1));
 		}
 		TierWeights weights = GameState.get(server).tierWeights();
 		AugmentTier rolled = weights.roll(random);
@@ -184,8 +184,17 @@ public final class AugmentService {
 				return Result.OK;
 			}
 		}
-		// 후보가 하나도 없으면 선택권을 소모하지 않는다.
-		return Result.NO_CANDIDATES;
+		return openNoAugment(player, data.withTokens(data.tokens() - 1).withNextOffer(Optional.empty()));
+	}
+
+	/** 어느 등급에도 후보가 없으면 "증강이 없습니다!!!" 카드 1장(리롤 불가)을 연다. 선택권은 소모한다. */
+	private static Result openNoAugment(ServerPlayer player, PlayerAugmentData spent) {
+		if (AugmentRegistry.get(player.level().getServer(), NO_AUGMENT).isEmpty()) {
+			return Result.NO_CANDIDATES;
+		}
+		save(player, spent.withOffer(Optional.of(new AugmentOffer(AugmentTier.IRON,
+				List.of(new AugmentOffer.Slot(NO_AUGMENT, false)), 0, true))));
+		return Result.OK;
 	}
 
 	/**
@@ -264,6 +273,11 @@ public final class AugmentService {
 			return Result.IN_COMBAT;
 		}
 		Identifier chosen = offer.slots().get(slotIndex).augment();
+		if (chosen.equals(NO_AUGMENT)) {
+			// 지급하지 않는다: 다음 선택에서도 후보가 없으면 다시 나온다
+			save(player, data.withOffer(Optional.empty()));
+			return Result.OK;
+		}
 		addAugment(player, data.withOffer(Optional.empty()), chosen);
 		if (offer.tier() == AugmentTier.EMERALD) {
 			EmeraldUnlocks.announce(player, chosen);
@@ -592,44 +606,46 @@ public final class AugmentService {
 		return removed > 0 ? grantRandom(player, Optional.of(tier), removed) : List.of();
 	}
 
-	/** 묘지 부활({@link com.mayhem.augment.effect.GraveyardEffect}). @return 얻었거나 후보를 열었으면 true */
-	public static boolean graveyard(ServerPlayer player, com.mayhem.augment.effect.GraveyardEffect effect) {
+	/**
+	 * 묘지: 이번 게임에 제시됐지만 보유하지 않은 증강(에메랄드·묘지 효과 증강·다른 모드 전용 제외), 등급 → id 순.
+	 */
+	public static List<Identifier> graveyardPool(ServerPlayer player) {
 		MinecraftServer server = player.level().getServer();
 		PlayerAugmentData data = data(player);
 		boolean battleRoyale = GameState.get(server).battleRoyale();
-		List<Identifier> pool = new ArrayList<>(data.seen().stream()
-				.filter(id -> data.stacks(id) == 0)
+		return data.seen().stream()
+				.filter(id -> data.stacks(id) == 0 && !id.equals(NO_AUGMENT))
 				.filter(id -> AugmentRegistry.get(server, id).map(def -> def.tier() != AugmentTier.EMERALD
 						&& def.mode().allows(battleRoyale)
 						&& def.effects().stream().noneMatch(e -> e instanceof com.mayhem.augment.effect.GraveyardEffect))
 						.orElse(false))
-				.sorted(java.util.Comparator.comparing(Identifier::toString))
-				.toList());
+				.sorted(java.util.Comparator.<Identifier, Integer>comparing(id -> AugmentRegistry.get(server, id)
+						.map(def -> def.tier().ordinal()).orElse(0)).thenComparing(Identifier::toString))
+				.toList();
+	}
+
+	/**
+	 * 묘지 부활({@link com.mayhem.augment.effect.GraveyardEffect}): choose면 묘지 전체 목록 창({@link Graveyard}),
+	 * 아니면 무작위 1개. @return 얻었거나 창을 열었으면 true
+	 */
+	public static boolean graveyard(ServerPlayer player, com.mayhem.augment.effect.GraveyardEffect effect) {
+		if (effect.choose()) {
+			return Graveyard.grant(player);
+		}
+		List<Identifier> pool = graveyardPool(player);
 		if (pool.isEmpty()) {
 			player.sendSystemMessage(Component.translatable("mayhem.augment.graveyard_empty"));
 			return false;
 		}
-		if (!effect.choose() || data.offer().isPresent()) {
-			Identifier chosen = pool.get(player.getRandom().nextInt(pool.size()));
-			announceGain(player, chosen);
-			addAugment(player, data(player), chosen);
-			Mayhem.LOGGER.info("{} revived augment {} from the graveyard", player.getPlainTextName(), chosen);
-			return true;
-		}
-		List<Identifier> picked = pickRandom(pool, effect.cards(), player.getRandom());
-		List<AugmentOffer.Slot> slots = new ArrayList<>();
-		AugmentTier lowest = AugmentTier.NETHERITE;
-		for (Identifier id : picked) {
-			AugmentTier tier = AugmentRegistry.get(server, id).map(AugmentDefinition::tier).orElse(AugmentTier.IRON);
-			if (tier.ordinal() < lowest.ordinal()) {
-				lowest = tier;
-			}
-			slots.add(new AugmentOffer.Slot(id, false, false, Optional.of(tier)));
-		}
-		// 후보 등급(포기 보상 기준)은 가장 낮은 카드 등급
-		save(player, data.withOffer(Optional.of(new AugmentOffer(lowest, slots, 0, true))));
-		player.sendSystemMessage(Component.translatable("mayhem.augment.graveyard_offer"));
+		revive(player, pool.get(player.getRandom().nextInt(pool.size())));
 		return true;
+	}
+
+	/** 묘지에서 증강 1개를 되살린다(알림 + 1중첩 추가). 호출 쪽이 묘지 목록에 있는지 확인한다. */
+	public static void revive(ServerPlayer player, Identifier augment) {
+		announceGain(player, augment);
+		addAugment(player, data(player), augment);
+		Mayhem.LOGGER.info("{} revived augment {} from the graveyard", player.getPlainTextName(), augment);
 	}
 
 	private static void announceGain(ServerPlayer player, Identifier augment) {
@@ -662,8 +678,18 @@ public final class AugmentService {
 						.orElse(holder.value().tier() != AugmentTier.NETHERITE))
 				.filter(holder -> holder.value().mode().allows(battleRoyale))
 				.filter(holder -> data.stacks(holder.key().identifier()) == 0)
+				.filter(holder -> drawable(data, holder))
 				.map(holder -> holder.key().identifier())
 				.toList();
+	}
+
+	/** 추첨·무작위 획득 공통 제외: "증강이 없습니다!!!", 보유 증강이 많을 때의 폴리모프. */
+	private static boolean drawable(PlayerAugmentData data, Holder.Reference<AugmentDefinition> holder) {
+		if (holder.key().identifier().equals(NO_AUGMENT)) {
+			return false;
+		}
+		return data.owned().values().stream().mapToInt(Integer::intValue).sum() < POLYMORPH_MAX_OWNED
+				|| holder.value().effects().stream().noneMatch(e -> e instanceof com.mayhem.augment.effect.PolymorphEffect);
 	}
 
 	/**
@@ -794,6 +820,7 @@ public final class AugmentService {
 					// 다시 얻으려면 무작위 획득 효과 등 추첨 밖의 경로를 쓴다.
 					return !exclude.contains(id) && data.stacks(id) < def.maxStacks() && !data.seen().contains(id);
 				})
+				.filter(holder -> drawable(data, holder))
 				.map(Holder.Reference::key)
 				.map(key -> key.identifier())
 				.toList();

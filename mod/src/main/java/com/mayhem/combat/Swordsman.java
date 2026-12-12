@@ -86,18 +86,29 @@ public final class Swordsman {
 		}
 		ServerLevel level = player.level();
 		float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE) * c.power();
+		boolean hitAny = false;
 		for (LivingEntity target : targets(player, player.getBoundingBox().inflate(SPIN_RADIUS, 1, SPIN_RADIUS))) {
 			if (target.distanceToSqr(player) <= SPIN_RADIUS * SPIN_RADIUS) {
-				AugmentDamage.deal(player, target, player.damageSources().playerAttack(player), damage, false);
+				hitAny |= AugmentDamage.deal(player, target, player.damageSources().playerAttack(player), damage, false);
 			}
 		}
-		for (int i = 0; i < 8; i++) {
-			double angle = Math.PI * 2 * i / 8;
-			level.sendParticles(ParticleTypes.SWEEP_ATTACK, player.getX() + Math.cos(angle) * 2, player.getY() + 1,
-					player.getZ() + Math.sin(angle) * 2, 1, 0, 0, 0, 0);
+		// 판정 반경(SPIN_RADIUS)과 같은 원: 칼날 궤적 + 바깥 테두리
+		for (int i = 0; i < 16; i++) {
+			double angle = Math.PI * 2 * i / 16;
+			double r = SPIN_RADIUS - 0.6;
+			level.sendParticles(ParticleTypes.SWEEP_ATTACK, player.getX() + Math.cos(angle) * r, player.getY() + 1,
+					player.getZ() + Math.sin(angle) * r, 1, 0, 0, 0, 0);
+			level.sendParticles(ParticleTypes.CRIT, player.getX() + Math.cos(angle) * SPIN_RADIUS, player.getY() + 0.9,
+					player.getZ() + Math.sin(angle) * SPIN_RADIUS, 2, 0.05, 0.15, 0.05, 0.0);
 		}
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP,
 				SoundSource.PLAYERS, 1.2F, 0.8F);
+		if (hitAny) {
+			// 맞힌 수와 관계없이 한 번만
+			level.playSound(null, player.getX(), player.getY(), player.getZ(), com.mayhem.skill.ModSounds.SKILL_SPIN_HIT,
+					SoundSource.PLAYERS, 1F, 0.95F + player.getRandom().nextFloat() * 0.1F);
+		}
+		com.mayhem.skill.Skills.cue(player, "spin_slash", 10);
 		return true;
 	}
 
@@ -116,6 +127,7 @@ public final class Swordsman {
 		bolt.snapTo(target.getX(), target.getY(), target.getZ());
 		bolt.setCause(player);
 		level.addFreshEntity(bolt);
+		com.mayhem.skill.Skills.cue(player, "lightning", 8);
 		player.addEffect(new MobEffectInstance(MobEffects.SPEED, Math.round(80 * c.power()), 1));
 		return true;
 	}

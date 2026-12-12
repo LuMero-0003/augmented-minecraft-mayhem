@@ -83,10 +83,6 @@ public final class ShopService {
 			Mayhem.LOGGER.warn("Shop entry {} has an unknown item {}", id, reward.item());
 			return AugmentService.Result.UNKNOWN_ITEM;
 		}
-		if (reward.type() == ShopEntry.Type.TOKEN
-				&& AugmentService.data(player).tokens() + reward.amount() > AugmentService.MAX_TOKENS) {
-			return AugmentService.Result.TOKEN_CAP;
-		}
 		int price = price(player, entry.get().cost());
 		if (!AugmentService.spendFragments(player, price)) {
 			return AugmentService.Result.NOT_ENOUGH_FRAGMENTS;

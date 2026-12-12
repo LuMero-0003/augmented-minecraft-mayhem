@@ -797,7 +797,7 @@
   "augment.mayhem.graveyard_1": "묘지 부활 I",
   "augment.mayhem.graveyard_1.desc": "선택받지 못한 증강 중 하나를 무작위로 획득합니다.",
   "augment.mayhem.graveyard_2": "묘지 부활 II",
-  "augment.mayhem.graveyard_2.desc": "선택받지 못한 증강 중 무작위 3개를 보고\n하나를 선택해 획득합니다.",
+  "augment.mayhem.graveyard_2.desc": "선택받지 못한 증강을 모두 보고\n하나를 선택해 획득합니다.",
   "augment.mayhem.crown_weight": "왕관의 무게",
   "augment.mayhem.crown_weight.desc": "황금 왕관을 획득합니다. (성능 = 금 투구)\n쓰고 있던 투구는 교체되며, 왕관은 파괴되지 않고 벗을 수 없습니다.\n착용 5분마다 보호 +1 (최대 5)\n쓰고 있는 동안 최대 체력 +4, 공격력 +4, 구속 II",
   "augment.mayhem.phoenix": "불사조",
@@ -862,5 +862,16 @@
   "mayhem.crown.protection": "왕관의 무게: 보호 %s",
   "mayhem.cheat.reveal": "[위치 공개] %s: %s, %s, %s (%s)",
   "mayhem.augment.graveyard_empty": "묘지에 되살릴 증강이 없습니다.",
-  "mayhem.augment.graveyard_offer": "묘지에서 증강 후보가 열렸습니다. (리롤 불가)"
+  "mayhem.augment.graveyard_offer": "증강 묘지가 열렸습니다. 선택받지 못한 증강 중 하나를 가져오세요. (G)",
+  "mayhem.screen.graveyard.title": "증강 묘지",
+  "mayhem.screen.graveyard.take": "가져오기",
+  "mayhem.screen.graveyard.picks": "가져올 수 있는 증강: %s개 · 묘지 %s개",
+  "augment.mayhem.no_augment": "증강이 없습니다!!!",
+  "augment.mayhem.no_augment.desc": "아무런 효과가 없습니다.\n이 증강은 더이상 획득할 수 있는 증강이 없을 때 등장합니다.",
+  "augment.mayhem.pied_piper": "피리 부는 사나이",
+  "augment.mayhem.pied_piper.desc": "뿔피리를 하나 획득합니다.\n뿔피리를 불면 주변 32블록 내의 동물이 10초 동안 이끌려옵니다.\n그동안 5블록 이내로 들어온 동물은 길들여집니다.\n(본래 길들일 수 있는 동물만, 재사용 대기 10초)",
+  "item.mayhem.piper_horn": "피리 부는 사나이의 뿔피리",
+  "subtitles.mayhem.skill.breath_loop": "드래곤 숨결",
+  "subtitles.mayhem.skill.spin_hit": "회전 베기 적중",
+  "subtitles.mayhem.skill.axe_hit": "도끼 적중"
 }

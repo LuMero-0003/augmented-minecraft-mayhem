@@ -229,5 +229,38 @@
       }
     ],
     "subtitle": "subtitles.mayhem.skill.fire_zone"
+  },
+  "skill.breath_loop": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.burn",
+        "type": "event",
+        "volume": 1.2,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.breath_loop"
+  },
+  "skill.spin_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.strong",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.85
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.spin_hit"
+  },
+  "skill.axe_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.axe_hit"
   }
 }

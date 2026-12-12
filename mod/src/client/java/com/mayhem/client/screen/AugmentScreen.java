@@ -46,8 +46,14 @@ public class AugmentScreen extends Screen {
 		init(width, height);
 	}
 
+	/** 카드 장 수: 기본 3장 기준 크기, 4장 이상이면 화면에 다 들어가도록 줄인다(가운데 정렬). */
+	private int cardCount() {
+		return Math.max(1, ClientAugmentState.offer().map(o -> o.slots().size()).orElse(3));
+	}
+
 	private int cardWidth() {
-		return Math.clamp((width - 40 - GAP * 2) / 3, 90, 150);
+		int columns = Math.max(3, cardCount());
+		return Math.clamp((width - 40 - GAP * (columns - 1)) / columns, Math.min(90, (width - 40) / columns - GAP), 150);
 	}
 
 	private int cardHeight() {
@@ -56,7 +62,8 @@ public class AugmentScreen extends Screen {
 	}
 
 	private int cardsLeft() {
-		return (width - (cardWidth() * 3 + GAP * 2)) / 2;
+		int count = cardCount();
+		return (width - (cardWidth() * count + GAP * (count - 1))) / 2;
 	}
 
 	private int cardsTop() {

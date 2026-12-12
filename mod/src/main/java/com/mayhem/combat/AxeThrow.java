@@ -31,7 +31,7 @@ import net.minecraft.world.item.ItemStack;
 public final class AxeThrow {
 	public static final ResourceKey<EntityType<?>> KEY = ResourceKey.create(Registries.ENTITY_TYPE, Mayhem.id("thrown_axe"));
 	public static final EntityType<ThrownAxe> TYPE = Registry.register(BuiltInRegistries.ENTITY_TYPE, KEY,
-			EntityType.Builder.<ThrownAxe>of(ThrownAxe::new, MobCategory.MISC).sized(0.5F, 0.5F)
+			EntityType.Builder.<ThrownAxe>of(ThrownAxe::new, MobCategory.MISC).sized(1.0F, 1.0F)
 					.clientTrackingRange(4).updateInterval(10).build(KEY));
 	public static final int BR_RELEASE_TICKS = 160;
 	/** 배틀로얄: 떨어진 도끼 → 누구나 주울 수 있게 되는 서버 tick */

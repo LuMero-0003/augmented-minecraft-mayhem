@@ -40,6 +40,8 @@ public class MayhemClient implements ClientModInitializer {
 						.sendPacket(new com.mayhem.network.VersionReplyPayload(com.mayhem.network.VersionCheck.clientVersion())));
 		ClientPlayNetworking.registerGlobalReceiver(AugmentStatePayload.TYPE,
 				(payload, context) -> ClientAugmentState.apply(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.GraveyardPayloads.State.TYPE,
+				(payload, context) -> com.mayhem.client.screen.ClientGraveyard.accept(payload));
 		ClientPlayNetworking.registerGlobalReceiver(AugmentRosterPayload.TYPE,
 				(payload, context) -> ClientAugmentState.applyRoster(payload));
 		ClientPlayNetworking.registerGlobalReceiver(AdminStatePayload.TYPE,
@@ -58,6 +60,8 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> BattleRoyaleHud.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.LootSensePayload.TYPE,
 				(payload, context) -> LootSenseClient.apply(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.DamageNumberPayload.TYPE,
+				(payload, context) -> com.mayhem.client.fx.DamageNumbers.accept(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.OreSensePayload.TYPE,
 				(payload, context) -> OreSenseClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.EspPayload.TYPE,
@@ -68,12 +72,14 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> EnchantRevealClient.apply(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			ClientAugmentState.reset();
+			com.mayhem.client.screen.ClientGraveyard.reset();
 			ClearHud.reset();
 			BattleRoyaleHud.reset();
 			ClientSkillState.reset();
 			VisualCueManager.stop();
 			ClientGameResult.reset();
 			LootSenseClient.reset();
+		com.mayhem.client.fx.DamageNumbers.reset();
 			OreSenseClient.reset();
 			EspClient.reset();
 			ScoutClient.reset();
@@ -87,6 +93,7 @@ public class MayhemClient implements ClientModInitializer {
 			com.mayhem.client.mobility.AirJumpClient.tick(client);
 			com.mayhem.client.combat.CombatClient.tick(client);
 			LootSenseClient.tick(client);
+		com.mayhem.client.fx.DamageNumbers.tick(client);
 			OreSenseClient.tick(client);
 		});
 		HudElementRegistry.addLast(Mayhem.id("augment_hint"), new AugmentHud());

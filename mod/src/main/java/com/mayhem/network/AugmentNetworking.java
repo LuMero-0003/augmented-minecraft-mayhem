@@ -72,6 +72,10 @@ public final class AugmentNetworking {
 		ServerPlayNetworking.send(player, new AugmentStatePayload(data.tokens(), data.fragments(), data.rerolls(), offer,
 				xpView(server, data), GameState.get(server).battleRoyale(), data.netheriteTokens(),
 				com.mayhem.augment.NetheriteRewards.ingotCost(data)));
+		if (com.mayhem.augment.Graveyard.picks(player) > 0) {
+			// 보유 증강이 바뀌면 묘지 목록도 바뀐다
+			com.mayhem.augment.Graveyard.sync(player, false);
+		}
 	}
 
 	static AugmentStatePayload.XpView xpView(MinecraftServer server, PlayerAugmentData data) {

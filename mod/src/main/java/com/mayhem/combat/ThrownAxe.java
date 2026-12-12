@@ -16,7 +16,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-/** 던진 도끼({@link AxeThrow}). 맞으면 피해를 주고, 어디에 닿든 그 자리에 도끼 아이템으로 떨어진다. */
+/**
+ * 던진 도끼({@link AxeThrow}). 판정 크기 1×1(2026-12-13, 잘 빗나가서 키움). 맞으면 피해와 타격음을 내고,
+ * 어디에 닿든 그 자리에 도끼 아이템으로 떨어진다. 렌더러는 클라이언트 ThrownAxeRenderer(회전).
+ */
 public class ThrownAxe extends ThrowableItemProjectile {
 	private float damage;
 
@@ -39,7 +42,12 @@ public class ThrownAxe extends ThrowableItemProjectile {
 		super.onHitEntity(hit);
 		if (level() instanceof ServerLevel level && hit.getEntity() != getOwner()) {
 			Entity target = hit.getEntity();
-			target.hurtServer(level, damageSources().thrown(this, getOwner()), damage);
+			if (target.hurtServer(level, damageSources().thrown(this, getOwner()), damage)) {
+				level.playSound(null, target.getX(), target.getY(), target.getZ(), com.mayhem.skill.ModSounds.SKILL_AXE_HIT,
+						net.minecraft.sounds.SoundSource.PLAYERS, 1F, 0.9F + random.nextFloat() * 0.2F);
+				level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, target.getX(), target.getY(0.6),
+						target.getZ(), 8, 0.3, 0.3, 0.3, 0.2);
+			}
 		}
 	}
 

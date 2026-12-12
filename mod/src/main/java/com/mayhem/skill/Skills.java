@@ -111,12 +111,19 @@ public final class Skills {
 				}
 			}
 		}
-		for (int i = 0; i < 24; i++) {
-			double angle = Math.PI * 2 * i / 24;
-			double x = player.getX() + Math.cos(angle) * radius * 0.8;
-			double z = player.getZ() + Math.sin(angle) * radius * 0.8;
-			particles(level, ParticleTypes.EXPLOSION, x, player.getY() + 0.3, z, 1, 0.1);
-			particles(level, ParticleTypes.DUST_PLUME, x, player.getY() + 0.1, z, 3, 0.3);
+		// 판정 반경과 같은 바깥 고리 + 안쪽 고리(퍼져 나가는 느낌)
+		int ring = (int) Math.ceil(radius * 6);
+		for (int i = 0; i < ring; i++) {
+			double angle = Math.PI * 2 * i / ring;
+			double x = player.getX() + Math.cos(angle) * radius;
+			double z = player.getZ() + Math.sin(angle) * radius;
+			level.sendParticles(ParticleTypes.DUST_PLUME, x, player.getY() + 0.1, z, 2, 0.1, 0.05, 0.1, 0.01);
+			if (i % 3 == 0) {
+				particles(level, ParticleTypes.EXPLOSION, x, player.getY() + 0.3, z, 1, 0.05);
+			}
+			double half = radius * 0.5;
+			level.sendParticles(ParticleTypes.CLOUD, player.getX() + Math.cos(angle) * half, player.getY() + 0.15,
+					player.getZ() + Math.sin(angle) * half, 1, 0, 0, 0, 0.05);
 		}
 		particles(level, ParticleTypes.SONIC_BOOM, player.getX(), player.getY() + 0.5, player.getZ(), 1, 0);
 		sound(player, ModSounds.SKILL_SHOCKWAVE, 1.2F);
@@ -240,8 +247,17 @@ public final class Skills {
 		for (LivingEntity target : targets) {
 			com.mayhem.combat.AugmentDamage.deal(player, target, player.damageSources().thorns(player), 4F * c.power(), false);
 		}
-		particles(level, ParticleTypes.CRIT, player.getX(), player.getY() + 1, player.getZ(), 30, 1.2);
+		// 판정 반경(3칸)을 그리는 가시 고리
+		for (int i = 0; i < 20; i++) {
+			double angle = Math.PI * 2 * i / 20;
+			double x = player.getX() + Math.cos(angle) * radius;
+			double z = player.getZ() + Math.sin(angle) * radius;
+			level.sendParticles(ParticleTypes.CRIT, x, player.getY() + 0.8, z, 2, 0.05, 0.4, 0.05, 0.0);
+			level.sendParticles(ParticleTypes.ENCHANTED_HIT, player.getX() + Math.cos(angle) * radius * 0.5,
+					player.getY() + 1, player.getZ() + Math.sin(angle) * radius * 0.5, 1, 0, 0, 0, 0.3);
+		}
 		sound(player, ModSounds.SKILL_THORNS, 1F);
+		cue(player, "thorns", 8);
 		return true;
 	}
 
@@ -304,7 +320,10 @@ public final class Skills {
 	}
 
 	/** 사용자 본인 화면 연출(후처리). 다른 플레이어에게는 보내지 않는다. */
-	private static void cue(ServerPlayer player, String cue, int ticks) {
+	public static void cue(ServerPlayer player, String cue, int ticks) {
+		if (!ServerPlayNetworking.canSend(player, VisualCuePayload.TYPE)) {
+			return;
+		}
 		ServerPlayNetworking.send(player, new VisualCuePayload(cue, ticks));
 	}
 }

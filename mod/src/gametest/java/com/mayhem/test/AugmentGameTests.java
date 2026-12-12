@@ -47,7 +47,7 @@ public class AugmentGameTests {
 		// mayhem_test 네임스페이스는 GameTest 전용 증강(src/gametest/resources)
 		long count = AugmentRegistry.lookup(server).listElements()
 				.filter(h -> h.key().identifier().getNamespace().equals(Mayhem.MOD_ID)).count();
-		check(helper, count == 112, "expected 112 augments, got " + count);
+		check(helper, count == 114, "expected 114 augments, got " + count);
 		AugmentDefinition heart = AugmentRegistry.get(server, Mayhem.id("sturdy_heart")).orElse(null);
 		check(helper, heart != null && heart.tier() == AugmentTier.IRON && heart.icon().isPresent(),
 				"sturdy_heart should be iron with an icon");
@@ -118,11 +118,18 @@ public class AugmentGameTests {
 		AugmentService.grantTokens(player, 64);
 		int picks = 0;
 		while (AugmentService.open(player) == Result.OK) {
+			boolean empty = AugmentService.data(player).offer().orElseThrow().slots().getFirst().augment()
+					.equals(AugmentService.NO_AUGMENT);
 			AugmentService.pick(player, 0);
+			if (empty) {
+				// 후보가 다 떨어지면 "증강이 없습니다!!!" 카드 1장(선택권 1개 소모, 아무것도 얻지 않음)
+				check(helper, AugmentService.data(player).stacks(AugmentService.NO_AUGMENT) == 0, "no_augment grants nothing");
+				break;
+			}
 			picks++;
 		}
 		PlayerAugmentData drained = AugmentService.data(player);
-		check(helper, drained.tokens() > 0, "token must not be consumed when no candidates remain");
+		check(helper, drained.tokens() > 0, "tokens left after the pool ran out");
 		for (Map.Entry<Identifier, Integer> entry : drained.owned().entrySet()) {
 			AugmentDefinition def = AugmentRegistry.get(server, entry.getKey()).orElseThrow();
 			check(helper, entry.getValue() <= def.maxStacks(), entry.getKey() + " exceeded max stacks");
@@ -225,7 +232,7 @@ public class AugmentGameTests {
 		check(helper, AugmentService.addXp(player, toLevel4) == 3, "multi level up");
 		PlayerAugmentData data = AugmentService.data(player);
 		// 선택권 상한 3(A6): 4번째 선택권은 철 포기 보상(조각 1)으로 바뀐다
-		check(helper, data.level() == 4 && data.tokens() == AugmentService.MAX_TOKENS && data.fragments() == 1
+		check(helper, data.level() == 4 && data.tokens() == 4 && data.fragments() == 0
 				&& data.xp() == rules.totalXpForLevel(4), "level 4 with capped tokens, got " + data);
 		helper.succeed();
 	}

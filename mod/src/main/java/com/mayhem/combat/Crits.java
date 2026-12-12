@@ -43,7 +43,9 @@ public final class Crits {
 			return amount;
 		}
 		effects(attacker, target);
-		return amount * (float) ModAttributes.value(attacker, ModAttributes.CRIT_DAMAGE);
+		float multiplier = (float) ModAttributes.value(attacker, ModAttributes.CRIT_DAMAGE);
+		DamageCredit.noteCrit(target, multiplier);
+		return amount * multiplier;
 	}
 
 	static boolean eligible(ServerPlayer attacker, DamageSource source) {

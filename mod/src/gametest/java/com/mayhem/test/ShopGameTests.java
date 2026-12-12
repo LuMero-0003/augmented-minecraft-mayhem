@@ -209,10 +209,10 @@ public class ShopGameTests {
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		AugmentService.resetIfNewGame(player);
 		player.setAttached(ModAttachments.PLAYER_AUGMENTS, AugmentService.data(player)
-				.withTokens(AugmentService.MAX_TOKENS).withFragments(50));
-		check(helper, ShopService.buy(player, Mayhem.id("augment_token")) == AugmentService.Result.TOKEN_CAP,
-				"shop refuses tokens over cap");
-		check(helper, AugmentService.data(player).fragments() == 50, "fragments not spent");
+				.withTokens(3).withFragments(50));
+		check(helper, ShopService.buy(player, Mayhem.id("augment_token")) == AugmentService.Result.OK,
+				"no token cap in the shop");
+		check(helper, AugmentService.data(player).tokens() == 4, "fourth token kept");
 
 		// 따라잡기: 다른 접속자 평균 경험치까지(mock 플레이어는 접속자 목록에 없어 비교 대상을 직접 넘긴다)
 		ServerPlayer veteranA = helper.makeMockServerPlayerInLevel();

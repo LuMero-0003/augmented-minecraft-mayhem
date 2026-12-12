@@ -18,12 +18,20 @@ public abstract class LivingEntityDamageMixin {
 	private void mayhem$immune(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
 		if (DamageHooks.immune((LivingEntity) (Object) this, source)) {
 			cir.setReturnValue(false);
+			return;
 		}
+		com.mayhem.combat.DamageCredit.begin((LivingEntity) (Object) this);
 	}
 
 	@ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true)
 	private float mayhem$modify(float amount, ServerLevel level, DamageSource source, float original) {
 		return DamageHooks.modify((LivingEntity) (Object) this, source, amount);
+	}
+
+	/** 피해 귀속·피해량 표시: 실제로 잃은 체력 */
+	@Inject(method = "hurtServer", at = @At("RETURN"))
+	private void mayhem$credit(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+		com.mayhem.combat.DamageCredit.end((LivingEntity) (Object) this, source);
 	}
 
 	@Inject(method = "applyItemBlocking", at = @At("RETURN"))

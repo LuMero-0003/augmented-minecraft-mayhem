@@ -96,6 +96,8 @@ public final class ModItems {
 	/** 휴대용 작업대 */
 	public static final Item PORTABLE_WORKBENCH = register("portable_workbench", new Item.Properties().stacksTo(1),
 			PortableWorkbenchItem::new);
+	/** 피리 부는 사나이의 뿔피리(모델은 바닐라 염소 뿔) */
+	public static final Item PIPER_HORN = register("piper_horn", new Item.Properties().stacksTo(1), PiperHornItem::new);
 	/** 왕관의 무게: 금 투구 성능, 모습은 장비 에셋 mayhem:golden_crown */
 	public static final net.minecraft.world.item.equipment.ArmorMaterial CROWN_ARMOR = new net.minecraft.world.item.equipment.ArmorMaterial(
 			net.minecraft.world.item.equipment.ArmorMaterials.GOLD.durability(),

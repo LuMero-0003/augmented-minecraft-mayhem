@@ -1,0 +1,71 @@
+{
+  "targets": {
+    "swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screentriangle",
+      "fragment_shader": "mayhem:post/heat_haze",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "HeatHazeConfig": [
+          {
+            "name": "TintColor",
+            "type": "vec3",
+            "value": [
+              0.72,
+              0.28,
+              1.0
+            ]
+          },
+          {
+            "name": "Strength",
+            "type": "float",
+            "value": 1.0
+          },
+          {
+            "name": "Intensity",
+            "type": "float",
+            "value": 0.5
+          },
+          {
+            "name": "PulseSpeed",
+            "type": "float",
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screentriangle",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "output": "minecraft:main"
+    }
+  ]
+}

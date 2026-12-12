@@ -23,11 +23,12 @@ import net.minecraft.world.entity.LivingEntity;
  * 쌍검 {@code mayhem:dual_blades}(비율): 주 손·보조 손에 모두 검을 들고 근접 공격이 들어가면 {@link #DELAY} tick 뒤
  * 보조 손을 휘두르는 연출과 함께 그 공격 피해(치명타 전) × 비율을 한 번 더 준다.
  * 추가 타격은 일반 공격 판정 증강 피해({@link AugmentDamage})라 무적 시간을 무시하고 치명타가 터질 수 있다.
- * 휩쓸기로 함께 맞은 대상은 제외하고 처음 맞은 대상에게만 나간다.
+ * 휩쓸기로 함께 맞은 대상은 제외하고 처음 맞은 대상에게만 나간다. 추가 타격은 밀쳐내지 않는다.
  */
 public final class DualBlades {
 	public static final int DELAY = 4;
-	public static final double MAX_DISTANCE = 8;
+	/** 긴 사거리 증강·밀려남을 감안한 넉넉한 거리(같은 차원이면 사실상 항상 나간다). */
+	public static final double MAX_DISTANCE = 32;
 
 	private record Pending(LivingEntity target, float amount, int tick) {
 	}
@@ -109,6 +110,10 @@ public final class DualBlades {
 		level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.6), target.getZ(), 6, 0.25, 0.25, 0.25, 0.1);
 		level.playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.SKILL_DUAL_BLADES, SoundSource.PLAYERS,
 				0.8F, 1.4F + attacker.getRandom().nextFloat() * 0.2F);
+		// 추가 타격은 밀쳐내지 않는다(2026-12-13): 맞기 전 속도로 되돌린다
+		net.minecraft.world.phys.Vec3 motion = target.getDeltaMovement();
 		AugmentDamage.deal(attacker, target, attacker.damageSources().playerAttack(attacker), echo.amount(), true);
+		target.setDeltaMovement(motion);
+		target.needsSync = true;
 	}
 }

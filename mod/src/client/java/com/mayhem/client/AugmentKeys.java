@@ -81,6 +81,8 @@ public final class AugmentKeys {
 			}
 			if (ClientAugmentState.offer().isPresent()) {
 				minecraft.gui.setScreen(new AugmentScreen());
+			} else if (com.mayhem.client.screen.ClientGraveyard.picks() > 0) {
+				minecraft.gui.setScreen(new com.mayhem.client.screen.GraveyardScreen());
 			} else if (ClientAugmentState.totalTokens() > 0) {
 				ClientAugmentState.requestOpen();
 				ClientPlayNetworking.send(new AugmentActionPayload(AugmentActionPayload.Action.OPEN, 0));

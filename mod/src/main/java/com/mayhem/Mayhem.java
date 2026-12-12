@@ -45,6 +45,7 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.enchant.Enchanting.register();
 		com.mayhem.pet.Companions.register();
 		com.mayhem.pet.TamerBonus.register();
+		com.mayhem.pet.PiedPiper.register();
 		com.mayhem.cheat.BanWave.register();
 		com.mayhem.augment.EmeraldUnlocks.register();
 		com.mayhem.gear.LowTierBoost.register();
@@ -78,6 +79,8 @@ public class Mayhem implements ModInitializer {
 		ModAttachments.init();
 		com.mayhem.network.VersionCheck.register();
 		AugmentNetworking.register();
+		com.mayhem.augment.Graveyard.register();
+		com.mayhem.combat.DamageCredit.register();
 		AdminNetworking.register();
 		AugmentXpSources.register();
 		com.mayhem.augment.OreXp.register();

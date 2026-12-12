@@ -32,13 +32,18 @@ public final class VisualCueManager {
 	record CueSpec(String path, int frames, boolean intensity, Priority priority) {
 	}
 
-	private static final Map<String, CueSpec> CUES = Map.of(
-			"dash", new CueSpec("skill/dash", 8, false, Priority.IMPACT),
-			"shockwave", new CueSpec("skill/shockwave", 14, false, Priority.IMPACT),
-			"rage", new CueSpec("skill/rage", 8, true, Priority.BUFF),
-			"frenzy", new CueSpec("skill/frenzy", 8, true, Priority.BUFF),
-			"lifesteal", new CueSpec("skill/lifesteal", 8, true, Priority.BUFF),
-			"second_wind", new CueSpec("skill/second_wind", 8, true, Priority.BUFF));
+	private static final Map<String, CueSpec> CUES = Map.ofEntries(
+			Map.entry("dash", new CueSpec("skill/dash", 8, false, Priority.IMPACT)),
+			Map.entry("shockwave", new CueSpec("skill/shockwave", 14, false, Priority.IMPACT)),
+			Map.entry("crit", new CueSpec("skill/crit", 6, false, Priority.IMPACT)),
+			Map.entry("thorns", new CueSpec("skill/thorns", 8, false, Priority.IMPACT)),
+			Map.entry("lightning", new CueSpec("skill/lightning", 8, false, Priority.IMPACT)),
+			Map.entry("spin_slash", new CueSpec("skill/spin_slash", 10, false, Priority.IMPACT)),
+			Map.entry("breath", new CueSpec("skill/breath", 8, true, Priority.BUFF)),
+			Map.entry("rage", new CueSpec("skill/rage", 8, true, Priority.BUFF)),
+			Map.entry("frenzy", new CueSpec("skill/frenzy", 8, true, Priority.BUFF)),
+			Map.entry("lifesteal", new CueSpec("skill/lifesteal", 8, true, Priority.BUFF)),
+			Map.entry("second_wind", new CueSpec("skill/second_wind", 8, true, Priority.BUFF)));
 
 	private static final class Running {
 		final String base;

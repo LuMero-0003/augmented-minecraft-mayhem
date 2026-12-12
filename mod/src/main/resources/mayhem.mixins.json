@@ -61,7 +61,8 @@
 		"ServerLevelGameEventMixin",
 		"SetItemDamageMixin",
 		"LivingEntityHurtAccessor",
-		"PlayerLavaMiningMixin"
+		"PlayerLavaMiningMixin",
+		"PlayerCritMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

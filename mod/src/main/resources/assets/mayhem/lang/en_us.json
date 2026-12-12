@@ -797,7 +797,7 @@
   "augment.mayhem.graveyard_1": "Graveyard Revival I",
   "augment.mayhem.graveyard_1.desc": "Gain a random augment you were offered but did not pick.",
   "augment.mayhem.graveyard_2": "Graveyard Revival II",
-  "augment.mayhem.graveyard_2.desc": "See 3 random augments you were offered but did not pick,\nand choose one.",
+  "augment.mayhem.graveyard_2.desc": "See every augment you were offered but did not pick,\nand choose one.",
   "augment.mayhem.crown_weight": "Weight of the Crown",
   "augment.mayhem.crown_weight.desc": "Get a golden crown (gold helmet stats).\nIt replaces your helmet, never breaks and cannot be removed.\nProtection +1 every 5 minutes worn (max 5)\nWhile worn: max health +4, attack +4, Slowness II",
   "augment.mayhem.phoenix": "Phoenix",
@@ -862,5 +862,16 @@
   "mayhem.crown.protection": "Weight of the Crown: Protection %s",
   "mayhem.cheat.reveal": "[Exposed] %s: %s, %s, %s (%s)",
   "mayhem.augment.graveyard_empty": "No augments in the graveyard to revive.",
-  "mayhem.augment.graveyard_offer": "A graveyard offer opened. (No rerolls)"
+  "mayhem.augment.graveyard_offer": "The augment graveyard opened. Take one augment you did not pick. (G)",
+  "mayhem.screen.graveyard.title": "Augment Graveyard",
+  "mayhem.screen.graveyard.take": "Take",
+  "mayhem.screen.graveyard.picks": "Picks left: %s · In graveyard: %s",
+  "augment.mayhem.no_augment": "No Augments!!!",
+  "augment.mayhem.no_augment.desc": "Does nothing at all.\nAppears only when there are no augments left to offer.",
+  "augment.mayhem.pied_piper": "Pied Piper",
+  "augment.mayhem.pied_piper.desc": "Gain a horn.\nBlowing it lures animals within 32 blocks for 10 seconds,\nand tames tameable animals that come within 5 blocks meanwhile.",
+  "item.mayhem.piper_horn": "Pied Piper's Horn",
+  "subtitles.mayhem.skill.breath_loop": "Dragon breath roars",
+  "subtitles.mayhem.skill.spin_hit": "Spin slash hits",
+  "subtitles.mayhem.skill.axe_hit": "Axe hits"
 }

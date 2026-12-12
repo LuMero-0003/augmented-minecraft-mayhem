@@ -18,6 +18,12 @@ SKILL_CUES = {
     "second_wind": dict(shader="skill_vignette", block="SkillVignetteConfig", tint=[0.3, 1.0, 0.45], frames=8, mode="intensity", pulse=1.0),
     "dash": dict(shader="speed_lines", block="SpeedLinesConfig", tint=[0.85, 0.95, 1.0], frames=8, mode="progress"),
     "shockwave": dict(shader="shockwave_ripple", block="ShockwaveConfig", tint=[0.55, 0.45, 0.35], frames=14, mode="progress"),
+    # 2026-12-13: 치명타·가시·낙뢰(방사형 타격), 회전 베기(회전 궤적), 브레스(열기 일렁임)
+    "crit": dict(shader="impact_burst", block="ImpactBurstConfig", tint=[1.0, 0.22, 0.16], frames=6, mode="progress", extra={"Spikes": 10.0}),
+    "thorns": dict(shader="impact_burst", block="ImpactBurstConfig", tint=[0.55, 0.85, 0.3], frames=8, mode="progress", extra={"Spikes": 16.0}),
+    "lightning": dict(shader="impact_burst", block="ImpactBurstConfig", tint=[0.55, 0.78, 1.0], frames=8, mode="progress", extra={"Spikes": 6.0}),
+    "spin_slash": dict(shader="spin_arc", block="SpinArcConfig", tint=[0.88, 0.93, 1.0], frames=10, mode="progress"),
+    "breath": dict(shader="heat_haze", block="HeatHazeConfig", tint=[0.72, 0.28, 1.0], frames=8, mode="intensity", pulse=1.0),
 }
 
 FRAMES = 16  # VisualCueManager.REVEAL_FRAMES 와 같아야 한다
@@ -107,6 +113,8 @@ for cue, spec in SKILL_CUES.items():
                 uniforms.append({"name": "PulseSpeed", "type": "float", "value": spec["pulse"]})
             else:
                 uniforms.append({"name": "Progress", "type": "float", "value": round(frame / (spec["frames"] - 1), 4)})
+            for name, value in spec.get("extra", {}).items():
+                uniforms.append({"name": name, "type": "float", "value": value})
             with open(os.path.join(skill_out, f"{cue}_{level}_f{frame}.json"), "w", encoding="utf-8") as f:
                 json.dump(chain(spec["shader"], spec["block"], uniforms), f, indent=2)
             count += 1

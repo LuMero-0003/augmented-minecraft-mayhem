@@ -16,6 +16,8 @@ public abstract class EntityThunderMixin {
 	private void mayhem$ownLightning(ServerLevel level, LightningBolt bolt, CallbackInfo ci) {
 		if (Swordsman.immuneToLightning((Entity) (Object) this, bolt)) {
 			ci.cancel();
+			return;
 		}
+		com.mayhem.combat.DamageCredit.noteLightning((Entity) (Object) this, bolt.getCause());
 	}
 }

@@ -46,6 +46,9 @@ public final class AirJump {
 			if (canReset(player)) {
 				USED.remove(player.getUUID());
 			}
+			if (server.getTickCount() % 10 == 0) {
+				updateSafeFall(player);
+			}
 		}));
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> USED.remove(handler.player.getUUID()));
 	}
@@ -65,6 +68,27 @@ public final class AirJump {
 	public static boolean canAirJump(Player player, int used) {
 		return used < allowed(player) && !canReset(player) && !player.getAbilities().flying && !player.isFallFlying()
 				&& !player.isPassenger() && !player.isSpectator() && player.isAlive();
+	}
+
+	/**
+	 * 공중 점프 1회당 안전 낙하 높이 +{@value #SAFE_FALL_PER_JUMP}칸(2026-12-13): 평지에서 점프 → 공중 점프 뒤 착지해도
+	 * 피해가 없게 한다(점프 강화 증강이 있으면 꼭대기가 3칸을 넘는다).
+	 */
+	public static final double SAFE_FALL_PER_JUMP = 2.5;
+	private static final net.minecraft.resources.Identifier SAFE_FALL_ID = Mayhem.id("air_jump_safe_fall");
+
+	private static void updateSafeFall(ServerPlayer player) {
+		AttributeInstance safeFall = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE);
+		if (safeFall == null) {
+			return;
+		}
+		int jumps = allowed(player);
+		if (jumps > 0) {
+			safeFall.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SAFE_FALL_ID,
+					jumps * SAFE_FALL_PER_JUMP, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+		} else {
+			safeFall.removeModifier(SAFE_FALL_ID);
+		}
 	}
 
 	public static boolean handle(ServerPlayer player) {

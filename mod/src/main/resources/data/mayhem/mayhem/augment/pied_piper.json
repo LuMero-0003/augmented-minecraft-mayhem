@@ -1,0 +1,10 @@
+{
+  "tier": "iron",
+  "tags": [
+    "tamer"
+  ],
+  "icon": "mayhem:piper_horn",
+  "effects": [
+    { "type": "grant_item", "item": "mayhem:piper_horn", "components": { "mayhem:bound": {} } }
+  ]
+}

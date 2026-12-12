@@ -64,6 +64,58 @@ public class CombatSystemsGameTests {
 		helper.succeed();
 	}
 
+	private static final java.util.List<com.mayhem.combat.DamageCredit.Hit> CREDITED =
+			java.util.Collections.synchronizedList(new java.util.ArrayList<>());
+
+	static {
+		com.mayhem.combat.DamageCredit.DEALT.register(CREDITED::add);
+	}
+
+	private static java.util.List<com.mayhem.combat.DamageCredit.Hit> credited(net.minecraft.world.entity.LivingEntity target) {
+		synchronized (CREDITED) {
+			return CREDITED.stream().filter(hit -> hit.target() == target).toList();
+		}
+	}
+
+	@GameTest
+	public void damageIsCreditedToTheAttacker(GameTestHelper helper) {
+		ServerPlayer player = start(helper);
+		Cow cow = helper.spawn(EntityTypes.COW, new BlockPos(2, 1, 2));
+		player.getAttribute(ModAttributes.CRIT_CHANCE).setBaseValue(1);
+		cow.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 4);
+		var hits = credited(cow);
+		check(helper, hits.size() == 1 && hits.getFirst().attacker() == player, "melee credited: " + hits);
+		check(helper, Math.abs(hits.getFirst().amount() - 6) < 0.01 && Math.abs(hits.getFirst().critMultiplier() - 1.5F) < 0.01,
+				"crit amount and multiplier: " + hits.getFirst());
+		player.getAttribute(ModAttributes.CRIT_CHANCE).setBaseValue(0.2);
+		// 불: 공격자 없는 화염 피해는 마지막으로 때린 플레이어 몫
+		cow.damageCooldownTime = 0;
+		cow.hurtServer(helper.getLevel(), helper.getLevel().damageSources().onFire(), 1);
+		hits = credited(cow);
+		check(helper, hits.size() == 2 && hits.get(1).kind() == com.mayhem.combat.DamageCredit.Kind.FIRE
+				&& hits.get(1).attacker() == player, "fire credited to the last attacker: " + hits);
+		// 증강 피해
+		AugmentDamage.deal(player, cow, helper.getLevel().damageSources().magic(), 1, false);
+		hits = credited(cow);
+		check(helper, hits.size() == 3 && hits.get(2).kind() == com.mayhem.combat.DamageCredit.Kind.AUGMENT,
+				"augment damage credited: " + hits);
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void piedPiperTamesNearbyAnimals(GameTestHelper helper) {
+		ServerPlayer player = start(helper);
+		player.snapTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(1.5, 1, 1.5)));
+		var wolf = helper.spawn(EntityTypes.WOLF, new BlockPos(3, 1, 1));
+		var horse = helper.spawn(EntityTypes.HORSE, new BlockPos(1, 1, 3));
+		com.mayhem.pet.PiedPiper.blow(player);
+		check(helper, wolf.isTame() && wolf.isOwnedBy(player), "wolf tamed by the piper");
+		check(helper, horse.isTamed(), "horse tamed by the piper");
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
 	@GameTest
 	public void mysticUpgradesOneIronCard(GameTestHelper helper) {
 		ServerPlayer player = start(helper);
@@ -103,11 +155,14 @@ public class CombatSystemsGameTests {
 		check(helper, AugmentService.data(player).stacks(id("sturdy_heart")) == 1, "got the seen augment");
 		check(helper, !AugmentService.graveyard(player, new GraveyardEffect(false, 3)), "graveyard now empty");
 		AugmentService.update(player, data -> data.withSeen(Set.of(id("swimmer"), id("all_rounder"))));
-		check(helper, AugmentService.graveyard(player, new GraveyardEffect(true, 3)), "choose opens an offer");
-		AugmentOffer offer = AugmentService.data(player).offer().orElseThrow();
-		check(helper, offer.slots().size() == 2 && offer.locked(), "two locked cards: " + offer);
-		check(helper, AugmentService.reroll(player, 0) == Result.CANNOT_REROLL, "no rerolls");
-		check(helper, AugmentService.pick(player, 0) == Result.OK, "pick");
+		check(helper, AugmentService.graveyard(player, new GraveyardEffect(true, 3)), "choose grants a graveyard pick");
+		check(helper, com.mayhem.augment.Graveyard.picks(player) == 1, "one pick");
+		check(helper, AugmentService.graveyardPool(player).size() == 2, "whole graveyard listed");
+		check(helper, com.mayhem.augment.Graveyard.pick(player, id("sturdy_heart")) == Result.INVALID_SLOT,
+				"owned augment is not in the graveyard");
+		check(helper, com.mayhem.augment.Graveyard.pick(player, id("swimmer")) == Result.OK, "pick from graveyard");
+		check(helper, AugmentService.data(player).stacks(id("swimmer")) == 1, "revived");
+		check(helper, com.mayhem.augment.Graveyard.pick(player, id("all_rounder")) == Result.NO_OFFER, "picks used up");
 		AugmentService.clear(player);
 		helper.succeed();
 	}

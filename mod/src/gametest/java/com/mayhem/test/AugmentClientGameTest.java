@@ -162,6 +162,33 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.waitFor(mc -> com.mayhem.client.LootSenseClient.positions().isEmpty());
 			world.getServer().runCommand("clear @a mayhem:explorer_compass");
 
+			// 7b) 새 스킬 후처리 연출(셰이더 로드 확인은 runClientGameTest 로그) + 치명타 피해량 표시
+			context.runOnClient(mc -> ClientSettings.get().postEffectLevel = ClientSettings.PostEffectLevel.HIGH);
+			for (String cue : java.util.List.of("crit", "thorns", "lightning", "spin_slash", "breath")) {
+				context.runOnClient(mc -> {
+					com.mayhem.client.fx.VisualCueManager.stop();
+					com.mayhem.client.fx.VisualCueManager.play(cue, 12);
+				});
+				context.waitTicks(3);
+				require(context.computeOnClient(mc -> mc.gameRenderer.getAppliedPostEffects().stream()
+						.anyMatch(id -> id.getPath().startsWith("skill/" + cue + "_high_f"))), "cue applied: " + cue);
+				context.takeScreenshot(TestScreenshotOptions.of("cue_" + cue));
+			}
+			context.runOnClient(mc -> com.mayhem.client.fx.VisualCueManager.stop());
+			context.runOnClient(mc -> ClientSettings.get().postEffectLevel = ClientSettings.PostEffectLevel.OFF);
+			world.getServer().runCommand("execute as @p at @s run summon minecraft:cow ^ ^ ^2 {NoAI:1b}");
+			world.getServer().runOnServer(s -> {
+				var p = s.getPlayerList().getPlayers().getFirst();
+				var cow = s.overworld().getEntitiesOfClass(net.minecraft.world.entity.animal.cow.Cow.class,
+						p.getBoundingBox().inflate(4)).getFirst();
+				p.getAttribute(com.mayhem.augment.ModAttributes.CRIT_CHANCE).setBaseValue(1);
+				cow.hurtServer(s.overworld(), s.overworld().damageSources().playerAttack(p), 4);
+				p.getAttribute(com.mayhem.augment.ModAttributes.CRIT_CHANCE).setBaseValue(0.2);
+			});
+			context.waitTicks(5);
+			context.takeScreenshot(TestScreenshotOptions.of("damage_number_crit"));
+			world.getServer().runCommand("kill @e[type=minecraft:cow]");
+
 			// 8) 관리자 메뉴: M 키 → 게임 탭 → 증강 탭에서 철 가중치 수정·적용 → 플레이어 탭에서 선택권 지급
 			world.getServer().runCommand("kill @e[type=minecraft:husk]");
 			// 통합 서버에는 op 명령이 없으므로 PlayerList로 직접 권한을 준다.
