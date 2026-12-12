@@ -91,16 +91,26 @@ public final class Skills {
 		return true;
 	}
 
-	/** 주변을 내려쳐 피해와 넉백. 반경 5 × power. PVP 금지 상황에서는 플레이어에게 피해가 막힌다(넉백도 없음). */
+	/** 충격파: 앞쪽 공중으로 도약한 뒤 내리꽂아, 착지한 자리에서 {@link #shockwaveSlam}(2026-12-12, {@link GroundSlam}). */
 	private static boolean shockwave(Skill.Context c) {
 		ServerPlayer player = c.player();
+		if (!GroundSlam.leap(player, c.power())) {
+			return false;
+		}
+		player.level().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.1, player.getZ(), 12, 0.4, 0.05, 0.4, 0.05);
+		sound(player, ModSounds.SKILL_DASH, 0.8F);
+		return true;
+	}
+
+	/** 착지 순간: 주변을 내려쳐 피해와 넉백. 반경 5 × power. PVP 금지 상황에서는 플레이어에게 피해가 막힌다(넉백도 없음). */
+	public static void shockwaveSlam(ServerPlayer player, float power) {
 		ServerLevel level = player.level();
-		double radius = 5 * c.power();
+		double radius = 5 * power;
 		List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
 				new AABB(player.blockPosition()).inflate(radius), e -> e != player && e.isAlive()
 						&& e.distanceToSqr(player) <= radius * radius);
 		for (LivingEntity target : targets) {
-			boolean hurt = com.mayhem.combat.AugmentDamage.deal(player, target, player.damageSources().playerAttack(player), 6F * c.power(), false);
+			boolean hurt = com.mayhem.combat.AugmentDamage.deal(player, target, player.damageSources().playerAttack(player), 6F * power, false);
 			if (hurt) {
 				// 바깥쪽 + 위로 띄운다(플레이어는 속도 패킷으로 즉시 반영)
 				Vec3 away = target.position().subtract(player.position()).multiply(1, 0, 1);
@@ -126,9 +136,22 @@ public final class Skills {
 					player.getZ() + Math.sin(angle) * half, 1, 0, 0, 0, 0.05);
 		}
 		particles(level, ParticleTypes.SONIC_BOOM, player.getX(), player.getY() + 0.5, player.getZ(), 1, 0);
+		// 월드 이펙트(퍼지는 링·바닥 균열·먼지 벽, 클라이언트 SkillFxRenderer): 시전 자리에 남는다
+		com.mayhem.fx.SkillFx.spawn(level, player.position(), "shockwave", (float) radius, 34, null);
+		// 발밑 블록 조각이 링을 따라 튄다
+		var ground = level.getBlockState(player.blockPosition().below());
+		if (!ground.isAir()) {
+			var debris = new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, ground);
+			int pieces = (int) Math.ceil(radius * 6);
+			for (int i = 0; i < pieces; i++) {
+				double angle = Math.PI * 2 * i / pieces;
+				double r = radius * (0.35 + 0.6 * player.getRandom().nextDouble());
+				level.sendParticles(debris, player.getX() + Math.cos(angle) * r, player.getY() + 0.2,
+						player.getZ() + Math.sin(angle) * r, 4, 0.2, 0.1, 0.2, 0.15);
+			}
+		}
 		sound(player, ModSounds.SKILL_SHOCKWAVE, 1.2F);
 		cue(player, "shockwave", 14);
-		return true;
 	}
 
 	/** 광폭화: 8초 × power 동안 힘 II + 신속 I. 화면 가장자리가 붉게 맥동한다. */
@@ -224,6 +247,7 @@ public final class Skills {
 					player.resetFallDistance();
 					particles(level, ParticleTypes.REVERSE_PORTAL, at.x, at.y + 1, at.z, 40, 0.5);
 					sound(player, ModSounds.SKILL_TELEPORT, 1F);
+					cue(player, "teleport", 8);
 					return true;
 				}
 			}

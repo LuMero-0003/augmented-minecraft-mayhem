@@ -78,6 +78,7 @@ public final class SkillService {
 			}
 		});
 		FallGuard.register();
+		GroundSlam.register(Skills::shockwaveSlam);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
 			if (damageTaken <= 0) {
 				return;

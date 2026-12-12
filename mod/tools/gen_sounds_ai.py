@@ -28,6 +28,18 @@ PROMPTS = {
     "skill/berserk": ("berserker rage power up, deep monstrous growl with fiery energy surge, aggressive, " + COMMON, 2.2),
     "skill/lifesteal": ("dark magic life drain, short eerie liquid suck with heartbeat thump, vampire, " + COMMON, 2.5),
     "skill/second_wind": ("healing magic revival, rising shimmering chime with deep breath, holy restoration, " + COMMON, 2.2),
+    # 회전 베기 적중음은 spin_hit_b c4를 채택(sounds/ai/skill/spin_hit.ogg). 나머지 중 보관할 것은 design/sfx_library
+    "skill/spin_hit": ("sharp sword slash cutting through target, quick blade slice impact with crisp metallic edge, slicing hit, " + COMMON, 1.0),
+    "skill/spin_hit_b": ("fast katana cut, swift blade swish ending in a crisp clean slice, short cutting sound, " + COMMON, 1.0),
+    # 고전 MMO 근접 무기 적중 느낌: 짧고 묵직한 타격 + 살 베이는 소리 + 짧은 쇳소리, 울림 없음
+    "skill/spin_hit_c": ("fantasy RPG melee sword hit on enemy, punchy meaty thwack with short blade slice and quick metal clang, retro MMORPG combat hit, dry, no reverb, " + COMMON, 0.8),
+    "skill/spin_hit_d": ("heavy one-handed sword strike landing on flesh and armor, crunchy chop impact with tight metallic ring, classic fantasy game melee hit, dry, " + COMMON, 0.8),
+    # 아수라장 치명타(2026-12-12): 날카로운 금속성 칭 + 짧은 베기 + 낮은 쿵, 잔향 없이 짧게(연속 치명타에서 뭉개지지 않게)
+    # 채택: crit c3 → sounds/ai/skill/crit.ogg, crit_b c3 → sounds/ai/skill/crit_b.ogg (skill.crit에서 무작위)
+    "skill/crit": ("critical hit, sharp bright metallic ting with quick blade slash and short deep punchy thud, fighting game critical strike, dry, no reverb, " + COMMON, 0.6),
+    "skill/crit_b": ("powerful critical sword strike, crisp shing of steel cutting with heavy bass impact, anime action game crit hit, tight and short, " + COMMON, 0.6),
+    "skill/crit_c": ("RPG critical damage hit, punchy impact with sparkling high metallic ring and crunchy slice, satisfying combat feedback, dry, " + COMMON, 0.6),
+    "skill/crit_d": ("brutal critical blow, fast slicing swish ending in a hard metallic clang and low boom, arcade combat crit, short, no reverb, " + COMMON, 0.6),
     "skill/frenzy": ("quick electric power up, energetic rising zap with crackle, speed boost, " + COMMON, 1.2),
     "ui/cooldown_ready": ("short bright magical ding, crystal bell ping, ability ready notification, UI, " + COMMON, 0.8),
     "ui/skill_denied": ("short dull error buzz, muted low thud, action denied, UI interface, " + COMMON, 0.6),
@@ -81,12 +93,12 @@ def generate(only, count, steps):
             mono = clean(audio.float().cpu().numpy(), sr)
             sf.write(os.path.join(folder, f"c{i + 1}.ogg"), mono.astype(np.float32), sr, format="OGG", subtype="VORBIS")
             print("wrote", name, i + 1, flush=True)
-    page()
+    page(only)
 
 
 LABELS = {
     "skill/dash": "돌진", "skill/shockwave": "충격파", "skill/berserk": "광폭화", "skill/lifesteal": "흡혈 일격",
-    "skill/second_wind": "기사회생", "skill/frenzy": "연쇄 처치", "ui/cooldown_ready": "스킬 준비 완료",
+    "skill/second_wind": "기사회생", "skill/spin_hit": "회전 베기 적중 A(칼날 절삭)", "skill/spin_hit_b": "회전 베기 적중 B(빠른 베기)", "skill/spin_hit_c": "회전 베기 적중 C(MMO 근접 타격)", "skill/spin_hit_d": "회전 베기 적중 D(MMO 묵직한 베기)", "skill/frenzy": "연쇄 처치", "skill/crit": "치명타 A(칭+베기+쿵)", "skill/crit_b": "치명타 B(강철 베기+저음)", "skill/crit_c": "치명타 C(RPG 반짝 타격)", "skill/crit_d": "치명타 D(베기 끝 금속 충돌)", "ui/cooldown_ready": "스킬 준비 완료",
     "ui/skill_denied": "스킬 대기 중(거절)", "ui/reveal_iron": "증강 등장 - 철", "ui/reveal_gold": "증강 등장 - 금",
     "ui/reveal_diamond": "증강 등장 - 다이아", "ui/reveal_netherite": "증강 등장 - 네더라이트", "ui/pick": "증강 선택",
     "ui/reroll": "리롤", "ui/forfeit": "내려놓기(포기)", "ui/buy": "상점 구매", "ui/token_gained": "선택권 획득",
@@ -94,7 +106,7 @@ LABELS = {
 }
 
 
-def page():
+def page(only=None):
     """비교 페이지. 소리를 data URI로 넣어 어디서 열어도(파일 미리보기 포함) 재생되게 한다."""
     def audio(path, label):
         if not os.path.exists(path):
@@ -105,6 +117,8 @@ def page():
     synth = os.path.join(HERE, "..", "build", "sfx_synth")
     rows = []
     for name in PROMPTS:
+        if only and name not in only.split(","):
+            continue
         cells = f"<td><b>{LABELS.get(name, name)}</b><br><code>{name}</code></td>"
         current = os.path.join(synth, name + ".ogg")
         cells += audio(current, "합성") if os.path.exists(current) else "<td class=wait>합성 없음</td>"
@@ -142,7 +156,7 @@ if __name__ == "__main__":
     ap.add_argument("--page", action="store_true", help="비교 페이지만 다시 만든다")
     args = ap.parse_args()
     if args.page:
-        page()
+        page(args.only)
     elif args.pick:
         pick(args.pick)
     else:

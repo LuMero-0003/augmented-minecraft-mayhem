@@ -22,8 +22,10 @@ SKILL_CUES = {
     "crit": dict(shader="impact_burst", block="ImpactBurstConfig", tint=[1.0, 0.22, 0.16], frames=6, mode="progress", extra={"Spikes": 10.0}),
     "thorns": dict(shader="impact_burst", block="ImpactBurstConfig", tint=[0.55, 0.85, 0.3], frames=8, mode="progress", extra={"Spikes": 16.0}),
     "lightning": dict(shader="impact_burst", block="ImpactBurstConfig", tint=[0.55, 0.78, 1.0], frames=8, mode="progress", extra={"Spikes": 6.0}),
-    "spin_slash": dict(shader="spin_arc", block="SpinArcConfig", tint=[0.88, 0.93, 1.0], frames=10, mode="progress"),
     "breath": dict(shader="heat_haze", block="HeatHazeConfig", tint=[0.72, 0.28, 1.0], frames=8, mode="intensity", pulse=1.0),
+    # 2026-12-12: 순간이동(가운데로 빨려 드는 흐림·보랏빛), 그림자 밟기(연기 어둠·색 빠짐)
+    "teleport": dict(shader="warp_tunnel", block="WarpTunnelConfig", tint=[0.62, 0.3, 1.0], frames=8, mode="progress"),
+    "shadow_step": dict(shader="shadow_veil", block="ShadowVeilConfig", tint=[0.22, 0.12, 0.3], frames=10, mode="progress"),
 }
 
 FRAMES = 16  # VisualCueManager.REVEAL_FRAMES 와 같아야 한다

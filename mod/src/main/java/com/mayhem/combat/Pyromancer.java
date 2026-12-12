@@ -36,8 +36,8 @@ import org.jspecify.annotations.Nullable;
  * <li>{@code melee_ignite}(화염술사 3): 근접 공격(PLAYER_ATTACK)일 때만 대상 3 × power초 점화.</li>
  * <li>{@code fire_zone}(화염술사 5, 배틀로얄): 플레이어를 처치하면 그 자리 반경 {@link #ZONE_RADIUS}칸에 3초 불길.
  * 0.5초마다 안의 적(적대 몹·다른 플레이어)에게 화염 피해 2, 자신은 1 회복.</li>
- * <li>{@code dragon_breath}(엔더 드래곤의 심장, 액티브): 3초 동안 바라보는 방향 {@link #BREATH_RANGE}칸·30° 원뿔에 쓰는 즉시, 그 뒤 매초
- * 4 × power 피해. 숨소리는 0.4초마다 이어진다.</li>
+ * <li>{@code dragon_breath}(엔더 드래곤의 심장, 액티브): 3초 동안 바라보는 방향 {@link #BREATH_RANGE}칸·30° 원뿔에 쓰는 즉시부터
+ * 1.5 × power 피해를 0.25초마다(총 18 × power, 적대 몹은 2배). 숨소리는 0.25초, 발사음은 0.1초마다.</li>
  * <li>{@code ink}(먹물 주머니): {@link #INK_RADIUS}칸 안 다른 플레이어에게 실명 II 2초.</li>
  * <li>{@code body_slam}(가라 몸통박치기!, 액티브): 조준선 대상에게 내 소환수·길들인 동물(32칸 안)이 돌진해 공격력 × 1.5 × power 피해.</li>
  * </ul>
@@ -47,6 +47,10 @@ public final class Pyromancer {
 	public static final int ZONE_TICKS = 60;
 	public static final double BREATH_RANGE = 8;
 	public static final int BREATH_TICKS = 60;
+	/** 브레스 피해 간격(tick)과 1회 피해(× power). 3초 동안 12번 = 총 18 × power. 몬스터(적대 몹)에게는 2배(2026-12-12). */
+	public static final int BREATH_HIT_INTERVAL = 5;
+	public static final float BREATH_HIT_DAMAGE = 1.5F;
+	public static final float BREATH_MONSTER_MULTIPLIER = 2F;
 	public static final double INK_RADIUS = 6;
 	public static final double SLAM_RANGE = 24;
 	public static final double PET_RANGE = 32;
@@ -112,9 +116,11 @@ public final class Pyromancer {
 		int now = player.level().getServer().getTickCount();
 		Breath breath = new Breath(player.getUUID(), c.power(), now, now + BREATH_TICKS);
 		BREATHS.add(breath);
-		// 첫 피해는 쓰는 즉시, 그 뒤 매초
+		// 첫 피해는 쓰는 즉시, 그 뒤 0.25초마다
 		breathe(player, breath, now);
 		Skills.cue(player, "breath", BREATH_TICKS);
+		// 월드 이펙트(시선을 따라가는 원뿔·심지·입 앞 빛, 클라이언트 SkillFxRenderer)
+		com.mayhem.fx.SkillFx.spawn(player.level(), player.position(), "dragon_breath", (float) BREATH_RANGE, BREATH_TICKS, player);
 		return true;
 	}
 
@@ -209,7 +215,7 @@ public final class Pyromancer {
 		}
 	}
 
-	/** 브레스 1 tick: 원뿔 모양 입자(판정 원뿔과 같은 크기), 이어지는 숨소리, 시작부터 20 tick마다 피해. */
+	/** 브레스 1 tick: 원뿔 모양 입자(판정 원뿔과 같은 크기), 5 tick마다 숨소리, 2 tick마다 발사음, 시작부터 5 tick마다 피해. */
 	private static void breathe(ServerPlayer owner, Breath breath, int now) {
 		ServerLevel level = owner.level();
 		Vec3 eye = owner.getEyePosition();
@@ -220,26 +226,32 @@ public final class Pyromancer {
 			// 원뿔 단면 반지름 = 거리 × tan(30°). 가우스 퍼짐이라 반지름의 절반을 표준편차로 쓴다
 			double spread = distance * tan * 0.5;
 			Vec3 at = eye.add(look.scale(distance));
-			level.sendParticles(net.minecraft.core.particles.PowerParticleOption.create(ParticleTypes.DRAGON_BREATH, 1F), at.x, at.y, at.z, 3, spread, spread, spread, 0.01);
-			level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 2, spread, spread, spread, 0.01);
+			// 용의 숨결 입자 17개/tick(예전 24개에서 30% 줄임), 화염 입자는 쓰지 않는다(월드 이펙트가 대신함)
+			level.sendParticles(net.minecraft.core.particles.PowerParticleOption.create(ParticleTypes.DRAGON_BREATH, 1F), at.x, at.y, at.z, i == 8 ? 3 : 2, spread, spread, spread, 0.01);
 			level.sendParticles(ParticleTypes.PORTAL, at.x, at.y, at.z, 3, spread, spread, spread, 0.1);
 		}
 		int elapsed = now - breath.startTick();
-		if (elapsed % 8 == 0) {
+		// 0.25초마다: 숨소리가 끊기지 않게 겹친다
+		if (elapsed % 5 == 0) {
 			level.playSound(null, owner.getX(), owner.getY(), owner.getZ(), ModSounds.SKILL_BREATH_LOOP, SoundSource.PLAYERS,
 					1F, 0.9F + owner.getRandom().nextFloat() * 0.2F);
 		}
-		if (elapsed % 20 != 0) {
+		// 0.1초(2 tick)마다 화염구 발사음: 계속 뿜어내는 느낌
+		if (elapsed % 2 == 0) {
+			level.playSound(null, owner.getX(), owner.getY(), owner.getZ(), ModSounds.SKILL_BREATH, SoundSource.PLAYERS, 1F,
+					0.9F + owner.getRandom().nextFloat() * 0.2F);
+		}
+		// 0.25초마다 피해(쓰는 즉시 포함 3초에 12번)
+		if (elapsed % BREATH_HIT_INTERVAL != 0) {
 			return;
 		}
-		level.playSound(null, owner.getX(), owner.getY(), owner.getZ(), ModSounds.SKILL_BREATH, SoundSource.PLAYERS, 1F,
-				0.9F + owner.getRandom().nextFloat() * 0.2F);
 		for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, owner.getBoundingBox().inflate(BREATH_RANGE),
 				e -> e != owner && e.isAlive() && !e.isSpectator()
 						&& e.getBoundingBox().getCenter().distanceToSqr(eye) <= BREATH_RANGE * BREATH_RANGE
 						&& e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > Math.cos(Math.toRadians(30))
 						&& owner.hasLineOfSight(e) && !owner.getUUID().equals(TamerBonus.owner(e)))) {
-			AugmentDamage.deal(owner, entity, source(owner, DamageTypes.DRAGON_BREATH), 4 * breath.power(), false);
+			AugmentDamage.deal(owner, entity, source(owner, DamageTypes.DRAGON_BREATH),
+					BREATH_HIT_DAMAGE * breath.power() * (entity instanceof net.minecraft.world.entity.monster.Enemy ? BREATH_MONSTER_MULTIPLIER : 1F), false);
 		}
 	}
 }

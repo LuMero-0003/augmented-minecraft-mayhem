@@ -81,6 +81,7 @@ public class Mayhem implements ModInitializer {
 		AugmentNetworking.register();
 		com.mayhem.augment.Graveyard.register();
 		com.mayhem.combat.DamageCredit.register();
+		com.mayhem.fx.SkillFx.register();
 		AdminNetworking.register();
 		AugmentXpSources.register();
 		com.mayhem.augment.OreXp.register();

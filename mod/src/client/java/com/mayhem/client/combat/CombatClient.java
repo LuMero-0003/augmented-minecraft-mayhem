@@ -30,6 +30,10 @@ public final class CombatClient {
 				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, AxeThrow.KEY.identifier());
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, key,
 				(EntityRendererProvider<com.mayhem.combat.ThrownAxe>) ThrownAxeRenderer::new);
+		// 스킬 월드 이펙트
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(
+				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, com.mayhem.fx.SkillFx.KEY.identifier()),
+				(EntityRendererProvider<com.mayhem.fx.SkillFx>) com.mayhem.client.fx.SkillFxRenderer::new);
 		// 불사조 알: 바닐라 마그마 큐브 렌더러(PhoenixEgg는 MagmaCube를 상속)
 		ResourceKey<EntityRendererProvider<?>> egg = ResourceKey.create(
 				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, com.mayhem.combat.Phoenix.KEY.identifier());

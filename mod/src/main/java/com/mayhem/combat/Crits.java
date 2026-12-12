@@ -3,7 +3,7 @@ package com.mayhem.combat;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.stealth.Assassin;
-import net.minecraft.core.particles.ParticleTypes;
+import com.mayhem.fx.SkillFx;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -12,6 +12,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * 모드 치명타(2026-12-13 결정). 바닐라 낙하 치명타와 별개로 굴리므로 둘이 겹치면 1.5 × 1.5배가 된다.
@@ -24,6 +25,8 @@ import net.minecraft.world.entity.projectile.Projectile;
  * </ul>
  */
 public final class Crits {
+	/** 치명타 월드 이펙트 수명(tick). 2026-12-12: 8 → 13(0.25초 더 유지). */
+	public static final int CRIT_FX_TICKS = 13;
 	private Crits() {
 	}
 
@@ -63,8 +66,15 @@ public final class Crits {
 	private static void effects(ServerPlayer attacker, LivingEntity target) {
 		ServerLevel level = attacker.level();
 		double y = target.getY() + target.getBbHeight() * 0.6;
-		level.sendParticles(ParticleTypes.CRIT, target.getX(), y, target.getZ(), 16, 0.3, 0.3, 0.3, 0.25);
-		level.sendParticles(ParticleTypes.ENCHANTED_HIT, target.getX(), y, target.getZ(), 10, 0.3, 0.3, 0.3, 0.2);
+		// 고유 월드 이펙트(별 불꽃·X자 베기·불똥·고리, 클라이언트 SkillFxRenderer "crit"). 크기는 대상 키에 비례
+		float size = Math.clamp(target.getBbHeight() * 0.15F, 0.2F, 0.8F);
+		// 연속 치명타가 겹쳐 보이지 않게 터지는 자리를 몸통 안에서 살짝씩 흔든다
+		var random = attacker.getRandom();
+		double spread = target.getBbWidth() * 0.35;
+		Vec3 at = new Vec3(target.getX() + (random.nextDouble() - 0.5) * 2 * spread,
+				y + (random.nextDouble() - 0.5) * target.getBbHeight() * 0.3,
+				target.getZ() + (random.nextDouble() - 0.5) * 2 * spread);
+		SkillFx.spawn(level, at, "crit", size, CRIT_FX_TICKS, null);
 		level.playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.SKILL_CRIT, SoundSource.PLAYERS,
 				1F, 0.95F + attacker.getRandom().nextFloat() * 0.15F);
 	}

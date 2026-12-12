@@ -1,0 +1,116 @@
+package com.mayhem.client;
+
+import com.mayhem.augment.ModAttributes;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Set;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.gizmos.Gizmos;
+import net.minecraft.gizmos.TextGizmo;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * 상태창!(치트, 2026-12-12): 속성 {@code mayhem:status_window} &gt; 0이면 커서(조준선) 근처 대상의 현재 체력·방어력(+방어 강도)을
+ * 머리 위에 글자로 표시한다. 체력·최대 체력·방어력·방어 강도는 바닐라가 모든 생명체에 대해 클라이언트로 동기화하는 값이라
+ * 서버 패킷이 필요 없다. 배틀로얄 추가 효과: 전투 중 한 번 띄운 대상은 전투가 끝날 때까지 계속 표시.
+ */
+public final class StatusWindowClient {
+	/** 조준선에서 이 각도 안·이 거리 안의 대상 중 가장 가까운 각도. */
+	private static final double MAX_ANGLE_COS = Math.cos(Math.toRadians(6));
+	private static final double RANGE = 32;
+	private static final int HEALTH_COLOR = 0xFFFF5555;
+	private static final int ARMOR_COLOR = 0xFFC8D2DC;
+	private static final float SCALE = 0.3F;
+	/** 배틀로얄 전투 중 고정한 대상(엔티티 id). 전투가 끝나면 비운다. */
+	private static final Set<Integer> PINNED = new LinkedHashSet<>();
+
+	private StatusWindowClient() {
+	}
+
+	public static void tick(Minecraft minecraft) {
+		var player = minecraft.player;
+		if (player == null || minecraft.level == null || ModAttributes.value(player, ModAttributes.STATUS_WINDOW) <= 0) {
+			PINNED.clear();
+			return;
+		}
+		LivingEntity target = aimed(minecraft);
+		boolean pin = ClientAugmentState.battleRoyale() && ClientSkillState.inCombat();
+		if (!pin) {
+			PINNED.clear();
+		} else if (target != null) {
+			PINNED.add(target.getId());
+		}
+		if (target == null && PINNED.isEmpty()) {
+			return;
+		}
+		try (var collection = minecraft.collectPerTickGizmos()) {
+			if (target != null) {
+				draw(target);
+			}
+			PINNED.removeIf(id -> {
+				Entity entity = minecraft.level.getEntity(id);
+				if (!(entity instanceof LivingEntity living) || !living.isAlive()) {
+					return true;
+				}
+				if (living != target) {
+					draw(living);
+				}
+				return false;
+			});
+		}
+	}
+
+	/** 조준선이 가리키는 생명체, 없으면 조준선에서 가장 가까운 각도의 보이는 생명체. */
+	private static @Nullable LivingEntity aimed(Minecraft minecraft) {
+		var player = minecraft.player;
+		if (minecraft.crosshairPickEntity instanceof LivingEntity hit && valid(hit, player)) {
+			return hit;
+		}
+		Vec3 eye = player.getEyePosition();
+		Vec3 look = player.getLookAngle();
+		LivingEntity best = null;
+		double bestCos = MAX_ANGLE_COS;
+		for (LivingEntity entity : minecraft.level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(RANGE),
+				e -> valid(e, player))) {
+			Vec3 to = entity.getBoundingBox().getCenter().subtract(eye);
+			double distance = to.length();
+			if (distance > RANGE || distance < 1.0E-3) {
+				continue;
+			}
+			double cos = to.scale(1 / distance).dot(look);
+			if (cos > bestCos && player.hasLineOfSight(entity)) {
+				bestCos = cos;
+				best = entity;
+			}
+		}
+		return best;
+	}
+
+	private static boolean valid(LivingEntity entity, net.minecraft.world.entity.player.Player player) {
+		return entity != player && entity.isAlive() && !entity.isSpectator() && !(entity instanceof ArmorStand)
+				&& !entity.isInvisibleTo(player);
+	}
+
+	private static void draw(LivingEntity entity) {
+		Vec3 top = entity.position().add(0, entity.getBbHeight() + 0.75, 0);
+		String health = I18n.get("mayhem.status_window.health", number(entity.getHealth() + entity.getAbsorptionAmount()),
+				number(entity.getMaxHealth()));
+		String armor = I18n.get("mayhem.status_window.armor", number(entity.getArmorValue()),
+				number(entity.getAttributeValue(Attributes.ARMOR_TOUGHNESS)));
+		Gizmos.billboardText(health, top.add(0, 0.25, 0), TextGizmo.Style.forColorAndCentered(HEALTH_COLOR).withScale(SCALE))
+				.setAlwaysOnTop();
+		Gizmos.billboardText(armor, top, TextGizmo.Style.forColorAndCentered(ARMOR_COLOR).withScale(SCALE)).setAlwaysOnTop();
+	}
+
+	/** 소수점 한 자리(정수면 정수만). */
+	private static String number(double value) {
+		double rounded = Math.round(value * 10) / 10.0;
+		return rounded == Math.rint(rounded) ? Long.toString(Math.round(rounded)) : String.format(Locale.ROOT, "%.1f", rounded);
+	}
+}

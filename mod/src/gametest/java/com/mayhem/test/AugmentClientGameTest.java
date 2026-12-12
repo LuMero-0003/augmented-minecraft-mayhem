@@ -162,9 +162,9 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.waitFor(mc -> com.mayhem.client.LootSenseClient.positions().isEmpty());
 			world.getServer().runCommand("clear @a mayhem:explorer_compass");
 
-			// 7b) 새 스킬 후처리 연출(셰이더 로드 확인은 runClientGameTest 로그) + 치명타 피해량 표시
+			// 7b) 스킬 후처리 연출이 적용된다(셰이더 로드 오류는 runClientGameTest 로그)
 			context.runOnClient(mc -> ClientSettings.get().postEffectLevel = ClientSettings.PostEffectLevel.HIGH);
-			for (String cue : java.util.List.of("crit", "thorns", "lightning", "spin_slash", "breath")) {
+			for (String cue : java.util.List.of("crit", "thorns", "lightning", "breath", "teleport", "shadow_step")) {
 				context.runOnClient(mc -> {
 					com.mayhem.client.fx.VisualCueManager.stop();
 					com.mayhem.client.fx.VisualCueManager.play(cue, 12);
@@ -172,22 +172,16 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 				context.waitTicks(3);
 				require(context.computeOnClient(mc -> mc.gameRenderer.getAppliedPostEffects().stream()
 						.anyMatch(id -> id.getPath().startsWith("skill/" + cue + "_high_f"))), "cue applied: " + cue);
-				context.takeScreenshot(TestScreenshotOptions.of("cue_" + cue));
 			}
 			context.runOnClient(mc -> com.mayhem.client.fx.VisualCueManager.stop());
 			context.runOnClient(mc -> ClientSettings.get().postEffectLevel = ClientSettings.PostEffectLevel.OFF);
-			world.getServer().runCommand("execute as @p at @s run summon minecraft:cow ^ ^ ^2 {NoAI:1b}");
+			// 7c) 스킬 월드 이펙트 엔티티가 클라이언트에 도착한다(모양은 확인 끝, 스크린샷 없음)
 			world.getServer().runOnServer(s -> {
 				var p = s.getPlayerList().getPlayers().getFirst();
-				var cow = s.overworld().getEntitiesOfClass(net.minecraft.world.entity.animal.cow.Cow.class,
-						p.getBoundingBox().inflate(4)).getFirst();
-				p.getAttribute(com.mayhem.augment.ModAttributes.CRIT_CHANCE).setBaseValue(1);
-				cow.hurtServer(s.overworld(), s.overworld().damageSources().playerAttack(p), 4);
-				p.getAttribute(com.mayhem.augment.ModAttributes.CRIT_CHANCE).setBaseValue(0.2);
+				com.mayhem.fx.SkillFx.spawn(p.level(), p.position(), "crit", 1F, 8, null);
 			});
-			context.waitTicks(5);
-			context.takeScreenshot(TestScreenshotOptions.of("damage_number_crit"));
-			world.getServer().runCommand("kill @e[type=minecraft:cow]");
+			context.waitFor(mc -> java.util.stream.StreamSupport.stream(mc.level.entitiesForRendering().spliterator(), false)
+					.anyMatch(e -> e instanceof com.mayhem.fx.SkillFx fx && "crit".equals(fx.kind())));
 
 			// 8) 관리자 메뉴: M 키 → 게임 탭 → 증강 탭에서 철 가중치 수정·적용 → 플레이어 탭에서 선택권 지급
 			world.getServer().runCommand("kill @e[type=minecraft:husk]");
@@ -382,36 +376,7 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 					"forfeit gives an iron fragment");
 			context.waitFor(mc -> mc.gui.screen() == null);
 
-			// 12) 디자인 확인용: 다이아·네더라이트 등장 연출(HIGH) 중간 프레임과 카드 화면
 			context.runOnClient(mc -> ClientSettings.get().postEffectLevel = ClientSettings.PostEffectLevel.HIGH);
-			for (String tier : List.of("diamond", "netherite")) {
-				if (tier.equals("diamond")) {
-					world.getServer().runOnServer(s -> GameState.get(s).setTierWeights(new com.mayhem.augment.TierWeights(0, 0, 1)));
-					world.getServer().runOnServer(s -> AugmentService.grantTokens(s.getPlayerList().getPlayers().getFirst(), 1));
-					context.waitFor(mc -> ClientAugmentState.tokens() > 0);
-					context.getInput().pressKey(AugmentKeys.OPEN);
-				} else {
-					// 네더라이트는 추첨에서 제외되므로 서버에서 직접 후보를 연다
-					world.getServer().runOnServer(s -> {
-						net.minecraft.server.level.ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
-						p.setAttached(com.mayhem.augment.ModAttachments.PLAYER_AUGMENTS, AugmentService.data(p).withOffer(
-								java.util.Optional.of(new com.mayhem.augment.AugmentOffer(com.mayhem.augment.AugmentTier.NETHERITE,
-										List.of(new com.mayhem.augment.AugmentOffer.Slot(Mayhem.id("ancient_core"), false))))));
-						com.mayhem.network.AugmentNetworking.sync(p);
-					});
-					context.getInput().pressKey(AugmentKeys.OPEN);
-				}
-				context.waitForScreen(AugmentScreen.class);
-				context.waitTicks(4);
-				context.takeScreenshot(TestScreenshotOptions.of("reveal_" + tier + "_early"));
-				context.waitTicks(5);
-				context.takeScreenshot(TestScreenshotOptions.of("reveal_" + tier + "_mid"));
-				context.waitTicks(20);
-				context.takeScreenshot(TestScreenshotOptions.of("cards_" + tier));
-				context.clickScreenButton("Forfeit +" + (tier.equals("diamond") ? 4 : 8));
-				context.waitFor(mc -> mc.gui.screen() == null);
-			}
-
 			// 13) 효과 엔진: 액티브 단축바 + 스킬 연출(돌진·충격파·광폭화) + 조건형 패시브(기사회생)
 			world.getServer().runOnServer(s -> {
 				net.minecraft.server.level.ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
@@ -494,26 +459,6 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.waitFor(mc -> mc.gui.screen() == null);
 			context.waitTicks(2);
 			context.takeScreenshot(TestScreenshotOptions.of("active_bar_empty_slot"));
-
-			// 14) 정예 몹 표시: 강화 1·2·3개 몹의 색별 입자 오라 + 이름 ★
-			world.getServer().runOnServer(s -> {
-				net.minecraft.server.level.ServerPlayer p = s.getPlayerList().getPlayers().getFirst();
-				p.setYRot(0F);
-				p.setXRot(10F);
-				p.connection.teleport(p.getX(), p.getY(), p.getZ(), 0F, 10F);
-				String[][] sets = {{"toughened"}, {"toughened", "grave_strength"}, {"toughened", "grave_strength", "enraged"}};
-				for (int i = 0; i < 3; i++) {
-					var zombie = net.minecraft.world.entity.EntityTypes.ZOMBIE.create(p.level(),
-							net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-					zombie.setPos(p.getX() - 2.5 + i * 2.5, p.getY(), p.getZ() + 5);
-					zombie.setNoAi(true);
-					p.level().addFreshEntity(zombie);
-					com.mayhem.monster.MonsterAugments.apply(zombie,
-							java.util.Arrays.stream(sets[i]).map(Mayhem::id).toList());
-				}
-			});
-			context.waitTicks(25);
-			context.takeScreenshot(TestScreenshotOptions.of("elite_aura"));
 
 			world.getServer().runCommand("mayhem reset");
 			world.getServer().runOnServer(s -> GameState.get(s).setTierWeights(com.mayhem.augment.TierWeights.DEFAULT));

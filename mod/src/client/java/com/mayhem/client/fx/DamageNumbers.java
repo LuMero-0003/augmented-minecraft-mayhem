@@ -5,11 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.Holder;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.gizmos.TextGizmo;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
 
@@ -18,12 +15,15 @@ import net.minecraft.world.phys.Vec3;
  * 대상 머리 위에 숫자를 띄우고 위로 떠오르며 사라진다.
  * <ul>
  * <li>일반: 주황 숫자만.</li>
- * <li>치명타(증강 치명타·바닐라 낙하 치명타): 치명타 연출(후처리 {@code crit})과 같은 붉은 숫자 + 위에 작은 흰 글씨로 최종 배율
- * (둘 다면 곱한 값). 본인에게만 들리는 치명타 효과음.</li>
+ * <li>증강 치명타: 치명타 연출(후처리 {@code crit})과 같은 붉은 숫자(치명타음은 서버가 대상 위치에서 재생).</li>
+ * <li>바닐라 낙하 치명타만: 일반 피해처럼 주황 숫자(연출·효과음 없음).</li>
+ * <li>배율이 1보다 크면 위에 작은 흰 글씨로 최종 배율(둘 다면 곱한 값).</li>
  * </ul>
  */
 public final class DamageNumbers {
-	private static final int LIFE = 24;
+	/** 표시 시간(tick)과 떠오르는 높이(칸). 2026-12-12: 너무 빨리 올라가서 24 tick·0.9칸 → 28 tick·0.75칸, 시작 속도도 완만하게. */
+	private static final int LIFE = 28;
+	private static final double RISE = 0.75;
 	private static final int ORANGE = 0xFFFF9A2E;
 	private static final int CRIT = 0xFFFF3A28;
 	private static final int WHITE = 0xFFFFFFFF;
@@ -51,7 +51,8 @@ public final class DamageNumbers {
 	public static void accept(DamageNumberPayload payload) {
 		Minecraft minecraft = Minecraft.getInstance();
 		float multiplier = payload.critMultiplier() * (payload.vanillaCrit() ? 1.5F : 1F);
-		boolean crit = payload.critMultiplier() > 1.0001F || payload.vanillaCrit();
+		// 아수라장 치명타만 치명타로 꾸민다(바닐라 낙하 치명타는 배율 표시만)
+		boolean crit = payload.critMultiplier() > 1.0001F;
 		double drift = (minecraft.level != null ? minecraft.level.getRandom().nextDouble() - 0.5 : 0) * 0.6;
 		if (LIVE.size() > 64) {
 			LIVE.removeFirst();
@@ -60,8 +61,7 @@ public final class DamageNumbers {
 				multiplier, crit, drift)));
 		if (crit) {
 			VisualCueManager.play("crit", 6);
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.PLAYER_ATTACK_STRONG), 1.35F, 0.6F));
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.AMETHYST_BLOCK_CHIME), 1.8F, 0.8F));
+			// 치명타음은 서버가 대상 위치에서 skill.crit(전용 효과음)으로 재생한다. 본인 전용 바닐라 소리는 겹쳐서 뺐다(2026-12-12)
 		}
 	}
 
@@ -93,12 +93,12 @@ public final class DamageNumbers {
 				float t = live.age / (float) LIFE;
 				float alpha = Math.clamp((1F - t) * 2.2F, 0F, 1F);
 				// 처음엔 빠르게, 점점 느리게 떠오른다
-				Vec3 at = e.at().add(e.drift() * t, 0.9 * (1 - (1 - t) * (1 - t)), 0);
+				Vec3 at = e.at().add(e.drift() * t, RISE * (1 - Math.pow(1 - t, 1.8)), 0);
 				float pop = e.crit() ? CRIT_SCALE * (1F + 0.35F * Math.max(0F, 1F - live.age / 4F)) : NUMBER_SCALE;
 				Gizmos.billboardText(e.text(), at,
 						TextGizmo.Style.forColorAndCentered(ARGB.multiplyAlpha(e.crit() ? CRIT : ORANGE, alpha)).withScale(pop))
 						.setAlwaysOnTop();
-				if (e.crit()) {
+				if (e.multiplier() > 1.0001F) {
 					Gizmos.billboardText("x" + multiplier(e.multiplier()), at.add(0, 0.26, 0),
 							TextGizmo.Style.forColorAndCentered(ARGB.multiplyAlpha(WHITE, alpha)).withScale(MULTIPLIER_SCALE))
 							.setAlwaysOnTop();

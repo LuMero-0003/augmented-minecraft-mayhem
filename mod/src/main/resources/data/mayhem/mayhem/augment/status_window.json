@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "cheat"
+  ],
+  "icon": "minecraft:name_tag",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:status_window",
+      "amount": 1
+    }
+  ]
+}

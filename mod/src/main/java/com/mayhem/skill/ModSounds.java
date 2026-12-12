@@ -31,6 +31,7 @@ public final class ModSounds {
 	public static final Holder<SoundEvent> SKILL_DODGE = register("skill.dodge");
 	public static final Holder<SoundEvent> SKILL_BREATH = register("skill.breath");
 	public static final Holder<SoundEvent> SKILL_BREATH_LOOP = register("skill.breath_loop");
+	public static final Holder<SoundEvent> SKILL_SPIN_SLASH = register("skill.spin_slash");
 	public static final Holder<SoundEvent> SKILL_SPIN_HIT = register("skill.spin_hit");
 	public static final Holder<SoundEvent> SKILL_AXE_HIT = register("skill.axe_hit");
 	public static final Holder<SoundEvent> SKILL_PHOENIX = register("skill.phoenix");

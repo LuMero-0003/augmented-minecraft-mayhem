@@ -37,7 +37,9 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class Swordsman {
 	public static final double AIR_SWEEP_RANGE = 3;
-	public static final double SPIN_RADIUS = 3;
+	public static final double SPIN_RADIUS = 3.75;
+	/** 회전 베기 바닥 소용돌이 지속 시간(tick). */
+	public static final int SPIN_FX_TICKS = 11;
 
 	private Swordsman() {
 	}
@@ -92,23 +94,28 @@ public final class Swordsman {
 				hitAny |= AugmentDamage.deal(player, target, player.damageSources().playerAttack(player), damage, false);
 			}
 		}
-		// 판정 반경(SPIN_RADIUS)과 같은 원: 칼날 궤적 + 바깥 테두리
-		for (int i = 0; i < 16; i++) {
-			double angle = Math.PI * 2 * i / 16;
-			double r = SPIN_RADIUS - 0.6;
-			level.sendParticles(ParticleTypes.SWEEP_ATTACK, player.getX() + Math.cos(angle) * r, player.getY() + 1,
-					player.getZ() + Math.sin(angle) * r, 1, 0, 0, 0, 0);
-			level.sendParticles(ParticleTypes.CRIT, player.getX() + Math.cos(angle) * SPIN_RADIUS, player.getY() + 0.9,
-					player.getZ() + Math.sin(angle) * SPIN_RADIUS, 2, 0.05, 0.15, 0.05, 0.0);
+		// 판정 반경(SPIN_RADIUS)에 맞춘 허리 높이 소용돌이(월드 이펙트, 클라이언트 SkillFxRenderer) + 바깥 불티
+		// 화면 후처리는 쓰지 않는다(시야를 가림, 2026-12-12 결정)
+		com.mayhem.fx.SkillFx.spawn(level, player.position(), "spin_slash", (float) SPIN_RADIUS, SPIN_FX_TICKS, player);
+		for (int i = 0; i < 24; i++) {
+			double angle = Math.PI * 2 * i / 24;
+			level.sendParticles(ParticleTypes.SMALL_FLAME, player.getX() + Math.cos(angle) * SPIN_RADIUS, player.getY() + 0.9,
+					player.getZ() + Math.sin(angle) * SPIN_RADIUS, 1, 0.1, 0.2, 0.1, 0.02);
+			if (i % 2 == 0) {
+				level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX() + Math.cos(angle) * (SPIN_RADIUS + 0.7),
+						player.getY() + 0.8, player.getZ() + Math.sin(angle) * (SPIN_RADIUS + 0.7), 1, 0.05, 0.05, 0.05, 0.0);
+			}
 		}
+		// 시전음: 날카로운 칼바람(skill.spin_slash) + 높은 휘두름
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), com.mayhem.skill.ModSounds.SKILL_SPIN_SLASH,
+				SoundSource.PLAYERS, 1.2F, 1F);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP,
-				SoundSource.PLAYERS, 1.2F, 0.8F);
+				SoundSource.PLAYERS, 1F, 1.45F);
 		if (hitAny) {
 			// 맞힌 수와 관계없이 한 번만
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), com.mayhem.skill.ModSounds.SKILL_SPIN_HIT,
 					SoundSource.PLAYERS, 1F, 0.95F + player.getRandom().nextFloat() * 0.1F);
 		}
-		com.mayhem.skill.Skills.cue(player, "spin_slash", 10);
 		return true;
 	}
 

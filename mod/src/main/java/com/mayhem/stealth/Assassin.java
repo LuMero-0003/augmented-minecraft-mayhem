@@ -190,6 +190,7 @@ public final class Assassin {
 				player.resetFallDistance();
 				level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 1, at.z, 20, 0.3, 0.5, 0.3, 0.02);
 				Skills.sound(player, ModSounds.SKILL_TELEPORT, 0.8F);
+				Skills.cue(player, "shadow_step", 10);
 				return true;
 			}
 		}

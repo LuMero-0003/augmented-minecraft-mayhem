@@ -83,6 +83,8 @@ public final class ModAttributes {
 	// 치트 배틀로얄 3단계·상인 4단계
 	public static final Holder<Attribute> CHEAT_REVEAL = server("cheat_reveal", 1);
 	public static final Holder<Attribute> MERCHANT_SPECIAL = server("merchant_special", 1);
+	/** 상태창!(치트, 2026-12-12): >0이면 커서 근처 대상의 체력·방어력을 머리 위에 표시(클라이언트 StatusWindowClient). */
+	public static final Holder<Attribute> STATUS_WINDOW = synced("status_window", 1);
 
 	private ModAttributes() {
 	}

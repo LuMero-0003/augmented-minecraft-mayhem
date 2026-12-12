@@ -169,8 +169,10 @@ public final class Companions {
 			mob = wolf;
 		} else {
 			PolarBear bear = EntityTypes.POLAR_BEAR.create(level, EntitySpawnReason.MOB_SUMMONED);
-			bear.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60);
-			bear.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(10);
+			// 흉포한 북극곰(2026-12-12): 바닐라 북극곰(체력 30·공격력 6)보다 크기·체력·공격력 크게, 예전 60·10에서 +50%
+			bear.getAttribute(Attributes.MAX_HEALTH).setBaseValue(90);
+			bear.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(15);
+			bear.getAttribute(Attributes.SCALE).setBaseValue(1.5);
 			bear.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.3);
 			mob = bear;
 		}

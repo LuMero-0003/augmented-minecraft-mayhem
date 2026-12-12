@@ -156,6 +156,27 @@ def skill_denied():
     return bandpass(buzz, 60, 1200)
 
 
+# 아수라장 치명타(2026-12-12): ① 높고 밝은 금속성 "칭"(비조화 배음, 0.05초 안 감쇠) ② 짧은 베기 "샥"(고역 노이즈가 아래로 쓸림)
+# ③ 낮은 "쿵"(80→50Hz). 잔향 없이 0.35초.
+def crit():
+    n = int(SR * 0.35)
+    x = np.arange(n) / SR
+    ting = sum(a * sine(f, n) for f, a in ((3150, 1.0), (4720, 0.6), (6890, 0.35), (8300, 0.2))) * env(n, 0.0005, 0.07, 4)
+    slash = sweep_filter(noise(n), 7000, 1800, 0.5) * env(n, 0.004, 0.06, 4)
+    thud = sine(np.linspace(85, 48, n), n) * env(n, 0.002, 0.12, 4)
+    click = bandpass(noise(n), 2000, 10000) * env(n, 0.0002, 0.008, 5)
+    return np.tanh(1.6 * (ting * 0.45 + slash * 0.9 + thud * 1.0 + click * 0.6)) * (x < 0.35)
+
+
+def crit_b():
+    """B: 칭을 더 길고 맑게(종소리처럼 울림), 베기는 짧게, 쿵은 더 깊게."""
+    n = int(SR * 0.4)
+    ting = sum(a * sine(f, n) for f, a in ((2640, 1.0), (3960, 0.5), (5810, 0.4), (7920, 0.25))) * env(n, 0.0005, 0.14, 4)
+    slash = sweep_filter(noise(n), 9000, 2500, 0.4) * env(n, 0.002, 0.035, 4)
+    thud = sine(np.linspace(70, 40, n), n) * env(n, 0.002, 0.16, 4)
+    body = bandpass(noise(n), 150, 900) * env(n, 0.001, 0.05, 4)
+    return np.tanh(1.5 * (ting * 0.5 + slash * 0.8 + thud * 1.1 + body * 0.5))
+
 SOUNDS = {
     "skill/dash": dash,
     "skill/shockwave": shockwave,
@@ -165,6 +186,8 @@ SOUNDS = {
     "skill/frenzy": frenzy,
     "ui/cooldown_ready": cooldown_ready,
     "ui/skill_denied": skill_denied,
+    "skill/crit": crit,
+    "skill/crit_b": crit_b,
 }
 
 

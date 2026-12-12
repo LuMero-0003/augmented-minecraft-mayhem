@@ -112,8 +112,12 @@ public final class DualBlades {
 				0.8F, 1.4F + attacker.getRandom().nextFloat() * 0.2F);
 		// 추가 타격은 밀쳐내지 않는다(2026-12-13): 맞기 전 속도로 되돌린다
 		net.minecraft.world.phys.Vec3 motion = target.getDeltaMovement();
-		AugmentDamage.deal(attacker, target, attacker.damageSources().playerAttack(attacker), echo.amount(), true);
+		boolean hurt = AugmentDamage.deal(attacker, target, attacker.damageSources().playerAttack(attacker), echo.amount(), true);
 		target.setDeltaMovement(motion);
+		if (hurt) {
+			// 보조 손 검도 주 손처럼 적중마다 내구도 1(2026-12-12)
+			attacker.getOffhandItem().hurtAndBreak(1, attacker, net.minecraft.world.entity.EquipmentSlot.OFFHAND);
+		}
 		target.needsSync = true;
 	}
 }

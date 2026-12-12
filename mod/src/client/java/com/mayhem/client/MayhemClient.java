@@ -95,6 +95,7 @@ public class MayhemClient implements ClientModInitializer {
 			LootSenseClient.tick(client);
 		com.mayhem.client.fx.DamageNumbers.tick(client);
 			OreSenseClient.tick(client);
+			StatusWindowClient.tick(client);
 		});
 		HudElementRegistry.addLast(Mayhem.id("augment_hint"), new AugmentHud());
 		HudElementRegistry.addLast(Mayhem.id("clear_objectives"), new ClearHud());
