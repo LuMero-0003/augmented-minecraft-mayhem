@@ -33,6 +33,8 @@ public final class ExtraSkills {
 	public static final int GRAVITY_TICKS = 60;
 	public static final int GRAVITY_FORM_TICKS = 10;
 	public static final int GRAVITY_SLOW_TICKS = 40;
+	/** 중력장 소리 음량: 1보다 크면 바닐라처럼 들리는 거리가 16칸 × 음량으로 늘어난다(3 = 48칸). */
+	public static final float GRAVITY_VOLUME = 3F;
 	public static final int THRILL_TICKS = 60;
 	public static final int THRILL_MAX = 3;
 	public static final double THRILL_PER_STACK = 0.15;
@@ -113,7 +115,7 @@ public final class ExtraSkills {
 		WELLS.add(new Well(player.getUUID(), level, center, level.getServer().getTickCount(), GRAVITY_DAMAGE * c.power(),
 				new java.util.HashSet<>()));
 		com.mayhem.fx.SkillFx.spawn(level, center, "gravity_well", (float) GRAVITY_RADIUS, GRAVITY_TICKS, null);
-		level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_GRAVITY_WELL, SoundSource.PLAYERS, 1.2F, 1F);
+		level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_GRAVITY_WELL, SoundSource.PLAYERS, GRAVITY_VOLUME, 1F);
 		Skills.cue(player, "teleport", 10);
 		return true;
 	}
@@ -145,7 +147,7 @@ public final class ExtraSkills {
 				return false;
 			}
 			if (age == GRAVITY_FORM_TICKS) {
-				level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_GRAVITY_PULL, SoundSource.PLAYERS, 1F, 1F);
+				level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_GRAVITY_PULL, SoundSource.PLAYERS, GRAVITY_VOLUME, 1F);
 			}
 			net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(center, center).inflate(GRAVITY_RADIUS);
 			boolean hitAny = false;
@@ -177,7 +179,7 @@ public final class ExtraSkills {
 				}
 			}
 			if (hitAny) {
-				level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_GRAVITY_HIT, SoundSource.PLAYERS, 1F, 1F);
+				level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_GRAVITY_HIT, SoundSource.PLAYERS, GRAVITY_VOLUME * 0.7F, 1F);
 			}
 			if (age % 2 == 0) {
 				// 범위 가장자리에서 블랙홀로 빨려 드는 입자

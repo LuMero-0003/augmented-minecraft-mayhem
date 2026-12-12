@@ -27,6 +27,40 @@ def place(track, clip, at):
     return track
 
 
+def remove_tones(audio, sr, min_freq=1000.0, prominence_db=18.0):
+    """계속 울리는 순음(귀 아픈 '삐-')을 찾아 좁은 노치 필터로 지운다(2026-12-13: 산데비스탄 2.5kHz).
+    전체 평균 스펙트럼에서 min_freq 위의 봉우리 중 주변 중앙값보다 prominence_db 이상 큰 것을 지운다."""
+    from scipy import signal
+    freqs, power = signal.welch(audio, sr, nperseg=8192)
+    db = 10 * np.log10(power + 1e-20)
+    floor = signal.medfilt(db, 101)
+    peaks, _ = signal.find_peaks(db - floor, height=prominence_db, distance=20)
+    removed = []
+    for p in peaks:
+        f0 = freqs[p]
+        if f0 < min_freq or f0 > sr / 2 - 200:
+            continue
+        b, a = signal.iirnotch(f0, Q=12, fs=sr)
+        audio = signal.filtfilt(b, a, audio)
+        removed.append(round(float(f0)))
+    print("  removed tones (Hz):", removed)
+    return audio
+
+
+def sustain(clip, sr, start, end, seconds, cross=0.25, fade_out=0.35):
+    """clip[start:end]초 구간을 같은 세기로 이어 붙여 seconds초 동안 끊기지 않는 소리로 만든다(등전력 교차 페이드)."""
+    part = clip[int(sr * start):int(sr * end)]
+    n = int(sr * cross)
+    t = np.linspace(0, np.pi / 2, n)
+    out = part.copy()
+    while len(out) < sr * seconds:
+        out = np.concatenate([out[:-n], out[-n:] * np.cos(t) + part[:n] * np.sin(t), part[n:]])
+    out = out[:int(sr * seconds)]
+    k = int(sr * fade_out)
+    out[-k:] *= np.linspace(1, 0, k)
+    return out
+
+
 def finish(name, audio, sr, seconds=None):
     if seconds:
         audio = audio[: int(sr * seconds)]
@@ -38,25 +72,16 @@ def finish(name, audio, sr, seconds=None):
     print("mixed", name, round(len(audio) / sr, 2), "s")
 
 
-# 산데비스탄 시전: 깊은 저음 쿵(sandevistan c3) + 디지털 스윕·지직임(sandevistan_c c4)
-bass, sr = load("sandevistan", 3)
-glitch, _ = load("sandevistan_c", 4)
-finish("sandevistan", place(bass * 0.85, glitch * 0.9, 0), sr, 2.5)
-
-# 산데비스탄 종료: 뒤집은 디지털 스윕(되감기듯 빨려 들어감) 끝에 짧은 저음 펑(sandevistan_end c4)
-rise, sr = load("sandevistan_c", 3)
-rise = rise[::-1].copy()
-pop, _ = load("sandevistan_end", 4)
-pop_peak = int(np.argmax(np.abs(pop)))
-finish("sandevistan_end", place(rise * 0.8, pop * 0.9, max(0, len(rise) - pop_peak)), sr)
+# 산데비스탄 시전·종료음은 tools/gen_sandevistan.py가 합성한다(2026-12-13, 원본 게임 소리 분석 기반).
 
 # 중력장 시전: 서서히 부풀어 오르는 블랙홀(gravity_well_b c2) + 중음이 있는 공간 일그러짐(gravity_well c2)
 swell, sr = load("gravity_well_b", 2)
 warp, _ = load("gravity_well", 2)
 finish("gravity_well", place(swell * 0.9, warp * 0.7, 0), sr, 3.0)
 
-# 끌어당김(2.5초 동안 깔림), 블랙홀 충돌
+# 끌어당김: 끌어당기는 2.5초(ExtraSkills.GRAVITY_TICKS - GRAVITY_FORM_TICKS) 내내 끊기지 않게 세기가 고른 구간을 이어 붙인다
 pull, sr = load("gravity_pull", 4)
-finish("gravity_pull", pull, sr)
+finish("gravity_pull", sustain(pull, sr, 0.1, 1.0, 2.6), sr)
+# 블랙홀 충돌
 hit, sr = load("gravity_hit", 1)
 finish("gravity_hit", hit, sr)
