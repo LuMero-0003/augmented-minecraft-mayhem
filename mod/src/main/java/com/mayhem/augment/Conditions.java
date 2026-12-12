@@ -26,7 +26,7 @@ public final class Conditions {
 	}
 
 	public enum When implements StringRepresentable {
-		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES;
+		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING;
 
 		public static final Codec<When> CODEC = StringRepresentable.fromEnum(When::values);
 
@@ -49,6 +49,7 @@ public final class Conditions {
 				case IN_WATER -> player.isInWater();
 				case OUT_OF_WATER -> !player.isInWater();
 				case NEAR_LEAVES -> nearLeaves(player);
+				case MORNING -> morning(player);
 			};
 		}
 	}
@@ -66,6 +67,11 @@ public final class Conditions {
 
 	public static boolean night(ServerPlayer player) {
 		return hasDayCycle(player.level()) && player.level().isDarkOutside();
+	}
+
+	/** 아침: 하루 시간 0~6000(해 뜰 녘~정오), 미라클 모닝 */
+	public static boolean morning(ServerPlayer player) {
+		return hasDayCycle(player.level()) && Math.floorMod(player.level().getOverworldClockTime(), 24000L) < 6000L;
 	}
 
 	public static boolean day(ServerPlayer player) {

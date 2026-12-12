@@ -198,6 +198,11 @@ public final class SkillService {
 		}
 	}
 
+	/** 스킬·증강 효과 실행 중인지(연쇄 방지 확인용) */
+	public static boolean isRunning() {
+		return running;
+	}
+
 	/** 스킬처럼 다른 트리거 연쇄 없이 실행한다(킬 오라 등 주기 효과). */
 	public static void runGuarded(Runnable action) {
 		boolean previous = running;

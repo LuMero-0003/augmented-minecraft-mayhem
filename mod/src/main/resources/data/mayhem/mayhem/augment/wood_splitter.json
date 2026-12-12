@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "lumberjack"
+  ],
+  "icon": "mayhem:augment_icon/wood_splitter",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:extra_log",
+      "amount": 0.25
+    }
+  ]
+}

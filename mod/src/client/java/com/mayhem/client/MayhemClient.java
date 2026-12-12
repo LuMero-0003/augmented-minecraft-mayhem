@@ -72,7 +72,11 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> SkillAimClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.EnchantRevealPayload.TYPE,
 				(payload, context) -> EnchantRevealClient.apply(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.TimeWarpPayload.TYPE,
+				(payload, context) -> com.mayhem.client.fx.TimeWarpClient.receive(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+			com.mayhem.client.fx.TimeWarpClient.reset();
+			com.mayhem.client.mobility.MovementPerksClient.reset();
 			ClientAugmentState.reset();
 			com.mayhem.client.screen.ClientGraveyard.reset();
 			ClearHud.reset();
@@ -100,6 +104,8 @@ public class MayhemClient implements ClientModInitializer {
 			OreSenseClient.tick(client);
 			StatusWindowClient.tick(client);
 			SkillAimClient.tick(client);
+			com.mayhem.client.fx.TimeWarpClient.tick(client);
+			com.mayhem.client.mobility.MovementPerksClient.tick(client);
 		});
 		HudElementRegistry.addLast(Mayhem.id("augment_hint"), new AugmentHud());
 		HudElementRegistry.addLast(Mayhem.id("clear_objectives"), new ClearHud());

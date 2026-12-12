@@ -157,6 +157,11 @@ public final class Archery {
 
 	/** 발사 직후 호출(속도가 정해진 뒤). */
 	public static void onShot(LivingEntity shooter, AbstractArrow arrow) {
+		// 공중 사격 {@code mayhem:aerial_shot}: 공중에서 쏜 화살 피해 ×(1+값). 복제 화살은 원본 피해를 복사한다.
+		double aerial = spawningExtras ? 0 : com.mayhem.augment.ModAttributes.value(shooter, com.mayhem.augment.ModAttributes.AERIAL_SHOT);
+		if (aerial > 0 && !shooter.onGround() && !shooter.isInWater() && !shooter.onClimbable()) {
+			arrow.setBaseDamage(((com.mayhem.mixin.AbstractArrowAccessor) arrow).mayhem$baseDamage() * (1 + aerial));
+		}
 		if (spawningExtras || !(shooter instanceof ServerPlayer player) || !appliesTo(player, arrow.getWeaponItem())) {
 			return;
 		}

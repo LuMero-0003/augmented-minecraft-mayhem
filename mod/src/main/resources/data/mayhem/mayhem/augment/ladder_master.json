@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/ladder_master",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:climb_speed",
+      "amount": 1
+    }
+  ]
+}

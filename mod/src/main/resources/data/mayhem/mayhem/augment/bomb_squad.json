@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "engineer"
+  ],
+  "icon": "mayhem:augment_icon/bomb_squad",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:explosion_resist",
+      "amount": 0.4
+    }
+  ]
+}

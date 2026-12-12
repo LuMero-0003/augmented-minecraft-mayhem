@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/meat_lover",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:meat_lover",
+      "amount": 2
+    }
+  ]
+}

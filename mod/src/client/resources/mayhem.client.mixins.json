@@ -8,7 +8,8 @@
 		"LavaFogMixin",
 		"LocalPlayerPostEffectsMixin",
 		"MinecraftGlowingMixin",
-		"EnchantmentScreenMixin"
+		"EnchantmentScreenMixin",
+		"LocalPlayerJumpMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

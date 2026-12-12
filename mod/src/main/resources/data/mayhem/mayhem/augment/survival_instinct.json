@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "wild"
+  ],
+  "icon": "mayhem:augment_icon/survival_instinct",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:hunger_guard",
+      "amount": 0.15
+    }
+  ]
+}

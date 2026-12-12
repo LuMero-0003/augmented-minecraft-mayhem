@@ -1,0 +1,21 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/map_kit",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:map",
+      "count": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:compass",
+      "count": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:clock",
+      "count": 1
+    }
+  ]
+}

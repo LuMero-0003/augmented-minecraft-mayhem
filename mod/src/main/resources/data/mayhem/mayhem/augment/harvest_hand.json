@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "farmer"
+  ],
+  "icon": "mayhem:augment_icon/harvest_hand",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:harvest_hand",
+      "amount": 1
+    }
+  ]
+}

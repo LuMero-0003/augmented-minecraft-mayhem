@@ -47,7 +47,7 @@ public class AugmentGameTests {
 		// mayhem_test 네임스페이스는 GameTest 전용 증강(src/gametest/resources)
 		long count = AugmentRegistry.lookup(server).listElements()
 				.filter(h -> h.key().identifier().getNamespace().equals(Mayhem.MOD_ID)).count();
-		check(helper, count == 166, "expected 166 augments, got " + count);
+		check(helper, count == 218, "expected 218 augments, got " + count);
 		AugmentDefinition heart = AugmentRegistry.get(server, Mayhem.id("sturdy_heart")).orElse(null);
 		check(helper, heart != null && heart.tier() == AugmentTier.IRON && heart.icon().isPresent(),
 				"sturdy_heart should be iron with an icon");
@@ -115,7 +115,7 @@ public class AugmentGameTests {
 
 		// 모든 후보를 소진할 때까지 반복: 단일 증강 중복 없음, 중첩형은 최대치까지만, 특수 등급 미등장
 		AugmentService.clear(player);
-		AugmentService.grantTokens(player, 64);
+		AugmentService.grantTokens(player, 160);
 		int picks = 0;
 		while (AugmentService.open(player) == Result.OK) {
 			boolean empty = AugmentService.data(player).offer().orElseThrow().slots().getFirst().augment()
@@ -159,7 +159,7 @@ public class AugmentGameTests {
 	@GameTest
 	public void synergyLevelsAccumulate(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
-		check(helper, AugmentRegistry.synergies(server).listElements().count() == 29, "expected 29 synergies");
+		check(helper, AugmentRegistry.synergies(server).listElements().count() == 30, "expected 30 synergies");
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		double baseAttack = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
 		double baseArmor = player.getAttributeValue(Attributes.ARMOR);

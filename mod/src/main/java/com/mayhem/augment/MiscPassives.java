@@ -131,12 +131,14 @@ public final class MiscPassives {
 
 	/** PlayerDeathBoundMixin: 장비를 떨어뜨리기 전 */
 	public static void stashOnDeath(ServerPlayer player) {
-		boolean insured = AugmentMarks.get(player, "insurance", 0) > 0;
+		// 사망 보험 II {@code mayhem:keep_inventory}: 횟수 제한 없이 전부 유지(사망 보험 I 횟수는 쓰지 않는다)
+		boolean always = ModAttributes.value(player, ModAttributes.KEEP_INVENTORY) > 0;
+		boolean insured = always || AugmentMarks.get(player, "insurance", 0) > 0;
 		boolean hotbar = ModAttributes.value(player, ModAttributes.KEEP_HOTBAR) > 0;
 		if (!insured && !hotbar) {
 			return;
 		}
-		if (insured) {
+		if (insured && !always) {
 			AugmentMarks.add(player, "insurance", -1);
 			player.sendSystemMessage(Component.translatable("mayhem.insurance.used"));
 		}

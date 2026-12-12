@@ -1,0 +1,16 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/shield_generator",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:shield_generator",
+      "amount": 4
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_absorption",
+      "amount": 4
+    }
+  ]
+}

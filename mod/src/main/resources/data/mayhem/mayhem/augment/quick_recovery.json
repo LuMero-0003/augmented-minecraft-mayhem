@@ -1,0 +1,11 @@
+{
+  "tier": "gold",
+  "icon": "mayhem:augment_icon/quick_recovery",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:quick_recovery",
+      "amount": 5
+    }
+  ]
+}

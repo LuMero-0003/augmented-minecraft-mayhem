@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/shield_counter",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:shield_counter",
+      "amount": 2
+    }
+  ]
+}

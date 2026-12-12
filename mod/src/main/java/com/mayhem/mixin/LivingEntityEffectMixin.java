@@ -24,6 +24,6 @@ public abstract class LivingEntityEffectMixin {
 	@ModifyVariable(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z",
 			at = @At("HEAD"), argsOnly = true)
 	private MobEffectInstance mayhem$modify(MobEffectInstance effect) {
-		return Alchemy.modify((LivingEntity) (Object) this, effect);
+		return com.mayhem.augment.SimplePassives.antidote((LivingEntity) (Object) this, Alchemy.modify((LivingEntity) (Object) this, effect));
 	}
 }

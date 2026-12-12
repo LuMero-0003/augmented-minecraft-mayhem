@@ -16,6 +16,8 @@ public abstract class MobTargetMixin {
 	private void mayhem$racePeace(@Nullable LivingEntity target, CallbackInfo ci) {
 		if (target != null && (Races.peaceful((Mob) (Object) this, target) || com.mayhem.music.Musician.lullaby((Mob) (Object) this, target))) {
 			ci.cancel();
+			return;
 		}
+		com.mayhem.augment.SimplePassives.onTarget((Mob) (Object) this, target);
 	}
 }

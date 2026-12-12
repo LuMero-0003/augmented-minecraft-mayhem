@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/roly_poly",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:keep_xp",
+      "amount": 1
+    }
+  ]
+}

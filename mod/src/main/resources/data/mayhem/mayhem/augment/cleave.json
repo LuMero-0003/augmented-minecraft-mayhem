@@ -1,0 +1,11 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/cleave",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:cleave",
+      "amount": 0.3
+    }
+  ]
+}

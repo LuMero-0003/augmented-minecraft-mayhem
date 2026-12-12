@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/deep_sleep",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:deep_sleep",
+      "amount": 60
+    }
+  ]
+}

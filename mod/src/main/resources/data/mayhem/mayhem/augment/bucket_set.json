@@ -1,0 +1,21 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/bucket_set",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:water_bucket",
+      "count": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:water_bucket",
+      "count": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:bucket",
+      "count": 1
+    }
+  ]
+}

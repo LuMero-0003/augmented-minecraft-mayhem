@@ -1,0 +1,11 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/sandevistan",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "sandevistan",
+      "cooldown": 1800
+    }
+  ]
+}

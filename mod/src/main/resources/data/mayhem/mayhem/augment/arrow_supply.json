@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "archer"
+  ],
+  "icon": "mayhem:augment_icon/arrow_supply",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:arrow",
+      "count": 64
+    }
+  ]
+}

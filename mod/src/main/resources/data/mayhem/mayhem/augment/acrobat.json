@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/acrobat",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:acrobat",
+      "amount": 0.1
+    }
+  ]
+}

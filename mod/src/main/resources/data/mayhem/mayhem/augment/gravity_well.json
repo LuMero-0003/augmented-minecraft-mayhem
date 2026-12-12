@@ -1,0 +1,11 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/gravity_well",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "gravity_well",
+      "cooldown": 600
+    }
+  ]
+}

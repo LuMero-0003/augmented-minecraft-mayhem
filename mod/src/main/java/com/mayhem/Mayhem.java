@@ -103,6 +103,9 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.engineer.Turret.init();
 		com.mayhem.skill.MoreSkills.register();
 		com.mayhem.augment.MiscPassives.register();
+		com.mayhem.augment.SimplePassives.register();
+		com.mayhem.combat.DamageMods.register();
+		com.mayhem.combat.TimeWarp.register();
 		com.mayhem.augment.CombatTracker.register();
 		com.mayhem.augment.NetheriteRewards.register();
 		com.mayhem.augment.ScaledEffects.register();

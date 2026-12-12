@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/sturdy_stance",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:knockback_resistance",
+      "amount": 0.2
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "tier": "gold",
+  "icon": "mayhem:augment_icon/spoils_absorb",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "kill",
+      "skill": "soul_absorb"
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_absorption",
+      "amount": 10,
+      "mode": "survival"
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_absorption",
+      "amount": 6,
+      "mode": "battle_royale"
+    }
+  ]
+}

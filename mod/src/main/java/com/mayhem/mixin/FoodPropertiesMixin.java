@@ -17,5 +17,6 @@ public abstract class FoodPropertiesMixin {
 	@Inject(method = "onConsume", at = @At("RETURN"))
 	private void mayhem$saturation(Level level, LivingEntity entity, ItemStack stack, Consumable consumable, CallbackInfo ci) {
 		Wild.afterEat(entity, (FoodProperties) (Object) this);
+		com.mayhem.augment.SimplePassives.afterEat(entity, stack);
 	}
 }

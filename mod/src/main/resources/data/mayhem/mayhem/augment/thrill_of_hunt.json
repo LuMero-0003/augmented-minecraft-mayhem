@@ -1,0 +1,11 @@
+{
+  "tier": "gold",
+  "icon": "mayhem:augment_icon/thrill_of_hunt",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "kill",
+      "skill": "thrill"
+    }
+  ]
+}

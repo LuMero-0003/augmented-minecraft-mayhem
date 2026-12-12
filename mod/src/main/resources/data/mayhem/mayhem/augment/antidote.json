@@ -1,0 +1,11 @@
+{
+  "tier": "gold",
+  "icon": "mayhem:augment_icon/antidote",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:antidote",
+      "amount": 0.5
+    }
+  ]
+}

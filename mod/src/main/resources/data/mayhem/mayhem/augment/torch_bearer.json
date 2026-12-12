@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/torch_bearer",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:torch",
+      "count": 1,
+      "components": {
+        "mayhem:bound": {},
+        "mayhem:infinite": {}
+      }
+    }
+  ]
+}

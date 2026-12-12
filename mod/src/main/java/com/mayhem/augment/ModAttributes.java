@@ -60,9 +60,9 @@ public final class ModAttributes {
 	public static final Holder<Attribute> WANDERER_UNLIMITED = server("wanderer_unlimited", 1);
 	// 2026-12-13: 치명타·증강 피해(combat/Crits·AugmentDamage)
 	/** 치명타 확률(기본 0.2) */
-	public static final Holder<Attribute> CRIT_CHANCE = withDefault("crit_chance", 0.2, 1);
+	public static final Holder<Attribute> CRIT_CHANCE = syncedDefault("crit_chance", 0.2, 1);
 	/** 치명타 피해 배율(기본 1.5) */
-	public static final Holder<Attribute> CRIT_DAMAGE = withDefault("crit_damage", 1.5, 10);
+	public static final Holder<Attribute> CRIT_DAMAGE = syncedDefault("crit_damage", 1.5, 10);
 	/** 증강 피해 증가(배율 +) */
 	public static final Holder<Attribute> AUGMENT_DAMAGE = server("augment_damage", 10);
 	/** 쌍검: 추가 타격 피해 비율 */
@@ -139,6 +139,42 @@ public final class ModAttributes {
 	/** 대기만성: 획득 뒤 오른 증강 레벨당 최대 체력(augment/LateBloomer) */
 	public static final Holder<Attribute> LATE_BLOOMER = server("late_bloomer", 10);
 
+	// ---- 2026-12-13 시너지 없는 증강 50종(augment/SimplePassives, combat/DamageMods) ----
+	public static final Holder<Attribute> FURNACE_MASTER = server("furnace_master", 1);
+	public static final Holder<Attribute> KEEP_XP = server("keep_xp", 1);
+	public static final Holder<Attribute> KEEP_INVENTORY = server("keep_inventory", 1);
+	public static final Holder<Attribute> EXTRA_LOG = server("extra_log", 1);
+	public static final Holder<Attribute> HARVEST_HAND = server("harvest_hand", 1);
+	public static final Holder<Attribute> HOMING = server("homing", 1);
+	public static final Holder<Attribute> SIXTH_SENSE = server("sixth_sense", 64);
+	public static final Holder<Attribute> MAGNET = server("magnet", 16);
+	public static final Holder<Attribute> MINERS_LAMP = server("miners_lamp", 15);
+	public static final Holder<Attribute> RESPAWN_BONUS = server("respawn_bonus", 60);
+	public static final Holder<Attribute> DEEP_SLEEP = server("deep_sleep", 600);
+	public static final Holder<Attribute> MEAT_LOVER = server("meat_lover", 60);
+	public static final Holder<Attribute> EXPLOSION_RESIST = server("explosion_resist", 1);
+	public static final Holder<Attribute> PROJECTILE_RESIST = server("projectile_resist", 1);
+	public static final Holder<Attribute> SNEAK_GUARD = server("sneak_guard", 1);
+	public static final Holder<Attribute> HUNGER_GUARD = server("hunger_guard", 1);
+	public static final Holder<Attribute> COMBO_STRIKE = server("combo_strike", 1);
+	public static final Holder<Attribute> FIRST_STRIKE = server("first_strike", 10);
+	public static final Holder<Attribute> SHIELD_COUNTER = server("shield_counter", 40);
+	public static final Holder<Attribute> XP_BONUS = server("xp_bonus", 10);
+	public static final Holder<Attribute> ANTIDOTE = server("antidote", 1);
+	public static final Holder<Attribute> AERIAL_SHOT = server("aerial_shot", 10);
+	public static final Holder<Attribute> QUICK_RECOVERY = server("quick_recovery", 60);
+	public static final Holder<Attribute> EXECUTION = server("execution", 10);
+	public static final Holder<Attribute> GIANT_SLAYER = server("giant_slayer", 10);
+	public static final Holder<Attribute> DAMAGE_DEALT = server("damage_dealt", 10);
+	public static final Holder<Attribute> DAMAGE_TAKEN = server("damage_taken", 10);
+	public static final Holder<Attribute> SHIELD_GENERATOR = server("shield_generator", 40);
+	public static final Holder<Attribute> CLEAVE = server("cleave", 10);
+	/** 클라이언트가 계산하는 이동 보정(동기화) */
+	public static final Holder<Attribute> ACROBAT = synced("acrobat", 1);
+	public static final Holder<Attribute> CLIMB_SPEED = synced("climb_speed", 5);
+	public static final Holder<Attribute> CROUCH_LEAP = synced("crouch_leap", 5);
+	public static final Holder<Attribute> CART_DRIVER = synced("cart_driver", 5);
+
 	private ModAttributes() {
 	}
 
@@ -148,6 +184,11 @@ public final class ModAttributes {
 
 	private static Holder<Attribute> withDefault(String name, double base, double max) {
 		return register(name, new RangedAttribute("attribute.name.mayhem." + name, base, 0.0, max));
+	}
+
+	/** 치명타 확률·피해는 H 메뉴 능력치 칸이 보여 주므로 동기화한다(2026-12-13) */
+	private static Holder<Attribute> syncedDefault(String name, double base, double max) {
+		return register(name, new RangedAttribute("attribute.name.mayhem." + name, base, 0.0, max).setSyncable(true));
 	}
 
 	private static Holder<Attribute> synced(String name, double max) {

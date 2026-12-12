@@ -1,0 +1,285 @@
+package com.mayhem.combat;
+
+import com.mayhem.augment.NetheriteRewards;
+import com.mayhem.fx.SkillFx;
+import com.mayhem.mixin.LivingEntityTimeAccessor;
+import com.mayhem.network.TimeWarpPayload;
+import com.mayhem.pet.TamerBonus;
+import com.mayhem.skill.ModSounds;
+import com.mayhem.skill.Skill;
+import com.mayhem.skill.Skills;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.phys.AABB;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * 시간 감속·산데비스탄(2026-12-13, 규칙은 design/augments.json의 두 증강 메모).
+ * <ul>
+ * <li>영역은 시전자를 따라간다. 영역 안 엔티티의 배율 = 걸린 영역 중 가장 강한(작은) 배율 하나. 위치 기준 매 tick 판정.</li>
+ * <li>플레이어가 아닌 엔티티는 서버에서 tick을 건너뛴다(ServerLevelTimeWarpMixin). 건너뛴 tick에도 불탐·상태 효과·피격 무적 시간은
+ * 실제 시간으로 줄인다.</li>
+ * <li>플레이어는 클라이언트에 배율을 보내 클라이언트 tick 속도를 늦추고(S2C {@code mayhem:time_warp}), 서버에서 공격 쿨다운·아이템
+ * 사용 시간도 같은 비율로 늦춘다.</li>
+ * <li>제외: 시전자 자신(자기 영역만), 아군({@link Targets#canHit}), 보스(태그 {@code mayhem:netherite_bosses}), 가속 상태와 그
+ * 투사체·소환수·길들인 동물·탄 탈것, 영역이 끝난 뒤 {@link #IMMUNE_TICKS} 동안 면역.</li>
+ * </ul>
+ */
+public final class TimeWarp {
+	public static final float RATIO = 1F / 3F;
+	public static final double SLOW_RADIUS = 8;
+	public static final int SLOW_TICKS = 60;
+	public static final double SANDEVISTAN_RADIUS = 10;
+	public static final int SANDEVISTAN_TICKS = 80;
+	public static final int IMMUNE_TICKS = 60;
+
+	private record Zone(ServerPlayer owner, double radius, float ratio, int endTick) {
+	}
+
+	private static final List<Zone> ZONES = new ArrayList<>();
+	private static final Map<UUID, Integer> ACCELERATED = new HashMap<>();
+	private static final Map<UUID, Integer> IMMUNE = new HashMap<>();
+	private static final Map<Entity, Float> FACTOR = new WeakHashMap<>();
+	private static final Map<Entity, Float> PROGRESS = new WeakHashMap<>();
+	private static final Map<UUID, Float> SENT = new HashMap<>();
+
+	private TimeWarp() {
+	}
+
+	public static void register() {
+		PayloadTypeRegistry.clientboundPlay().register(TimeWarpPayload.TYPE, TimeWarpPayload.CODEC);
+		ServerTickEvents.START_SERVER_TICK.register(TimeWarp::update);
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> forget(handler.player));
+		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> reset(newPlayer));
+		ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> reset(player));
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof ServerPlayer player) {
+				reset(player);
+			}
+		});
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			ZONES.clear();
+			ACCELERATED.clear();
+			IMMUNE.clear();
+			FACTOR.clear();
+			PROGRESS.clear();
+			SENT.clear();
+		});
+	}
+
+	// ---- 스킬 ----
+
+	/** 시간 감속(조건형): 3초 동안 주변 8칸의 시간 1/3 */
+	public static boolean timeSlow(Skill.Context c) {
+		return open(c.player(), SLOW_RADIUS * c.power(), SLOW_TICKS, false);
+	}
+
+	/** 산데비스탄(액티브): 4초 동안 주변 10칸의 시간 1/3, 시전자는 가속 상태 */
+	public static boolean sandevistan(Skill.Context c) {
+		return open(c.player(), SANDEVISTAN_RADIUS * c.power(), SANDEVISTAN_TICKS, true);
+	}
+
+	private static boolean open(ServerPlayer player, double radius, int ticks, boolean accelerate) {
+		int now = player.level().getServer().getTickCount();
+		ZONES.add(new Zone(player, radius, RATIO, now + ticks));
+		ServerLevel level = player.level();
+		SkillFx.spawn(level, player.position(), "aim_ring", (float) radius, ticks, player);
+		for (int i = 0; i < 72; i++) {
+			double angle = Math.PI * 2 * i / 72;
+			level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX() + Math.cos(angle) * radius, player.getY() + 0.3,
+					player.getZ() + Math.sin(angle) * radius, 1, 0, 0.05, 0, 0);
+		}
+		if (accelerate) {
+			ACCELERATED.put(player.getUUID(), now + ticks);
+			Skills.sound(player, ModSounds.SKILL_SANDEVISTAN, 1F);
+			Skills.cue(player, "frenzy", ticks);
+		} else {
+			Skills.sound(player, ModSounds.SKILL_TIME_SLOW, 1F);
+			Skills.cue(player, "teleport", 10);
+		}
+		return true;
+	}
+
+	// ---- 판정 ----
+
+	private static void update(MinecraftServer server) {
+		int now = server.getTickCount();
+		IMMUNE.values().removeIf(end -> end <= now);
+		ACCELERATED.values().removeIf(end -> end <= now);
+		ZONES.removeIf(zone -> {
+			if (zone.endTick() > now && zone.owner().isAlive() && !zone.owner().isRemoved()) {
+				return false;
+			}
+			for (Entity e : affected(zone)) {
+				IMMUNE.put(e.getUUID(), now + IMMUNE_TICKS);
+			}
+			ServerPlayer owner = zone.owner();
+			owner.level().playSound(null, owner.getX(), owner.getY(), owner.getZ(), ModSounds.SKILL_TIME_END, SoundSource.PLAYERS, 0.8F, 1F);
+			return true;
+		});
+		FACTOR.clear();
+		for (Zone zone : ZONES) {
+			for (Entity e : affected(zone)) {
+				FACTOR.merge(e, zone.ratio(), Math::min);
+			}
+		}
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			float factor = FACTOR.getOrDefault(player, 1F);
+			Float sent = SENT.get(player.getUUID());
+			if (sent == null ? factor < 1F : sent != factor) {
+				send(player, factor);
+			}
+			if (factor < 1F) {
+				slowPlayerActions(player, factor);
+			}
+			if (ACCELERATED.containsKey(player.getUUID()) && now % 2 == 0) {
+				player.level().sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1, player.getZ(), 2, 0.2, 0.5, 0.2, 0);
+			}
+		}
+	}
+
+	private static List<Entity> affected(Zone zone) {
+		ServerPlayer owner = zone.owner();
+		double radiusSq = zone.radius() * zone.radius();
+		AABB box = owner.getBoundingBox().inflate(zone.radius());
+		return owner.level().getEntities((Entity) null, box, e -> e.distanceToSqr(owner) <= radiusSq && affects(owner, e));
+	}
+
+	private static boolean affects(ServerPlayer owner, Entity e) {
+		if (e == owner || e instanceof SkillFx || e.isSpectator() || e.getType().builtInRegistryHolder().is(NetheriteRewards.BOSSES)
+				|| IMMUNE.containsKey(e.getUUID()) || accelerated(e)) {
+			return false;
+		}
+		if (e instanceof LivingEntity living && !Targets.canHit(owner, living)) {
+			return false;
+		}
+		if (e instanceof Projectile projectile && projectile.getOwner() instanceof LivingEntity shooter
+				&& (shooter == owner || !Targets.canHit(owner, shooter))) {
+			return false;
+		}
+		for (Entity passenger : e.getPassengers()) {
+			if (passenger == owner || passenger instanceof LivingEntity rider && !Targets.canHit(owner, rider)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** 가속 상태: 산데비스탄 시전자와 그 투사체·소환수·길들인 동물·탄 탈것 */
+	public static boolean accelerated(Entity e) {
+		if (ACCELERATED.isEmpty()) {
+			return false;
+		}
+		if (ACCELERATED.containsKey(e.getUUID())) {
+			return true;
+		}
+		if (e instanceof Projectile projectile && projectile.getOwner() != null
+				&& ACCELERATED.containsKey(projectile.getOwner().getUUID())) {
+			return true;
+		}
+		if (e instanceof LivingEntity living) {
+			UUID owner = TamerBonus.owner(living);
+			if (owner != null && ACCELERATED.containsKey(owner)) {
+				return true;
+			}
+		}
+		Entity driver = e.getControllingPassenger();
+		return driver != null && ACCELERATED.containsKey(driver.getUUID());
+	}
+
+	/** ServerLevelTimeWarpMixin: true면 이번 tick을 건너뛴다 */
+	public static boolean skipTick(Entity entity) {
+		if (entity instanceof Player || FACTOR.isEmpty()) {
+			return false;
+		}
+		Float factor = FACTOR.get(entity);
+		if (factor == null || factor >= 1F) {
+			PROGRESS.remove(entity);
+			return false;
+		}
+		float progress = PROGRESS.getOrDefault(entity, 0F) + factor;
+		if (progress >= 1F) {
+			PROGRESS.put(entity, progress - 1F);
+			return false;
+		}
+		PROGRESS.put(entity, progress);
+		realTime(entity);
+		return true;
+	}
+
+	/** 건너뛴 tick에도 시간으로 재는 것은 실제 시간대로 흐른다(불탐·상태 효과·피격 무적) */
+	private static void realTime(Entity entity) {
+		if (entity.getRemainingFireTicks() > 0) {
+			entity.setRemainingFireTicks(entity.getRemainingFireTicks() - 1);
+		}
+		if (entity.getInvulnerableTime() > 0) {
+			entity.setInvulnerableTime(entity.getInvulnerableTime() - 1);
+		}
+		if (entity instanceof LivingEntity living) {
+			if (living.damageCooldownTime > 0) {
+				living.damageCooldownTime--;
+			}
+			((LivingEntityTimeAccessor) living).mayhem$tickEffects();
+		}
+	}
+
+	private static void slowPlayerActions(ServerPlayer player, float factor) {
+		float progress = PROGRESS.getOrDefault(player, 0F) + factor;
+		if (progress >= 1F) {
+			PROGRESS.put(player, progress - 1F);
+			return;
+		}
+		PROGRESS.put(player, progress);
+		LivingEntityTimeAccessor access = (LivingEntityTimeAccessor) player;
+		access.mayhem$setAttackStrengthTicker(Math.max(0, access.mayhem$getAttackStrengthTicker() - 1));
+		if (player.isUsingItem()) {
+			access.mayhem$setUseItemRemaining(access.mayhem$getUseItemRemaining() + 1);
+		}
+	}
+
+	private static void send(ServerPlayer player, float factor) {
+		SENT.put(player.getUUID(), factor);
+		if (ServerPlayNetworking.canSend(player, TimeWarpPayload.TYPE)) {
+			ServerPlayNetworking.send(player, new TimeWarpPayload(factor));
+		}
+	}
+
+	private static void reset(ServerPlayer player) {
+		ACCELERATED.remove(player.getUUID());
+		PROGRESS.remove(player);
+		send(player, 1F);
+	}
+
+	private static void forget(@Nullable ServerPlayer player) {
+		if (player == null) {
+			return;
+		}
+		ZONES.removeIf(zone -> zone.owner() == player);
+		ACCELERATED.remove(player.getUUID());
+		SENT.remove(player.getUUID());
+	}
+
+	public static void init() {
+	}
+}

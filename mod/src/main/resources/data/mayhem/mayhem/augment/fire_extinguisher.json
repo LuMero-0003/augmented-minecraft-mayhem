@@ -1,0 +1,12 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/fire_extinguisher",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:burning_time",
+      "amount": -0.5,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

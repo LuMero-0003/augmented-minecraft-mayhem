@@ -69,7 +69,14 @@ public final class Skills {
 			Map.entry("summon_storm", MoreSkills::summonStorm),
 			Map.entry("call_trader", MoreSkills::callTrader),
 			Map.entry("time_rewind", MoreSkills::timeRewind),
-			Map.entry("bee_lord", MoreSkills::beeLord));
+			Map.entry("bee_lord", MoreSkills::beeLord),
+			Map.entry("bonus_xp", ExtraSkills::bonusXp),
+			Map.entry("soul_absorb", ExtraSkills::soulAbsorb),
+			Map.entry("thrill", ExtraSkills::thrill),
+			Map.entry("kill_heal", ExtraSkills::killHeal),
+			Map.entry("gravity_well", ExtraSkills::gravityWell),
+			Map.entry("time_slow", com.mayhem.combat.TimeWarp::timeSlow),
+			Map.entry("sandevistan", com.mayhem.combat.TimeWarp::sandevistan));
 	/** 순간이동 최대 거리(power 1 기준) */
 	public static final double TELEPORT_RANGE = 20;
 

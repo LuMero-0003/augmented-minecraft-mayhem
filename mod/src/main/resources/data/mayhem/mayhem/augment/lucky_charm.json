@@ -1,0 +1,21 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/lucky_charm",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:luck",
+      "amount": 0.5
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:mining_fortune",
+      "amount": 0.5
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:crit_chance",
+      "amount": 0.05
+    }
+  ]
+}

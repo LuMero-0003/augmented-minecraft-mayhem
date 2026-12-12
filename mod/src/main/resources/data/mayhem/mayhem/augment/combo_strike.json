@@ -1,0 +1,11 @@
+{
+  "tier": "gold",
+  "icon": "mayhem:augment_icon/combo_strike",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:combo_strike",
+      "amount": 0.05
+    }
+  ]
+}

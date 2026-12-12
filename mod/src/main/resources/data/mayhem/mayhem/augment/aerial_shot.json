@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "archer"
+  ],
+  "icon": "mayhem:augment_icon/aerial_shot",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:aerial_shot",
+      "amount": 0.3
+    }
+  ]
+}

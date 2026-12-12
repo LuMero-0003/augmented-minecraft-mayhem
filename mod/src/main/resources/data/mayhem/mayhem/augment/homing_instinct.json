@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "explorer"
+  ],
+  "icon": "mayhem:augment_icon/homing_instinct",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:homing",
+      "amount": 1
+    }
+  ]
+}

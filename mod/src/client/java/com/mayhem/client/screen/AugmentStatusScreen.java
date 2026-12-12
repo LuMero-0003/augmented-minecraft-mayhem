@@ -110,6 +110,9 @@ public class AugmentStatusScreen extends Screen {
 		} else {
 			AugmentHud.drawXpBar(graphics, minecraft, entry.xp(), left, 44, 160);
 		}
+		if (minecraft.player != null && entry.name().equals(minecraft.player.getPlainTextName())) {
+			drawStats(graphics, left + 172, 28, width - 10 - (left + 172));
+		}
 
 		int y = 64;
 		graphics.text(font, Component.translatable("mayhem.screen.status.augments", entry.owned().size()), left, y,
@@ -203,6 +206,68 @@ public class AugmentStatusScreen extends Screen {
 			hoverTooltip(graphics, synergyLeft, y, columnWidth, tip);
 			y += LINE;
 		}
+	}
+
+	private static final Identifier ICON_HEART = Identifier.withDefaultNamespace("hud/heart/full");
+	private static final Identifier ICON_CRIT_CHANCE = com.mayhem.Mayhem.id("icon/crit_chance");
+	private static final Identifier ICON_CRIT_DAMAGE = com.mayhem.Mayhem.id("icon/crit_damage");
+
+	/**
+	 * 내 능력치(2026-12-13 메모): 장비·증강·시너지·버프가 모두 반영된 현재 속성 값. 공격력은 지금 든 무기 기준(바닐라가 주 손 아이템
+	 * 수치를 속성에 더한다), 이동 속도는 기본값(0.1) 대비 %, 치명타는 동기화된 모드 속성.
+	 */
+	private void drawStats(GuiGraphicsExtractor graphics, int x, int y, int w) {
+		var player = minecraft.player;
+		if (w < 120) {
+			return;
+		}
+		double speed = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+		String[] values = {
+				number(player.getMaxHealth()),
+				number(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)),
+				number(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR)),
+				number(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS)),
+				Math.round(speed / 0.1 * 100) + "%",
+				Math.round(com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.CRIT_CHANCE) * 100) + "%",
+				"x" + String.format(java.util.Locale.ROOT, "%.1f",
+						com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.CRIT_DAMAGE)) };
+		String[] keys = { "max_health", "attack_damage", "armor", "armor_toughness", "movement_speed", "crit_chance", "crit_damage" };
+		int perRow = w >= 4 * 54 ? 4 : 3;
+		int cell = w / perRow;
+		for (int i = 0; i < values.length; i++) {
+			int cx = x + (i % perRow) * cell;
+			int cy = y + (i / perRow) * 14;
+			switch (i) {
+				case 0 -> MayhemUi.icon(graphics, ICON_HEART, cx + 1, cy, 9);
+				case 5 -> MayhemUi.icon(graphics, ICON_CRIT_CHANCE, cx, cy - 1, 11);
+				case 6 -> MayhemUi.icon(graphics, ICON_CRIT_DAMAGE, cx, cy - 1, 11);
+				default -> {
+					var item = new net.minecraft.world.item.ItemStack(switch (i) {
+						case 1 -> net.minecraft.world.item.Items.IRON_SWORD;
+						case 2 -> net.minecraft.world.item.Items.IRON_CHESTPLATE;
+						case 3 -> net.minecraft.world.item.Items.DIAMOND_CHESTPLATE;
+						default -> net.minecraft.world.item.Items.SUGAR;
+					});
+					var pose = graphics.pose();
+					pose.pushMatrix();
+					pose.translate(cx, cy - 1);
+					pose.scale(0.6875F, 0.6875F);
+					graphics.fakeItem(item, 0, 0);
+					pose.popMatrix();
+				}
+			}
+			graphics.text(font, Component.literal(values[i]), cx + 13, cy + 1, MayhemUi.TEXT);
+			int mx = graphics.mouseX();
+			int my = graphics.mouseY();
+			if (mx >= cx && mx < cx + cell && my >= cy - 2 && my < cy + 11) {
+				graphics.setTooltipForNextFrame(font.split(Component.translatable("mayhem.screen.status.stat." + keys[i]), 200), mx, my);
+			}
+		}
+	}
+
+	private static String number(double value) {
+		return Math.abs(value - Math.round(value)) < 0.05 ? Long.toString(Math.round(value))
+				: String.format(java.util.Locale.ROOT, "%.1f", value);
 	}
 
 	private int visibleRows() {

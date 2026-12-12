@@ -61,6 +61,17 @@ public final class ModSounds {
 	public static final Holder<SoundEvent> SKILL_LYRE = register("skill.lyre");
 	public static final Holder<SoundEvent> UI_COOLDOWN_READY = register("ui.cooldown_ready");
 	public static final Holder<SoundEvent> UI_SKILL_DENIED = register("ui.skill_denied");
+	// 2026-12-13 시너지 없는 증강(임시: 바닐라 이벤트)
+	public static final Holder<SoundEvent> SKILL_SIXTH_SENSE = register("skill.sixth_sense");
+	public static final Holder<SoundEvent> SKILL_SHIELD_CHARGE = register("skill.shield_charge");
+	public static final Holder<SoundEvent> SKILL_SHIELD_COUNTER = register("skill.shield_counter");
+	public static final Holder<SoundEvent> SKILL_CLEAVE = register("skill.cleave");
+	public static final Holder<SoundEvent> SKILL_SOUL_ABSORB = register("skill.soul_absorb");
+	public static final Holder<SoundEvent> SKILL_GRAVITY_WELL = register("skill.gravity_well");
+	public static final Holder<SoundEvent> SKILL_GRAVITY_HIT = register("skill.gravity_hit");
+	public static final Holder<SoundEvent> SKILL_TIME_SLOW = register("skill.time_slow");
+	public static final Holder<SoundEvent> SKILL_SANDEVISTAN = register("skill.sandevistan");
+	public static final Holder<SoundEvent> SKILL_TIME_END = register("skill.time_end");
 
 	private ModSounds() {
 	}

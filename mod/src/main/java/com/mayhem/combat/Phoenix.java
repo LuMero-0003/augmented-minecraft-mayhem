@@ -191,6 +191,7 @@ public final class Phoenix {
 		level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1, player.getZ(), 30, 0.5, 0.8, 0.5, 0.3);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.SKILL_PHOENIX, SoundSource.PLAYERS, 1.2F, 1.3F);
 		player.sendSystemMessage(Component.translatable("mayhem.phoenix.revived"), true);
+		com.mayhem.augment.SimplePassives.respawnBonus(player);
 	}
 
 	private static void eggBroken(PhoenixEgg egg) {

@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/cart_driver",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:cart_driver",
+      "amount": 0.3
+    }
+  ]
+}

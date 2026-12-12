@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/cook",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:food_saturation",
+      "amount": 0.3
+    }
+  ]
+}

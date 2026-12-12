@@ -1,0 +1,17 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/first_shovel",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:iron_shovel",
+      "count": 1,
+      "components": {
+        "minecraft:enchantments": {
+          "minecraft:efficiency": 2,
+          "minecraft:unbreaking": 2
+        }
+      }
+    }
+  ]
+}

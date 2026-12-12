@@ -489,5 +489,115 @@
       }
     ],
     "subtitle": "subtitles.mayhem.skill.blizzard"
+  },
+  "skill.sixth_sense": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bell",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.6
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.sixth_sense"
+  },
+  "skill.shield_charge": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 1.8
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.shield_charge"
+  },
+  "skill.shield_counter": {
+    "sounds": [
+      {
+        "name": "minecraft:item.shield.block",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.shield_counter"
+  },
+  "skill.cleave": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.cleave"
+  },
+  "skill.soul_absorb": {
+    "sounds": [
+      {
+        "name": "minecraft:particle.soul_escape",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.soul_absorb"
+  },
+  "skill.gravity_well": {
+    "sounds": [
+      {
+        "name": "minecraft:block.respawn_anchor.deplete",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.gravity_well"
+  },
+  "skill.gravity_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.gravity_hit"
+  },
+  "skill.time_slow": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.time_slow"
+  },
+  "skill.sandevistan": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.6
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.sandevistan"
+  },
+  "skill.time_end": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.time_end"
   }
 }

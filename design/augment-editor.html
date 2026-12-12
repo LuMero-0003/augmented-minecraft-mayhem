@@ -154,7 +154,7 @@ let fileHandle = null;    // File System Access 핸들(지원 시)
 let lastModified = 0;     // 마지막으로 읽거나 쓴 파일 시각
 let fallbackDirty = false;
 let tab = "augments";
-const filters = { search: "", tier: "", synergy: "", br: "" };
+const filters = { search: "", tier: "", synergy: "", br: "", pending: "" };
 
 // ---------- DOM 도우미 ----------
 function h(tag, props, ...children) {
@@ -387,7 +387,10 @@ function fileButtons() {
 
 function filteredAugments() {
 	const q = filters.search.trim().toLowerCase();
+	// 미반영 = 아직 게임에 반영되지 않은(applied:false) 증강 추가·수정 기록이 있는 증강
+	const pendingIds = new Set(data.log.filter(e => !e.applied && e.kind === "augment").map(e => e.id));
 	const list = data.augments
+		.filter(a => !filters.pending || pendingIds.has(a.id))
 		.filter(a => !filters.tier || a.tier === filters.tier)
 		.filter(a => !filters.synergy || (filters.synergy === "-" ? a.synergies.length === 0 : a.synergies.includes(filters.synergy)))
 		.filter(a => !filters.br || (filters.br === "br") === !!a.battleRoyale)
@@ -429,6 +432,9 @@ function renderAugments() {
 			h("option", { value: "" }, "모든 모드"),
 			h("option", { value: "any", selected: filters.br === "any" }, "공용"),
 			h("option", { value: "br", selected: filters.br === "br" }, "배틀로얄 전용")),
+		h("select", { onchange: e => { filters.pending = e.target.value; render(); } },
+			h("option", { value: "" }, "모든 반영 상태"),
+			h("option", { value: "pending", selected: filters.pending === "pending" }, "미반영만")),
 		h("span", { class: "muted", id: "augment-count" }, augmentCountText(list)),
 		h("span", { class: "spacer" }),
 		...fileButtons(),

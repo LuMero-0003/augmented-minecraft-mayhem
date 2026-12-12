@@ -1,0 +1,21 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/blood_pact",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": -6
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 4
+    },
+    {
+      "type": "trigger",
+      "event": "kill",
+      "skill": "kill_heal"
+    }
+  ]
+}

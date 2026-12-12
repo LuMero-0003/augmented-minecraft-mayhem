@@ -1,16 +1,23 @@
 package com.mayhem.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.mayhem.item.ModItems;
 import com.mayhem.mining.PlacedOres;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** 플레이어가 놓은 광석을 기록한다(PlacedOres: 다시 캐도 증강 경험치 없음). */
+/**
+ * 플레이어가 놓은 광석을 기록한다(PlacedOres: 다시 캐도 증강 경험치 없음).
+ * 표식 {@code mayhem:infinite}가 있는 블록 아이템(횃불지기의 횃불)은 놓아도 줄지 않는다.
+ */
 @Mixin(BlockItem.class)
 public abstract class BlockItemPlaceMixin {
 	@Inject(method = "place", at = @At("RETURN"))
@@ -18,5 +25,19 @@ public abstract class BlockItemPlaceMixin {
 		if (cir.getReturnValue().consumesAction() && context.getLevel() instanceof ServerLevel level) {
 			PlacedOres.onPlaced(level, context.getClickedPos(), level.getBlockState(context.getClickedPos()));
 		}
+	}
+
+	@WrapMethod(method = "place")
+	private InteractionResult mayhem$infinite(BlockPlaceContext context, Operation<InteractionResult> original) {
+		ItemStack stack = context.getItemInHand();
+		if (!stack.has(ModItems.INFINITE)) {
+			return original.call(context);
+		}
+		int count = stack.getCount();
+		InteractionResult result = original.call(context);
+		if (stack.getCount() < count) {
+			stack.setCount(count);
+		}
+		return result;
 	}
 }

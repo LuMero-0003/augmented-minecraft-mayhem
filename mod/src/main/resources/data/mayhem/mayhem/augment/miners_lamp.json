@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "miner"
+  ],
+  "icon": "mayhem:augment_icon/miners_lamp",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:miners_lamp",
+      "amount": 12
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "hunter"
+  ],
+  "icon": "mayhem:augment_icon/hunting_instinct",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "kill",
+      "skill": "bonus_xp",
+      "chance": 0.1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/furnace_master",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:furnace_master",
+      "amount": 1
+    }
+  ]
+}

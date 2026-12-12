@@ -1,0 +1,11 @@
+{
+  "tier": "gold",
+  "icon": "mayhem:augment_icon/arrow_guard",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:projectile_resist",
+      "amount": 0.2
+    }
+  ]
+}

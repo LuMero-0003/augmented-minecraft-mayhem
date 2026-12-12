@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/sixth_sense",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:sixth_sense",
+      "amount": 8
+    }
+  ]
+}

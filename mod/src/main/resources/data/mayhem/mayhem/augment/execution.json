@@ -1,0 +1,11 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/execution",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:execution",
+      "amount": 1
+    }
+  ]
+}

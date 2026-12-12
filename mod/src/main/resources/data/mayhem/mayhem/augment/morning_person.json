@@ -1,0 +1,20 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/morning_person",
+  "effects": [
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_speed",
+      "amount": 0.15,
+      "operation": "add_multiplied_base",
+      "source": "morning"
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": 0.15,
+      "operation": "add_multiplied_base",
+      "source": "morning"
+    }
+  ]
+}

@@ -117,6 +117,7 @@ public final class DamageHooks {
 		amount = Cleric.modify(target, source, amount);
 		amount = Hunter.modify(target, source, amount);
 		amount = com.mayhem.engineer.Engineer.modify(target, source, amount);
+		amount = DamageMods.modify(target, source, amount);
 		return amount;
 	}
 

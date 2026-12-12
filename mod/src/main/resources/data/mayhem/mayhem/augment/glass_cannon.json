@@ -1,0 +1,16 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/glass_cannon",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:damage_dealt",
+      "amount": 0.4
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:damage_taken",
+      "amount": 0.3
+    }
+  ]
+}

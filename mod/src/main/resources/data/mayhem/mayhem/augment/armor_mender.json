@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "blacksmith"
+  ],
+  "icon": "mayhem:augment_icon/armor_mender",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:durability_saving",
+      "amount": 0.3
+    }
+  ]
+}

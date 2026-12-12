@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "icon": "mayhem:augment_icon/crouch_leap",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:crouch_leap",
+      "amount": 3
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:safe_fall_distance",
+      "amount": 2.5
+    }
+  ]
+}

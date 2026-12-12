@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/magnet_hand",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:magnet",
+      "amount": 3
+    }
+  ]
+}

@@ -56,7 +56,13 @@ public final class MiningBonus {
 
 	public static int fortuneOf(ServerPlayer player) {
 		AttributeInstance instance = player.getAttribute(FORTUNE);
-		return instance == null ? 0 : (int) Math.floor(instance.getValue());
+		if (instance == null) {
+			return 0;
+		}
+		// 소수 부분(행운 부적 +0.5 등)은 그 확률로 1레벨 더한다
+		double value = instance.getValue();
+		int whole = (int) Math.floor(value);
+		return whole + (player.getRandom().nextDouble() < value - whole ? 1 : 0);
 	}
 
 	public static boolean autoSmelt(ServerPlayer player) {

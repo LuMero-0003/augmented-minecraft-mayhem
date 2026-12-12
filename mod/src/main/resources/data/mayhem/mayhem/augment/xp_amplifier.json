@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "enchanter"
+  ],
+  "icon": "mayhem:augment_icon/xp_amplifier",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:xp_bonus",
+      "amount": 0.25
+    }
+  ]
+}

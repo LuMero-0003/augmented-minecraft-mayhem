@@ -1,0 +1,11 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/afterimage",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:dodge",
+      "amount": 0.15
+    }
+  ]
+}

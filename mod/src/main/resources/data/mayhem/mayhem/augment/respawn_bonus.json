@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:augment_icon/respawn_bonus",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:respawn_bonus",
+      "amount": 10
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/giant_slayer",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:giant_slayer",
+      "amount": 0.3
+    }
+  ]
+}

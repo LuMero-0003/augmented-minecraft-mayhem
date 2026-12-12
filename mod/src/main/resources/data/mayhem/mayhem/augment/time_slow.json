@@ -1,0 +1,13 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/time_slow",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "low_health",
+      "skill": "time_slow",
+      "threshold": 0.25,
+      "cooldown": 1800
+    }
+  ]
+}
