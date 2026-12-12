@@ -54,6 +54,20 @@
       ]
     },
     {
+      "count": 9,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:movement_speed",
+          "amount": 0.6,
+          "operation": "add_multiplied_base",
+          "source": "shrink",
+          "seconds": 10
+        }
+      ],
+      "mode": "battle_royale"
+    },
+    {
       "count": 11,
       "effects": [
         {

@@ -122,8 +122,7 @@ public class AugmentCard extends Button {
 		pose.pushMatrix();
 		pose.translate(cx - (compact ? 8 : 16), iconY + (compact ? 2 : 1));
 		pose.scale(compact ? 1F : 2F, compact ? 1F : 2F);
-		ItemStack icon = view.icon().flatMap(net.minecraft.core.registries.BuiltInRegistries.ITEM::getOptional)
-				.map(ItemStack::new).orElseGet(() -> tierIcon(tier));
+		ItemStack icon = view.icon().map(com.mayhem.augment.AugmentIcons::stack).orElseGet(() -> tierIcon(tier));
 		g.fakeItem(icon, 0, 0);
 		pose.popMatrix();
 

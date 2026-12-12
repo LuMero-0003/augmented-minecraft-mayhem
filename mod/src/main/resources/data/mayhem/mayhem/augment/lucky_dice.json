@@ -3,7 +3,7 @@
   "tags": [
     "gambler"
   ],
-  "icon": "minecraft:emerald",
+  "icon": "mayhem:augment_icon/lucky_dice",
   "effects": [
     {
       "type": "reroll_tickets",

@@ -115,12 +115,12 @@ public class AugmentStatusScreen extends Screen {
 			}
 			int color = AugmentScreen.tierColor(owned.tier());
 			int iconY = y;
-			owned.icon().flatMap(net.minecraft.core.registries.BuiltInRegistries.ITEM::getOptional).ifPresent(item -> {
+			owned.icon().map(com.mayhem.augment.AugmentIcons::stack).ifPresent(item -> {
 				var pose = graphics.pose();
 				pose.pushMatrix();
 				pose.translate(left, iconY - 2);
 				pose.scale(0.625F, 0.625F);
-				graphics.fakeItem(new net.minecraft.world.item.ItemStack(item), 0, 0);
+				graphics.fakeItem(item, 0, 0);
 				pose.popMatrix();
 			});
 			graphics.text(font, line, left + 13, y, color);

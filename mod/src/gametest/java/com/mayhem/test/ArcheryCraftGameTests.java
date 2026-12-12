@@ -141,9 +141,9 @@ public class ArcheryCraftGameTests {
 		zombie.setYHeadRot(0);
 		zombie.setYRot(0);
 		player.snapTo(zombie.position().add(0, 0, -1.5));
-		check(helper, Assassin.backstab(zombie, player.damageSources().playerAttack(player), 4F) == 6F, "behind x1.5");
+		check(helper, Assassin.backstabs(player, zombie), "behind = sure crit");
 		player.snapTo(zombie.position().add(0, 0, 1.5));
-		check(helper, Assassin.backstab(zombie, player.damageSources().playerAttack(player), 4F) == 4F, "front unchanged");
+		check(helper, !Assassin.backstabs(player, zombie), "front = no backstab");
 		AugmentService.clear(player);
 		helper.succeed();
 	}

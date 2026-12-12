@@ -141,5 +141,93 @@
       }
     ],
     "subtitle": "subtitles.mayhem.skill.air_jump"
+  },
+  "skill.crit": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.crit",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.crit"
+  },
+  "skill.dual_blades": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.5
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.dual_blades"
+  },
+  "skill.dodge": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.deflect",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.dodge"
+  },
+  "skill.breath": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.shoot",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.breath"
+  },
+  "skill.phoenix": {
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.phoenix"
+  },
+  "skill.ink": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.glow_squid.squirt",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.ink"
+  },
+  "skill.body_slam": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.ram_impact",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.body_slam"
+  },
+  "skill.fire_zone": {
+    "sounds": [
+      {
+        "name": "minecraft:item.firecharge.use",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.fire_zone"
   }
 }

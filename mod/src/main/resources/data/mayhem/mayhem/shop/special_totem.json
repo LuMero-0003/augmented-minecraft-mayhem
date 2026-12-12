@@ -1,0 +1,1 @@
+{ "cost": 10, "sort": 21, "requires": "mayhem:merchant_special", "reward": { "type": "item", "item": "minecraft:totem_of_undying", "amount": 1 } }

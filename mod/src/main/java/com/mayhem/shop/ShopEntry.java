@@ -12,13 +12,15 @@ import net.minecraft.util.StringRepresentable;
  * 이름은 번역 키 shop.&lt;ns&gt;.&lt;path&gt;. 가격 단위는 증강 조각.
  *
  * @param sort 목록 정렬(작을수록 위, 같으면 id 순)
+ * @param requires 선택: 이 속성이 0보다 큰 플레이어에게만 보이고 살 수 있다(예: 상인 4단계 mayhem:merchant_special)
  */
-public record ShopEntry(int cost, Reward reward, int sort, Optional<Sell> sell) {
+public record ShopEntry(int cost, Reward reward, int sort, Optional<Sell> sell, Optional<Identifier> requires) {
 	public static final Codec<ShopEntry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Codec.intRange(0, 100_000).fieldOf("cost").forGetter(ShopEntry::cost),
 			Reward.CODEC.fieldOf("reward").forGetter(ShopEntry::reward),
 			Codec.INT.optionalFieldOf("sort", 0).forGetter(ShopEntry::sort),
-			Sell.CODEC.optionalFieldOf("sell").forGetter(ShopEntry::sell)
+			Sell.CODEC.optionalFieldOf("sell").forGetter(ShopEntry::sell),
+			Identifier.CODEC.optionalFieldOf("requires").forGetter(ShopEntry::requires)
 	).apply(instance, ShopEntry::new));
 
 	/**

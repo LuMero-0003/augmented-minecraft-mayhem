@@ -87,7 +87,7 @@ public class AugmentScreen extends Screen {
 				MayhemSounds.reroll();
 			}
 			int x = cardsLeft() + i * (cardWidth + GAP);
-			addRenderableWidget(new AugmentCard(x, top, cardWidth, cardHeight, i, tier, view, openedAt,
+			addRenderableWidget(new AugmentCard(x, top, cardWidth, cardHeight, i, view.tier(), view, openedAt,
 					flipStarted.getOrDefault(i, 0L), s -> {
 						MayhemSounds.pick();
 						send(AugmentActionPayload.Action.PICK, s);
@@ -106,7 +106,7 @@ public class AugmentScreen extends Screen {
 							: Component.translatable("mayhem.screen.augment.reroll_free_tooltip", ClientAugmentState.rerolls())));
 			reroll.active = !needsTicket || ClientAugmentState.rerolls() > 0;
 			// 에메랄드(히든) 카드는 리롤할 수 없다
-			if (offer.map(o -> o.tier() != com.mayhem.augment.AugmentTier.EMERALD).orElse(true)) {
+			if (offer.map(AugmentStatePayload.OfferView::canReroll).orElse(true)) {
 				addRenderableWidget(reroll);
 			}
 		}

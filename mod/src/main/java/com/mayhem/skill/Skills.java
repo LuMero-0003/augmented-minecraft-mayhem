@@ -47,7 +47,12 @@ public final class Skills {
 			Map.entry("vanish", com.mayhem.stealth.Assassin::vanish),
 			Map.entry("shadow_step", com.mayhem.stealth.Assassin::shadowStep),
 			Map.entry("spin_slash", com.mayhem.combat.Swordsman::spinSlash),
-			Map.entry("lightning", com.mayhem.combat.Swordsman::lightning));
+			Map.entry("lightning", com.mayhem.combat.Swordsman::lightning),
+			Map.entry("melee_ignite", com.mayhem.combat.Pyromancer::meleeIgnite),
+			Map.entry("fire_zone", com.mayhem.combat.Pyromancer::fireZone),
+			Map.entry("dragon_breath", com.mayhem.combat.Pyromancer::dragonBreath),
+			Map.entry("ink", com.mayhem.combat.Pyromancer::ink),
+			Map.entry("body_slam", com.mayhem.combat.Pyromancer::bodySlam));
 	/** 순간이동 최대 거리(power 1 기준) */
 	public static final double TELEPORT_RANGE = 20;
 
@@ -95,7 +100,7 @@ public final class Skills {
 				new AABB(player.blockPosition()).inflate(radius), e -> e != player && e.isAlive()
 						&& e.distanceToSqr(player) <= radius * radius);
 		for (LivingEntity target : targets) {
-			boolean hurt = target.hurtServer(level, player.damageSources().playerAttack(player), 6F * c.power());
+			boolean hurt = com.mayhem.combat.AugmentDamage.deal(player, target, player.damageSources().playerAttack(player), 6F * c.power(), false);
 			if (hurt) {
 				// 바깥쪽 + 위로 띄운다(플레이어는 속도 패킷으로 즉시 반영)
 				Vec3 away = target.position().subtract(player.position()).multiply(1, 0, 1);
@@ -233,7 +238,7 @@ public final class Skills {
 				new AABB(player.blockPosition()).inflate(radius), e -> e != player && e.isAlive()
 						&& e.distanceToSqr(player) <= radius * radius);
 		for (LivingEntity target : targets) {
-			target.hurtServer(level, player.damageSources().thorns(player), 4F * c.power());
+			com.mayhem.combat.AugmentDamage.deal(player, target, player.damageSources().thorns(player), 4F * c.power(), false);
 		}
 		particles(level, ParticleTypes.CRIT, player.getX(), player.getY() + 1, player.getZ(), 30, 1.2);
 		sound(player, ModSounds.SKILL_THORNS, 1F);
@@ -251,10 +256,10 @@ public final class Skills {
 		return true;
 	}
 
-	/** 피버 타임: 성급함 III 5 × power초. */
+	/** 피버 타임: 성급함 IV 5 × power초. */
 	private static boolean fever(Skill.Context c) {
 		ServerPlayer player = c.player();
-		player.addEffect(new MobEffectInstance(MobEffects.HASTE, Math.round(100 * c.power()), 2));
+		player.addEffect(new MobEffectInstance(MobEffects.HASTE, Math.round(100 * c.power()), 3));
 		particles(player.level(), ParticleTypes.WAX_ON, player.getX(), player.getY() + 1, player.getZ(), 20, 0.5);
 		sound(player, ModSounds.SKILL_FEVER, 1F);
 		return true;

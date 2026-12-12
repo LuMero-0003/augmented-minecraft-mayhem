@@ -31,12 +31,32 @@ public final class CombatClient {
 				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, AxeThrow.KEY.identifier());
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, key,
 				(EntityRendererProvider<com.mayhem.combat.ThrownAxe>) ThrownItemRenderer::new);
+		// 불사조 알: 바닐라 마그마 큐브 렌더러(PhoenixEgg는 MagmaCube를 상속)
+		ResourceKey<EntityRendererProvider<?>> egg = ResourceKey.create(
+				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, com.mayhem.combat.Phoenix.KEY.identifier());
+		@SuppressWarnings({"unchecked", "rawtypes"})
+		EntityRendererProvider<com.mayhem.combat.PhoenixEgg> eggRenderer =
+				(EntityRendererProvider) (EntityRendererProvider<net.minecraft.world.entity.monster.cubemob.MagmaCube>)
+						net.minecraft.client.renderer.entity.MagmaCubeRenderer::new;
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, egg, eggRenderer);
 	}
 
 	public static void tick(Minecraft client) {
 		if (client.player != null && !client.isPaused()) {
 			Races.sink(client.player);
 		}
+	}
+
+	/** 붐박스를 든 채 웅크리고 좌클릭하면 C2S 이전 음반. @return 처리했으면 true(바닐라 공격 취소) */
+	public static boolean onBoomboxClick(Minecraft client) {
+		if (client.player == null || !client.player.isShiftKeyDown()
+				|| !client.player.getMainHandItem().is(com.mayhem.item.ModItems.BOOMBOX)
+				|| !ClientPlayNetworking.canSend(com.mayhem.music.BoomboxPayload.TYPE)) {
+			return false;
+		}
+		ClientPlayNetworking.send(com.mayhem.music.BoomboxPayload.INSTANCE);
+		client.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+		return true;
 	}
 
 	public static void onMissSwing(Minecraft client) {

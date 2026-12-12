@@ -151,8 +151,8 @@ public final class AugmentService {
 			for (AugmentTier tier : fallbackOrder(AugmentTier.NETHERITE)) {
 				List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), OFFER_SIZE, random);
 				if (!picked.isEmpty()) {
-					List<AugmentOffer.Slot> slots = slotsFor(player, picked);
-					save(player, data.withNetheriteTokens(data.netheriteTokens() - 1).withSeen(new HashSet<>(picked))
+					List<AugmentOffer.Slot> slots = mysticUpgrade(player, data, tier, slotsFor(player, picked));
+					save(player, data.withNetheriteTokens(data.netheriteTokens() - 1).withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
 							.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data)))));
 					noticeShortOffer(player, tier, picked.size(), OFFER_SIZE);
 					return Result.OK;
@@ -174,10 +174,10 @@ public final class AugmentService {
 		for (AugmentTier tier : fallbackOrder(rolled)) {
 			List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), size, random);
 			if (!picked.isEmpty()) {
-				List<AugmentOffer.Slot> slots = slotsFor(player, picked);
+				List<AugmentOffer.Slot> slots = mysticUpgrade(player, data, tier, slotsFor(player, picked));
 				save(player, data.withTokens(data.tokens() - 1)
 						.withIronStreak(tier == AugmentTier.IRON ? data.ironStreak() + 1 : 0)
-						.withSeen(new HashSet<>(picked))
+						.withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
 						.withNextOffer(Optional.empty())
 						.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data)))));
 				noticeShortOffer(player, tier, picked.size(), size);
@@ -225,7 +225,7 @@ public final class AugmentService {
 		if (slotIndex < 0 || slotIndex >= offer.slots().size()) {
 			return Result.INVALID_SLOT;
 		}
-		if (offer.tier() == AugmentTier.EMERALD) {
+		if (!offer.canReroll()) {
 			return Result.CANNOT_REROLL;
 		}
 		boolean paid = offer.slots().get(slotIndex).rerolled();
@@ -237,14 +237,15 @@ public final class AugmentService {
 		}
 		Set<Identifier> exclude = new HashSet<>();
 		offer.slots().forEach(slot -> exclude.add(slot.augment()));
+		AugmentOffer.Slot current = offer.slots().get(slotIndex);
 		List<Identifier> picked = pickRandom(
-				candidates(player.level().getServer(), data, offer.tier(), exclude), 1, player.getRandom());
+				candidates(player.level().getServer(), data, current.tierOr(offer.tier()), exclude), 1, player.getRandom());
 		if (picked.isEmpty()) {
 			return Result.NO_CANDIDATES;
 		}
 		Identifier replacement = picked.getFirst();
 		save(player, data.withRerolls(data.rerolls() - (useTicket ? 1 : 0)).withSeen(Set.of(replacement))
-				.withOffer(Optional.of(offer.withSlot(slotIndex, new AugmentOffer.Slot(replacement, true, offer.slots().get(slotIndex).hidden()))
+				.withOffer(Optional.of(offer.withSlot(slotIndex, new AugmentOffer.Slot(replacement, true, current.hidden(), current.tier()))
 						.withBonusRerolls(offer.bonusRerolls() - (useBonus ? 1 : 0)))));
 		return Result.OK;
 	}
@@ -329,7 +330,7 @@ public final class AugmentService {
 			return Result.NO_CANDIDATES;
 		}
 		List<AugmentOffer.Slot> slots = slotsFor(player, picked);
-		save(player, data.withSeen(new HashSet<>(picked)).withOffer(Optional.of(new AugmentOffer(tier, slots))));
+		save(player, data.withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet())).withOffer(Optional.of(new AugmentOffer(tier, slots))));
 		Mayhem.LOGGER.info("[debug] forced {} offer for {}: {}", tier.getSerializedName(), player.getPlainTextName(), picked);
 		return Result.OK;
 	}
@@ -436,14 +437,7 @@ public final class AugmentService {
 		// 획득 시 1회 효과(무작위 증강 등)는 보유 목록을 바꾸므로 계산이 끝난 뒤에 실행한다
 		List<Runnable> deferred = new ArrayList<>();
 		PersistentEffects.begin(player);
-		AugmentRegistry.lookup(server).listElements().forEach(holder -> {
-			Identifier id = holder.key().identifier();
-			int stacks = data.stacks(id);
-			List<AugmentEffect> effects = holder.value().effects();
-			for (int i = 0; i < effects.size(); i++) {
-				applyEffect(player, effects.get(i), modifierId("augment", id, i), stacks, deferred);
-			}
-		});
+		// 시너지를 먼저 계산한다: 종족 4단계(단점 제거·효과 강화)가 증강 효과 계산에 쓰인다
 		Map<String, Integer> tagCounts = tagCounts(server, data);
 		boolean battleRoyale = GameState.get(server).battleRoyale();
 		AugmentRegistry.synergies(server).listElements().forEach(holder -> {
@@ -454,8 +448,17 @@ public final class AugmentService {
 				int on = synergy.isActive(level, count, battleRoyale) ? 1 : 0;
 				List<AugmentEffect> effects = synergy.levels().get(level).effects();
 				for (int i = 0; i < effects.size(); i++) {
-					applyEffect(player, effects.get(i), modifierId("synergy", id, level + "/" + i), on, deferred);
+					applyEffect(player, effects.get(i), modifierId("synergy", id, level + "/" + i), on, 1, deferred);
 				}
+			}
+		});
+		AugmentRegistry.lookup(server).listElements().forEach(holder -> {
+			Identifier id = holder.key().identifier();
+			int stacks = data.stacks(id);
+			double scale = com.mayhem.race.Races.boost(player, holder.value());
+			List<AugmentEffect> effects = holder.value().effects();
+			for (int i = 0; i < effects.size(); i++) {
+				applyEffect(player, effects.get(i), modifierId("augment", id, i), stacks, scale, deferred);
 			}
 		});
 		player.setHealth(Math.min(player.getHealth(), player.getMaxHealth()));
@@ -492,6 +495,28 @@ public final class AugmentService {
 			slots.add(new AugmentOffer.Slot(picked.get(i), false, hidden.contains(i)));
 		}
 		return slots;
+	}
+
+	/**
+	 * 신비 3단계({@code mayhem:mystic_upgrade}): 철·금 후보면 무작위 카드 1장을 한 등급 위(철→금, 금→다이아) 증강으로 바꾼다.
+	 * 다이아 후보는 오르지 않는다(네더라이트 없음). 위 등급 후보가 없으면 그대로. 바뀐 증강도 제시된 것(seen)으로 기록된다.
+	 */
+	private static List<AugmentOffer.Slot> mysticUpgrade(ServerPlayer player, PlayerAugmentData data, AugmentTier tier,
+			List<AugmentOffer.Slot> slots) {
+		AugmentTier upper = tier == AugmentTier.IRON ? AugmentTier.GOLD : tier == AugmentTier.GOLD ? AugmentTier.DIAMOND : null;
+		if (upper == null || slots.isEmpty() || ModAttributes.value(player, ModAttributes.MYSTIC_UPGRADE) <= 0) {
+			return slots;
+		}
+		Set<Identifier> exclude = new HashSet<>();
+		slots.forEach(slot -> exclude.add(slot.augment()));
+		List<Identifier> picked = pickRandom(candidates(player.level().getServer(), data, upper, exclude), 1, player.getRandom());
+		if (picked.isEmpty()) {
+			return slots;
+		}
+		int index = player.getRandom().nextInt(slots.size());
+		List<AugmentOffer.Slot> copy = new ArrayList<>(slots);
+		copy.set(index, new AugmentOffer.Slot(picked.getFirst(), false, slots.get(index).hidden(), Optional.of(upper)));
+		return copy;
 	}
 
 	/** 후보 1회에 더해지는 공용 무료 리롤 수(보유 증강 중첩 × amount + 켜진 시너지 단계). */
@@ -567,6 +592,46 @@ public final class AugmentService {
 		return removed > 0 ? grantRandom(player, Optional.of(tier), removed) : List.of();
 	}
 
+	/** 묘지 부활({@link com.mayhem.augment.effect.GraveyardEffect}). @return 얻었거나 후보를 열었으면 true */
+	public static boolean graveyard(ServerPlayer player, com.mayhem.augment.effect.GraveyardEffect effect) {
+		MinecraftServer server = player.level().getServer();
+		PlayerAugmentData data = data(player);
+		boolean battleRoyale = GameState.get(server).battleRoyale();
+		List<Identifier> pool = new ArrayList<>(data.seen().stream()
+				.filter(id -> data.stacks(id) == 0)
+				.filter(id -> AugmentRegistry.get(server, id).map(def -> def.tier() != AugmentTier.EMERALD
+						&& def.mode().allows(battleRoyale)
+						&& def.effects().stream().noneMatch(e -> e instanceof com.mayhem.augment.effect.GraveyardEffect))
+						.orElse(false))
+				.sorted(java.util.Comparator.comparing(Identifier::toString))
+				.toList());
+		if (pool.isEmpty()) {
+			player.sendSystemMessage(Component.translatable("mayhem.augment.graveyard_empty"));
+			return false;
+		}
+		if (!effect.choose() || data.offer().isPresent()) {
+			Identifier chosen = pool.get(player.getRandom().nextInt(pool.size()));
+			announceGain(player, chosen);
+			addAugment(player, data(player), chosen);
+			Mayhem.LOGGER.info("{} revived augment {} from the graveyard", player.getPlainTextName(), chosen);
+			return true;
+		}
+		List<Identifier> picked = pickRandom(pool, effect.cards(), player.getRandom());
+		List<AugmentOffer.Slot> slots = new ArrayList<>();
+		AugmentTier lowest = AugmentTier.NETHERITE;
+		for (Identifier id : picked) {
+			AugmentTier tier = AugmentRegistry.get(server, id).map(AugmentDefinition::tier).orElse(AugmentTier.IRON);
+			if (tier.ordinal() < lowest.ordinal()) {
+				lowest = tier;
+			}
+			slots.add(new AugmentOffer.Slot(id, false, false, Optional.of(tier)));
+		}
+		// 후보 등급(포기 보상 기준)은 가장 낮은 카드 등급
+		save(player, data.withOffer(Optional.of(new AugmentOffer(lowest, slots, 0, true))));
+		player.sendSystemMessage(Component.translatable("mayhem.augment.graveyard_offer"));
+		return true;
+	}
+
 	private static void announceGain(ServerPlayer player, Identifier augment) {
 		AugmentRegistry.get(player.level().getServer(), augment).ifPresent(def -> player.sendSystemMessage(
 				Component.translatable("mayhem.augment.random_gained",
@@ -632,7 +697,7 @@ public final class AugmentService {
 	}
 
 	private static void applyEffect(ServerPlayer player, AugmentEffect effect, Identifier modifierId, int multiplier,
-			List<Runnable> deferred) {
+			double scale, List<Runnable> deferred) {
 		boolean battleRoyale = GameState.get(player.level().getServer()).battleRoyale();
 		switch (effect) {
 			case com.mayhem.augment.effect.RandomAugmentEffect random -> {
@@ -652,6 +717,12 @@ public final class AugmentService {
 				}
 				return;
 			}
+			case com.mayhem.augment.effect.GraveyardEffect graveyard -> {
+				if (multiplier > 0 && ItemGrants.claim(player, modifierId.toString())) {
+					deferred.add(() -> graveyard(player, graveyard));
+				}
+				return;
+			}
 			case com.mayhem.augment.effect.PolymorphEffect polymorph -> {
 				if (multiplier > 0 && ItemGrants.claim(player, modifierId.toString())) {
 					deferred.add(() -> polymorph(player, polymorph.tier()));
@@ -659,7 +730,10 @@ public final class AugmentService {
 				return;
 			}
 			case com.mayhem.augment.effect.MobEffectEffect mob -> {
-				PersistentEffects.apply(player, mob, multiplier > 0 && mob.mode().allows(battleRoyale));
+				// 종족 4단계 강화: 상태 효과는 한 단계 높게(예: 돌고래의 가호 II)
+				com.mayhem.augment.effect.MobEffectEffect boosted = scale > 1 ? new com.mayhem.augment.effect.MobEffectEffect(
+						mob.effect(), Math.min(9, mob.amplifier() + 1), mob.mode(), mob.when()) : mob;
+				PersistentEffects.apply(player, boosted, multiplier > 0 && mob.mode().allows(battleRoyale));
 				return;
 			}
 			default -> {
@@ -678,7 +752,7 @@ public final class AugmentService {
 			}
 			if (multiplier > 0 && attribute.mode().allows(GameState.get(player.level().getServer()).battleRoyale())) {
 				instance.addOrUpdateTransientModifier(
-						new AttributeModifier(modifierId, attribute.amount() * multiplier, attribute.operation()));
+						new AttributeModifier(modifierId, attribute.amount() * multiplier * scale, attribute.operation()));
 			} else {
 				instance.removeModifier(modifierId);
 			}

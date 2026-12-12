@@ -3,7 +3,7 @@
   "tags": [
     "gambler"
   ],
-  "icon": "minecraft:diamond",
+  "icon": "mayhem:augment_icon/augment_dice_2",
   "effects": [
     {
       "type": "random_augment",

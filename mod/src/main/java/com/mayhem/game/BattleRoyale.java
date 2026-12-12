@@ -209,6 +209,8 @@ public final class BattleRoyale {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (run.livesOf(player.getStringUUID()) > 0) {
 				AugmentService.addXp(player, settings.phaseXp());
+				// 탐험가 9단계(배틀로얄): scaled_attribute source shrink가 이 시각부터 seconds초 켜진다
+				com.mayhem.augment.BuffTimers.mark(player, "shrink");
 				player.level().playSound(null, player.blockPosition(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.MASTER,
 						0.6F, 1.2F);
 			}

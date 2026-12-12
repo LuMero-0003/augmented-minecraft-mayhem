@@ -29,7 +29,8 @@
 			"com.mayhem.test.ArcheryCraftGameTests",
 			"com.mayhem.test.WildRaceGameTests",
 			"com.mayhem.test.XpSourceGameTests",
-			"com.mayhem.test.PlaytestFixGameTests"
+			"com.mayhem.test.PlaytestFixGameTests",
+			"com.mayhem.test.CombatSystemsGameTests"
 		]
 	},
 	"depends": {

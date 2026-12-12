@@ -26,6 +26,14 @@ public final class ModSounds {
 	public static final Holder<SoundEvent> SKILL_FEVER = register("skill.fever");
 	public static final Holder<SoundEvent> SKILL_BONUS_DROP = register("skill.bonus_drop");
 	public static final Holder<SoundEvent> SKILL_AIR_JUMP = register("skill.air_jump");
+	public static final Holder<SoundEvent> SKILL_CRIT = register("skill.crit");
+	public static final Holder<SoundEvent> SKILL_DUAL_BLADES = register("skill.dual_blades");
+	public static final Holder<SoundEvent> SKILL_DODGE = register("skill.dodge");
+	public static final Holder<SoundEvent> SKILL_BREATH = register("skill.breath");
+	public static final Holder<SoundEvent> SKILL_PHOENIX = register("skill.phoenix");
+	public static final Holder<SoundEvent> SKILL_INK = register("skill.ink");
+	public static final Holder<SoundEvent> SKILL_BODY_SLAM = register("skill.body_slam");
+	public static final Holder<SoundEvent> SKILL_FIRE_ZONE = register("skill.fire_zone");
 	public static final Holder<SoundEvent> UI_COOLDOWN_READY = register("ui.cooldown_ready");
 	public static final Holder<SoundEvent> UI_SKILL_DENIED = register("ui.skill_denied");
 

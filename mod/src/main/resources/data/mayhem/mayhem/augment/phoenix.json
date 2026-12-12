@@ -1,0 +1,8 @@
+{
+  "tier": "diamond",
+  "tags": [ "mystic", "pyromancer" ],
+  "icon": "mayhem:augment_icon/phoenix",
+  "effects": [
+    { "type": "attribute", "attribute": "mayhem:phoenix", "amount": 1 }
+  ]
+}

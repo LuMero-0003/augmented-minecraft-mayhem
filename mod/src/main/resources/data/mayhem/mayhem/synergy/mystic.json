@@ -1,0 +1,16 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        { "type": "attribute", "attribute": "mayhem:dodge", "amount": 0.05 }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        { "type": "attribute", "attribute": "mayhem:mystic_upgrade", "amount": 1 }
+      ]
+    }
+  ]
+}

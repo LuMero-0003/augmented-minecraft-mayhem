@@ -3,7 +3,7 @@
   "tags": [
     "warrior"
   ],
-  "icon": "minecraft:blaze_powder",
+  "icon": "mayhem:augment_icon/berserk",
   "effects": [
     {
       "type": "active",

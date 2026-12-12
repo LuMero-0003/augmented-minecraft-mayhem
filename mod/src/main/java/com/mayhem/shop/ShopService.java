@@ -165,10 +165,14 @@ public final class ShopService {
 
 	/** 판매 품목은 조건 속성이 있는 플레이어에게만 보인다. */
 	public static boolean canSee(ServerPlayer player, ShopEntry entry) {
-		if (entry.sell().isEmpty()) {
-			return true;
+		if (entry.requires().isPresent() && !has(player, entry.requires().get())) {
+			return false;
 		}
-		return BuiltInRegistries.ATTRIBUTE.get(entry.sell().get().requires())
+		return entry.sell().isEmpty() || has(player, entry.sell().get().requires());
+	}
+
+	private static boolean has(ServerPlayer player, net.minecraft.resources.Identifier attributeId) {
+		return BuiltInRegistries.ATTRIBUTE.get(attributeId)
 				.map(attribute -> player.getAttributes().hasAttribute(attribute) && player.getAttributeValue(attribute) > 0)
 				.orElse(false);
 	}

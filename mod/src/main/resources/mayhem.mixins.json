@@ -59,7 +59,9 @@
 		"PlayerAdvancementsMixin",
 		"PlayerAttributesMixin",
 		"ServerLevelGameEventMixin",
-		"SetItemDamageMixin"
+		"SetItemDamageMixin",
+		"LivingEntityHurtAccessor",
+		"PlayerLavaMiningMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

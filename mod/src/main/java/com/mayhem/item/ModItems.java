@@ -85,6 +85,31 @@ public final class ModItems {
 			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)
 					.component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true), Item::new);
 
+	/** 붐박스 현재 음반 순번(music/Musician.songs) */
+	public static final DataComponentType<Integer> BOOMBOX_TRACK = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("boombox_track"),
+			DataComponentType.<Integer>builder().persistent(Codec.intRange(0, 1023)).networkSynchronized(ByteBufCodecs.VAR_INT)
+					.build());
+	/** 음악가: 붐박스(귀속은 증강 grant_item components) */
+	public static final Item BOOMBOX = register("boombox", new Item.Properties().stacksTo(1)
+			.component(BOOMBOX_TRACK, 0), com.mayhem.music.BoomboxItem::new);
+	/** 휴대용 작업대 */
+	public static final Item PORTABLE_WORKBENCH = register("portable_workbench", new Item.Properties().stacksTo(1),
+			PortableWorkbenchItem::new);
+	/** 왕관의 무게: 금 투구 성능, 모습은 장비 에셋 mayhem:golden_crown */
+	public static final net.minecraft.world.item.equipment.ArmorMaterial CROWN_ARMOR = new net.minecraft.world.item.equipment.ArmorMaterial(
+			net.minecraft.world.item.equipment.ArmorMaterials.GOLD.durability(),
+			net.minecraft.world.item.equipment.ArmorMaterials.GOLD.defense(),
+			net.minecraft.world.item.equipment.ArmorMaterials.GOLD.enchantmentValue(),
+			net.minecraft.world.item.equipment.ArmorMaterials.GOLD.equipSound(), 0.0F, 0.0F,
+			net.minecraft.world.item.equipment.ArmorMaterials.GOLD.repairIngredient(),
+			ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID, Mayhem.id("golden_crown")));
+	public static final Item GOLDEN_CROWN = register("golden_crown", new Item.Properties()
+			.humanoidArmor(CROWN_ARMOR, net.minecraft.world.item.equipment.ArmorType.HELMET)
+			.component(net.minecraft.core.component.DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE)
+			.component(BOUND, net.minecraft.util.Unit.INSTANCE)
+			.rarity(net.minecraft.world.item.Rarity.EPIC), GoldenCrownItem::new);
+
 	private static Item armor(String path, net.minecraft.world.item.equipment.ArmorType type) {
 		return register(path, new Item.Properties().humanoidArmor(STEEL_ARMOR, type), Item::new);
 	}

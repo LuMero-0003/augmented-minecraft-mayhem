@@ -1,0 +1,7 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:augment_icon/graveyard_2",
+  "effects": [
+    { "type": "graveyard", "choose": true, "cards": 3 }
+  ]
+}

@@ -58,7 +58,7 @@ public final class ScaledEffects {
 			AugmentDefinition def = AugmentRegistry.get(server, id).orElse(null);
 			if (def != null) {
 				apply(player, def.effects(), "augment/" + id.getNamespace() + "/" + id.getPath(), data.stacks(id),
-						battleRoyale, now, rampSeen);
+						com.mayhem.race.Races.boost(player, def), battleRoyale, now, rampSeen);
 			}
 		}
 		Map<String, Integer> tagCounts = AugmentService.tagCounts(server, data);
@@ -69,7 +69,7 @@ public final class ScaledEffects {
 			for (int level = 0; level < synergy.levels().size(); level++) {
 				if (synergy.isActive(level, count, battleRoyale)) {
 					apply(player, synergy.levels().get(level).effects(),
-							"synergy/" + id.getNamespace() + "/" + id.getPath() + "/" + level, 1, battleRoyale, now, rampSeen);
+							"synergy/" + id.getNamespace() + "/" + id.getPath() + "/" + level, 1, 1, battleRoyale, now, rampSeen);
 				}
 			}
 		});
@@ -97,7 +97,7 @@ public final class ScaledEffects {
 	}
 
 	private static void apply(ServerPlayer player, List<AugmentEffect> effects, String prefix, int multiplier,
-			boolean battleRoyale, Map<Identifier, Holder<Attribute>> now, Set<Identifier> rampSeen) {
+			double scale, boolean battleRoyale, Map<Identifier, Holder<Attribute>> now, Set<Identifier> rampSeen) {
 		for (int i = 0; i < effects.size(); i++) {
 			if (!(effects.get(i) instanceof ScaledAttributeEffect effect) || !effect.mode().allows(battleRoyale)) {
 				continue;
@@ -112,7 +112,7 @@ public final class ScaledEffects {
 				instance.removeModifier(modifierId);
 				continue;
 			}
-			double value = effect.amount() * factor * multiplier;
+			double value = effect.amount() * factor * multiplier * scale;
 			AttributeModifier current = instance.getModifier(modifierId);
 			if (current == null || current.amount() != value) {
 				instance.addOrUpdateTransientModifier(new AttributeModifier(modifierId, value, effect.operation()));
@@ -129,6 +129,9 @@ public final class ScaledEffects {
 				return 0;
 			}
 		}
+		if (effect.drawback() && !ModAttributes.drawback(player)) {
+			return 0;
+		}
 		Conditions.When condition = effect.source().condition();
 		if (condition != null) {
 			return condition.test(player) ? 1 : 0;
@@ -140,7 +143,8 @@ public final class ScaledEffects {
 			case SCALE -> (float) Math.max(0, player.getAttributeValue(Attributes.SCALE) - 1);
 			case COMBAT -> CombatTracker.ticksSince(player) <= effect.seconds() * 20 ? 1 : 0;
 			case RAMPAGE -> BuffTimers.ticksSince(player, "rampage") <= effect.seconds() * 20 ? 1 : 0;
-			case ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK -> 0;
+			case SHRINK -> BuffTimers.ticksSince(player, "shrink") <= effect.seconds() * 20 ? 1 : 0;
+			case ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER -> 0;
 			case SPRINT -> {
 				rampSeen.add(modifierId);
 				Map<Identifier, Float> ramp = RAMP.computeIfAbsent(player.getUUID(), id -> new HashMap<>());

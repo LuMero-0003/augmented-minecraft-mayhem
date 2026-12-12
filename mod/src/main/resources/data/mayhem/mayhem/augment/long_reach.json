@@ -3,7 +3,7 @@
   "tags": [
     "miner"
   ],
-  "icon": "minecraft:spyglass",
+  "icon": "mayhem:augment_icon/long_reach",
   "effects": [
     {
       "type": "attribute",

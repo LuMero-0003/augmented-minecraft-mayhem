@@ -42,7 +42,7 @@ public final class AugmentXpSources {
 
 	public static void register() {
 		ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((level, killer, killed, source) -> {
-			if (killer instanceof ServerPlayer player && killed instanceof Mob mob) {
+			if (killer instanceof ServerPlayer player && killed instanceof Mob mob && !(killed instanceof com.mayhem.combat.PhoenixEgg)) {
 				GameState state = GameState.get(level.getServer());
 				// 처치 난이도(최대 체력) 비례 + 강화 몹은 강화 수만큼 추가 경험치
 				int augments = MonsterAugments.applied(mob).size();

@@ -54,12 +54,45 @@ public final class ModAttributes {
 	public static final Holder<Attribute> STRUCTURE_XP = server("structure_xp", 1000);
 	public static final Holder<Attribute> WANDERER_RADIUS_CUT = server("wanderer_radius_cut", 1000);
 	public static final Holder<Attribute> WANDERER_UNLIMITED = server("wanderer_unlimited", 1);
+	// 2026-12-13: 치명타·증강 피해(combat/Crits·AugmentDamage)
+	/** 치명타 확률(기본 0.2) */
+	public static final Holder<Attribute> CRIT_CHANCE = withDefault("crit_chance", 0.2, 1);
+	/** 치명타 피해 배율(기본 1.5) */
+	public static final Holder<Attribute> CRIT_DAMAGE = withDefault("crit_damage", 1.5, 10);
+	/** 증강 피해 증가(배율 +) */
+	public static final Holder<Attribute> AUGMENT_DAMAGE = server("augment_damage", 10);
+	/** 쌍검: 추가 타격 피해 비율 */
+	public static final Holder<Attribute> DUAL_BLADES = server("dual_blades", 2);
+	// 신비
+	public static final Holder<Attribute> DODGE = server("dodge", 0.9);
+	public static final Holder<Attribute> MYSTIC_UPGRADE = server("mystic_upgrade", 1);
+	public static final Holder<Attribute> PHOENIX = server("phoenix", 1);
+	// 화염술사
+	public static final Holder<Attribute> FIRE_RESIST = server("fire_resist", 1);
+	public static final Holder<Attribute> FIRE_DURATION = server("fire_duration", 60);
+	public static final Holder<Attribute> BURNING_BONUS = server("burning_bonus", 10);
+	// 소환사
+	public static final Holder<Attribute> SUMMON_HEALTH = server("summon_health", 10);
+	public static final Holder<Attribute> SUMMON_DAMAGE = server("summon_damage", 10);
+	public static final Holder<Attribute> SUMMON_RESPAWN_CUT = server("summon_respawn_cut", 6000);
+	// 음악가
+	public static final Holder<Attribute> MUSICIAN_SPEED = server("musician_speed", 2);
+	public static final Holder<Attribute> MUSICIAN_HEAL = server("musician_heal", 20);
+	public static final Holder<Attribute> MUSICIAN_DEBUFF = server("musician_debuff", 1);
+	public static final Holder<Attribute> MUSICIAN_WEAKEN = server("musician_weaken", 1);
+	// 치트 배틀로얄 3단계·상인 4단계
+	public static final Holder<Attribute> CHEAT_REVEAL = server("cheat_reveal", 1);
+	public static final Holder<Attribute> MERCHANT_SPECIAL = server("merchant_special", 1);
 
 	private ModAttributes() {
 	}
 
 	private static Holder<Attribute> server(String name, double max) {
 		return register(name, new RangedAttribute("attribute.name.mayhem." + name, 0.0, 0.0, max));
+	}
+
+	private static Holder<Attribute> withDefault(String name, double base, double max) {
+		return register(name, new RangedAttribute("attribute.name.mayhem." + name, base, 0.0, max));
 	}
 
 	private static Holder<Attribute> synced(String name, double max) {

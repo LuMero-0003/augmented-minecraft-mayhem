@@ -109,6 +109,7 @@ td.desc .br { color: var(--br); }
 	<nav id="tabs" hidden>
 		<button data-tab="augments">증강</button>
 		<button data-tab="synergies">시너지</button>
+		<button data-tab="memo">메모장</button>
 		<button data-tab="log">편집 기록</button>
 	</nav>
 	<span id="status"></span>
@@ -314,7 +315,7 @@ async function mutate(fn) {
 
 function newId(prefix) { return prefix + "_" + Date.now().toString(36); }
 
-const AUG_FIELDS = ["name", "tier", "description", "synergies", "battleRoyale", "battleRoyaleExtra", "unlock"];
+const AUG_FIELDS = ["name", "tier", "description", "synergies", "battleRoyale", "battleRoyaleExtra", "unlock", "note"];
 const SYN_FIELDS = ["name", "levels", "note"];
 
 // ---------- 화면 ----------
@@ -334,9 +335,50 @@ function render() {
 		if (b.dataset.tab === "log") {
 			b.replaceChildren("편집 기록", pending ? h("span", { class: "count-badge", title: "게임에 아직 반영되지 않은 변경" }, pending) : "");
 		}
+		if (b.dataset.tab === "memo") {
+			b.replaceChildren("메모장", memoUnchecked() ? h("span", { class: "count-badge", title: "Claude가 아직 확인하지 않은 메모" }, "!") : "");
+		}
 	});
 	const app = document.getElementById("app");
-	app.replaceChildren(tab === "augments" ? renderAugments() : tab === "synergies" ? renderSynergies() : renderLog());
+	app.replaceChildren(tab === "augments" ? renderAugments() : tab === "synergies" ? renderSynergies()
+		: tab === "memo" ? renderMemo() : renderLog());
+}
+
+// ---------- 메모장 ----------
+// data.memo = { text, updated, checkedText }. checkedText는 Claude가 구현 때 확인한 시점의 내용이다.
+// 내용이 checkedText와 같으면 이미 확인한 메모이므로 Claude는 넘어간다.
+function memoData() { return (data && data.memo) || { text: "", updated: "", checkedText: "" }; }
+function memoUnchecked() { const m = memoData(); return !!m.text.trim() && m.text !== m.checkedText; }
+
+function renderMemo() {
+	const m = memoData();
+	const area = h("textarea", { rows: 24, style: "width:100%; font-family:inherit; font-size:14px; line-height:1.5" }, m.text);
+	const state = h("span", { class: "muted" });
+	const drawState = text => {
+		state.textContent = !text.trim() ? "비어 있음"
+			: text === m.checkedText ? "Claude가 확인한 내용입니다"
+			: "Claude가 아직 확인하지 않은 내용이 있습니다 (다음 구현 때 확인)";
+	};
+	drawState(m.text);
+	const saveMemo = async () => {
+		const text = area.value;
+		await mutate(() => {
+			const cur = memoData();
+			if (cur.text === text) return;
+			data.memo = { ...cur, text, updated: nowIso() };
+		});
+		toast("메모 저장됨");
+	};
+	area.addEventListener("input", () => drawState(area.value));
+	const toolbar = h("div", { class: "toolbar" },
+		state,
+		h("span", { class: "spacer" }),
+		m.updated ? h("span", { class: "muted" }, "마지막 저장 " + m.updated.replace("T", " ")) : null,
+		...fileButtons(),
+		h("button", { class: "primary", onclick: saveMemo }, "메모 저장"));
+	return h("div", {}, toolbar,
+		h("div", { class: "hint", style: "margin-bottom:8px" }, "게임에 반영할 때 함께 볼 내용(규칙·구현 요청·아이디어)을 적어 두세요. Claude는 증강을 구현할 때 이 메모를 확인하고, 확인한 뒤 바뀌지 않은 메모는 다시 보지 않습니다."),
+		area);
 }
 
 function fileButtons() {
@@ -405,7 +447,8 @@ function augmentTable(list) {
 			h("td", {}, a.synergies.length ? a.synergies.map(s => h("span", { class: "chip" }, synergyName(s))) : h("span", { class: "chip none" }, "없음")),
 			h("td", { class: "desc" }, a.description,
 				a.unlock ? h("div", { class: "br" }, "(획득 조건) " + a.unlock) : null,
-				a.battleRoyaleExtra ? h("div", { class: "br" }, "(배틀로얄 추가 효과) " + a.battleRoyaleExtra) : null)))));
+				a.battleRoyaleExtra ? h("div", { class: "br" }, "(배틀로얄 추가 효과) " + a.battleRoyaleExtra) : null,
+				a.note ? h("div", { class: "note" }, "(메모) " + a.note) : null)))));
 }
 
 function renderSynergies() {
@@ -521,6 +564,7 @@ function augmentDialog(id) {
 		tier.addEventListener("change", syncUnlock);
 		syncUnlock();
 		const br = h("input", { type: "checkbox", checked: !!draft.battleRoyale });
+		const note = h("textarea", { rows: 2 }, draft.note || "");
 		const synPicker = synergyPicker(draft.synergies);
 		const submit = async () => {
 			const next = {
@@ -528,6 +572,7 @@ function augmentDialog(id) {
 				synergies: synPicker.get(),
 				battleRoyale: br.checked, battleRoyaleExtra: brExtra.value.trim(),
 				unlock: tier.value === "emerald" ? unlock.value.trim() : undefined,
+				note: note.value.trim() || undefined,
 			};
 			if (next.tier === "emerald" && !next.unlock) { err.textContent = "에메랄드 증강은 획득 조건을 입력하세요"; return; }
 			if (!next.name) { err.textContent = "이름을 입력하세요"; return; }
@@ -581,6 +626,8 @@ function augmentDialog(id) {
 			h("div", { class: "field" }, h("label", { class: "check" }, br, "배틀로얄 전용 증강")),
 			h("div", { class: "field" }, h("label", {}, "배틀로얄 추가 효과 (선택)"), brExtra,
 				h("div", { class: "hint" }, "공용 증강이 배틀로얄에서만 추가로 얻는 효과. 없으면 비워 두세요")),
+			h("div", { class: "field" }, h("label", {}, "메모 (선택)"), note,
+				h("div", { class: "hint" }, "게임 설명에는 나오지 않습니다. 구현할 때 참고할 내용(세부 규칙·수치 의도 등)")),
 			err,
 			h("div", { class: "actions" },
 				existing ? h("button", { class: "danger", onclick: remove }, "삭제") : null,

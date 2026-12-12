@@ -110,8 +110,12 @@ public final class TamerBonus {
 			raise(horse, Attributes.MOVEMENT_SPEED, HORSE_MAX_SPEED);
 			raise(horse, Attributes.JUMP_STRENGTH, HORSE_MAX_JUMP);
 		}
-		set(entity, Attributes.MAX_HEALTH, owner == null ? 0 : owner.getAttributeValue(HEALTH));
-		set(entity, Attributes.ATTACK_DAMAGE, owner == null ? 0 : owner.getAttributeValue(DAMAGE));
+		// 소환사 시너지: 소환수(Companion)에만 summon_health·summon_damage를 더한다
+		boolean summon = Companion.of(entity) != null;
+		set(entity, Attributes.MAX_HEALTH, owner == null ? 0 : owner.getAttributeValue(HEALTH)
+				+ (summon ? com.mayhem.augment.ModAttributes.value(owner, com.mayhem.augment.ModAttributes.SUMMON_HEALTH) : 0));
+		set(entity, Attributes.ATTACK_DAMAGE, owner == null ? 0 : owner.getAttributeValue(DAMAGE)
+				+ (summon ? com.mayhem.augment.ModAttributes.value(owner, com.mayhem.augment.ModAttributes.SUMMON_DAMAGE) : 0));
 	}
 
 	private static void raise(LivingEntity entity, Holder<Attribute> attribute, double value) {

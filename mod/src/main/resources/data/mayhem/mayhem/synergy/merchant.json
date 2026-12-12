@@ -3,11 +3,13 @@
     {
       "count": 2,
       "effects": [
-        {
-          "type": "attribute",
-          "attribute": "mayhem:shop_discount",
-          "amount": 0.25
-        }
+        { "type": "attribute", "attribute": "mayhem:shop_discount", "amount": 0.25 }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        { "type": "attribute", "attribute": "mayhem:merchant_special", "amount": 1 }
       ]
     }
   ]

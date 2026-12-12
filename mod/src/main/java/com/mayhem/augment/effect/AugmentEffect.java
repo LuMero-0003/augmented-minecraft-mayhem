@@ -9,7 +9,7 @@ import java.util.Map;
  * 새 효과 타입은 여기 TYPES에 등록하고, 적용 로직은 AugmentService에서 처리한다.
  */
 public sealed interface AugmentEffect permits AttributeEffect, RerollTicketsEffect, TriggerEffect, ActiveEffect,
-		ScaledAttributeEffect, GrantItemEffect, RandomAugmentEffect, AlchemyEffect, PolymorphEffect, FreeRerollsEffect,
+		ScaledAttributeEffect, GrantItemEffect, RandomAugmentEffect, AlchemyEffect, PolymorphEffect, FreeRerollsEffect, GraveyardEffect,
 		MobEffectEffect, SynergyBonusEffect {
 	Map<String, MapCodec<? extends AugmentEffect>> TYPES = Map.ofEntries(
 			Map.entry(AttributeEffect.TYPE, AttributeEffect.MAP_CODEC),
@@ -21,6 +21,7 @@ public sealed interface AugmentEffect permits AttributeEffect, RerollTicketsEffe
 			Map.entry(RandomAugmentEffect.TYPE, RandomAugmentEffect.MAP_CODEC),
 			Map.entry(AlchemyEffect.TYPE, AlchemyEffect.MAP_CODEC),
 			Map.entry(PolymorphEffect.TYPE, PolymorphEffect.MAP_CODEC),
+			Map.entry(GraveyardEffect.TYPE, GraveyardEffect.MAP_CODEC),
 			Map.entry(FreeRerollsEffect.TYPE, FreeRerollsEffect.MAP_CODEC),
 			Map.entry(MobEffectEffect.TYPE, MobEffectEffect.MAP_CODEC),
 			Map.entry(SynergyBonusEffect.TYPE, SynergyBonusEffect.MAP_CODEC));

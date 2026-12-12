@@ -1,0 +1,8 @@
+{
+  "tier": "diamond",
+  "tags": [ "swordsman" ],
+  "icon": "mayhem:augment_icon/dual_blades",
+  "effects": [
+    { "type": "attribute", "attribute": "mayhem:dual_blades", "amount": 0.3 }
+  ]
+}

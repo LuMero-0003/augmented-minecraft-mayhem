@@ -4,7 +4,7 @@
     "warrior",
     "guardian"
   ],
-  "icon": "minecraft:glistering_melon_slice",
+  "icon": "mayhem:augment_icon/healing_factor",
   "effects": [
     {
       "type": "mob_effect",

@@ -8,231 +8,231 @@
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_16"
+            "model": "mayhem:item/explorer_compass_16"
           },
           "threshold": 0.0
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_17"
+            "model": "mayhem:item/explorer_compass_17"
           },
           "threshold": 0.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_18"
+            "model": "mayhem:item/explorer_compass_18"
           },
           "threshold": 1.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_19"
+            "model": "mayhem:item/explorer_compass_19"
           },
           "threshold": 2.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_20"
+            "model": "mayhem:item/explorer_compass_20"
           },
           "threshold": 3.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_21"
+            "model": "mayhem:item/explorer_compass_21"
           },
           "threshold": 4.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_22"
+            "model": "mayhem:item/explorer_compass_22"
           },
           "threshold": 5.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_23"
+            "model": "mayhem:item/explorer_compass_23"
           },
           "threshold": 6.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_24"
+            "model": "mayhem:item/explorer_compass_24"
           },
           "threshold": 7.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_25"
+            "model": "mayhem:item/explorer_compass_25"
           },
           "threshold": 8.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_26"
+            "model": "mayhem:item/explorer_compass_26"
           },
           "threshold": 9.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_27"
+            "model": "mayhem:item/explorer_compass_27"
           },
           "threshold": 10.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_28"
+            "model": "mayhem:item/explorer_compass_28"
           },
           "threshold": 11.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_29"
+            "model": "mayhem:item/explorer_compass_29"
           },
           "threshold": 12.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_30"
+            "model": "mayhem:item/explorer_compass_30"
           },
           "threshold": 13.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_31"
+            "model": "mayhem:item/explorer_compass_31"
           },
           "threshold": 14.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_00"
+            "model": "mayhem:item/explorer_compass_00"
           },
           "threshold": 15.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_01"
+            "model": "mayhem:item/explorer_compass_01"
           },
           "threshold": 16.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_02"
+            "model": "mayhem:item/explorer_compass_02"
           },
           "threshold": 17.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_03"
+            "model": "mayhem:item/explorer_compass_03"
           },
           "threshold": 18.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_04"
+            "model": "mayhem:item/explorer_compass_04"
           },
           "threshold": 19.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_05"
+            "model": "mayhem:item/explorer_compass_05"
           },
           "threshold": 20.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_06"
+            "model": "mayhem:item/explorer_compass_06"
           },
           "threshold": 21.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_07"
+            "model": "mayhem:item/explorer_compass_07"
           },
           "threshold": 22.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_08"
+            "model": "mayhem:item/explorer_compass_08"
           },
           "threshold": 23.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_09"
+            "model": "mayhem:item/explorer_compass_09"
           },
           "threshold": 24.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_10"
+            "model": "mayhem:item/explorer_compass_10"
           },
           "threshold": 25.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_11"
+            "model": "mayhem:item/explorer_compass_11"
           },
           "threshold": 26.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_12"
+            "model": "mayhem:item/explorer_compass_12"
           },
           "threshold": 27.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_13"
+            "model": "mayhem:item/explorer_compass_13"
           },
           "threshold": 28.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_14"
+            "model": "mayhem:item/explorer_compass_14"
           },
           "threshold": 29.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_15"
+            "model": "mayhem:item/explorer_compass_15"
           },
           "threshold": 30.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_16"
+            "model": "mayhem:item/explorer_compass_16"
           },
           "threshold": 31.5
         }
@@ -247,231 +247,231 @@
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_16"
+            "model": "mayhem:item/explorer_compass_16"
           },
           "threshold": 0.0
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_17"
+            "model": "mayhem:item/explorer_compass_17"
           },
           "threshold": 0.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_18"
+            "model": "mayhem:item/explorer_compass_18"
           },
           "threshold": 1.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_19"
+            "model": "mayhem:item/explorer_compass_19"
           },
           "threshold": 2.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_20"
+            "model": "mayhem:item/explorer_compass_20"
           },
           "threshold": 3.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_21"
+            "model": "mayhem:item/explorer_compass_21"
           },
           "threshold": 4.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_22"
+            "model": "mayhem:item/explorer_compass_22"
           },
           "threshold": 5.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_23"
+            "model": "mayhem:item/explorer_compass_23"
           },
           "threshold": 6.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_24"
+            "model": "mayhem:item/explorer_compass_24"
           },
           "threshold": 7.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_25"
+            "model": "mayhem:item/explorer_compass_25"
           },
           "threshold": 8.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_26"
+            "model": "mayhem:item/explorer_compass_26"
           },
           "threshold": 9.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_27"
+            "model": "mayhem:item/explorer_compass_27"
           },
           "threshold": 10.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_28"
+            "model": "mayhem:item/explorer_compass_28"
           },
           "threshold": 11.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_29"
+            "model": "mayhem:item/explorer_compass_29"
           },
           "threshold": 12.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_30"
+            "model": "mayhem:item/explorer_compass_30"
           },
           "threshold": 13.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_31"
+            "model": "mayhem:item/explorer_compass_31"
           },
           "threshold": 14.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_00"
+            "model": "mayhem:item/explorer_compass_00"
           },
           "threshold": 15.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_01"
+            "model": "mayhem:item/explorer_compass_01"
           },
           "threshold": 16.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_02"
+            "model": "mayhem:item/explorer_compass_02"
           },
           "threshold": 17.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_03"
+            "model": "mayhem:item/explorer_compass_03"
           },
           "threshold": 18.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_04"
+            "model": "mayhem:item/explorer_compass_04"
           },
           "threshold": 19.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_05"
+            "model": "mayhem:item/explorer_compass_05"
           },
           "threshold": 20.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_06"
+            "model": "mayhem:item/explorer_compass_06"
           },
           "threshold": 21.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_07"
+            "model": "mayhem:item/explorer_compass_07"
           },
           "threshold": 22.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_08"
+            "model": "mayhem:item/explorer_compass_08"
           },
           "threshold": 23.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_09"
+            "model": "mayhem:item/explorer_compass_09"
           },
           "threshold": 24.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_10"
+            "model": "mayhem:item/explorer_compass_10"
           },
           "threshold": 25.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_11"
+            "model": "mayhem:item/explorer_compass_11"
           },
           "threshold": 26.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_12"
+            "model": "mayhem:item/explorer_compass_12"
           },
           "threshold": 27.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_13"
+            "model": "mayhem:item/explorer_compass_13"
           },
           "threshold": 28.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_14"
+            "model": "mayhem:item/explorer_compass_14"
           },
           "threshold": 29.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_15"
+            "model": "mayhem:item/explorer_compass_15"
           },
           "threshold": 30.5
         },
         {
           "model": {
             "type": "minecraft:model",
-            "model": "minecraft:item/compass_16"
+            "model": "mayhem:item/explorer_compass_16"
           },
           "threshold": 31.5
         }

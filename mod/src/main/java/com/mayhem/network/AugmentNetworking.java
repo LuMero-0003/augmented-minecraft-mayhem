@@ -63,11 +63,12 @@ public final class AugmentNetworking {
 				o.tier(), GameState.get(server).fragmentRules().forTier(o.tier()), o.bonusRerolls(),
 				o.slots().stream().map(slot -> slot.hidden()
 						// 가려진 카드는 내용을 보내지 않는다(서버 권위). 클라이언트는 augment.mayhem.hidden 문구로 그린다.
-						? new AugmentStatePayload.SlotView(com.mayhem.Mayhem.id("hidden"), slot.rerolled(), List.of(), Optional.empty())
+						? new AugmentStatePayload.SlotView(com.mayhem.Mayhem.id("hidden"), slot.rerolled(), List.of(), Optional.empty(),
+								slot.tierOr(o.tier()))
 						: new AugmentStatePayload.SlotView(slot.augment(), slot.rerolled(),
 						AugmentRegistry.get(server, slot.augment()).map(AugmentDefinition::tags).orElse(List.of()),
-						AugmentRegistry.get(server, slot.augment()).flatMap(AugmentDefinition::icon)))
-						.toList()));
+						AugmentRegistry.get(server, slot.augment()).flatMap(AugmentDefinition::icon), slot.tierOr(o.tier())))
+						.toList(), o.canReroll()));
 		ServerPlayNetworking.send(player, new AugmentStatePayload(data.tokens(), data.fragments(), data.rerolls(), offer,
 				xpView(server, data), GameState.get(server).battleRoyale(), data.netheriteTokens(),
 				com.mayhem.augment.NetheriteRewards.ingotCost(data)));

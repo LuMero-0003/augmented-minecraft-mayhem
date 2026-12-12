@@ -1,0 +1,9 @@
+{
+  "tier": "iron",
+  "tags": [ "race" ],
+  "mode": "battle_royale",
+  "icon": "minecraft:ink_sac",
+  "effects": [
+    { "type": "trigger", "event": "low_health", "threshold": 0.3, "skill": "ink", "cooldown": 400 }
+  ]
+}

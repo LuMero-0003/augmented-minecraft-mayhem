@@ -46,6 +46,12 @@ public final class Companions {
 	/** 이보다 멀어지면(탑승 중 제외) 주인 곁으로 순간이동 */
 	public static final double LEASH = 24;
 
+	/** 부활 대기 tick: 기본 {@link #RESPAWN_TICKS}에서 소환사 시너지 summon_respawn_cut을 뺀다(최소 1초) */
+	static int respawnTicks(net.minecraft.world.entity.LivingEntity owner) {
+		return Math.max(20, RESPAWN_TICKS - (int) com.mayhem.augment.ModAttributes.value(owner,
+				com.mayhem.augment.ModAttributes.SUMMON_RESPAWN_CUT));
+	}
+
 	public enum Kind {
 		WOLF("wolf"),
 		POLAR_BEAR("polar_bear"),
@@ -234,10 +240,10 @@ public final class Companions {
 		MinecraftServer server = entity.level().getServer();
 		if (slot != null && entity.getUUID().equals(slot.entity)) {
 			slot.entity = null;
-			slot.respawnAt = server.getTickCount() + RESPAWN_TICKS;
 			ServerPlayer owner = server.getPlayerList().getPlayer(companion.owner());
+			slot.respawnAt = server.getTickCount() + (owner == null ? RESPAWN_TICKS : respawnTicks(owner));
 			if (owner != null) {
-				owner.sendSystemMessage(Component.translatable("mayhem.companion.died." + kind.id, RESPAWN_TICKS / 20), false);
+				owner.sendSystemMessage(Component.translatable("mayhem.companion.died." + kind.id, respawnTicks(owner) / 20), false);
 			}
 		}
 	}

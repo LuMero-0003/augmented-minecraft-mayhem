@@ -24,11 +24,6 @@ public abstract class LivingEntityStealthMixin {
 		}
 	}
 
-	@ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true)
-	private float mayhem$backstab(float amount, ServerLevel level, DamageSource source, float original) {
-		return Assassin.backstab((LivingEntity) (Object) this, source, amount);
-	}
-
 	@ModifyExpressionValue(method = "getDamageAfterArmorAbsorb", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/LivingEntity;getArmorValue()I"))
 	private int mayhem$pierceArmor(int armor, DamageSource source, float damage) {

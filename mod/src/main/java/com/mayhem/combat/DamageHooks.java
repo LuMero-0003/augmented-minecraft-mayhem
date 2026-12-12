@@ -44,6 +44,10 @@ public final class DamageHooks {
 					&& attacker != victim && ModAttributes.value(victim, ModAttributes.RETALIATION) > 0) {
 				RETALIATE.put(victim.getUUID(), new Mark(attacker.getUUID(), victim.level().getServer().getTickCount()));
 			}
+			if (source.getEntity() instanceof ServerPlayer attacker && attacker != entity) {
+				extendFire(attacker, entity);
+				DualBlades.afterHit(attacker, entity, source);
+			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 20 != 0) {
@@ -59,11 +63,40 @@ public final class DamageHooks {
 
 	/** @return true면 피해를 받지 않는다 */
 	public static boolean immune(LivingEntity target, DamageSource source) {
-		return ModAttributes.value(target, ModAttributes.NATURE_IMMUNE) > 0
-				&& (source.is(DamageTypes.CACTUS) || source.is(DamageTypes.SWEET_BERRY_BUSH));
+		if (ModAttributes.value(target, ModAttributes.NATURE_IMMUNE) > 0
+				&& (source.is(DamageTypes.CACTUS) || source.is(DamageTypes.SWEET_BERRY_BUSH))) {
+			return true;
+		}
+		if (Phoenix.shielded(target)) {
+			return !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+		}
+		return dodged(target, source);
+	}
+
+	/** 신비 2단계 {@code mayhem:dodge}: 확률로 피해를 무시한다(공허·/kill 같은 무적 무시 피해는 제외). */
+	private static boolean dodged(LivingEntity target, DamageSource source) {
+		double chance = ModAttributes.value(target, ModAttributes.DODGE);
+		if (chance <= 0 || !(target instanceof ServerPlayer player) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+				|| player.getRandom().nextDouble() >= chance) {
+			return false;
+		}
+		player.level().sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, player.getX(), player.getY() + 1,
+				player.getZ(), 8, 0.3, 0.5, 0.3, 0.02);
+		player.level().playSound(null, player.getX(), player.getY(), player.getZ(), com.mayhem.skill.ModSounds.SKILL_DODGE,
+				net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 1F);
+		return true;
 	}
 
 	public static float modify(LivingEntity target, DamageSource source, float amount) {
+		DualBlades.onMelee(target, source, amount);
+		amount = Crits.apply(target, source, amount);
+		if (source.getEntity() instanceof ServerPlayer attacker && attacker != target && target.isOnFire()) {
+			amount *= 1 + (float) ModAttributes.value(attacker, ModAttributes.BURNING_BONUS);
+		}
+		double resist = ModAttributes.value(target, ModAttributes.FIRE_RESIST);
+		if (resist > 0 && source.is(DamageTypeTags.IS_FIRE)) {
+			amount *= (float) Math.max(0, 1 - resist);
+		}
 		if (source.getEntity() instanceof ServerPlayer attacker && attacker != target) {
 			Mark mark = RETALIATE.get(attacker.getUUID());
 			if (mark != null && mark.attacker().equals(target.getUUID())) {
@@ -78,6 +111,29 @@ public final class DamageHooks {
 			amount *= 1 + (float) fire;
 		}
 		return amount;
+	}
+
+	/** 화염 지속 연장을 마지막으로 한 서버 tick(대상별) */
+	private static final Map<LivingEntity, Integer> FIRE_EXTENDED = new java.util.WeakHashMap<>();
+	public static final int FIRE_EXTEND_INTERVAL = 100;
+
+	/**
+	 * 화염술사 2단계 {@code mayhem:fire_duration}(초): 내가 친 대상이 불타고 있으면 불을 그만큼 늘린다.
+	 * 바닐라는 누가 불을 붙였는지 기록하지 않으므로 "내 공격을 맞은 시점에 붙어 있는 불"로 본다.
+	 * 계속 때려 끝없이 늘어나지 않도록 대상마다 {@link #FIRE_EXTEND_INTERVAL} tick에 한 번만.
+	 */
+	private static void extendFire(ServerPlayer attacker, LivingEntity target) {
+		double seconds = ModAttributes.value(attacker, ModAttributes.FIRE_DURATION);
+		if (seconds <= 0 || !target.isAlive() || target.getRemainingFireTicks() <= 0 || target.fireImmune()) {
+			return;
+		}
+		int now = attacker.level().getServer().getTickCount();
+		Integer last = FIRE_EXTENDED.get(target);
+		if (last != null && now - last < FIRE_EXTEND_INTERVAL) {
+			return;
+		}
+		FIRE_EXTENDED.put(target, now);
+		target.setRemainingFireTicks(target.getRemainingFireTicks() + (int) Math.round(seconds * 20));
 	}
 
 	/** LivingEntityDamageMixin: 방패로 막았다 */

@@ -34,7 +34,8 @@ import net.minecraft.world.phys.AABB;
  * <ul>
  * <li>{@code mayhem:race_peace}(종족 2단계): 보유한 종족 증강마다 엔티티 태그 {@code mayhem:race_kin/<증강 path>}의 몹이
  * 그 플레이어를 대상으로 삼지 않는다({@code mixin/MobTargetMixin}).</li>
- * <li>{@code mayhem:race_no_drawback}(종족 4단계, 동기화): 종족 증강의 단점(화염 약점·물 피해·가라앉기·scaled source drawback)을 끈다.</li>
+ * <li>{@code mayhem:race_no_drawback}(종족 4단계, 동기화): 종족 증강의 단점(화염 약점·물 피해·가라앉기·scaled source drawback·
+ * scaled drawback:true)을 끄고, 종족 증강 효과를 {@link #RACE_BOOST}배로 키운다({@link #boost}).</li>
  * <li>눈사람 {@code mayhem:snow_trail}(반경 칸): 땅에 있으면 발밑에 눈(강수가 없는 바이옴·네더 제외), 1초마다 반경 안 적대 몹
  * (배틀로얄은 다른 플레이어도)에게 빙결 2초.</li>
  * <li>블레이즈 {@code mayhem:water_weakness}(초당 피해): 물·비에 닿아 있으면 1초마다 익사 피해.</li>
@@ -46,6 +47,8 @@ import net.minecraft.world.phys.AABB;
 public final class Races {
 	public static final float EXPLOSION_PER_20_HEALTH = 3F;
 	public static final double SINK_SPEED = 0.05;
+	/** 종족 시너지 4단계: 종족 증강 효과 배율(속성·스킬 위력 × 1.5, 상태 효과 +1단계) */
+	public static final double RACE_BOOST = 1.5;
 
 	private Races() {
 	}
@@ -71,6 +74,14 @@ public final class Races {
 				deathExplosion(player);
 			}
 		});
+	}
+
+	/**
+	 * 종족 시너지 4단계(단점 제거가 켜짐)면 종족 증강(태그 race)의 효과 배율 {@link #RACE_BOOST}, 아니면 1.
+	 * AugmentService.applyEffects·ScaledEffects·SkillService가 증강 효과마다 곱한다.
+	 */
+	public static double boost(LivingEntity player, com.mayhem.augment.AugmentDefinition definition) {
+		return definition.tags().contains("race") && !ModAttributes.drawback(player) ? RACE_BOOST : 1;
 	}
 
 	/** MobTargetMixin: true면 이 몹은 대상을 잡지 않는다 */
@@ -120,7 +131,9 @@ public final class Races {
 
 	private static void waterDamage(ServerPlayer player) {
 		double damage = ModAttributes.value(player, ModAttributes.WATER_WEAKNESS);
-		if (damage > 0 && ModAttributes.drawback(player) && player.isInWaterOrRain()) {
+		// 용암 수영 중 용암은 물로 판정되지만(EntityLavaMixin) 블레이즈 약점은 실제 물·비에만
+		boolean lavaOnly = com.mayhem.mobility.LavaSwim.has(player) && player.isInLava();
+		if (damage > 0 && ModAttributes.drawback(player) && player.isInWaterOrRain() && !lavaOnly) {
 			player.hurtServer(player.level(), player.damageSources().drown(), (float) damage);
 		}
 	}

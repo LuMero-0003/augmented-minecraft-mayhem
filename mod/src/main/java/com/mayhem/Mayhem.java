@@ -63,6 +63,12 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.mining.TreeFell.register();
 		com.mayhem.combat.Swordsman.register();
 		com.mayhem.combat.DamageHooks.register();
+		com.mayhem.combat.DualBlades.register();
+		com.mayhem.combat.Phoenix.register();
+		com.mayhem.music.Musician.register();
+		com.mayhem.item.GoldenCrownItem.register();
+		com.mayhem.combat.Pyromancer.register();
+		com.mayhem.cheat.PositionReveal.register();
 		com.mayhem.combat.Primitive.register();
 		com.mayhem.combat.AxeThrow.register();
 		com.mayhem.race.Races.register();

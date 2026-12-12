@@ -145,6 +145,11 @@
           "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
         },
         {
+          "count": 9,
+          "battleRoyale": true,
+          "effect": "자기장 축소가 시작될 때 10초 동안 이동속도 +60%"
+        },
+        {
           "count": 11,
           "battleRoyale": false,
           "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
@@ -165,6 +170,11 @@
           "count": 3,
           "battleRoyale": false,
           "effect": "표적 지정: 내 근처에서 생성되는 몬스터의 위협도 +2 (정예 몬스터가 더 자주, 더 강하게)"
+        },
+        {
+          "count": 3,
+          "battleRoyale": true,
+          "effect": "위치 공개: 5분마다 현재 위치가 전체 플레이어에게 노출됩니다."
         },
         {
           "count": 4,
@@ -226,6 +236,11 @@
           "count": 2,
           "battleRoyale": false,
           "effect": "증강 조각 상점 할인 25%"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "증강 조각 상점에 특별한 물품 추가"
         }
       ],
       "note": ""
@@ -313,7 +328,7 @@
         {
           "count": 3,
           "battleRoyale": false,
-          "effect": "뒤에서 공격하면 치명타 공격 발생"
+          "effect": "뒤에서 공격하면 확정 치명타 발생"
         },
         {
           "count": 4,
@@ -338,7 +353,7 @@
           "effect": "모루가 손상되지 않습니다. 모루 수리 비용 -50%"
         },
         {
-          "count": 5,
+          "count": 4,
           "battleRoyale": false,
           "effect": "인벤토리에 장비 내구도를 수리할 재료가 있다면 내구도 부족 시 재료를 소모하여 자동으로 수리합니다."
         }
@@ -379,7 +394,7 @@
         {
           "count": 4,
           "battleRoyale": false,
-          "effect": "종족 증강의 단점을 제거합니다."
+          "effect": "종족 증강의 단점을 제거하고, 효과가 50% 강력해집니다."
         }
       ],
       "note": ""
@@ -448,6 +463,94 @@
           "count": 4,
           "battleRoyale": true,
           "effect": "방랑자 효과 범위를 제거합니다. 대신 플레이어와 전투 중일 경우 효과가 꺼집니다."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "summoner",
+      "name": "소환사",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "소환수 체력 및 공격력 +25%"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "소환수 부활 대기시간 60초 감소"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "musician",
+      "name": "음악가",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "자신이 음악을 재생하는 동안 16칸 내 아군의 이동속도 +15% (본인 포함)"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "음악가 효과가 아군의 체력을 5초마다 2 회복시킵니다."
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "음악가 효과 범위 내 적대 몹 공격력 -25%"
+        },
+        {
+          "count": 4,
+          "battleRoyale": true,
+          "effect": "음악가 효과 범위 내 적 플레이어 나약함 I"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "mystic",
+      "name": "신비",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "받는 피해를 5% 확률로 무시합니다."
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "증강 선택 시 선택지 중 하나의 등급이 한 단계 증가합니다. (다이아 등급 증강은 등급이 증가되지 않음)"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "pyromancer",
+      "name": "화염술사",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "받는 화염 피해 -50%, 내가 붙인 화염의 지속시간 +2초"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "근접 공격 시 15% 확률로 대상을 3초 점화합니다."
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "불타고 있는 적에게 주는 피해 +20%"
+        },
+        {
+          "count": 5,
+          "battleRoyale": true,
+          "effect": "플레이어 처치 시 주변 4칸에 3초간 불길 생성. 내부에 있는 적은 0.5초마다 2의 화염 피해를 입습니다. 자신은 이 불길에서 0.5초마다 1의 체력을 회복합니다."
         }
       ],
       "note": ""
@@ -649,7 +752,8 @@
       "tier": "gold",
       "synergies": [
         "miner",
-        "blacksmith"
+        "blacksmith",
+        "pyromancer"
       ],
       "battleRoyale": false,
       "description": "광석이 제련된 상태로 드롭\n제련 경험치 추가 드롭",
@@ -842,7 +946,7 @@
         "miner"
       ],
       "battleRoyale": false,
-      "description": "블록 파괴 시 2% 확률로 피버 타임\n피버 타임: 5초 동안 성급함 III",
+      "description": "블록 파괴 시 2% 확률로 피버 타임\n피버 타임: 5초 동안 성급함 IV",
       "battleRoyaleExtra": ""
     },
     {
@@ -885,7 +989,8 @@
       "description": "용암 피해에 면역됩니다.\n용암에서 물처럼 수영할 수 있게 됩니다.",
       "synergies": [
         "miner",
-        "explorer"
+        "explorer",
+        "pyromancer"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -906,7 +1011,7 @@
       "id": "kill_aura",
       "name": "킬 오라",
       "tier": "diamond",
-      "description": "1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. (공격력의 50%)",
+      "description": "전투 중 1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. 이는 일반 공격 판정도 적용됩니다. (공격력의 50%)",
       "synergies": [
         "cheat",
         "warrior"
@@ -1372,11 +1477,12 @@
     },
     {
       "id": "swimmer",
-      "name": "수영 선수",
+      "name": "돌고래 지느러미",
       "tier": "iron",
-      "description": "물 속에서 돌고래의 가호를 얻습니다.",
+      "description": "물 속에서 돌고래의 가호를 얻습니다. 물 밖에서 이동속도 -15%",
       "synergies": [
-        "explorer"
+        "explorer",
+        "race"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -1590,6 +1696,119 @@
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": "8초 이내에 도끼를 줍지 않으면 다른 플레이어도 도끼를 주울 수 있게됩니다."
+    },
+    {
+      "id": "dual_blades",
+      "name": "쌍검",
+      "tier": "diamond",
+      "description": "보조 손에 검 장착 시 발동: 검으로 공격 시 30% 피해를 한 번 더 입힙니다. 이는 일반 공격 판정도 적용됩니다.",
+      "synergies": [
+        "swordsman"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "dragon_heart",
+      "name": "엔더 드래곤의 심장",
+      "tier": "netherite",
+      "description": "[액티브] 3초 동안 브레스를 뿜어 매초 4의 피해를 입힙니다. (쿨다운 30초)",
+      "synergies": [
+        "race"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "ink_sac",
+      "name": "먹물 주머니",
+      "tier": "iron",
+      "description": "체력이 30% 미만으로 내려가면 주변 6칸 적 플레이어에게 2초 동안 실명 II 부여 (쿨다운 20초)",
+      "synergies": [
+        "race"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "body_slam",
+      "name": "가라 몸통박치기!",
+      "tier": "gold",
+      "description": "[액티브] 현재 보유중인 소환수나 조련한 동물이 대상에게 돌진하여 공격합니다. (쿨다운 15초)",
+      "synergies": [
+        "tamer",
+        "summoner"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "portable_workbench",
+      "name": "휴대용 작업대",
+      "tier": "iron",
+      "description": "휴대용 작업대를 획득합니다. 설치하지 않고 사용할 수 있는 작업대입니다.",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "all_rounder",
+      "name": "만능",
+      "tier": "gold",
+      "description": "공격력 +1, 공격속도 +15%, 최대체력 +2, 이동속도 +15%, 방어력 +2, 치명타 확률 +10%, 블록 파괴 속도 +15%",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "boombox",
+      "name": "붐박스",
+      "tier": "iron",
+      "description": "붐박스를 획득합니다. 우클릭 시 음반 재생 및 정지, 쉬프트 좌클릭 시 이전 음반, 우클릭 시 다음 음반으로 변경. 음반 소리는 주변 모든 플레이어에게 들립니다.",
+      "synergies": [
+        "musician"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "graveyard_2",
+      "name": "묘지 부활 II",
+      "tier": "diamond",
+      "description": "선택받지 못한 증강 중 무작위 3개를 보고 하나를 선택해 획득합니다.",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "graveyard_1",
+      "name": "묘지 부활 I",
+      "tier": "gold",
+      "description": "선택받지 못한 증강 중 하나를 무작위로 획득합니다.",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "crown_weight",
+      "name": "왕관의 무게",
+      "tier": "diamond",
+      "description": "황금 왕관을 획득합니다. (성능 = 금 투구) 투구 슬롯에 이미 장착한 장비가 있다면 교체됩니다. 황금 왕관은 파괴되지 않으며 해제할 수 없습니다. 착용 후 5분이 지날때마다 보호 인챈트가 1씩 상승합니다. (최대 5)\n\n쓰고있는 동안 최대 체력 +4, 공격력 +4, 구속 II",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "phoenix",
+      "name": "불사조",
+      "tier": "diamond",
+      "description": "사망 에 이르는 피해를 받으면 무적 상태가 되며 불사조 알로 변합니다. \n불사조 알 체력 50, 방어력 10. 불사조 알 상태에서는 근처 적을 불태웁니다.\n\n2초 이내에 불사조 알이 파괴되지 않을 경우 부활합니다.\n부활하기 전에 불사조 알이 파괴될 경우 사망합니다.\n부활 시 체력 50%, 재사용 대기 5분",
+      "synergies": [
+        "mystic",
+        "pyromancer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
     }
   ],
   "log": [
@@ -6706,6 +6925,1470 @@
         }
       },
       "applied": true
+    },
+    {
+      "seq": 208,
+      "time": "2026-12-12T14:26:28",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "explorer",
+      "name": "탐험가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
+            },
+            {
+              "count": 9,
+              "battleRoyale": true,
+              "effect": "자기장 축소가 시작될 때 이동속도 +60%"
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 209,
+      "time": "2026-12-12T14:27:17",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cheat",
+      "name": "치트",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "의심: 증강 선택 화면에서 카드 1장이 \"???\"로 가려짐"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "표적 지정: 내 근처에서 생성되는 몬스터의 위협도 +2 (정예 몬스터가 더 자주, 더 강하게)"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "밴 웨이브: 1분마다 10% 확률로 나만 쫓는 관리자 몬스터 등장(벽 통과)\n처치하면 증강 조각, 3분 지나거나 내가 죽으면 사라짐\n퇴장 후 10분 동안은 나오지 않음"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "의심: 증강 선택 화면에서 카드 1장이 \"???\"로 가려짐"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "표적 지정: 내 근처에서 생성되는 몬스터의 위협도 +2 (정예 몬스터가 더 자주, 더 강하게)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": true,
+              "effect": "5분마다 현재 위치가 전체 플레이어에게 노출됩니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "밴 웨이브: 1분마다 10% 확률로 나만 쫓는 관리자 몬스터 등장(벽 통과)\n처치하면 증강 조각, 3분 지나거나 내가 죽으면 사라짐\n퇴장 후 10분 동안은 나오지 않음"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 210,
+      "time": "2026-12-12T14:27:35",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cheat",
+      "name": "치트",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "의심: 증강 선택 화면에서 카드 1장이 \"???\"로 가려짐"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "표적 지정: 내 근처에서 생성되는 몬스터의 위협도 +2 (정예 몬스터가 더 자주, 더 강하게)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": true,
+              "effect": "5분마다 현재 위치가 전체 플레이어에게 노출됩니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "밴 웨이브: 1분마다 10% 확률로 나만 쫓는 관리자 몬스터 등장(벽 통과)\n처치하면 증강 조각, 3분 지나거나 내가 죽으면 사라짐\n퇴장 후 10분 동안은 나오지 않음"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "의심: 증강 선택 화면에서 카드 1장이 \"???\"로 가려짐"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "표적 지정: 내 근처에서 생성되는 몬스터의 위협도 +2 (정예 몬스터가 더 자주, 더 강하게)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": true,
+              "effect": "위치 공개: 5분마다 현재 위치가 전체 플레이어에게 노출됩니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "밴 웨이브: 1분마다 10% 확률로 나만 쫓는 관리자 몬스터 등장(벽 통과)\n처치하면 증강 조각, 3분 지나거나 내가 죽으면 사라짐\n퇴장 후 10분 동안은 나오지 않음"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 211,
+      "time": "2026-12-12T14:27:56",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "merchant",
+      "name": "상인",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "증강 조각 상점 할인 25%"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "증강 조각 상점 할인 25%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "증강 조각 상점에 특별한 물품 추가"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 212,
+      "time": "2026-12-12T14:28:36",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "race",
+      "name": "종족",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "같은 종족 몹이 공격하지 않습니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "종족 증강의 단점을 제거합니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "같은 종족 몹이 공격하지 않습니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "종족 증강의 단점을 제거하고, 효과가 50% 강력해집니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 213,
+      "time": "2026-12-12T14:29:11",
+      "action": "edit",
+      "kind": "augment",
+      "id": "fever_time",
+      "name": "피버 타임",
+      "changes": {
+        "description": {
+          "before": "블록 파괴 시 2% 확률로 피버 타임\n피버 타임: 5초 동안 성급함 III",
+          "after": "블록 파괴 시 2% 확률로 피버 타임\n피버 타임: 5초 동안 성급함 IV"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 214,
+      "time": "2026-12-12T14:30:12",
+      "action": "edit",
+      "kind": "augment",
+      "id": "swimmer",
+      "name": "돌고래 지느러미",
+      "changes": {
+        "name": {
+          "before": "수영 선수",
+          "after": "돌고래 지느러미"
+        },
+        "synergies": {
+          "before": [
+            "explorer"
+          ],
+          "after": [
+            "explorer",
+            "race"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 215,
+      "time": "2026-12-12T14:30:41",
+      "action": "edit",
+      "kind": "augment",
+      "id": "swimmer",
+      "name": "돌고래 지느러미",
+      "changes": {
+        "description": {
+          "before": "물 속에서 돌고래의 가호를 얻습니다.",
+          "after": "물 속에서 돌고래의 가호를 얻습니다. 물 밖에서 이동속도 -15%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 216,
+      "time": "2026-12-12T14:33:56",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "blacksmith",
+      "name": "대장장이",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "장비 내구도 소모 -30%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "모루가 손상되지 않습니다. 모루 수리 비용 -50%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "인벤토리에 장비 내구도를 수리할 재료가 있다면 내구도 부족 시 재료를 소모하여 자동으로 수리합니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "장비 내구도 소모 -30%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "모루가 손상되지 않습니다. 모루 수리 비용 -50%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "인벤토리에 장비 내구도를 수리할 재료가 있다면 내구도 부족 시 재료를 소모하여 자동으로 수리합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 217,
+      "time": "2026-12-12T14:36:14",
+      "action": "add",
+      "kind": "augment",
+      "id": "dual_blades",
+      "name": "쌍검",
+      "data": {
+        "id": "dual_blades",
+        "name": "쌍검",
+        "tier": "diamond",
+        "description": "보조 손에 검 장착 시 발동: 검으로 공격 시 50% 감소된 피해를 한 번 더 입힙니다.",
+        "synergies": [
+          "swordsman"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 218,
+      "time": "2026-12-12T14:41:17",
+      "action": "edit",
+      "kind": "augment",
+      "id": "dual_blades",
+      "name": "쌍검",
+      "changes": {
+        "description": {
+          "before": "보조 손에 검 장착 시 발동: 검으로 공격 시 50% 감소된 피해를 한 번 더 입힙니다.",
+          "after": "보조 손에 검 장착 시 발동: 검으로 공격 시 30% 피해를 한 번 더 입힙니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 219,
+      "time": "2026-12-12T14:43:17",
+      "action": "add",
+      "kind": "augment",
+      "id": "dragon_heart",
+      "name": "엔더 드래곤의 심장",
+      "data": {
+        "id": "dragon_heart",
+        "name": "엔더 드래곤의 심장",
+        "tier": "netherite",
+        "description": "[액티브] 3초 동안 브레스를 뿜어 매초 4의 피해를 입힙니다.",
+        "synergies": [
+          "race"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 220,
+      "time": "2026-12-12T14:44:36",
+      "action": "add",
+      "kind": "augment",
+      "id": "ink_sac",
+      "name": "먹물 주머니",
+      "data": {
+        "id": "ink_sac",
+        "name": "먹물 주머니",
+        "tier": "iron",
+        "description": "체력이 30% 미만으로 내려가면 주변 플레이어에게 2초 동안 실명 II 부여",
+        "synergies": [
+          "race"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 221,
+      "time": "2026-12-12T14:44:52",
+      "action": "edit",
+      "kind": "augment",
+      "id": "ink_sac",
+      "name": "먹물 주머니",
+      "changes": {
+        "description": {
+          "before": "체력이 30% 미만으로 내려가면 주변 플레이어에게 2초 동안 실명 II 부여",
+          "after": "체력이 30% 미만으로 내려가면 주변 적 플레이어에게 2초 동안 실명 II 부여"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 222,
+      "time": "2026-12-12T14:50:17",
+      "action": "edit",
+      "kind": "augment",
+      "id": "kill_aura",
+      "name": "킬 오라",
+      "changes": {
+        "description": {
+          "before": "1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. (공격력의 50%)",
+          "after": "1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. 이는 일반 공격 판정입니다. (공격력의 50%)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 223,
+      "time": "2026-12-12T14:50:38",
+      "action": "edit",
+      "kind": "augment",
+      "id": "kill_aura",
+      "name": "킬 오라",
+      "changes": {
+        "description": {
+          "before": "1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. 이는 일반 공격 판정입니다. (공격력의 50%)",
+          "after": "전투 중 1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. 이는 일반 공격 판정입니다. (공격력의 50%)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 224,
+      "time": "2026-12-12T14:50:58",
+      "action": "edit",
+      "kind": "augment",
+      "id": "dual_blades",
+      "name": "쌍검",
+      "changes": {
+        "description": {
+          "before": "보조 손에 검 장착 시 발동: 검으로 공격 시 30% 피해를 한 번 더 입힙니다.",
+          "after": "보조 손에 검 장착 시 발동: 검으로 공격 시 30% 피해를 한 번 더 입힙니다. 이는 일반 공격 피해입니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 225,
+      "time": "2026-12-12T14:51:13",
+      "action": "edit",
+      "kind": "augment",
+      "id": "kill_aura",
+      "name": "킬 오라",
+      "changes": {
+        "description": {
+          "before": "전투 중 1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. 이는 일반 공격 판정입니다. (공격력의 50%)",
+          "after": "전투 중 1초마다 주변 3칸 안의 적 하나를 자동으로 공격합니다. 이는 일반 공격 판정도 적용됩니다. (공격력의 50%)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 226,
+      "time": "2026-12-12T14:51:23",
+      "action": "edit",
+      "kind": "augment",
+      "id": "dual_blades",
+      "name": "쌍검",
+      "changes": {
+        "description": {
+          "before": "보조 손에 검 장착 시 발동: 검으로 공격 시 30% 피해를 한 번 더 입힙니다. 이는 일반 공격 피해입니다.",
+          "after": "보조 손에 검 장착 시 발동: 검으로 공격 시 30% 피해를 한 번 더 입힙니다. 이는 일반 공격 판정도 적용됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 227,
+      "time": "2026-12-12T14:52:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "assassin",
+      "name": "암살자",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "웅크린 동안 몹 감지 범위 -50%, 웅크렸을 때 이동속도 +20%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "뒤에서 공격하면 치명타 공격 발생"
+            },
+            {
+              "count": 4,
+              "battleRoyale": true,
+              "effect": "처치하면 완전 투명화 3초(쿨다운 20초)"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "웅크린 동안 몹 감지 범위 -50%, 웅크렸을 때 이동속도 +20%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "뒤에서 공격하면 확정 치명타 발생"
+            },
+            {
+              "count": 4,
+              "battleRoyale": true,
+              "effect": "처치하면 완전 투명화 3초(쿨다운 20초)"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 228,
+      "time": "2026-12-12T14:54:15",
+      "action": "add",
+      "kind": "augment",
+      "id": "body_slam",
+      "name": "가라 몸통박치기!",
+      "data": {
+        "id": "body_slam",
+        "name": "가라 몸통박치기!",
+        "tier": "gold",
+        "description": "[액티브] 현재 보유중인 소환수나 조련한 동물이 대상에게 돌진하여 공격합니다.",
+        "synergies": [
+          "tamer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 229,
+      "time": "2026-12-12T14:54:25",
+      "action": "add",
+      "kind": "synergy",
+      "id": "summoner",
+      "name": "소환사",
+      "data": {
+        "id": "summoner",
+        "name": "소환사",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "1"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "1"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 230,
+      "time": "2026-12-12T14:54:38",
+      "action": "edit",
+      "kind": "augment",
+      "id": "body_slam",
+      "name": "가라 몸통박치기!",
+      "changes": {
+        "synergies": {
+          "before": [
+            "tamer"
+          ],
+          "after": [
+            "tamer",
+            "summoner"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 231,
+      "time": "2026-12-12T14:56:09",
+      "action": "add",
+      "kind": "augment",
+      "id": "portable_workbench",
+      "name": "휴대용 작업대",
+      "data": {
+        "id": "portable_workbench",
+        "name": "휴대용 작업대",
+        "tier": "iron",
+        "description": "휴대용 작업대를 획득합니다. 설치하지 않고 사용할 수 있는 작업대입니다.",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 232,
+      "time": "2026-12-12T14:59:10",
+      "action": "add",
+      "kind": "augment",
+      "id": "all_rounder",
+      "name": "만능",
+      "data": {
+        "id": "all_rounder",
+        "name": "만능",
+        "tier": "gold",
+        "description": "공격력 +1, 공격속도 +10%, 최대체력 +2, 이동속도 +15%, 방어력 +2, 치명타 확률 +10%, 블록 파괴 속도 +10%",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 233,
+      "time": "2026-12-12T14:59:23",
+      "action": "edit",
+      "kind": "augment",
+      "id": "all_rounder",
+      "name": "만능",
+      "changes": {
+        "description": {
+          "before": "공격력 +1, 공격속도 +10%, 최대체력 +2, 이동속도 +15%, 방어력 +2, 치명타 확률 +10%, 블록 파괴 속도 +10%",
+          "after": "공격력 +1, 공격속도 +15%, 최대체력 +2, 이동속도 +15%, 방어력 +2, 치명타 확률 +10%, 블록 파괴 속도 +15%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 234,
+      "time": "2026-12-12T15:03:44",
+      "action": "add",
+      "kind": "augment",
+      "id": "boombox",
+      "name": "붐박스",
+      "data": {
+        "id": "boombox",
+        "name": "붐박스",
+        "tier": "iron",
+        "description": "붐박스를 획득합니다. 우클릭 시 음반 재생 및 정지, 쉬프트 좌클릭 시 이전 음반, 우클릭 시 다음 음반으로 변경",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 235,
+      "time": "2026-12-12T15:04:02",
+      "action": "edit",
+      "kind": "augment",
+      "id": "boombox",
+      "name": "붐박스",
+      "changes": {
+        "description": {
+          "before": "붐박스를 획득합니다. 우클릭 시 음반 재생 및 정지, 쉬프트 좌클릭 시 이전 음반, 우클릭 시 다음 음반으로 변경",
+          "after": "붐박스를 획득합니다. 우클릭 시 음반 재생 및 정지, 쉬프트 좌클릭 시 이전 음반, 우클릭 시 다음 음반으로 변경. 음반 소리는 주변 모든 플레이어에게 들립니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 236,
+      "time": "2026-12-12T15:04:51",
+      "action": "add",
+      "kind": "synergy",
+      "id": "musician",
+      "name": "음악가",
+      "data": {
+        "id": "musician",
+        "name": "음악가",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "음반 소리(음악)이 들리는 동안 이동속도 +15%"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "1"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 237,
+      "time": "2026-12-12T15:04:59",
+      "action": "edit",
+      "kind": "augment",
+      "id": "boombox",
+      "name": "붐박스",
+      "changes": {
+        "synergies": {
+          "before": [],
+          "after": [
+            "musician"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 238,
+      "time": "2026-12-12T15:08:05",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "musician",
+      "name": "음악가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "음반 소리(음악)이 들리는 동안 이동속도 +15%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "1"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "음반 소리(음악)이 들리면 동안 이동속도 +15%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "1"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 239,
+      "time": "2026-12-12T15:08:49",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "musician",
+      "name": "음악가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "음반 소리(음악)이 들리면 동안 이동속도 +15%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "1"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "음악이 들리면 동안 이동속도 +15%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "1"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 240,
+      "time": "2026-12-12T15:16:24",
+      "action": "add",
+      "kind": "augment",
+      "id": "graveyard_2",
+      "name": "묘지 부활",
+      "data": {
+        "id": "graveyard_2",
+        "name": "묘지 부활",
+        "tier": "diamond",
+        "description": "선택받지 못한 증강 중 하나를 선택해 획득합니다.",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 241,
+      "time": "2026-12-12T15:16:43",
+      "action": "edit",
+      "kind": "augment",
+      "id": "graveyard_2",
+      "name": "묘지 부활 II",
+      "changes": {
+        "name": {
+          "before": "묘지 부활",
+          "after": "묘지 부활 II"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 242,
+      "time": "2026-12-12T15:16:59",
+      "action": "add",
+      "kind": "augment",
+      "id": "graveyard_1",
+      "name": "묘지 부활 I",
+      "data": {
+        "id": "graveyard_1",
+        "name": "묘지 부활 I",
+        "tier": "gold",
+        "description": "선택받지 못한 증강 중 하나를 무작위로 획득합니다.",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 243,
+      "time": "2026-12-12T15:25:15",
+      "action": "add",
+      "kind": "augment",
+      "id": "crown_weight",
+      "name": "왕관의 무게",
+      "data": {
+        "id": "crown_weight",
+        "name": "왕관의 무게",
+        "tier": "diamond",
+        "description": "황금 왕관을 획득합니다. (성능 = 금 투구) 투구 슬롯에 이미 장착한 장비가 있다면 교체됩니다. 황금 왕관은 파괴되지 않으며 해제할 수 없습니다. 착용 후 5분이 지날때마다 보호 인챈트가 1씩 상승합니다. (최대 5)\n\n쓰고있는 동안 최대 체력 +4, 공격력 +4, 구속 II",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 244,
+      "time": "2026-12-12T15:37:20",
+      "action": "add",
+      "kind": "augment",
+      "id": "phoenix",
+      "name": "불사조",
+      "data": {
+        "id": "phoenix",
+        "name": "불사조",
+        "tier": "diamond",
+        "description": "사망 에 이르는 피해를 받으면 불사조 알로 변합니다. (체력 50)\n2초 이내에 불사조 알이 파괴되지 않을 경우 사망합니다.",
+        "synergies": [
+          "race"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 245,
+      "time": "2026-12-12T15:37:24",
+      "action": "add",
+      "kind": "synergy",
+      "id": "mystic",
+      "name": "신비",
+      "data": {
+        "id": "mystic",
+        "name": "신비",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "1"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "1"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 246,
+      "time": "2026-12-12T15:37:33",
+      "action": "edit",
+      "kind": "augment",
+      "id": "phoenix",
+      "name": "불사조",
+      "changes": {
+        "synergies": {
+          "before": [
+            "race"
+          ],
+          "after": [
+            "race",
+            "mystic"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 247,
+      "time": "2026-12-12T15:37:37",
+      "action": "edit",
+      "kind": "augment",
+      "id": "phoenix",
+      "name": "불사조",
+      "changes": {
+        "synergies": {
+          "before": [
+            "race",
+            "mystic"
+          ],
+          "after": [
+            "mystic"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 248,
+      "time": "2026-12-12T15:38:38",
+      "action": "edit",
+      "kind": "augment",
+      "id": "phoenix",
+      "name": "불사조",
+      "changes": {
+        "description": {
+          "before": "사망 에 이르는 피해를 받으면 불사조 알로 변합니다. (체력 50)\n2초 이내에 불사조 알이 파괴되지 않을 경우 사망합니다.",
+          "after": "사망 에 이르는 피해를 받으면 무적 상태가 되며 불사조 알로 변합니다. (체력 50)\n불사조 알은 근처 적을 불태웁니다.\n\n2초 이내에 불사조 알이 파괴되지 않을 경우 부활합니다.\n부활하기 전에 불사조 알이 파괴될 경우 사망합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 249,
+      "time": "2026-12-12T15:38:46",
+      "action": "edit",
+      "kind": "augment",
+      "id": "phoenix",
+      "name": "불사조",
+      "changes": {
+        "description": {
+          "before": "사망 에 이르는 피해를 받으면 무적 상태가 되며 불사조 알로 변합니다. (체력 50)\n불사조 알은 근처 적을 불태웁니다.\n\n2초 이내에 불사조 알이 파괴되지 않을 경우 부활합니다.\n부활하기 전에 불사조 알이 파괴될 경우 사망합니다.",
+          "after": "사망 에 이르는 피해를 받으면 무적 상태가 되며 불사조 알로 변합니다. (체력 50)\n불사조 알 상태에서는 근처 적을 불태웁니다.\n\n2초 이내에 불사조 알이 파괴되지 않을 경우 부활합니다.\n부활하기 전에 불사조 알이 파괴될 경우 사망합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 250,
+      "time": "2026-12-12T15:39:35",
+      "action": "edit",
+      "kind": "augment",
+      "id": "phoenix",
+      "name": "불사조",
+      "changes": {
+        "description": {
+          "before": "사망 에 이르는 피해를 받으면 무적 상태가 되며 불사조 알로 변합니다. (체력 50)\n불사조 알 상태에서는 근처 적을 불태웁니다.\n\n2초 이내에 불사조 알이 파괴되지 않을 경우 부활합니다.\n부활하기 전에 불사조 알이 파괴될 경우 사망합니다.",
+          "after": "사망 에 이르는 피해를 받으면 무적 상태가 되며 불사조 알로 변합니다. \n불사조 알 체력 50, 방어력 10. 불사조 알 상태에서는 근처 적을 불태웁니다.\n\n2초 이내에 불사조 알이 파괴되지 않을 경우 부활합니다.\n부활하기 전에 불사조 알이 파괴될 경우 사망합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 251,
+      "time": "2026-12-12T15:39:52",
+      "action": "add",
+      "kind": "synergy",
+      "id": "pyromancer",
+      "name": "화염술사",
+      "data": {
+        "id": "pyromancer",
+        "name": "화염술사",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "1"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "1"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 252,
+      "time": "2026-12-12T15:39:58",
+      "action": "edit",
+      "kind": "augment",
+      "id": "burning_pick",
+      "name": "불타는 곡괭이",
+      "changes": {
+        "synergies": {
+          "before": [
+            "miner",
+            "blacksmith"
+          ],
+          "after": [
+            "miner",
+            "blacksmith",
+            "pyromancer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 253,
+      "time": "2026-12-12T15:40:01",
+      "action": "edit",
+      "kind": "augment",
+      "id": "phoenix",
+      "name": "불사조",
+      "changes": {
+        "synergies": {
+          "before": [
+            "mystic"
+          ],
+          "after": [
+            "mystic",
+            "pyromancer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 254,
+      "time": "2026-12-12T15:40:08",
+      "action": "edit",
+      "kind": "augment",
+      "id": "volcano_born",
+      "name": "화산태생",
+      "changes": {
+        "synergies": {
+          "before": [
+            "miner",
+            "explorer"
+          ],
+          "after": [
+            "miner",
+            "explorer",
+            "pyromancer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 255,
+      "time": "2026-12-12T15:44:09",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "summoner",
+      "name": "소환사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "1"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "1"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "소환수 체력 및 공격력 +25%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "소환수 부활 대기시간 60초 감소"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 256,
+      "time": "2026-12-12T15:45:15",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "musician",
+      "name": "음악가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "음악이 들리면 동안 이동속도 +15%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "1"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "자신이 음악을 재생하는 동안 범위 내 아군의 이동속도 +15% (본인 포함)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "범위 안 아군의 체력을 5초마다 2 회복시킵니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "범위 안 적대 몹 공격력 -25%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": true,
+              "effect": "범위 안 적 플레이어 나약함 I"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 257,
+      "time": "2026-12-12T15:46:47",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "mystic",
+      "name": "신비",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "1"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "1"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 피해를 5% 확률로 무시합니다."
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "증강 선택 시 선택지 중 하나의 등급이 한 단계 증가합니다. (다이아 등급 증강은 등급이 증가되지 않음)"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 258,
+      "time": "2026-12-12T15:48:42",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "pyromancer",
+      "name": "화염술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "1"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "1"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 화염 피해 -50%, 내가 붙이 화염의 지속시간 +2초"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상을 3초 점화합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "불타고 있는 적에게 주는 피해 +20%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "플레이어 처치 시 주변에 4칸에 3초간 불길 생성. 내부에 있는 적은 0.5초마다 2의 화염 피해를 입습니다. 자신은 이 불길에서 0.5초마다 1의 체력을 회복합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 259,
+      "time": "2026-12-12T15:48:51",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "pyromancer",
+      "name": "화염술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 화염 피해 -50%, 내가 붙이 화염의 지속시간 +2초"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상을 3초 점화합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "불타고 있는 적에게 주는 피해 +20%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "플레이어 처치 시 주변에 4칸에 3초간 불길 생성. 내부에 있는 적은 0.5초마다 2의 화염 피해를 입습니다. 자신은 이 불길에서 0.5초마다 1의 체력을 회복합니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 화염 피해 -50%, 내가 붙이 화염의 지속시간 +2초"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상을 3초 점화합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "불타고 있는 적에게 주는 피해 +20%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "플레이어 처치 시 주변 4칸에 3초간 불길 생성. 내부에 있는 적은 0.5초마다 2의 화염 피해를 입습니다. 자신은 이 불길에서 0.5초마다 1의 체력을 회복합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 260,
+      "time": "2026-12-12T15:50:01",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "pyromancer",
+      "name": "화염술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 화염 피해 -50%, 내가 붙이 화염의 지속시간 +2초"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상을 3초 점화합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "불타고 있는 적에게 주는 피해 +20%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "플레이어 처치 시 주변 4칸에 3초간 불길 생성. 내부에 있는 적은 0.5초마다 2의 화염 피해를 입습니다. 자신은 이 불길에서 0.5초마다 1의 체력을 회복합니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 화염 피해 -50%, 내가 붙인 화염의 지속시간 +2초"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상을 3초 점화합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "불타고 있는 적에게 주는 피해 +20%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": true,
+              "effect": "플레이어 처치 시 주변 4칸에 3초간 불길 생성. 내부에 있는 적은 0.5초마다 2의 화염 피해를 입습니다. 자신은 이 불길에서 0.5초마다 1의 체력을 회복합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 261,
+      "time": "2026-12-12T15:51:21",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "musician",
+      "name": "음악가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "자신이 음악을 재생하는 동안 범위 내 아군의 이동속도 +15% (본인 포함)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "범위 안 아군의 체력을 5초마다 2 회복시킵니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "범위 안 적대 몹 공격력 -25%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": true,
+              "effect": "범위 안 적 플레이어 나약함 I"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "자신이 음악을 재생하는 동안 16칸 내 아군의 이동속도 +15% (본인 포함)"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "음악가 효과가 아군의 체력을 5초마다 2 회복시킵니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "음악가 효과 범위 내 적대 몹 공격력 -25%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": true,
+              "effect": "음악가 효과 범위 내 적 플레이어 나약함 I"
+            }
+          ]
+        }
+      },
+      "applied": true
     }
-  ]
+  ],
+  "memo": {
+    "text": "",
+    "updated": "",
+    "checkedText": ""
+  }
 }

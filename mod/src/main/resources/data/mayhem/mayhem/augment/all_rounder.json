@@ -1,0 +1,13 @@
+{
+  "tier": "gold",
+  "icon": "mayhem:augment_icon/all_rounder",
+  "effects": [
+    { "type": "attribute", "attribute": "minecraft:attack_damage", "amount": 1 },
+    { "type": "attribute", "attribute": "minecraft:attack_speed", "amount": 0.15, "operation": "add_multiplied_base" },
+    { "type": "attribute", "attribute": "minecraft:max_health", "amount": 2 },
+    { "type": "attribute", "attribute": "minecraft:movement_speed", "amount": 0.15, "operation": "add_multiplied_base" },
+    { "type": "attribute", "attribute": "minecraft:armor", "amount": 2 },
+    { "type": "attribute", "attribute": "mayhem:crit_chance", "amount": 0.1 },
+    { "type": "attribute", "attribute": "minecraft:block_break_speed", "amount": 0.15, "operation": "add_multiplied_base" }
+  ]
+}

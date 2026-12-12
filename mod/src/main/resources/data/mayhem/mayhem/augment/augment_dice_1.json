@@ -3,7 +3,7 @@
   "tags": [
     "gambler"
   ],
-  "icon": "minecraft:gold_nugget",
+  "icon": "mayhem:augment_icon/augment_dice_1",
   "effects": [
     {
       "type": "random_augment",

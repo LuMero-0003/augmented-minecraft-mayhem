@@ -1,0 +1,17 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        { "type": "attribute", "attribute": "mayhem:summon_health", "amount": 0.25 },
+        { "type": "attribute", "attribute": "mayhem:summon_damage", "amount": 0.25 }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        { "type": "attribute", "attribute": "mayhem:summon_respawn_cut", "amount": 1200 }
+      ]
+    }
+  ]
+}

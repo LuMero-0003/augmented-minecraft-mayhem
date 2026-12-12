@@ -3,7 +3,7 @@
   "tags": [
     "warrior"
   ],
-  "icon": "minecraft:redstone",
+  "icon": "mayhem:augment_icon/vampiric_strike",
   "effects": [
     {
       "type": "trigger",

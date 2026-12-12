@@ -1,0 +1,7 @@
+{
+  "tier": "diamond",
+  "icon": "mayhem:golden_crown",
+  "effects": [
+    { "type": "grant_item", "item": "mayhem:golden_crown" }
+  ]
+}

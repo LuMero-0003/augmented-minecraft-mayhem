@@ -1,0 +1,7 @@
+{
+  "tier": "iron",
+  "icon": "mayhem:portable_workbench",
+  "effects": [
+    { "type": "grant_item", "item": "mayhem:portable_workbench", "components": { "mayhem:bound": {} } }
+  ]
+}

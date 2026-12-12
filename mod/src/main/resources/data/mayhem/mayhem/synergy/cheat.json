@@ -3,31 +3,27 @@
     {
       "count": 2,
       "effects": [
-        {
-          "type": "attribute",
-          "attribute": "mayhem:hidden_cards",
-          "amount": 1
-        }
+        { "type": "attribute", "attribute": "mayhem:hidden_cards", "amount": 1 }
       ]
     },
     {
       "count": 3,
       "effects": [
-        {
-          "type": "attribute",
-          "attribute": "mayhem:threat_bonus",
-          "amount": 2
-        }
-      ]
+        { "type": "attribute", "attribute": "mayhem:threat_bonus", "amount": 2 }
+      ],
+      "mode": "survival"
+    },
+    {
+      "count": 3,
+      "effects": [
+        { "type": "attribute", "attribute": "mayhem:cheat_reveal", "amount": 1 }
+      ],
+      "mode": "battle_royale"
     },
     {
       "count": 4,
       "effects": [
-        {
-          "type": "attribute",
-          "attribute": "mayhem:ban_wave",
-          "amount": 1
-        }
+        { "type": "attribute", "attribute": "mayhem:ban_wave", "amount": 1 }
       ]
     }
   ]

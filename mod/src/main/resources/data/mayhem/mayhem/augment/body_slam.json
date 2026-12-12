@@ -1,0 +1,8 @@
+{
+  "tier": "gold",
+  "tags": [ "tamer", "summoner" ],
+  "icon": "mayhem:augment_icon/body_slam",
+  "effects": [
+    { "type": "active", "skill": "body_slam", "cooldown": 300 }
+  ]
+}

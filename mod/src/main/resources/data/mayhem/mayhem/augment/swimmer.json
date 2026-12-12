@@ -1,13 +1,23 @@
 {
   "tier": "iron",
   "tags": [
-    "explorer"
+    "explorer",
+    "race"
   ],
-  "icon": "minecraft:tropical_fish_bucket",
+  "icon": "mayhem:augment_icon/dolphin_fin",
   "effects": [
     {
       "type": "mob_effect",
-      "effect": "minecraft:dolphins_grace"
+      "effect": "minecraft:dolphins_grace",
+      "when": "in_water"
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": -0.15,
+      "operation": "add_multiplied_base",
+      "source": "out_of_water",
+      "drawback": true
     }
   ]
 }

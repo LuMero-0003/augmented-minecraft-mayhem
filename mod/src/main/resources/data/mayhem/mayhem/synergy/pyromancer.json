@@ -1,0 +1,30 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        { "type": "attribute", "attribute": "mayhem:fire_resist", "amount": 0.5 },
+        { "type": "attribute", "attribute": "mayhem:fire_duration", "amount": 2 }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        { "type": "trigger", "event": "hit", "chance": 0.15, "skill": "melee_ignite" }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        { "type": "attribute", "attribute": "mayhem:burning_bonus", "amount": 0.2 }
+      ]
+    },
+    {
+      "count": 5,
+      "effects": [
+        { "type": "trigger", "event": "kill", "skill": "fire_zone" }
+      ],
+      "mode": "battle_royale"
+    }
+  ]
+}

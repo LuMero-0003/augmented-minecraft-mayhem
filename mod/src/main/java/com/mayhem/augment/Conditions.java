@@ -15,6 +15,7 @@ import net.minecraft.util.StringRepresentable;
  * <li>alone: 반경({@link #ALONE_RADIUS} - wanderer_radius_cut) 안에 다른 생존 플레이어가 없음.
  * wanderer_unlimited가 있으면 반경을 보지 않고 "플레이어와 전투 중이 아님"</li>
  * <li>drawback: 종족 증강 단점이 켜져 있음(종족 시너지 4단계가 없음)</li>
+ * <li>in_water / out_of_water: 물에 닿아 있음(용암 수영이면 용암도 물, mixin/EntityLavaMixin)</li>
  * </ul>
  */
 public final class Conditions {
@@ -25,7 +26,7 @@ public final class Conditions {
 	}
 
 	public enum When implements StringRepresentable {
-		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK;
+		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER;
 
 		public static final Codec<When> CODEC = StringRepresentable.fromEnum(When::values);
 
@@ -45,6 +46,8 @@ public final class Conditions {
 				case NIGHT_OR_DARK -> night(player) || dark(player);
 				case ALONE -> alone(player);
 				case DRAWBACK -> ModAttributes.drawback(player);
+				case IN_WATER -> player.isInWater();
+				case OUT_OF_WATER -> !player.isInWater();
 			};
 		}
 	}

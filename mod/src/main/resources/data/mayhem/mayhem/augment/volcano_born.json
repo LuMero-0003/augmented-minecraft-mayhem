@@ -2,7 +2,8 @@
   "tier": "gold",
   "tags": [
     "miner",
-    "explorer"
+    "explorer",
+    "pyromancer"
   ],
   "icon": "minecraft:magma_cream",
   "effects": [

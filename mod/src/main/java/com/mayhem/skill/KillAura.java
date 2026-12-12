@@ -21,7 +21,7 @@ import net.minecraft.world.entity.monster.Enemy;
 /**
  * 킬 오라: 속성 {@code mayhem:kill_aura} = 공격력 대비 피해 비율(0이면 끔). {@link #PERIOD} tick마다
  * {@link #RANGE}칸 안의 적(적대 몹) 하나를 자동으로 공격한다(가장 가까운 것, 시야가 닿는 것만).
- * {@code mayhem:kill_aura_players} &gt; 0이면 공격 가능한 플레이어를 먼저 노린다(배틀로얄). 다른 트리거로 연쇄되지 않는다.
+ * 전투 중(CombatTracker)에만 공격하며, 일반 공격 판정 증강 피해(AugmentDamage: 무적 시간 무시, 치명타 가능)다. 공격 가능한 플레이어를 먼저 노린다(배틀로얄). 다른 트리거로 연쇄되지 않는다.
  */
 public final class KillAura {
 	public static final int PERIOD = 20;
@@ -50,7 +50,7 @@ public final class KillAura {
 
 	public static void tick(ServerPlayer player) {
 		double ratio = value(player, ATTRIBUTE);
-		if (ratio <= 0 || !player.isAlive() || player.isSpectator()) {
+		if (ratio <= 0 || !player.isAlive() || player.isSpectator() || !com.mayhem.augment.CombatTracker.inCombat(player)) {
 			return;
 		}
 		target(player).ifPresent(target -> strike(player, target, (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * ratio)));
@@ -73,7 +73,7 @@ public final class KillAura {
 
 	static void strike(ServerPlayer player, LivingEntity target, float damage) {
 		ServerLevel level = player.level();
-		SkillService.runGuarded(() -> target.hurtServer(level, player.damageSources().playerAttack(player), damage));
+		SkillService.runGuarded(() -> com.mayhem.combat.AugmentDamage.deal(player, target, player.damageSources().playerAttack(player), damage, true));
 		level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY(0.5), target.getZ(), 1, 0, 0, 0, 0);
 	}
 }

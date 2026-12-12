@@ -1,0 +1,8 @@
+{
+  "tier": "netherite",
+  "tags": [ "race" ],
+  "icon": "mayhem:augment_icon/dragon_heart",
+  "effects": [
+    { "type": "active", "skill": "dragon_breath", "cooldown": 600 }
+  ]
+}

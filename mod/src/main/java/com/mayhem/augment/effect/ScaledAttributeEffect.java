@@ -20,11 +20,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
  * <li>combat: 생명체와 피해를 주고받은 뒤 seconds초 동안 1</li>
  * <li>always / out_of_combat / night / day / dark / night_or_dark / alone / drawback: 조건이 맞으면 1({@link com.mayhem.augment.Conditions})</li>
  * </ul>
+ * drawback(기본 false): 종족 증강 단점이면 true — 종족 시너지 4단계에서 꺼진다.
  * held(선택): 손에 든 아이템이 필터("#ns:tag" 또는 "ns:id")와 맞을 때만 켜진다. hand는 main_hand(기본)·off_hand.
  */
 public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation,
 		Source source, float threshold, float seconds, AugmentDefinition.Mode mode,
-		java.util.Optional<RegistryFilter> held, Hand hand) implements AugmentEffect {
+		java.util.Optional<RegistryFilter> held, Hand hand, boolean drawback) implements AugmentEffect {
 	public static final String TYPE = "scaled_attribute";
 
 	public static final MapCodec<ScaledAttributeEffect> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -38,7 +39,8 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 			AugmentDefinition.Mode.CODEC.optionalFieldOf("mode", AugmentDefinition.Mode.ANY)
 					.forGetter(ScaledAttributeEffect::mode),
 			RegistryFilter.CODEC.optionalFieldOf("held").forGetter(ScaledAttributeEffect::held),
-			Hand.CODEC.optionalFieldOf("hand", Hand.MAIN_HAND).forGetter(ScaledAttributeEffect::hand)
+			Hand.CODEC.optionalFieldOf("hand", Hand.MAIN_HAND).forGetter(ScaledAttributeEffect::hand),
+			Codec.BOOL.optionalFieldOf("drawback", false).forGetter(ScaledAttributeEffect::drawback)
 	).apply(instance, ScaledAttributeEffect::new));
 
 	public enum Hand implements StringRepresentable {
@@ -65,7 +67,9 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 		COMBAT,
 		/** 스킬 rampage가 켜진 뒤 seconds초 동안 1 */
 		RAMPAGE,
-		ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK;
+		/** 자기장 축소가 시작된 뒤 seconds초 동안 1(BuffTimers "shrink") */
+		SHRINK,
+		ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER;
 
 		/** 조건형 source면 해당 조건, 아니면 null */
 		public com.mayhem.augment.Conditions.@org.jspecify.annotations.Nullable When condition() {
@@ -78,6 +82,8 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 				case NIGHT_OR_DARK -> com.mayhem.augment.Conditions.When.NIGHT_OR_DARK;
 				case ALONE -> com.mayhem.augment.Conditions.When.ALONE;
 				case DRAWBACK -> com.mayhem.augment.Conditions.When.DRAWBACK;
+				case IN_WATER -> com.mayhem.augment.Conditions.When.IN_WATER;
+				case OUT_OF_WATER -> com.mayhem.augment.Conditions.When.OUT_OF_WATER;
 				default -> null;
 			};
 		}

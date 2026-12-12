@@ -2,7 +2,8 @@
   "tier": "gold",
   "tags": [
     "miner",
-    "blacksmith"
+    "blacksmith",
+    "pyromancer"
   ],
   "icon": "minecraft:fire_charge",
   "effects": [

@@ -1,0 +1,114 @@
+package com.mayhem.combat;
+
+import com.mayhem.augment.ModAttributes;
+import com.mayhem.skill.ModSounds;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.LivingEntity;
+
+/**
+ * 쌍검 {@code mayhem:dual_blades}(비율): 주 손·보조 손에 모두 검을 들고 근접 공격이 들어가면 {@link #DELAY} tick 뒤
+ * 보조 손을 휘두르는 연출과 함께 그 공격 피해(치명타 전) × 비율을 한 번 더 준다.
+ * 추가 타격은 일반 공격 판정 증강 피해({@link AugmentDamage})라 무적 시간을 무시하고 치명타가 터질 수 있다.
+ * 휩쓸기로 함께 맞은 대상은 제외하고 처음 맞은 대상에게만 나간다.
+ */
+public final class DualBlades {
+	public static final int DELAY = 4;
+	public static final double MAX_DISTANCE = 8;
+
+	private record Pending(LivingEntity target, float amount, int tick) {
+	}
+
+	private record Echo(ServerPlayer attacker, LivingEntity target, float amount, int at) {
+	}
+
+	/** 공격자 → 이번 tick 첫 근접 공격의 추가 타격 후보(피해가 실제로 들어가면 예약) */
+	private static final Map<UUID, Pending> PENDING = new HashMap<>();
+	private static final List<Echo> ECHOES = new ArrayList<>();
+
+	private DualBlades() {
+	}
+
+	public static void register() {
+		ServerTickEvents.END_SERVER_TICK.register(DualBlades::tick);
+	}
+
+	public static boolean wielding(ServerPlayer player) {
+		return ModAttributes.value(player, ModAttributes.DUAL_BLADES) > 0 && player.getMainHandItem().is(ItemTags.SWORDS)
+				&& player.getOffhandItem().is(ItemTags.SWORDS);
+	}
+
+	/** DamageHooks.modify(치명타 전): 직접 친 근접 공격이면 추가 타격 후보로 기억한다. */
+	static void onMelee(LivingEntity target, DamageSource source, float amount) {
+		if (AugmentDamage.current() != null || !(source.getEntity() instanceof ServerPlayer attacker)
+				|| source.getDirectEntity() != attacker || attacker == target || !source.is(DamageTypes.PLAYER_ATTACK)
+				|| !wielding(attacker)) {
+			return;
+		}
+		int now = attacker.level().getServer().getTickCount();
+		Pending previous = PENDING.get(attacker.getUUID());
+		if (previous != null && previous.tick() == now) {
+			return; // 같은 tick의 휩쓸기 대상
+		}
+		float ratio = (float) ModAttributes.value(attacker, ModAttributes.DUAL_BLADES);
+		PENDING.put(attacker.getUUID(), new Pending(target, amount * ratio, now));
+	}
+
+	/** AFTER_DAMAGE: 후보 공격이 실제로 들어갔으면 추가 타격을 예약한다. */
+	static void afterHit(ServerPlayer attacker, LivingEntity target, DamageSource source) {
+		Pending pending = PENDING.get(attacker.getUUID());
+		if (pending == null || pending.target() != target || AugmentDamage.current() != null) {
+			return;
+		}
+		PENDING.remove(attacker.getUUID());
+		ECHOES.add(new Echo(attacker, target, pending.amount(), pending.tick() + DELAY));
+	}
+
+	private static void tick(MinecraftServer server) {
+		int now = server.getTickCount();
+		PENDING.values().removeIf(p -> now - p.tick() > 1);
+		if (ECHOES.isEmpty()) {
+			return;
+		}
+		List<Echo> due = new ArrayList<>();
+		ECHOES.removeIf(echo -> {
+			if (echo.at() <= now) {
+				due.add(echo);
+				return true;
+			}
+			return false;
+		});
+		for (Echo echo : due) {
+			strike(echo);
+		}
+	}
+
+	private static void strike(Echo echo) {
+		ServerPlayer attacker = echo.attacker();
+		LivingEntity target = echo.target();
+		if (attacker.isRemoved() || !attacker.isAlive() || !target.isAlive() || target.level() != attacker.level()
+				|| target.distanceTo(attacker) > MAX_DISTANCE || !attacker.getOffhandItem().is(ItemTags.SWORDS)) {
+			return;
+		}
+		ServerLevel level = attacker.level();
+		attacker.swing(InteractionHand.OFF_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+		level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY(0.6), target.getZ(), 1, 0, 0, 0, 0);
+		level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.6), target.getZ(), 6, 0.25, 0.25, 0.25, 0.1);
+		level.playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.SKILL_DUAL_BLADES, SoundSource.PLAYERS,
+				0.8F, 1.4F + attacker.getRandom().nextFloat() * 0.2F);
+		AugmentDamage.deal(attacker, target, attacker.damageSources().playerAttack(attacker), echo.amount(), true);
+	}
+}

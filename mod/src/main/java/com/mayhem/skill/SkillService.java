@@ -145,7 +145,8 @@ public final class SkillService {
 		for (Identifier id : List.copyOf(data.owned().keySet())) {
 			AugmentDefinition definition = AugmentRegistry.get(server, id).orElse(null);
 			if (definition != null) {
-				fireEffects(player, event, block, base, definition.effects(), id.toString(), battleRoyale);
+				fireEffects(player, event, block, base, definition.effects(), id.toString(), battleRoyale,
+						(float) com.mayhem.race.Races.boost(player, definition));
 			}
 		}
 		// 켜진 시너지 단계의 조건형 효과(예: 광부 6 — 광석 채굴 시 다이아몬드)
@@ -156,14 +157,14 @@ public final class SkillService {
 			for (int level = 0; level < synergy.levels().size(); level++) {
 				if (synergy.isActive(level, count, battleRoyale)) {
 					fireEffects(player, event, block, base, synergy.levels().get(level).effects(),
-							"synergy/" + holder.key().identifier() + "/" + level, battleRoyale);
+							"synergy/" + holder.key().identifier() + "/" + level, battleRoyale, 1F);
 				}
 			}
 		});
 	}
 
 	private static void fireEffects(ServerPlayer player, TriggerEffect.Event event, @Nullable BlockState block,
-			Skill.Context base, List<AugmentEffect> effects, String keyPrefix, boolean battleRoyale) {
+			Skill.Context base, List<AugmentEffect> effects, String keyPrefix, boolean battleRoyale, float scale) {
 		for (int i = 0; i < effects.size(); i++) {
 			if (!(effects.get(i) instanceof TriggerEffect trigger) || trigger.event() != event
 					|| !trigger.mode().allows(battleRoyale)) {
@@ -187,7 +188,7 @@ public final class SkillService {
 					|| player.getRandom().nextFloat() >= trigger.chance()) {
 				continue;
 			}
-			Skill.Context context = new Skill.Context(player, trigger.power(), base.target(), base.amount(),
+			Skill.Context context = new Skill.Context(player, trigger.power() * scale, base.target(), base.amount(),
 					base.source(), base.pos(), trigger.item().orElse(null));
 			if (run(trigger.skill(), context) && trigger.cooldown() > 0) {
 				cooldowns(player).put(key, now(player) + trigger.cooldown());
@@ -270,7 +271,9 @@ public final class SkillService {
 		if (cooldowns(player).getOrDefault(id.toString(), 0) > now(player)) {
 			return Result.COOLDOWN;
 		}
-		if (!run(effect.skill(), new Skill.Context(player, effect.power(), null, 0))) {
+		float scale = AugmentRegistry.get(player.level().getServer(), id)
+				.map(def -> (float) com.mayhem.race.Races.boost(player, def)).orElse(1F);
+		if (!run(effect.skill(), new Skill.Context(player, effect.power() * scale, null, 0))) {
 			return Result.NO_EFFECT;
 		}
 		cooldowns(player).put(id.toString(), now(player) + effect.cooldown());
@@ -300,8 +303,7 @@ public final class SkillService {
 	private static ActiveStatePayload.Slot slotView(ServerPlayer player, MinecraftServer server, Identifier id,
 			ActiveEffect effect) {
 		int remaining = Math.max(0, cooldowns(player).getOrDefault(id.toString(), 0) - now(player));
-		ItemStack icon = AugmentRegistry.get(server, id).flatMap(AugmentDefinition::icon)
-				.flatMap(BuiltInRegistries.ITEM::getOptional).map(ItemStack::new).orElse(ItemStack.EMPTY);
+		ItemStack icon = com.mayhem.augment.AugmentIcons.stack(AugmentRegistry.get(server, id).flatMap(AugmentDefinition::icon));
 		return new ActiveStatePayload.Slot(id, icon, effect.cooldown(), remaining);
 	}
 

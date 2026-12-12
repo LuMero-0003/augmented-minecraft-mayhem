@@ -53,24 +53,29 @@ public record AugmentStatePayload(int tokens, int fragments, int rerolls, Option
 	 * @param forfeitValue 포기 시 받는 조각 수(서버 계산)
 	 * @param bonusRerolls 이 후보에서 남은 공용 무료 리롤(카드별 무료 1회와 별개)
 	 */
-	public record OfferView(AugmentTier tier, int forfeitValue, int bonusRerolls, List<SlotView> slots) {
+	/** @param canReroll false면 리롤 버튼을 숨긴다(에메랄드·묘지 부활) */
+	public record OfferView(AugmentTier tier, int forfeitValue, int bonusRerolls, List<SlotView> slots, boolean canReroll) {
 		public static final StreamCodec<ByteBuf, OfferView> CODEC = StreamCodec.composite(
 				TIER_CODEC, OfferView::tier,
 				ByteBufCodecs.VAR_INT, OfferView::forfeitValue,
 				ByteBufCodecs.VAR_INT, OfferView::bonusRerolls,
 				ByteBufCodecs.<ByteBuf, SlotView, List<SlotView>>collection(ArrayList::new, SlotView.CODEC, 8), OfferView::slots,
+				ByteBufCodecs.BOOL, OfferView::canReroll,
 				OfferView::new);
 	}
 
 	/** @param tags 카드에 표시할 시너지 태그 */
 	/** icon: 증강 JSON의 icon(아이템 id). 없으면 카드는 등급 아이콘을 쓴다. */
-	public record SlotView(Identifier augment, boolean rerolled, List<String> tags, java.util.Optional<Identifier> icon) {
+	/** tier: 이 카드의 등급(신비 3단계로 후보 등급보다 높을 수 있다) */
+	public record SlotView(Identifier augment, boolean rerolled, List<String> tags, java.util.Optional<Identifier> icon,
+			AugmentTier tier) {
 		public static final StreamCodec<ByteBuf, SlotView> CODEC = StreamCodec.composite(
 				Identifier.STREAM_CODEC, SlotView::augment,
 				ByteBufCodecs.BOOL, SlotView::rerolled,
 				ByteBufCodecs.<ByteBuf, String, List<String>>collection(ArrayList::new, ByteBufCodecs.STRING_UTF8, 16),
 				SlotView::tags,
 				ByteBufCodecs.optional(Identifier.STREAM_CODEC), SlotView::icon,
+				TIER_CODEC, SlotView::tier,
 				SlotView::new);
 	}
 }

@@ -122,6 +122,10 @@ public class CheatTamerGameTests {
 		AugmentService.giveAugment(player, id("kill_aura"), 1);
 		check(helper, KillAura.target(player).orElse(null) == zombie, "targets the zombie, not the cow");
 		float before = zombie.getHealth();
+		// 킬 오라는 전투 중에만 동작한다
+		KillAura.tick(player);
+		check(helper, zombie.getHealth() == before, "no strike out of combat");
+		com.mayhem.augment.CombatTracker.mark(player);
 		KillAura.tick(player);
 		check(helper, zombie.getHealth() < before, "zombie hurt");
 		check(helper, cow.getHealth() == cow.getMaxHealth(), "cow untouched");

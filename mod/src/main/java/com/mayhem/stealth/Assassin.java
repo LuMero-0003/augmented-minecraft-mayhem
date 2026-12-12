@@ -38,7 +38,7 @@ import net.minecraft.world.phys.Vec3;
  * <ul>
  * <li>{@code mayhem:detection}·{@code mayhem:sneak_detection}(웅크린 동안): 몹이 알아채는 거리 감소 비율.
  * 바닐라 {@code LivingEntity.getVisibilityPercent}에 곱한다({@code mixin/LivingEntityStealthMixin}).</li>
- * <li>{@code mayhem:backstab}: 뒤에서 근접 공격하면 치명타(피해 ×{@link #BACKSTAB_MULTIPLIER}).</li>
+ * <li>{@code mayhem:backstab}: 뒤에서 근접 공격하면 확정 치명타({@link com.mayhem.combat.Crits}).</li>
  * <li>{@code mayhem:armor_pierce}: 대상 방어력을 그만큼 무시하고 방어구 내구도 소모 2배.</li>
  * <li>{@code mayhem:sneak_vanish}: {@link #SNEAK_VANISH_TICKS} 동안 웅크리고 있으면 투명화(웅크리는 동안 유지).</li>
  * <li>스킬 {@code vanish}: 완전 투명화(투명화 + 다른 플레이어에게 장비를 빈 칸으로 보냄), 스킬 {@code shadow_step}: 대상 뒤로 순간이동.</li>
@@ -51,7 +51,6 @@ public final class Assassin {
 	public static final Holder<Attribute> ARMOR_PIERCE = attribute("armor_pierce", 30);
 	public static final Holder<Attribute> SNEAK_VANISH = attribute("sneak_vanish", 1);
 
-	public static final float BACKSTAB_MULTIPLIER = 1.5F;
 	public static final int SNEAK_VANISH_TICKS = 50;
 	public static final int VANISH_TICKS = 60;
 	public static final double SHADOW_STEP_RANGE = 16;
@@ -130,24 +129,18 @@ public final class Assassin {
 		return Math.max(0.05, scale);
 	}
 
-	/** 뒤치기: 공격자가 대상의 등 쪽(몸 방향과 반대 반구)에서 직접 근접 공격하면 피해 배율. */
-	public static float backstab(LivingEntity target, DamageSource source, float amount) {
-		if (!(source.getEntity() instanceof ServerPlayer attacker) || source.getDirectEntity() != attacker
-				|| attacker == target || attacker.getAttributeValue(BACKSTAB) <= 0) {
-			return amount;
+	/**
+	 * 뒤치기(암살자 3단계): 뒤치기 속성이 있고 공격자가 대상의 등 쪽(몸 방향과 반대 반구)에 있으면 true.
+	 * 근접 공격이면 확정 치명타가 된다({@link com.mayhem.combat.Crits}).
+	 */
+	public static boolean backstabs(ServerPlayer attacker, LivingEntity target) {
+		if (attacker.getAttributeValue(BACKSTAB) <= 0) {
+			return false;
 		}
 		Vec3 facing = Vec3.directionFromRotation(0, target.getYHeadRot()).multiply(1, 0, 1);
 		Vec3 toAttacker = attacker.position().subtract(target.position()).multiply(1, 0, 1);
-		if (facing.lengthSqr() < 1.0E-4 || toAttacker.lengthSqr() < 1.0E-4
-				|| facing.normalize().dot(toAttacker.normalize()) > -0.3) {
-			return amount;
-		}
-		ServerLevel level = attacker.level();
-		level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(),
-				12, 0.3, 0.3, 0.3, 0.1);
-		level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.PLAYER_ATTACK_CRIT,
-				SoundSource.PLAYERS, 1F, 1F);
-		return amount * BACKSTAB_MULTIPLIER;
+		return facing.lengthSqr() >= 1.0E-4 && toAttacker.lengthSqr() >= 1.0E-4
+				&& facing.normalize().dot(toAttacker.normalize()) <= -0.3;
 	}
 
 	/** 공격자의 방어구 관통 수치(없으면 0) */

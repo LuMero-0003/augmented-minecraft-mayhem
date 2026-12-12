@@ -1,0 +1,7 @@
+{
+  "tier": "gold",
+  "icon": "mayhem:augment_icon/graveyard_1",
+  "effects": [
+    { "type": "graveyard" }
+  ]
+}
