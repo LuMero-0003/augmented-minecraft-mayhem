@@ -74,8 +74,10 @@ public final class NetheriteRewards {
 		if (AugmentService.data(player).bossRewards().contains(boss)) {
 			return false;
 		}
+		// 박제사: 보스 보상 2배(네더라이트 선택권 포함)
+		int tokens = ModAttributes.value(player, ModAttributes.TAXIDERMIST) > 0 ? 2 : 1;
 		AugmentService.update(player, data -> data.withBossReward(boss)
-				.withNetheriteTokens(data.netheriteTokens() + 1));
+				.withNetheriteTokens(data.netheriteTokens() + tokens));
 		player.sendSystemMessage(Component.translatable("mayhem.netherite.boss", bossName));
 		celebrate(player);
 		Mayhem.LOGGER.info("{} earned a netherite token for defeating {}", player.getPlainTextName(), boss);

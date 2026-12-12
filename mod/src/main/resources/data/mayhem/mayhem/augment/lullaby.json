@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "musician"
+  ],
+  "icon": "minecraft:music_disc_cat",
+  "mode": "survival",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:lullaby",
+      "amount": 6
+    }
+  ]
+}

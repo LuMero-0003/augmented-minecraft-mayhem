@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "musician"
+  ],
+  "icon": "minecraft:note_block",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "war_drum",
+      "cooldown": 800
+    }
+  ]
+}

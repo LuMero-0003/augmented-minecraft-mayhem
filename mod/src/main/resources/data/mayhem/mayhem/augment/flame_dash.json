@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "pyromancer"
+  ],
+  "icon": "minecraft:blaze_powder",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "flame_dash",
+      "cooldown": 300
+    }
+  ]
+}

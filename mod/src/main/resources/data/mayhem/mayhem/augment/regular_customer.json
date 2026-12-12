@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "merchant"
+  ],
+  "icon": "minecraft:emerald",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:trade_discount",
+      "amount": 0.3
+    }
+  ]
+}

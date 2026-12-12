@@ -1,0 +1,10 @@
+{
+  "tier": "diamond",
+  "icon": "minecraft:glass_pane",
+  "effects": [
+    {
+      "type": "one_shot",
+      "action": "mirror"
+    }
+  ]
+}

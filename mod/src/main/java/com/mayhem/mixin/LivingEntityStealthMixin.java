@@ -27,7 +27,7 @@ public abstract class LivingEntityStealthMixin {
 	@ModifyExpressionValue(method = "getDamageAfterArmorAbsorb", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/LivingEntity;getArmorValue()I"))
 	private int mayhem$pierceArmor(int armor, DamageSource source, float damage) {
-		double pierce = Assassin.armorPierce(source);
+		double pierce = Assassin.armorPierce(source) + com.mayhem.combat.Frost.armorPierce(source, (net.minecraft.world.entity.LivingEntity) (Object) this);
 		return pierce > 0 ? Math.max(0, armor - (int) Math.round(pierce)) : armor;
 	}
 

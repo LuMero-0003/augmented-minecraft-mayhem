@@ -1,0 +1,27 @@
+{
+  "tier": "emerald",
+  "tags": [
+    "cryomancer",
+    "pyromancer"
+  ],
+  "icon": "minecraft:magma_cream",
+  "unlock": {
+    "type": "synergy",
+    "target": "mayhem:cryomancer",
+    "also": [
+      "mayhem:pyromancer"
+    ]
+  },
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:freeze_boost",
+      "amount": 1
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:own_fire_damage",
+      "amount": 1
+    }
+  ]
+}

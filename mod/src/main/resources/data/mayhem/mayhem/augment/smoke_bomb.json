@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "assassin"
+  ],
+  "icon": "minecraft:gunpowder",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "smoke_bomb",
+      "cooldown": 600
+    }
+  ]
+}

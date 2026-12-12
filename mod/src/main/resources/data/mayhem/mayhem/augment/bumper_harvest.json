@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "farmer"
+  ],
+  "icon": "minecraft:hay_block",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:harvest_double",
+      "amount": 0.3
+    }
+  ]
+}

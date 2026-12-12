@@ -159,6 +159,12 @@ public final class Pyromancer {
 		int end = level.getServer().getTickCount() + SLAM_TICKS;
 		for (Mob pet : pets) {
 			Vec3 to = target.position().subtract(pet.position());
+			// 메모(2026-12-13): 돌진 전에 대상을 바라본다
+			float yaw = (float) (net.minecraft.util.Mth.atan2(to.z, to.x) * net.minecraft.util.Mth.RAD_TO_DEG) - 90F;
+			pet.setYRot(yaw);
+			pet.setYHeadRot(yaw);
+			pet.setYBodyRot(yaw);
+			pet.getLookControl().setLookAt(target);
 			pet.setDeltaMovement(to.multiply(1, 0, 1).normalize().scale(slamSpeed(to)).add(0, 0.35, 0));
 			pet.needsSync = true;
 			pet.setTarget(target);

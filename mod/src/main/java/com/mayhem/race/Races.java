@@ -124,8 +124,7 @@ public final class Races {
 				new AABB(player.blockPosition()).inflate(radius), e -> e != player && e.isAlive()
 						&& e.distanceToSqr(player) <= radius * radius
 						&& (e instanceof Enemy || battleRoyale && e instanceof Player other && !other.isSpectator()))) {
-			target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), player);
-			Archery.freeze(target, 40);
+			com.mayhem.combat.Frost.freeze(target, 40, 0, player);
 		}
 	}
 

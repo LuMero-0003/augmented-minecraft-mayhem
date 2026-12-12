@@ -68,6 +68,8 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> EspClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.ScoutPayload.TYPE,
 				(payload, context) -> ScoutClient.apply(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.SkillAimPayload.TYPE,
+				(payload, context) -> SkillAimClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.EnchantRevealPayload.TYPE,
 				(payload, context) -> EnchantRevealClient.apply(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {

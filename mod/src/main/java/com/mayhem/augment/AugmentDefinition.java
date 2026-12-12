@@ -14,7 +14,7 @@ import net.minecraft.util.StringRepresentable;
  * 이름·설명은 id에서 파생한 번역 키(augment.&lt;ns&gt;.&lt;path&gt;, .desc)를 쓴다.
  */
 public record AugmentDefinition(AugmentTier tier, List<String> tags, int maxStacks, List<AugmentEffect> effects,
-		Mode mode, Optional<Identifier> icon, Optional<UnlockCondition> unlock) {
+		Mode mode, Optional<Identifier> icon, Optional<UnlockCondition> unlock, List<Identifier> requires) {
 	public static final Codec<AugmentDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			AugmentTier.CODEC.fieldOf("tier").forGetter(AugmentDefinition::tier),
 			Codec.STRING.listOf().optionalFieldOf("tags", List.of()).forGetter(AugmentDefinition::tags),
@@ -24,11 +24,13 @@ public record AugmentDefinition(AugmentTier tier, List<String> tags, int maxStac
 			// 카드·액티브 슬롯에 그릴 아이템 id(없으면 등급 재료)
 			Identifier.CODEC.optionalFieldOf("icon").forGetter(AugmentDefinition::icon),
 			// 에메랄드(히든) 증강의 획득 조건
-			UnlockCondition.CODEC.optionalFieldOf("unlock").forGetter(AugmentDefinition::unlock)
+			UnlockCondition.CODEC.optionalFieldOf("unlock").forGetter(AugmentDefinition::unlock),
+			// 이 증강들을 모두 보유해야 추첨·무작위 획득 후보에 나온다(연계 증강, 예: 부메랑 도끼 ← 도끼 투척)
+			Identifier.CODEC.listOf().optionalFieldOf("requires", List.of()).forGetter(AugmentDefinition::requires)
 	).apply(instance, AugmentDefinition::new));
 
 	public AugmentDefinition(AugmentTier tier, List<String> tags, int maxStacks, List<AugmentEffect> effects) {
-		this(tier, tags, maxStacks, effects, Mode.ANY, Optional.empty(), Optional.empty());
+		this(tier, tags, maxStacks, effects, Mode.ANY, Optional.empty(), Optional.empty(), List.of());
 	}
 
 	/** 등장하는 게임 모드. battle_royale이면 배틀로얄 전용 증강. */

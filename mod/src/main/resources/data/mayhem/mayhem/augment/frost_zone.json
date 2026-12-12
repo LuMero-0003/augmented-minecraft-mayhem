@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "cryomancer"
+  ],
+  "icon": "minecraft:packed_ice",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "frost_zone",
+      "cooldown": 900
+    }
+  ]
+}

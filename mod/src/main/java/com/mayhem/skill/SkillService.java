@@ -78,6 +78,7 @@ public final class SkillService {
 			}
 		});
 		FallGuard.register();
+		Targeting.register();
 		GroundSlam.register(Skills::shockwaveSlam);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
 			if (damageTaken <= 0) {
@@ -274,12 +275,32 @@ public final class SkillService {
 		}
 		float scale = AugmentRegistry.get(player.level().getServer(), id)
 				.map(def -> (float) com.mayhem.race.Races.boost(player, def)).orElse(1F);
+		if (Targeting.targeted(effect.skill())) {
+			// 지점 지정 스킬: 조준을 시작(다시 누르면 취소)하고, 좌클릭 확정 때 runTargeted가 시전·쿨다운
+			Targeting.toggle(player, id, effect, scale);
+			return Result.OK;
+		}
 		if (!run(effect.skill(), new Skill.Context(player, effect.power() * scale, null, 0))) {
 			return Result.NO_EFFECT;
 		}
 		cooldowns(player).put(id.toString(), now(player) + effect.cooldown());
 		sync(player);
 		return Result.OK;
+	}
+
+	/** 지점 지정 스킬 확정(skill/Targeting): 아직 장착 중이고 쿨다운이 아니면 pos에 시전한다. */
+	static boolean runTargeted(ServerPlayer player, Identifier id, ActiveEffect effect, float scale,
+			net.minecraft.core.BlockPos pos) {
+		if (!active(player) || activeSlots(player).stream().noneMatch(e -> e.getKey().equals(id))
+				|| cooldowns(player).getOrDefault(id.toString(), 0) > now(player)) {
+			return false;
+		}
+		if (!run(effect.skill(), new Skill.Context(player, effect.power() * scale, null, 0, null, pos, null))) {
+			return false;
+		}
+		cooldowns(player).put(id.toString(), now(player) + effect.cooldown());
+		sync(player);
+		return true;
 	}
 
 	/** 쿨다운 초기화(새 게임·디버그). */

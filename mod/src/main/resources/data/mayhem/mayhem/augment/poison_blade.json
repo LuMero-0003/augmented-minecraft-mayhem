@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "assassin"
+  ],
+  "icon": "minecraft:spider_eye",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:backstab_poison",
+      "amount": 3
+    }
+  ]
+}

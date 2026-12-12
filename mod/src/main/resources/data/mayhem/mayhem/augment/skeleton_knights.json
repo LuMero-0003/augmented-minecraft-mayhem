@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "summoner"
+  ],
+  "icon": "minecraft:golden_helmet",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:summon_skeleton_knight",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "minecraft:map",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "mayhem:recall_scroll",
+      "count": 3
+    }
+  ]
+}

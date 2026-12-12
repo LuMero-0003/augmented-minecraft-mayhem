@@ -22,6 +22,15 @@ public final class AugmentText {
 		return PENALTY_MARK.equals(tag.getStyle().getInsertion());
 	}
 
+	/** 전용 시너지(기획 메모 "전용 시너지", 2026-12-13): 카드 태그·현황에서 연보라, 현황 맨 위 */
+	public static final java.util.Set<String> EXCLUSIVE_SYNERGIES = java.util.Set.of("fisher");
+	public static final int EXCLUSIVE = 0xFFD9B8FF;
+	public static final String EXCLUSIVE_MARK = "mayhem:exclusive";
+
+	public static boolean isExclusiveSynergy(net.minecraft.network.chat.Component tag) {
+		return EXCLUSIVE_MARK.equals(tag.getStyle().getInsertion());
+	}
+
 	public static final int DESC = 0xFFE0E0E0;
 	public static final int BR_BONUS = 0xFFFF7A5C;
 	/** 시너지 색(현황 화면 제목·활성 시너지와 같은 초록) */

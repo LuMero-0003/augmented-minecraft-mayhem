@@ -1,1 +1,1 @@
-{ "cost": 6, "sort": 0, "reward": { "type": "token", "amount": 1 } }
+{ "cost": 6, "sort": 0, "price_step": 2, "reward": { "type": "token", "amount": 1 } }

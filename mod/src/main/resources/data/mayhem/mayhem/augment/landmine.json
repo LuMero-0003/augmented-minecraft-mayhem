@@ -1,0 +1,18 @@
+{
+  "tier": "iron",
+  "tags": [
+    "engineer"
+  ],
+  "icon": "minecraft:stone_pressure_plate",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:landmine_recipe",
+      "amount": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "mayhem:landmine"
+    }
+  ]
+}

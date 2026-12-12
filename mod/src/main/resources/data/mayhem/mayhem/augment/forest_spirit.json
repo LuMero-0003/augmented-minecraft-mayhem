@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "lumberjack"
+  ],
+  "icon": "minecraft:oak_leaves",
+  "effects": [
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:regeneration",
+      "when": "near_leaves"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "icon": "minecraft:glow_berries",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:late_bloomer",
+      "amount": 0.5
+    },
+    {
+      "type": "one_shot",
+      "action": "late_bloomer"
+    }
+  ]
+}

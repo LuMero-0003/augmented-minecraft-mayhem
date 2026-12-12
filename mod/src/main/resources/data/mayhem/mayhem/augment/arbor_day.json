@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "lumberjack",
+    "farmer"
+  ],
+  "icon": "minecraft:oak_sapling",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:arbor_day",
+      "amount": 0.05
+    }
+  ]
+}

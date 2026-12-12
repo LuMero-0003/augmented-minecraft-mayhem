@@ -1,7 +1,8 @@
 {
   "tier": "iron",
   "tags": [
-    "race"
+    "race",
+    "cryomancer"
   ],
   "icon": "mayhem:augment_icon/snowman",
   "effects": [

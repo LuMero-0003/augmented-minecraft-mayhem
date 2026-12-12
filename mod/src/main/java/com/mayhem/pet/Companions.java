@@ -45,10 +45,15 @@ public final class Companions {
 	public static final int RESPAWN_TICKS = 2400;
 	/** 이보다 멀어지면(탑승 중 제외) 주인 곁으로 순간이동 */
 	public static final double LEASH = 24;
+	private static final net.minecraft.resources.Identifier GOLEM_SPEED = Mayhem.id("golem_guard_speed");
 
 	/** 부활 대기 tick: 기본 {@link #RESPAWN_TICKS}에서 소환사 시너지 summon_respawn_cut을 뺀다(최소 1초) */
 	static int respawnTicks(net.minecraft.world.entity.LivingEntity owner) {
-		return Math.max(20, RESPAWN_TICKS - (int) com.mayhem.augment.ModAttributes.value(owner,
+		return respawnTicks(owner, RESPAWN_TICKS);
+	}
+
+	static int respawnTicks(net.minecraft.world.entity.LivingEntity owner, int base) {
+		return Math.max(20, base - (int) com.mayhem.augment.ModAttributes.value(owner,
 				com.mayhem.augment.ModAttributes.SUMMON_RESPAWN_CUT));
 	}
 
@@ -56,15 +61,27 @@ public final class Companions {
 		WOLF("wolf"),
 		POLAR_BEAR("polar_bear"),
 		/** 늑구: 보통 크기 늑대, 이동 속도 1.5배 */
-		SWIFT_WOLF("swift_wolf");
+		SWIFT_WOLF("swift_wolf"),
+		/** 해골 기사(2026-12-13): 부서지지 않는 금 투구를 쓴 해골 궁수 2마리(속성 하나로 두 칸), 90초 뒤 부활 */
+		SKELETON_KNIGHT("skeleton_knight", null, 1800),
+		SKELETON_KNIGHT_2("skeleton_knight_2", SKELETON_KNIGHT, 1800),
+		/** 골렘 경호원: 작은 철 골렘. 주인을 때린 대상을 공격, 주인과 멀수록 빨라진다 */
+		GOLEM_GUARD("golem_guard");
 
 		public final String id;
 		public final Holder<Attribute> attribute;
+		/** 부활 대기 기본 tick */
+		public final int respawn;
 
 		Kind(String id) {
+			this(id, null, RESPAWN_TICKS);
+		}
+
+		Kind(String id, Kind shared, int respawn) {
 			this.id = id;
-			this.attribute = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, Mayhem.id("summon_" + id),
-					new RangedAttribute("attribute.name.mayhem.summon_" + id, 0.0, 0.0, 1.0));
+			this.respawn = respawn;
+			this.attribute = shared != null ? shared.attribute : Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE,
+					Mayhem.id("summon_" + id), new RangedAttribute("attribute.name.mayhem.summon_" + id, 0.0, 0.0, 1.0));
 		}
 
 		static Kind of(String id) {
@@ -97,6 +114,8 @@ public final class Companions {
 			}
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> onDeath(entity));
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> friendly(entity, source));
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, base, taken, blocked) -> guard(entity, source));
 		ServerEntityEvents.ENTITY_LOAD.register(Companions::onLoad);
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> dismissAll(server, handler.player.getUUID()));
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
@@ -167,13 +186,34 @@ public final class Companions {
 			wolf.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
 			wolf.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.45);
 			mob = wolf;
+		} else if (kind == Kind.SKELETON_KNIGHT || kind == Kind.SKELETON_KNIGHT_2) {
+			net.minecraft.world.entity.monster.skeleton.Skeleton skeleton = EntityTypes.SKELETON.create(level,
+					EntitySpawnReason.MOB_SUMMONED);
+			skeleton.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(
+					net.minecraft.world.item.Items.BOW));
+			net.minecraft.world.item.ItemStack helmet = new net.minecraft.world.item.ItemStack(
+					net.minecraft.world.item.Items.GOLDEN_HELMET);
+			helmet.set(net.minecraft.core.component.DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE);
+			skeleton.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, helmet);
+			for (net.minecraft.world.entity.EquipmentSlot equipment : net.minecraft.world.entity.EquipmentSlot.values()) {
+				skeleton.setDropChance(equipment, 0F);
+			}
+			mob = skeleton;
+		} else if (kind == Kind.GOLEM_GUARD) {
+			net.minecraft.world.entity.animal.golem.IronGolem golem = EntityTypes.IRON_GOLEM.create(level,
+					EntitySpawnReason.MOB_SUMMONED);
+			golem.setPlayerCreated(true);
+			golem.getAttribute(Attributes.SCALE).setBaseValue(0.5);
+			golem.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60);
+			golem.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(10);
+			mob = golem;
 		} else {
 			PolarBear bear = EntityTypes.POLAR_BEAR.create(level, EntitySpawnReason.MOB_SUMMONED);
-			// 흉포한 북극곰(2026-12-12): 바닐라 북극곰(체력 30·공격력 6)보다 크기·체력·공격력 크게, 예전 60·10에서 +50%
-			bear.getAttribute(Attributes.MAX_HEALTH).setBaseValue(90);
-			bear.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(15);
+			// 흉포한 북극곰(2026-12-13): 체력 60·공격력 10, 크기·이동 속도 +50%(1.5배·0.45)
+			bear.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60);
+			bear.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(10);
 			bear.getAttribute(Attributes.SCALE).setBaseValue(1.5);
-			bear.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.3);
+			bear.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.45);
 			mob = bear;
 		}
 		mob.setPersistenceRequired();
@@ -209,7 +249,19 @@ public final class Companions {
 			mob.teleportTo(player.getX(), player.getY(), player.getZ());
 			return;
 		}
-		if (mob instanceof PolarBear && mob.getTarget() == null && mob.distanceTo(player) > 6) {
+		if (Companion.is(mob, Kind.GOLEM_GUARD.id)) {
+			// 골렘 경호원: 주인과 멀수록 빠르게(8칸마다 +100%, 최대 3배)
+			var speed = mob.getAttribute(Attributes.MOVEMENT_SPEED);
+			double boost = Math.min(2, mob.distanceTo(player) / 8);
+			speed.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(GOLEM_SPEED, boost,
+					net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+			if (mob.getTarget() == null && mob.distanceTo(player) > 4) {
+				mob.getNavigation().moveTo(player, 1.0);
+			}
+			return;
+		}
+		if ((mob instanceof PolarBear || mob instanceof net.minecraft.world.entity.monster.skeleton.Skeleton)
+				&& mob.getTarget() == null && mob.distanceTo(player) > 6) {
 			mob.getNavigation().moveTo(player, 1.2);
 		}
 	}
@@ -227,11 +279,34 @@ public final class Companions {
 			return;
 		}
 		var targets = ((MobAccessor) mob).mayhem$targetSelector();
-		if (kind == Kind.POLAR_BEAR) {
+		if (kind == Kind.POLAR_BEAR || kind == Kind.SKELETON_KNIGHT || kind == Kind.SKELETON_KNIGHT_2 || kind == Kind.GOLEM_GUARD) {
 			targets.removeAllGoals(goal -> true);
 		}
 		targets.removeAllGoals(goal -> goal instanceof EnemyTargetGoal);
-		targets.addGoal(kind == Kind.POLAR_BEAR ? 1 : 5, new EnemyTargetGoal(mob));
+		if (kind != Kind.GOLEM_GUARD) {
+			targets.addGoal(kind == Kind.WOLF || kind == Kind.SWIFT_WOLF ? 5 : 1, new EnemyTargetGoal(mob));
+		}
+	}
+
+	/** 골렘 경호원: 주인을 때린 대상을 노린다(주인 자신의 동물 제외) */
+	private static void guard(LivingEntity victim, net.minecraft.world.damagesource.DamageSource source) {
+		if (!(victim instanceof ServerPlayer owner) || !(source.getEntity() instanceof LivingEntity attacker) || attacker == owner
+				|| owner.getUUID().equals(TamerBonus.owner(attacker))) {
+			return;
+		}
+		Entity golem = companion(owner, Kind.GOLEM_GUARD);
+		if (golem instanceof Mob mob && mob.isAlive() && (mob.getTarget() == null || !mob.getTarget().isAlive())) {
+			mob.setTarget(attacker);
+		}
+	}
+
+	/** 소환수가 주인·주인의 다른 동물을 해치지 않게(해골 기사 화살 등) */
+	private static boolean friendly(LivingEntity target, net.minecraft.world.damagesource.DamageSource source) {
+		Companion companion = source.getEntity() == null ? null : Companion.of(source.getEntity());
+		if (companion == null || companion.kind().equals("admin")) {
+			return true;
+		}
+		return !(target.getUUID().equals(companion.owner()) || companion.owner().equals(TamerBonus.owner(target)));
 	}
 
 	private static void onDeath(LivingEntity entity) {
@@ -245,9 +320,10 @@ public final class Companions {
 		if (slot != null && entity.getUUID().equals(slot.entity)) {
 			slot.entity = null;
 			ServerPlayer owner = server.getPlayerList().getPlayer(companion.owner());
-			slot.respawnAt = server.getTickCount() + (owner == null ? RESPAWN_TICKS : respawnTicks(owner));
+			slot.respawnAt = server.getTickCount() + (owner == null ? kind.respawn : respawnTicks(owner, kind.respawn));
 			if (owner != null) {
-				owner.sendSystemMessage(Component.translatable("mayhem.companion.died." + kind.id, respawnTicks(owner) / 20), false);
+				owner.sendSystemMessage(Component.translatable("mayhem.companion.died." + kind.id,
+						respawnTicks(owner, kind.respawn) / 20), false);
 			}
 		}
 	}
@@ -286,7 +362,7 @@ public final class Companions {
 		EnemyTargetGoal(Mob mob) {
 			super(mob, Mob.class, 10, true, false,
 					(target, level) -> target instanceof Enemy && !(target instanceof Creeper) && !mob.isVehicle()
-							&& !Companion.is(target, "admin"));
+							&& Companion.of(target) == null);
 		}
 	}
 }

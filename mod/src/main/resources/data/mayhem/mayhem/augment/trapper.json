@@ -1,0 +1,20 @@
+{
+  "tier": "gold",
+  "tags": [
+    "hunter",
+    "wild"
+  ],
+  "icon": "minecraft:heavy_weighted_pressure_plate",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:trap_recipe",
+      "amount": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "mayhem:trap",
+      "count": 3
+    }
+  ]
+}

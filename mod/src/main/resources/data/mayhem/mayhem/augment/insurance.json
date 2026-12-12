@@ -1,0 +1,11 @@
+{
+  "tier": "iron",
+  "icon": "minecraft:paper",
+  "effects": [
+    {
+      "type": "one_shot",
+      "action": "charges",
+      "key": "insurance"
+    }
+  ]
+}

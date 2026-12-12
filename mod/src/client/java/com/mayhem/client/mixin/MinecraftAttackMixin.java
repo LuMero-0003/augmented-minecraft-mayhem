@@ -12,6 +12,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MinecraftAttackMixin {
 	@Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
 	private void mayhem$airSweep(CallbackInfoReturnable<Boolean> cir) {
+		// 지점 지정 스킬 조준 중 좌클릭 = 시전 확정
+		if (com.mayhem.client.SkillAimClient.onAttack()) {
+			cir.setReturnValue(false);
+			return;
+		}
 		// 붐박스를 들고 웅크린 좌클릭 = 이전 음반(공격·채굴하지 않음)
 		if (CombatClient.onBoomboxClick((Minecraft) (Object) this)) {
 			cir.setReturnValue(false);

@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "summoner"
+  ],
+  "icon": "minecraft:iron_block",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:summon_golem_guard",
+      "amount": 1
+    }
+  ]
+}

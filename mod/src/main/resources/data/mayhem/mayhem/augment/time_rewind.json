@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "mystic"
+  ],
+  "icon": "minecraft:clock",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "time_rewind",
+      "cooldown": 1800
+    }
+  ]
+}

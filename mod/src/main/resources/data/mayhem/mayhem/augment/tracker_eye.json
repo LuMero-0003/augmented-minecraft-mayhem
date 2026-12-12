@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "hunter"
+  ],
+  "icon": "minecraft:spyglass",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:tracker_eye",
+      "amount": 10
+    }
+  ]
+}

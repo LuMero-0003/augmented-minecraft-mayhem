@@ -4,6 +4,13 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"FishingHookMixin",
+		"BeeAccessor",
+		"FarmlandScarecrowMixin",
+		"RabbitGardenMixin",
+		"VillagerDiscountMixin",
+		"LivingEntityHealMixin",
+		"LivingEntityLootMixin",
+		"CraftingMenuRecipeMixin",
 		"FishingRodLureMixin",
 		"MobTargetMixin",
 		"LivingEntityClimbMixin",

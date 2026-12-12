@@ -167,7 +167,9 @@ public class AugmentStatusScreen extends Screen {
 		// 2026-12-12: 켜진 시너지 → 보유 수가 많은 시너지 순. 단계는 현재 모드에서 켜질 수 있는 것만 숫자로
 		boolean battleRoyale = ClientAugmentState.roster().battleRoyale();
 		List<AugmentRosterPayload.Synergy> synergies = entry.synergies().stream()
-				.sorted(java.util.Comparator.comparing((AugmentRosterPayload.Synergy s) -> !s.anyActive())
+				.sorted(java.util.Comparator.comparing((AugmentRosterPayload.Synergy s) ->
+								!com.mayhem.client.AugmentText.EXCLUSIVE_SYNERGIES.contains(s.synergy().getPath()))
+						.thenComparing(s -> !s.anyActive())
 						.thenComparing(java.util.Comparator.comparingInt(AugmentRosterPayload.Synergy::count).reversed()))
 				.toList();
 		synergyRows = synergies.size();
@@ -190,11 +192,13 @@ public class AugmentStatusScreen extends Screen {
 				first = false;
 			}
 			boolean penalty = com.mayhem.client.AugmentText.PENALTY_SYNERGIES.contains(id.getPath());
+			boolean exclusive = com.mayhem.client.AugmentText.EXCLUSIVE_SYNERGIES.contains(id.getPath());
 			graphics.text(font, line, synergyLeft, y, penalty ? com.mayhem.client.AugmentText.PENALTY
-					: active ? 0xFF8FD18F : 0xFFA0A0A0);
+					: exclusive && active ? com.mayhem.client.AugmentText.EXCLUSIVE : active ? 0xFF8FD18F : 0xFFA0A0A0);
 			List<Component> tip = new java.util.ArrayList<>();
 			tip.add(Component.translatable(key).append(" (" + synergy.count() + ")")
-					.withColor(penalty ? com.mayhem.client.AugmentText.PENALTY : 0xFFFFFFFF));
+					.withColor(penalty ? com.mayhem.client.AugmentText.PENALTY
+							: exclusive ? com.mayhem.client.AugmentText.EXCLUSIVE : 0xFFFFFFFF));
 			tip.addAll(com.mayhem.client.AugmentText.synergyLines(synergy, ClientAugmentState.roster().battleRoyale()));
 			hoverTooltip(graphics, synergyLeft, y, columnWidth, tip);
 			y += LINE;

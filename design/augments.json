@@ -562,10 +562,93 @@
         {
           "count": 1,
           "battleRoyale": false,
-          "effect": "낚시 성공 시 증강 경험치를 획득합니다."
+          "effect": "파괴되지 않는 낚싯대 하나를 획득합니다. 낚시 성공 시 증강 경험치를 획득합니다."
+        }
+      ],
+      "note": "강태공 전용 시너지"
+    },
+    {
+      "id": "cryomancer",
+      "name": "냉기술사",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "빙결 효과로 받는 피해 -50%"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "근접 공격 시 15% 확률로 대상에게 3초 동안 빙결 I를 부여합니다."
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "빙결 효과를 받고있는 적에게 근접 피해를 입힐 때 방어력을 4만큼 무시합니다."
         }
       ],
       "note": ""
+    },
+    {
+      "id": "cleric",
+      "name": "성직자",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "받는 회복량 +25%, 주는 회복량 +15%"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "내가 회복시킨 아군에게 흡수 체력 2칸"
+        }
+      ],
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "hunter",
+      "name": "사냥꾼",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "몹 전리품을 한 번 더 굴립니다"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "같은 종류의 몹을 연속 처치하면 그 종류에게 주는 피해가 누적 증가"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "정예 몹 처치 시 증강 조각 확률 2배"
+        }
+      ],
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "engineer",
+      "name": "기술자",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "자신의 TNT·폭발 장치 피해를 받지 않습니다"
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "내 장치(포탑·지뢰) 피해 +50%"
+        },
+        {
+          "count": 4,
+          "battleRoyale": false,
+          "effect": "장치를 하나 더 설치할 수 있습니다"
+        }
+      ],
+      "note": "추천안(2026-12-13)"
     }
   ],
   "augments": [
@@ -1059,7 +1142,7 @@
       "id": "fierce_polar_bear",
       "name": "흉포한 북극곰",
       "tier": "diamond",
-      "description": "흉포한 북극곰을 소환합니다. 흉포한 북극곰은 크기, 체력, 공격력이 50% 증가합니다.\n북극곰은 근처의 적을 자동으로 공격합니다.\n\n흉포한 북극곰 사망 시 120초 후 부활합니다.",
+      "description": "흉포한 북극곰을 소환합니다. 흉포한 북극곰은 크기와 속도가 50% 증가합니다.\n북극곰은 근처의 적을 자동으로 공격합니다.\n\n흉포한 북극곰 사망 시 120초 후 부활합니다.",
       "synergies": [
         "tamer"
       ],
@@ -1197,9 +1280,10 @@
       "id": "frost_arrow",
       "name": "얼어붙은 화살",
       "tier": "iron",
-      "description": "화살에 피격된 적은 4초 동안 빙결 I 효과에 걸립니다 (구속 I + 얼어붙음)",
+      "description": "화살에 피격된 적은 4초 동안 빙결 I 효과에 걸립니다.",
       "synergies": [
-        "archer"
+        "archer",
+        "cryomancer"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -1334,7 +1418,7 @@
       "id": "shadow_cloak",
       "name": "은신",
       "tier": "gold",
-      "description": "2.5초 동안 웅크리고 있으면 투명화 상태가 됩니다.",
+      "description": "2.5초 동안 웅크리고 있으면 완전 투명화 상태가 됩니다.",
       "synergies": [
         "assassin"
       ],
@@ -1362,7 +1446,8 @@
         "explorer"
       ],
       "battleRoyale": false,
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "armor_shred",
@@ -1582,7 +1667,8 @@
       "tier": "iron",
       "description": "지나가는 길 바닥에 눈이 쌓이고, 주변 적에게 빙결 I 를 부여합니다.\n대신 받는 화염 피해가 2배가 됩니다.",
       "synergies": [
-        "race"
+        "race",
+        "cryomancer"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -1600,7 +1686,7 @@
       "id": "blaze_human",
       "name": "블레이즈 인간",
       "tier": "gold",
-      "description": "화염 피해, 영구 느린 낙하 I / 물, 비에 피해를 입습니다.",
+      "description": "화염 피해 면역, 영구 느린 낙하 I / 물, 비에 피해를 입습니다.",
       "synergies": [
         "race"
       ],
@@ -1688,7 +1774,7 @@
     {
       "id": "master_angler",
       "name": "강태공",
-      "tier": "gold",
+      "tier": "diamond",
       "description": "낚시 행운 +2, 물고기가 미끼를 물러 더 자주옵니다.\n\n가끔(5%) 특별한 물고기가 낚입니다. 낚이지 않으면 다음 확률이 이전보다 5% 증가합니다. (낚으면 5%로 초기화)\n\n특별한 물고기를 상점에 판매 시 증강 조각 +1",
       "synergies": [
         "merchant",
@@ -1854,6 +1940,597 @@
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": "전투 중일 경우 한 번 띄운 상태창은 전투가 종료될 때까지 유지됩니다."
+    },
+    {
+      "id": "wandering_bard",
+      "name": "떠돌이 음유시인",
+      "tier": "gold",
+      "description": "리라를 획득합니다. 리라를 우클릭하고 있으면 연주를 시작합니다.\n연주하는 동안 주변 아군(소환수, 동물 포함)에게 재생 I을 지속적으로 부여하며, 매초마다 반칸의 흡수 체력을 부여합니다.\n이 효과로 흡수 체력은 최대 3칸까지 증가됩니다.",
+      "synergies": [
+        "wanderer",
+        "musician"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "frost_zone",
+      "name": "빙결 지대",
+      "tier": "diamond",
+      "description": "[액티브] 10초 동안 주변 16블록 범위를 빙결 지대로 만듭니다. 이 구역 내의 적은 매초마다 2의 마법 피해를 입고 빙결 II 효과에 걸립니다.",
+      "synergies": [
+        "cryomancer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "ice_and_fire",
+      "name": "얼음과 불의 춤",
+      "tier": "emerald",
+      "description": "자신이 적에게 부여하는 빙결의 효과가 한 단계 상승합니다.\n자신이 적에게 부여한 화염의 피해가 두 배가 됩니다.",
+      "synergies": [
+        "cryomancer",
+        "pyromancer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "",
+      "unlock": "냉기술사와 화염술사 시너지를 둘 다 활성화"
+    },
+    {
+      "id": "skeleton_knights",
+      "name": "해골 기사단",
+      "tier": "gold",
+      "synergies": [
+        "summoner"
+      ],
+      "battleRoyale": false,
+      "description": "파괴되지 않는 금 투구를 장착한 해골 궁수 2마리를 소환합니다. 해골 궁수는 주변의 적을 공격하며, 사망 시 90초 후 부활합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "bee_lord",
+      "name": "꿀벌 군주",
+      "tier": "iron",
+      "synergies": [
+        "summoner"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 꿀벌 3마리를 소환합니다. 꿀벌은 주변의 적을 공격합니다. 쿨다운 30초\n10초가 지나면 소환됐던 꿀벌이 모두 소환 해제됩니다.",
+      "battleRoyaleExtra": "적 플레이어를 우선 목표로 설정합니다.",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "golem_guard",
+      "name": "철 골렘 경호원",
+      "tier": "diamond",
+      "synergies": [
+        "summoner"
+      ],
+      "battleRoyale": false,
+      "description": "작은 철 골렘을 소환합니다. 철 골렘은 주인을 공격한 대상을 우선 공격합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "fortune_teller",
+      "name": "점술가",
+      "tier": "gold",
+      "synergies": [
+        "mystic",
+        "gambler"
+      ],
+      "battleRoyale": false,
+      "description": "매 증강 획득 시 선택지마다 무료 리롤 +1",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "dimension_pouch",
+      "name": "차원 주머니",
+      "tier": "gold",
+      "synergies": [
+        "mystic"
+      ],
+      "battleRoyale": false,
+      "description": "사망 시 단축바의 아이템을 잃지 않습니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "time_rewind",
+      "name": "시간 역행",
+      "tier": "diamond",
+      "synergies": [
+        "mystic"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 5초 전의 위치와 체력으로 되돌아갑니다. (쿨다운 90초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "arbor_day",
+      "name": "식목일",
+      "tier": "iron",
+      "synergies": [
+        "lumberjack",
+        "farmer"
+      ],
+      "battleRoyale": false,
+      "description": "나무를 베면 자동으로 묘목을 심습니다. 원목을 캘 때 가끔 사과를 얻습니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "forest_spirit",
+      "name": "숲의 정령",
+      "tier": "iron",
+      "synergies": [
+        "lumberjack"
+      ],
+      "battleRoyale": false,
+      "description": "나뭇잎 근처에 있으면 재생 I 효과를 얻습니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "boomerang_axe",
+      "name": "부메랑 도끼",
+      "tier": "diamond",
+      "synergies": [
+        "lumberjack"
+      ],
+      "battleRoyale": false,
+      "description": "투척한 도끼가 주인에게 돌아오며, 돌아오는 길에 한 번 더 피해를 입힙니다.\n[연계 증강 - 도끼 투척을 보유했을 때만 등장할 수 있습니다.]",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "cartographer",
+      "name": "지도 제작자",
+      "tier": "gold",
+      "synergies": [
+        "wanderer"
+      ],
+      "battleRoyale": false,
+      "description": "처음 가 본 생물 군계마다 증강 경험치를 얻습니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "camp_master",
+      "name": "야영의 달인",
+      "tier": "iron",
+      "synergies": [
+        "wanderer"
+      ],
+      "battleRoyale": false,
+      "description": "주변에 다른 플레이어가 없으면 허기 소모 -50%. 모닥불을 우클릭하면 스폰 지점으로 지정합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "war_drum",
+      "name": "전쟁의 북",
+      "tier": "gold",
+      "synergies": [
+        "musician"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 10초 동안 주변 아군의 공격력 +20% (쿨다운 40초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "lullaby",
+      "name": "자장가",
+      "tier": "iron",
+      "synergies": [
+        "musician"
+      ],
+      "battleRoyale": false,
+      "description": "음악을 재생하는 동안 6블록 안의 적대 몹이 공격 대상을 잡지 않습니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)",
+      "survivalOnly": true
+    },
+    {
+      "id": "sonic_blast",
+      "name": "음파 폭발",
+      "tier": "diamond",
+      "synergies": [
+        "musician"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 앞쪽 부채꼴 범위의 적을 밀쳐내고 피해를 입힙니다. (쿨다운 20초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "frost_armor",
+      "name": "서리 갑옷",
+      "tier": "gold",
+      "synergies": [
+        "cryomancer"
+      ],
+      "battleRoyale": false,
+      "description": "나를 공격한 대상에게 2초 동안 빙결을 부여합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "ice_path",
+      "name": "빙판길",
+      "tier": "iron",
+      "synergies": [
+        "cryomancer"
+      ],
+      "battleRoyale": false,
+      "description": "물 위를 걸으면 발밑의 물이 얼음으로 변합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "blizzard",
+      "name": "눈보라",
+      "tier": "diamond",
+      "synergies": [
+        "cryomancer"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 시전 시 영역을 지정할 수 있고(최대 24블록), 좌클릭 시 지정한 영역(반경 4블록)에 3초 동안 눈보라를 일으켜 0.2초마다 1.5의 피해를 입히고 빙결 I를 부여합니다. (쿨다운 30초)\n\n영역 지정 중 재시전 시 스킬 시전을 취소합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13), 영역 지정용 이펙트 추가 구현 필요. 최대 시전 가능 거리 적당하게 설정해줘."
+    },
+    {
+      "id": "flame_dash",
+      "name": "불꽃 질주",
+      "tier": "gold",
+      "synergies": [
+        "pyromancer"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 앞으로 돌진하며 지나간 자리에 불길을 남깁니다. (쿨다운 15초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "meteor",
+      "name": "메테오",
+      "tier": "diamond",
+      "synergies": [
+        "pyromancer"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 바라보는 위치에 폭발하는 화염구를 떨어뜨립니다. (쿨다운 40초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "bumper_harvest",
+      "name": "풍년",
+      "tier": "gold",
+      "synergies": [
+        "farmer"
+      ],
+      "battleRoyale": false,
+      "description": "농작물 수확 시 30% 확률로 수확물이 2배가 됩니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "scarecrow",
+      "name": "허수아비",
+      "tier": "iron",
+      "synergies": [
+        "farmer"
+      ],
+      "battleRoyale": false,
+      "description": "주변 농작물이 밟혀도 망가지지 않고, 동물이 농작물을 먹지 않습니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "regular_customer",
+      "name": "단골 손님",
+      "tier": "iron",
+      "synergies": [
+        "merchant"
+      ],
+      "battleRoyale": false,
+      "description": "주민 거래 가격 -30%",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "call_trader",
+      "name": "행상인 호출",
+      "tier": "iron",
+      "synergies": [
+        "merchant"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 떠돌이 상인을 소환합니다. (쿨다운 10분)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "interest",
+      "name": "이자 수익",
+      "tier": "diamond",
+      "synergies": [
+        "merchant"
+      ],
+      "battleRoyale": false,
+      "description": "보유한 증강 조각 10개마다 5분에 1개씩 이자를 받습니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "poison_blade",
+      "name": "독 바른 칼날",
+      "tier": "gold",
+      "synergies": [
+        "assassin"
+      ],
+      "battleRoyale": false,
+      "description": "뒤에서 공격하면 대상에게 3초 동안 독 II를 부여합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "smoke_bomb",
+      "name": "연막탄",
+      "tier": "iron",
+      "synergies": [
+        "assassin"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 주변 적에게 실명을 걸고 자신은 신속을 얻습니다. (쿨다운 30초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "summon_storm",
+      "name": "폭풍 소환",
+      "tier": "diamond",
+      "synergies": [
+        "thunder"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 10초 동안 주변 적에게 낙뢰가 5번 떨어집니다. (쿨다운 60초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "static_charge",
+      "name": "정전기",
+      "tier": "gold",
+      "synergies": [
+        "thunder"
+      ],
+      "battleRoyale": false,
+      "description": "근접 공격 3번째마다 주변 적 3명에게 연쇄 번개가 튑니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "healing_touch",
+      "name": "치유의 종",
+      "tier": "diamond",
+      "synergies": [
+        "cleric"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 8블록 안의 모든 아군 체력을 6 회복시킵니다. (쿨다운 30초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13), 이런 아군 체력을 회복시키는 증강들의 아군의 범위는 말 그대로 아군 플레이어, 자신과 아군 플레이어가 소환한 소환수 및 조련한 동물 전부가 아군의 범위임"
+    },
+    {
+      "id": "holy_water",
+      "name": "성수",
+      "tier": "iron",
+      "synergies": [
+        "cleric",
+        "alchemist"
+      ],
+      "battleRoyale": false,
+      "description": "내가 던진 물약은 아군에게 회복 효과로 적용됩니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "exorcist",
+      "name": "퇴마사",
+      "tier": "iron",
+      "synergies": [
+        "cleric"
+      ],
+      "battleRoyale": false,
+      "description": "언데드에게 주는 피해 +30%",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "divine_shield",
+      "name": "신성의 의지",
+      "tier": "gold",
+      "synergies": [
+        "cleric"
+      ],
+      "battleRoyale": false,
+      "description": "체력이 20% 이하가 되면 1초 동안 무적이 됩니다. (쿨다운 3분)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "tanner",
+      "name": "무두장이",
+      "tier": "iron",
+      "synergies": [
+        "hunter"
+      ],
+      "battleRoyale": false,
+      "description": "동물 처치 시 가죽과 고기를 2배로 얻습니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "tracker_eye",
+      "name": "추적자의 눈",
+      "tier": "gold",
+      "synergies": [
+        "hunter"
+      ],
+      "battleRoyale": false,
+      "description": "마지막으로 피해를 입힌 대상이 최대 10초 동안 발광합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "trapper",
+      "name": "덫 사냥꾼",
+      "tier": "gold",
+      "synergies": [
+        "hunter",
+        "wild"
+      ],
+      "battleRoyale": false,
+      "description": "덫을 3개 획득하고 덫 제작법을 획득합니다. (5, 7, 9번칸에 철 주괴, 8번 칸에 철 조각 → 덫 2개)\n설치된 덫을 밟은 몹 및 플레이어는 3초 동안 움직이지 못합니다. 발동한 덫은 파괴됩니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13), 본인도 밟을 수 있음"
+    },
+    {
+      "id": "taxidermist",
+      "name": "박제사",
+      "tier": "diamond",
+      "synergies": [
+        "hunter"
+      ],
+      "battleRoyale": false,
+      "description": "보스 처치시 얻는 모든 보상이 2배가 됩니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13), 적용되는 보상의 범위 경험치, 증강 경험치와 조각, 드롭 아이템, 획득하는 네더라이드 등급 증강 선택권 등)"
+    },
+    {
+      "id": "portable_turret",
+      "name": "휴대용 포탑",
+      "tier": "diamond",
+      "synergies": [
+        "engineer"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 화살을 쏘는 포탑을 설치합니다. 포탑은 60초 동안 유지됩니다. (쿨다운 90초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "landmine",
+      "name": "지뢰",
+      "tier": "iron",
+      "synergies": [
+        "engineer"
+      ],
+      "battleRoyale": false,
+      "description": "보이지 않는 압력판 폭탄을 하나 획득하고 제작법도 습득합니다. (제작법: TNT 위에 아무 압력판)\n설치한 사람에게만 위치가 보이며, 다른 생명체가 밟으면 폭발합니다. 블록은 부서지지 않습니다. (최대 3개)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13), 저기 괄호 안에 m을 제작법 설정해서 적어줘."
+    },
+    {
+      "id": "grappling_hook",
+      "name": "갈고리 총",
+      "tier": "gold",
+      "synergies": [
+        "engineer"
+      ],
+      "battleRoyale": false,
+      "description": "갈고리 총을 획득합니다. 맞힌 블록 쪽으로 끌려갑니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "tnt_toss",
+      "name": "TNT 투척",
+      "tier": "gold",
+      "synergies": [
+        "engineer"
+      ],
+      "battleRoyale": false,
+      "description": "[액티브] 불이 붙은 TNT를 던집니다. (쿨다운 20초)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "insurance",
+      "name": "보험",
+      "tier": "iron",
+      "synergies": [],
+      "battleRoyale": false,
+      "description": "다음 1번의 사망은 인벤토리를 잃지 않습니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "recall_scroll",
+      "name": "귀환 주문서",
+      "tier": "iron",
+      "synergies": [],
+      "battleRoyale": false,
+      "description": "사용하면 스폰 지점으로 귀환하는 1회용 주문서 3장을 획득합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "late_bloomer",
+      "name": "대기만성",
+      "tier": "gold",
+      "synergies": [],
+      "battleRoyale": false,
+      "description": "증강 레벨이 오를 때마다 최대 체력 +0.5 (최대 +10)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "beginners_luck",
+      "name": "초심자의 행운",
+      "tier": "iron",
+      "synergies": [],
+      "battleRoyale": false,
+      "description": "게임 시작 10분 안에 획득하면 증강 선택권 +2, 그 뒤에는 +1",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "rewind_death",
+      "name": "역행",
+      "tier": "gold",
+      "synergies": [],
+      "battleRoyale": false,
+      "description": "사망 시 1번, 사망 직전 위치에서 부활합니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "cursed_treasure",
+      "name": "저주받은 보물",
+      "tier": "diamond",
+      "synergies": [],
+      "battleRoyale": false,
+      "description": "무작위 다이아 증강 2개를 획득합니다. 대신 최대 체력 -4 (영구)",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
+    },
+    {
+      "id": "mirror_image",
+      "name": "거울상",
+      "tier": "diamond",
+      "synergies": [],
+      "battleRoyale": false,
+      "description": "보유한 중첩형 증강 중 무작위 1개의 중첩을 하나 늘립니다.",
+      "battleRoyaleExtra": "",
+      "note": "추천안(2026-12-13)"
     }
   ],
   "log": [
@@ -8638,11 +9315,1947 @@
         }
       },
       "applied": true
+    },
+    {
+      "seq": 274,
+      "time": "2026-12-12T23:21:25",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "fisher",
+      "name": "낚시꾼",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "낚시 성공 시 증강 경험치를 획득합니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "파괴되지 않는 낚싯대 하나를 획득합니다. 낚시 성공 시 증강 경험치를 획득합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 275,
+      "time": "2026-12-12T23:21:33",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "fisher",
+      "name": "낚시꾼",
+      "changes": {
+        "note": {
+          "before": "",
+          "after": "강태공 전용 증강"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 276,
+      "time": "2026-12-12T23:21:52",
+      "action": "edit",
+      "kind": "augment",
+      "id": "master_angler",
+      "name": "강태공",
+      "changes": {
+        "tier": {
+          "before": "gold",
+          "after": "diamond"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 277,
+      "time": "2026-12-12T23:23:40",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "fisher",
+      "name": "낚시꾼",
+      "changes": {
+        "note": {
+          "before": "강태공 전용 증강",
+          "after": "강태공 전용 시너지"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 278,
+      "time": "2026-12-12T23:39:05",
+      "action": "edit",
+      "kind": "augment",
+      "id": "blaze_human",
+      "name": "블레이즈 인간",
+      "changes": {
+        "description": {
+          "before": "화염 피해, 영구 느린 낙하 I / 물, 비에 피해를 입습니다.",
+          "after": "화염 피해 면역, 영구 느린 낙하 I / 물, 비에 피해를 입습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 279,
+      "time": "2026-12-12T23:44:51",
+      "action": "add",
+      "kind": "augment",
+      "id": "wandering_bard",
+      "name": "떠돌이 음유시인",
+      "data": {
+        "id": "wandering_bard",
+        "name": "떠돌이 음유시인",
+        "tier": "gold",
+        "description": "리라를 획득합니다. 리라를 우클릭하고 있으면 연주를 시작합니다.\n연주하는 동안 주변 아군(소환수, 동물 포함)에게 재생 I을 지속적으로 부여하며, 매초마다 반칸의 흡수 체력을 부여합니다.\n이 효과로 흡수 체력은 최대 3칸까지 증가됩니다.",
+        "synergies": [
+          "wanderer",
+          "musician"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 280,
+      "time": "2026-12-12T23:46:15",
+      "action": "edit",
+      "kind": "augment",
+      "id": "fierce_polar_bear",
+      "name": "흉포한 북극곰",
+      "changes": {
+        "description": {
+          "before": "흉포한 북극곰을 소환합니다. 흉포한 북극곰은 크기, 체력, 공격력이 50% 증가합니다.\n북극곰은 근처의 적을 자동으로 공격합니다.\n\n흉포한 북극곰 사망 시 120초 후 부활합니다.",
+          "after": "흉포한 북극곰을 소환합니다. 흉포한 북극곰은 크기와 속도가 50% 증가합니다.\n북극곰은 근처의 적을 자동으로 공격합니다.\n\n흉포한 북극곰 사망 시 120초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 281,
+      "time": "2026-12-12T23:55:56",
+      "action": "edit",
+      "kind": "augment",
+      "id": "shadow_cloak",
+      "name": "은신",
+      "changes": {
+        "description": {
+          "before": "2.5초 동안 웅크리고 있으면 투명화 상태가 됩니다.",
+          "after": "2.5초 동안 웅크리고 있으면 완전 투명화 상태가 됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 282,
+      "time": "2026-12-12T23:56:05",
+      "action": "add",
+      "kind": "synergy",
+      "id": "cryomancer",
+      "name": "마법사",
+      "data": {
+        "id": "cryomancer",
+        "name": "마법사",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "1"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "1"
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 283,
+      "time": "2026-12-12T23:56:30",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cryomancer",
+      "name": "냉기술사",
+      "changes": {
+        "name": {
+          "before": "마법사",
+          "after": "냉기술사"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 284,
+      "time": "2026-12-12T23:56:36",
+      "action": "edit",
+      "kind": "augment",
+      "id": "snowman",
+      "name": "눈 사람",
+      "changes": {
+        "synergies": {
+          "before": [
+            "race"
+          ],
+          "after": [
+            "race",
+            "cryomancer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 285,
+      "time": "2026-12-12T23:58:05",
+      "action": "add",
+      "kind": "augment",
+      "id": "frost_zone",
+      "name": "빙결 지대",
+      "data": {
+        "id": "frost_zone",
+        "name": "빙결 지대",
+        "tier": "diamond",
+        "description": "[액티브] 10초 동안 주변 16블록 범위를 빙결 지대로 만듭니다. 이 구역 내의 적은 매초마다 2의 마법 피해를 입고 빙결 II 효과에 걸립니다.",
+        "synergies": [
+          "cryomancer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 286,
+      "time": "2026-12-12T23:59:49",
+      "action": "add",
+      "kind": "augment",
+      "id": "ice_and_fire",
+      "name": "얼음과 불의 춤",
+      "data": {
+        "id": "ice_and_fire",
+        "name": "얼음과 불의 춤",
+        "tier": "emerald",
+        "description": "자신이 적에게 부여하는 빙결의 효과가 한 단계 상승합니다.\n자신이 적에게 부여한 화염의 피해가 두 배가 됩니다.",
+        "synergies": [
+          "cryomancer",
+          "pyromancer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "",
+        "unlock": "냉기술사와 화염술사 시너지를 둘 다 활성화"
+      },
+      "applied": true
+    },
+    {
+      "seq": 287,
+      "time": "2026-12-13T00:03:02",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cryomancer",
+      "name": "냉기술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "1"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "1"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "빙결 효과로 받는 피해 -50%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상에게 3초 동안 빙결 I를 부여합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "빙결 효과를 받고있는 적에게 근접 피해를 입힐 때 방어력을 4만큼 무시합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 288,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "synergy",
+      "id": "cleric",
+      "name": "성직자",
+      "data": {
+        "id": "cleric",
+        "name": "성직자",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "받는 회복량 +25%"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "내가 회복시킨 아군에게 흡수 체력 2칸"
+          },
+          {
+            "count": 4,
+            "battleRoyale": false,
+            "effect": "협동 모드에서 쓰러진 아군을 즉시 부활시킵니다(쿨다운 5분)"
+          }
+        ],
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 289,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "synergy",
+      "id": "hunter",
+      "name": "사냥꾼",
+      "data": {
+        "id": "hunter",
+        "name": "사냥꾼",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "몹 전리품을 한 번 더 굴립니다"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "같은 종류의 몹을 연속 처치하면 그 종류에게 주는 피해가 누적 증가"
+          },
+          {
+            "count": 4,
+            "battleRoyale": false,
+            "effect": "정예 몹 처치 시 증강 조각 확률 2배"
+          }
+        ],
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 290,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "synergy",
+      "id": "engineer",
+      "name": "기술자",
+      "data": {
+        "id": "engineer",
+        "name": "기술자",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "자신의 TNT·폭발 장치 피해를 받지 않습니다"
+          },
+          {
+            "count": 3,
+            "battleRoyale": false,
+            "effect": "내 장치(포탑·지뢰) 피해 +50%"
+          },
+          {
+            "count": 4,
+            "battleRoyale": false,
+            "effect": "장치를 하나 더 설치할 수 있습니다"
+          }
+        ],
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 291,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "skeleton_knights",
+      "name": "해골 기사단",
+      "data": {
+        "id": "skeleton_knights",
+        "name": "해골 기사단",
+        "tier": "gold",
+        "synergies": [
+          "summoner"
+        ],
+        "battleRoyale": false,
+        "description": "해골 궁수 2마리를 소환합니다. 해골 궁수는 주변의 적을 공격하며, 사망 시 90초 후 부활합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 292,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "bee_lord",
+      "name": "꿀벌 군주",
+      "data": {
+        "id": "bee_lord",
+        "name": "꿀벌 군주",
+        "tier": "iron",
+        "synergies": [
+          "summoner"
+        ],
+        "battleRoyale": false,
+        "description": "공격해도 죽지 않는 꿀벌 3마리를 소환합니다. 꿀벌은 주변의 적을 공격합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 293,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "golem_guard",
+      "name": "철 골렘 경호원",
+      "data": {
+        "id": "golem_guard",
+        "name": "철 골렘 경호원",
+        "tier": "diamond",
+        "synergies": [
+          "summoner"
+        ],
+        "battleRoyale": false,
+        "description": "작은 철 골렘을 소환합니다. 철 골렘은 주인을 공격한 대상을 우선 공격합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 294,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "fortune_teller",
+      "name": "점술가",
+      "data": {
+        "id": "fortune_teller",
+        "name": "점술가",
+        "tier": "iron",
+        "synergies": [
+          "mystic"
+        ],
+        "battleRoyale": false,
+        "description": "증강 후보가 열릴 때마다 어느 카드에나 쓸 수 있는 무료 리롤 +1",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 295,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "dimension_pouch",
+      "name": "차원 주머니",
+      "data": {
+        "id": "dimension_pouch",
+        "name": "차원 주머니",
+        "tier": "gold",
+        "synergies": [
+          "mystic"
+        ],
+        "battleRoyale": false,
+        "description": "사망 시 단축바의 아이템을 잃지 않습니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 296,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "time_rewind",
+      "name": "시간 역행",
+      "data": {
+        "id": "time_rewind",
+        "name": "시간 역행",
+        "tier": "diamond",
+        "synergies": [
+          "mystic"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 5초 전의 위치와 체력으로 되돌아갑니다. (쿨다운 60초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 297,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "arbor_day",
+      "name": "식목일",
+      "data": {
+        "id": "arbor_day",
+        "name": "식목일",
+        "tier": "iron",
+        "synergies": [
+          "lumberjack"
+        ],
+        "battleRoyale": false,
+        "description": "나무를 베면 자동으로 묘목을 심습니다. 원목을 캘 때 가끔 사과를 얻습니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 298,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "forest_spirit",
+      "name": "숲의 정령",
+      "data": {
+        "id": "forest_spirit",
+        "name": "숲의 정령",
+        "tier": "gold",
+        "synergies": [
+          "lumberjack"
+        ],
+        "battleRoyale": false,
+        "description": "나뭇잎 근처에 있으면 재생 I 효과를 얻습니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 299,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "boomerang_axe",
+      "name": "부메랑 도끼",
+      "data": {
+        "id": "boomerang_axe",
+        "name": "부메랑 도끼",
+        "tier": "diamond",
+        "synergies": [
+          "lumberjack"
+        ],
+        "battleRoyale": false,
+        "description": "투척한 도끼가 주인에게 돌아오며, 돌아오는 길에 한 번 더 피해를 입힙니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 300,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "cartographer",
+      "name": "지도 제작자",
+      "data": {
+        "id": "cartographer",
+        "name": "지도 제작자",
+        "tier": "gold",
+        "synergies": [
+          "wanderer"
+        ],
+        "battleRoyale": false,
+        "description": "처음 가 본 생물 군계마다 증강 경험치를 얻습니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 301,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "camp_master",
+      "name": "야영의 달인",
+      "data": {
+        "id": "camp_master",
+        "name": "야영의 달인",
+        "tier": "iron",
+        "synergies": [
+          "wanderer"
+        ],
+        "battleRoyale": false,
+        "description": "주변에 다른 플레이어가 없으면 허기 소모 -50%. 모닥불을 우클릭하면 스폰 지점으로 지정합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 302,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "war_drum",
+      "name": "전쟁의 북",
+      "data": {
+        "id": "war_drum",
+        "name": "전쟁의 북",
+        "tier": "gold",
+        "synergies": [
+          "musician"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 10초 동안 주변 아군의 공격력 +20% (쿨다운 40초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 303,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "lullaby",
+      "name": "자장가",
+      "data": {
+        "id": "lullaby",
+        "name": "자장가",
+        "tier": "iron",
+        "synergies": [
+          "musician"
+        ],
+        "battleRoyale": false,
+        "description": "음악을 재생하는 동안 6블록 안의 적대 몹이 공격 대상을 잡지 않습니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 304,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "sonic_blast",
+      "name": "음파 폭발",
+      "data": {
+        "id": "sonic_blast",
+        "name": "음파 폭발",
+        "tier": "diamond",
+        "synergies": [
+          "musician"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 앞쪽 부채꼴 범위의 적을 밀쳐내고 피해를 입힙니다. (쿨다운 20초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 305,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "frost_armor",
+      "name": "서리 갑옷",
+      "data": {
+        "id": "frost_armor",
+        "name": "서리 갑옷",
+        "tier": "gold",
+        "synergies": [
+          "cryomancer"
+        ],
+        "battleRoyale": false,
+        "description": "나를 공격한 대상에게 2초 동안 빙결을 부여합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 306,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "ice_path",
+      "name": "빙판길",
+      "data": {
+        "id": "ice_path",
+        "name": "빙판길",
+        "tier": "iron",
+        "synergies": [
+          "cryomancer"
+        ],
+        "battleRoyale": false,
+        "description": "물 위를 걸으면 발밑의 물이 얼음으로 변합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 307,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "blizzard",
+      "name": "눈보라",
+      "data": {
+        "id": "blizzard",
+        "name": "눈보라",
+        "tier": "diamond",
+        "synergies": [
+          "cryomancer"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 앞쪽 원뿔 범위의 적에게 피해를 입히고 빙결을 부여합니다. (쿨다운 25초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 308,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "flame_dash",
+      "name": "불꽃 질주",
+      "data": {
+        "id": "flame_dash",
+        "name": "불꽃 질주",
+        "tier": "gold",
+        "synergies": [
+          "pyromancer"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 앞으로 돌진하며 지나간 자리에 불길을 남깁니다. (쿨다운 15초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 309,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "meteor",
+      "name": "메테오",
+      "data": {
+        "id": "meteor",
+        "name": "메테오",
+        "tier": "diamond",
+        "synergies": [
+          "pyromancer"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 바라보는 위치에 폭발하는 화염구를 떨어뜨립니다. (쿨다운 40초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 310,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "bumper_harvest",
+      "name": "풍년",
+      "data": {
+        "id": "bumper_harvest",
+        "name": "풍년",
+        "tier": "gold",
+        "synergies": [
+          "farmer"
+        ],
+        "battleRoyale": false,
+        "description": "농작물 수확 시 30% 확률로 수확물이 2배가 됩니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 311,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "scarecrow",
+      "name": "허수아비",
+      "data": {
+        "id": "scarecrow",
+        "name": "허수아비",
+        "tier": "iron",
+        "synergies": [
+          "farmer"
+        ],
+        "battleRoyale": false,
+        "description": "주변 농작물이 밟혀도 망가지지 않고, 동물이 농작물을 먹지 않습니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 312,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "regular_customer",
+      "name": "단골 손님",
+      "data": {
+        "id": "regular_customer",
+        "name": "단골 손님",
+        "tier": "iron",
+        "synergies": [
+          "merchant"
+        ],
+        "battleRoyale": false,
+        "description": "주민 거래 가격 -30%",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 313,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "call_trader",
+      "name": "행상인 호출",
+      "data": {
+        "id": "call_trader",
+        "name": "행상인 호출",
+        "tier": "gold",
+        "synergies": [
+          "merchant"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 떠돌이 상인을 소환합니다. (쿨다운 10분)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 314,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "interest",
+      "name": "이자 수익",
+      "data": {
+        "id": "interest",
+        "name": "이자 수익",
+        "tier": "diamond",
+        "synergies": [
+          "merchant"
+        ],
+        "battleRoyale": false,
+        "description": "보유한 증강 조각 10개마다 5분에 1개씩 이자를 받습니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 315,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "poison_blade",
+      "name": "독 바른 칼날",
+      "data": {
+        "id": "poison_blade",
+        "name": "독 바른 칼날",
+        "tier": "gold",
+        "synergies": [
+          "assassin"
+        ],
+        "battleRoyale": false,
+        "description": "뒤에서 공격하면 대상에게 3초 동안 독 II를 부여합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 316,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "smoke_bomb",
+      "name": "연막탄",
+      "data": {
+        "id": "smoke_bomb",
+        "name": "연막탄",
+        "tier": "iron",
+        "synergies": [
+          "assassin"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 주변 적에게 실명을 걸고 자신은 신속을 얻습니다. (쿨다운 30초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 317,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "summon_storm",
+      "name": "폭풍 소환",
+      "data": {
+        "id": "summon_storm",
+        "name": "폭풍 소환",
+        "tier": "diamond",
+        "synergies": [
+          "thunder"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 10초 동안 주변 적에게 낙뢰가 5번 떨어집니다. (쿨다운 60초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 318,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "static_charge",
+      "name": "정전기",
+      "data": {
+        "id": "static_charge",
+        "name": "정전기",
+        "tier": "gold",
+        "synergies": [
+          "thunder"
+        ],
+        "battleRoyale": false,
+        "description": "근접 공격 3번째마다 주변 적 3명에게 연쇄 번개가 튑니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 319,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "healing_touch",
+      "name": "치유의 손길",
+      "data": {
+        "id": "healing_touch",
+        "name": "치유의 손길",
+        "tier": "gold",
+        "synergies": [
+          "cleric"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 8블록 안의 아군 체력을 6 회복시킵니다. (쿨다운 30초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 320,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "holy_water",
+      "name": "성수",
+      "data": {
+        "id": "holy_water",
+        "name": "성수",
+        "tier": "iron",
+        "synergies": [
+          "cleric"
+        ],
+        "battleRoyale": false,
+        "description": "내가 던진 물약은 아군에게 회복 효과로 적용됩니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 321,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "exorcist",
+      "name": "퇴마사",
+      "data": {
+        "id": "exorcist",
+        "name": "퇴마사",
+        "tier": "gold",
+        "synergies": [
+          "cleric"
+        ],
+        "battleRoyale": false,
+        "description": "언데드에게 주는 피해 +30%",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 322,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "divine_shield",
+      "name": "신성 방패",
+      "data": {
+        "id": "divine_shield",
+        "name": "신성 방패",
+        "tier": "diamond",
+        "synergies": [
+          "cleric"
+        ],
+        "battleRoyale": false,
+        "description": "체력이 30% 이하가 되면 3초 동안 무적이 됩니다. (쿨다운 3분)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 323,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "tanner",
+      "name": "무두장이",
+      "data": {
+        "id": "tanner",
+        "name": "무두장이",
+        "tier": "iron",
+        "synergies": [
+          "hunter"
+        ],
+        "battleRoyale": false,
+        "description": "동물 처치 시 가죽과 고기를 2배로 얻습니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 324,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "tracker_eye",
+      "name": "추적자의 눈",
+      "data": {
+        "id": "tracker_eye",
+        "name": "추적자의 눈",
+        "tier": "gold",
+        "synergies": [
+          "hunter"
+        ],
+        "battleRoyale": false,
+        "description": "마지막으로 처치한 종류의 몹이 발광합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 325,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "trapper",
+      "name": "덫 사냥꾼",
+      "data": {
+        "id": "trapper",
+        "name": "덫 사냥꾼",
+        "tier": "gold",
+        "synergies": [
+          "hunter"
+        ],
+        "battleRoyale": false,
+        "description": "덫을 획득합니다. 덫을 밟은 몹은 3초 동안 움직이지 못합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 326,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "taxidermist",
+      "name": "박제사",
+      "data": {
+        "id": "taxidermist",
+        "name": "박제사",
+        "tier": "diamond",
+        "synergies": [
+          "hunter"
+        ],
+        "battleRoyale": false,
+        "description": "보스 처치 보상이 2배가 됩니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 327,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "portable_turret",
+      "name": "휴대용 포탑",
+      "data": {
+        "id": "portable_turret",
+        "name": "휴대용 포탑",
+        "tier": "diamond",
+        "synergies": [
+          "engineer"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 화살을 쏘는 포탑을 설치합니다. 포탑은 60초 동안 유지됩니다. (쿨다운 90초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 328,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "landmine",
+      "name": "지뢰",
+      "data": {
+        "id": "landmine",
+        "name": "지뢰",
+        "tier": "gold",
+        "synergies": [
+          "engineer"
+        ],
+        "battleRoyale": false,
+        "description": "보이지 않는 압력판 폭탄을 획득합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 329,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "grappling_hook",
+      "name": "갈고리 총",
+      "data": {
+        "id": "grappling_hook",
+        "name": "갈고리 총",
+        "tier": "gold",
+        "synergies": [
+          "engineer"
+        ],
+        "battleRoyale": false,
+        "description": "갈고리 총을 획득합니다. 맞힌 블록 쪽으로 끌려갑니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 330,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "tnt_toss",
+      "name": "TNT 투척",
+      "data": {
+        "id": "tnt_toss",
+        "name": "TNT 투척",
+        "tier": "iron",
+        "synergies": [
+          "engineer"
+        ],
+        "battleRoyale": false,
+        "description": "[액티브] 불이 붙은 TNT를 던집니다. (쿨다운 20초)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 331,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "insurance",
+      "name": "보험",
+      "data": {
+        "id": "insurance",
+        "name": "보험",
+        "tier": "iron",
+        "synergies": [],
+        "battleRoyale": false,
+        "description": "다음 1번의 사망은 인벤토리를 잃지 않습니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 332,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "recall_scroll",
+      "name": "귀환 주문서",
+      "data": {
+        "id": "recall_scroll",
+        "name": "귀환 주문서",
+        "tier": "iron",
+        "synergies": [],
+        "battleRoyale": false,
+        "description": "사용하면 스폰 지점으로 귀환하는 1회용 주문서 3장을 획득합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 333,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "late_bloomer",
+      "name": "대기만성",
+      "data": {
+        "id": "late_bloomer",
+        "name": "대기만성",
+        "tier": "gold",
+        "synergies": [],
+        "battleRoyale": false,
+        "description": "증강 레벨이 오를 때마다 최대 체력 +0.5 (최대 +10)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 334,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "beginners_luck",
+      "name": "초심자의 행운",
+      "data": {
+        "id": "beginners_luck",
+        "name": "초심자의 행운",
+        "tier": "iron",
+        "synergies": [],
+        "battleRoyale": false,
+        "description": "게임 시작 10분 안에 획득하면 증강 선택권 +2, 그 뒤에는 +1",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 335,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "rewind_death",
+      "name": "역행",
+      "data": {
+        "id": "rewind_death",
+        "name": "역행",
+        "tier": "gold",
+        "synergies": [],
+        "battleRoyale": false,
+        "description": "사망 시 1번, 사망 직전 위치에서 부활합니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 336,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "cursed_treasure",
+      "name": "저주받은 보물",
+      "data": {
+        "id": "cursed_treasure",
+        "name": "저주받은 보물",
+        "tier": "diamond",
+        "synergies": [],
+        "battleRoyale": false,
+        "description": "무작위 다이아 증강 2개를 획득합니다. 대신 최대 체력 -4 (영구)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 337,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "mirror_image",
+      "name": "거울상",
+      "data": {
+        "id": "mirror_image",
+        "name": "거울상",
+        "tier": "diamond",
+        "synergies": [],
+        "battleRoyale": false,
+        "description": "보유한 중첩형 증강 중 무작위 1개의 중첩을 하나 늘립니다.",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 338,
+      "time": "2026-12-13T00:17:25",
+      "action": "add",
+      "kind": "augment",
+      "id": "companion_compass",
+      "name": "동반자 나침반",
+      "data": {
+        "id": "companion_compass",
+        "name": "동반자 나침반",
+        "tier": "iron",
+        "synergies": [],
+        "battleRoyale": false,
+        "description": "화면에 가장 가까운 플레이어의 방향을 표시합니다. (배틀로얄에서는 거리를 표시하지 않음)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 339,
+      "time": "2026-12-13T00:17:25",
+      "action": "edit",
+      "kind": "augment",
+      "id": "frost_arrow",
+      "name": "얼어붙은 화살",
+      "changes": {
+        "synergies": {
+          "before": [
+            "archer"
+          ],
+          "after": [
+            "archer",
+            "cryomancer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 340,
+      "time": "2026-12-13T00:18:51",
+      "action": "delete",
+      "kind": "augment",
+      "id": "companion_compass",
+      "name": "동반자 나침반",
+      "data": {
+        "id": "companion_compass",
+        "name": "동반자 나침반",
+        "tier": "iron",
+        "synergies": [],
+        "battleRoyale": false,
+        "description": "화면에 가장 가까운 플레이어의 방향을 표시합니다. (배틀로얄에서는 거리를 표시하지 않음)",
+        "battleRoyaleExtra": "",
+        "note": "추천안(2026-12-13)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 341,
+      "time": "2026-12-13T00:20:04",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cleric",
+      "name": "성직자",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 회복량 +25%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "내가 회복시킨 아군에게 흡수 체력 2칸"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "협동 모드에서 쓰러진 아군을 즉시 부활시킵니다(쿨다운 5분)"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 회복량 +25%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "내가 회복시킨 아군에게 흡수 체력 2칸"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 342,
+      "time": "2026-12-13T00:23:00",
+      "action": "edit",
+      "kind": "augment",
+      "id": "call_trader",
+      "name": "행상인 호출",
+      "changes": {
+        "tier": {
+          "before": "gold",
+          "after": "iron"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 343,
+      "time": "2026-12-13T00:25:28",
+      "action": "edit",
+      "kind": "augment",
+      "id": "boomerang_axe",
+      "name": "부메랑 도끼",
+      "changes": {
+        "description": {
+          "before": "투척한 도끼가 주인에게 돌아오며, 돌아오는 길에 한 번 더 피해를 입힙니다.",
+          "after": "투척한 도끼가 주인에게 돌아오며, 돌아오는 길에 한 번 더 피해를 입힙니다.\n[연계 증강 - 도끼 투척을 보유했을 때만 등장할 수 있습니다.]"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 344,
+      "time": "2026-12-13T00:25:36",
+      "action": "edit",
+      "kind": "augment",
+      "id": "forest_spirit",
+      "name": "숲의 정령",
+      "changes": {
+        "tier": {
+          "before": "gold",
+          "after": "iron"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 345,
+      "time": "2026-12-13T00:25:47",
+      "action": "edit",
+      "kind": "augment",
+      "id": "arbor_day",
+      "name": "식목일",
+      "changes": {
+        "synergies": {
+          "before": [
+            "lumberjack"
+          ],
+          "after": [
+            "lumberjack",
+            "farmer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 346,
+      "time": "2026-12-13T00:28:22",
+      "action": "edit",
+      "kind": "augment",
+      "id": "bee_lord",
+      "name": "꿀벌 군주",
+      "changes": {
+        "description": {
+          "before": "공격해도 죽지 않는 꿀벌 3마리를 소환합니다. 꿀벌은 주변의 적을 공격합니다.",
+          "after": "[액티브] 꿀벌 3마리를 소환합니다. 꿀벌은 주변의 적을 공격합니다. 쿨다운 30초\n10초가 지나면 소환됐던 꿀벌이 모두 소환 해제됩니다."
+        },
+        "battleRoyaleExtra": {
+          "before": "",
+          "after": "적 플레이어를 우선 목표로 설정합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 347,
+      "time": "2026-12-13T00:28:59",
+      "action": "edit",
+      "kind": "augment",
+      "id": "skeleton_knights",
+      "name": "해골 기사단",
+      "changes": {
+        "description": {
+          "before": "해골 궁수 2마리를 소환합니다. 해골 궁수는 주변의 적을 공격하며, 사망 시 90초 후 부활합니다.",
+          "after": "파괴되지 않는 금 투구를 장착한 해골 궁수 2마리를 소환합니다. 해골 궁수는 주변의 적을 공격하며, 사망 시 90초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 348,
+      "time": "2026-12-13T00:34:25",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cleric",
+      "name": "성직자",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 회복량 +25%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "내가 회복시킨 아군에게 흡수 체력 2칸"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "받는 회복량 +25%, 주는 회복량 +15%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "내가 회복시킨 아군에게 흡수 체력 2칸"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 349,
+      "time": "2026-12-13T00:35:04",
+      "action": "edit",
+      "kind": "augment",
+      "id": "fortune_teller",
+      "name": "점술가",
+      "changes": {
+        "tier": {
+          "before": "iron",
+          "after": "gold"
+        },
+        "description": {
+          "before": "증강 후보가 열릴 때마다 어느 카드에나 쓸 수 있는 무료 리롤 +1",
+          "after": "매 증강 획득 시 선택지마다 무료 리롤 +1"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 350,
+      "time": "2026-12-13T00:35:12",
+      "action": "edit",
+      "kind": "augment",
+      "id": "fortune_teller",
+      "name": "점술가",
+      "changes": {
+        "synergies": {
+          "before": [
+            "mystic"
+          ],
+          "after": [
+            "mystic",
+            "gambler"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 351,
+      "time": "2026-12-13T00:35:33",
+      "action": "edit",
+      "kind": "augment",
+      "id": "time_rewind",
+      "name": "시간 역행",
+      "changes": {
+        "description": {
+          "before": "[액티브] 5초 전의 위치와 체력으로 되돌아갑니다. (쿨다운 60초)",
+          "after": "[액티브] 5초 전의 위치와 체력으로 되돌아갑니다. (쿨다운 90초)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 352,
+      "time": "2026-12-13T00:38:54",
+      "action": "edit",
+      "kind": "augment",
+      "id": "blizzard",
+      "name": "눈보라",
+      "changes": {
+        "description": {
+          "before": "[액티브] 앞쪽 원뿔 범위의 적에게 피해를 입히고 빙결을 부여합니다. (쿨다운 25초)",
+          "after": "[액티브] 시전 시 영역을 지정할 수 있고, 클릭 시 지정한 영역에 3초 동안 눈보라를 일으켜 0.2초마다 1.5의 피해를 입히고 빙결 I를 부여합니다. (쿨다운 30초)\n\n영역 지정 중 재시전 시 스킬 시전을 취소합니다."
+        },
+        "note": {
+          "before": "추천안(2026-12-13)",
+          "after": "추천안(2026-12-13), 영역 지정용 이펙트 추가 구현 필요. 최대 시전 가능 거리 적당하게 설정해줘."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 353,
+      "time": "2026-12-13T00:39:04",
+      "action": "edit",
+      "kind": "augment",
+      "id": "blizzard",
+      "name": "눈보라",
+      "changes": {
+        "description": {
+          "before": "[액티브] 시전 시 영역을 지정할 수 있고, 클릭 시 지정한 영역에 3초 동안 눈보라를 일으켜 0.2초마다 1.5의 피해를 입히고 빙결 I를 부여합니다. (쿨다운 30초)\n\n영역 지정 중 재시전 시 스킬 시전을 취소합니다.",
+          "after": "[액티브] 시전 시 영역을 지정할 수 있고, 좌클릭 시 지정한 영역에 3초 동안 눈보라를 일으켜 0.2초마다 1.5의 피해를 입히고 빙결 I를 부여합니다. (쿨다운 30초)\n\n영역 지정 중 재시전 시 스킬 시전을 취소합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 354,
+      "time": "2026-12-13T00:39:50",
+      "action": "edit",
+      "kind": "augment",
+      "id": "holy_water",
+      "name": "성수",
+      "changes": {
+        "synergies": {
+          "before": [
+            "cleric"
+          ],
+          "after": [
+            "cleric",
+            "alchemist"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 355,
+      "time": "2026-12-13T00:40:05",
+      "action": "edit",
+      "kind": "augment",
+      "id": "healing_touch",
+      "name": "치유의 종",
+      "changes": {
+        "name": {
+          "before": "치유의 손길",
+          "after": "치유의 종"
+        },
+        "tier": {
+          "before": "gold",
+          "after": "diamond"
+        },
+        "description": {
+          "before": "[액티브] 8블록 안의 아군 체력을 6 회복시킵니다. (쿨다운 30초)",
+          "after": "[액티브] 8블록 안의 모든 아군 체력을 6 회복시킵니다. (쿨다운 30초)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 356,
+      "time": "2026-12-13T00:40:26",
+      "action": "edit",
+      "kind": "augment",
+      "id": "exorcist",
+      "name": "퇴마사",
+      "changes": {
+        "tier": {
+          "before": "gold",
+          "after": "iron"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 357,
+      "time": "2026-12-13T00:40:41",
+      "action": "edit",
+      "kind": "augment",
+      "id": "divine_shield",
+      "name": "신성 방패",
+      "changes": {
+        "tier": {
+          "before": "diamond",
+          "after": "gold"
+        },
+        "description": {
+          "before": "체력이 30% 이하가 되면 3초 동안 무적이 됩니다. (쿨다운 3분)",
+          "after": "체력이 30% 이하가 되면 1초 동안 무적이 됩니다. (쿨다운 3분)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 358,
+      "time": "2026-12-13T00:40:48",
+      "action": "edit",
+      "kind": "augment",
+      "id": "divine_shield",
+      "name": "신성 방패",
+      "changes": {
+        "description": {
+          "before": "체력이 30% 이하가 되면 1초 동안 무적이 됩니다. (쿨다운 3분)",
+          "after": "체력이 20% 이하가 되면 1초 동안 무적이 됩니다. (쿨다운 3분)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 359,
+      "time": "2026-12-13T00:41:08",
+      "action": "edit",
+      "kind": "augment",
+      "id": "divine_shield",
+      "name": "신성의 의지",
+      "changes": {
+        "name": {
+          "before": "신성 방패",
+          "after": "신성의 의지"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 360,
+      "time": "2026-12-13T00:41:52",
+      "action": "edit",
+      "kind": "augment",
+      "id": "healing_touch",
+      "name": "치유의 종",
+      "changes": {
+        "note": {
+          "before": "추천안(2026-12-13)",
+          "after": "추천안(2026-12-13), 이런 아군 체력을 회복시키는 증강들의 아군의 범위는 말 그대로 아군 플레이어, 자신과 아군 플레이어가 소환한 소환수 및 조련한 동물 전부가 아군의 범위임"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 361,
+      "time": "2026-12-13T00:44:02",
+      "action": "edit",
+      "kind": "augment",
+      "id": "trapper",
+      "name": "덫 사냥꾼",
+      "changes": {
+        "description": {
+          "before": "덫을 획득합니다. 덫을 밟은 몹은 3초 동안 움직이지 못합니다.",
+          "after": "덫을 3개 획득하고 덫 제작법을 획득합니다. (5, 7, 9번칸에 철 주괴, 8번 칸에 철 조각)\n설치된 덫을 밟은 몹 및 플레이어는 3초 동안 움직이지 못합니다."
+        },
+        "note": {
+          "before": "추천안(2026-12-13)",
+          "after": "추천안(2026-12-13), 본인도 밟을 수 있음"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 362,
+      "time": "2026-12-13T00:44:07",
+      "action": "edit",
+      "kind": "augment",
+      "id": "trapper",
+      "name": "덫 사냥꾼",
+      "changes": {
+        "synergies": {
+          "before": [
+            "hunter"
+          ],
+          "after": [
+            "hunter",
+            "wild"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 363,
+      "time": "2026-12-13T00:44:28",
+      "action": "edit",
+      "kind": "augment",
+      "id": "tracker_eye",
+      "name": "추적자의 눈",
+      "changes": {
+        "description": {
+          "before": "마지막으로 처치한 종류의 몹이 발광합니다.",
+          "after": "마지막으로 피해를 입힌 대상이 최대 10초 동안 발광합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 364,
+      "time": "2026-12-13T00:44:54",
+      "action": "edit",
+      "kind": "augment",
+      "id": "taxidermist",
+      "name": "박제사",
+      "changes": {
+        "description": {
+          "before": "보스 처치 보상이 2배가 됩니다.",
+          "after": "보스 처치 보상이 2배가 됩니다. (경험치, 증강 경험치, 조각, 드롭 아이템 등)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 365,
+      "time": "2026-12-13T00:46:00",
+      "action": "edit",
+      "kind": "augment",
+      "id": "taxidermist",
+      "name": "박제사",
+      "changes": {
+        "description": {
+          "before": "보스 처치 보상이 2배가 됩니다. (경험치, 증강 경험치, 조각, 드롭 아이템 등)",
+          "after": "보스 처치시 얻는 모든 보상이 2배가 됩니다."
+        },
+        "note": {
+          "before": "추천안(2026-12-13)",
+          "after": "추천안(2026-12-13), 적용되는 보상의 범위 경험치, 증강 경험치와 조각, 드롭 아이템, 획득하는 네더라이드 등급 증강 선택권 등)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 366,
+      "time": "2026-12-13T00:46:16",
+      "action": "edit",
+      "kind": "augment",
+      "id": "trapper",
+      "name": "덫 사냥꾼",
+      "changes": {
+        "description": {
+          "before": "덫을 3개 획득하고 덫 제작법을 획득합니다. (5, 7, 9번칸에 철 주괴, 8번 칸에 철 조각)\n설치된 덫을 밟은 몹 및 플레이어는 3초 동안 움직이지 못합니다.",
+          "after": "덫을 3개 획득하고 덫 제작법을 획득합니다. (5, 7, 9번칸에 철 주괴, 8번 칸에 철 조각)\n설치된 덫을 밟은 몹 및 플레이어는 3초 동안 움직이지 못합니다. 발동한 덫은 파괴됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 367,
+      "time": "2026-12-13T00:46:33",
+      "action": "edit",
+      "kind": "augment",
+      "id": "tnt_toss",
+      "name": "TNT 투척",
+      "changes": {
+        "tier": {
+          "before": "iron",
+          "after": "gold"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 368,
+      "time": "2026-12-13T00:48:39",
+      "action": "edit",
+      "kind": "augment",
+      "id": "landmine",
+      "name": "지뢰",
+      "changes": {
+        "tier": {
+          "before": "gold",
+          "after": "iron"
+        },
+        "description": {
+          "before": "보이지 않는 압력판 폭탄을 획득합니다.",
+          "after": "보이지 않는 압력판 폭탄을 하나 획득하고 제작법도 습득합니다. (제작법: TNT 위에 압력판)"
+        },
+        "note": {
+          "before": "추천안(2026-12-13)",
+          "after": "추천안(2026-12-13), 저기 괄호 안에 m을 제작법 설정해서 적어줘."
+        }
+      },
+      "applied": true
     }
   ],
   "memo": {
-    "text": "1. 증강 현황 탭에서 - 시너지 목록을 정렬 (활성화된 순서가 위로, 더 높은 개수의 증강을 보유한 시너지가 위로) 시너지 목록에 야생모드인 경우 배틀로얄 10BR이런게 보이지 않게 해줘. 배틀 로얄 모드면 배틀 로얄에거 켜지는 효과가 기본 시너지 효과인걸로 표시해서 6S 7BR 이런 표시가없이 숫자로만 한 번에 볼 수 있게끔 해줘 \n증강 목록은 많아지면 밑에 짤리더라 스크롤 기능 추가해줘. 만들면서 시너지도 혹시 개수가 많아지면 짤릴 수 있으니 스크롤 기능 추가해줘\n2. 충격파 낙뎀 없애줘\n3. 내가 쓰는 증강 효과나 스킬 등으로 조련한 동물, 소환수 등에게 피해를 입히지 않게 해줘.\n4. 몸통박치기가 실제로 소환수나 조련한 동물이 박아야 적용되게 해줘.\n5. 소환수나 조련한 동물이 처치하면 주인이 처치한 판정.\n6. 소환수나 조련한 동물이 소환될 때 전부 회복 된 상태로 소환되고, 자연 회복이 어느정도 되게 해줘.\n7. 강태공 한 40번 낚았는데 특별한 물고기가 안나오더라. 이게 내가 운이 없었던건지 확인해줘\n8. 증강 아이콘 제작 안된거 이제 하나씩 다 제작하자.",
-    "updated": "2026-12-12T22:26:07",
-    "checkedText": "1. 증강 현황 탭에서 - 시너지 목록을 정렬 (활성화된 순서가 위로, 더 높은 개수의 증강을 보유한 시너지가 위로) 시너지 목록에 야생모드인 경우 배틀로얄 10BR이런게 보이지 않게 해줘. 배틀 로얄 모드면 배틀 로얄에거 켜지는 효과가 기본 시너지 효과인걸로 표시해서 6S 7BR 이런 표시가없이 숫자로만 한 번에 볼 수 있게끔 해줘 \n증강 목록은 많아지면 밑에 짤리더라 스크롤 기능 추가해줘. 만들면서 시너지도 혹시 개수가 많아지면 짤릴 수 있으니 스크롤 기능 추가해줘\n2. 충격파 낙뎀 없애줘\n3. 내가 쓰는 증강 효과나 스킬 등으로 조련한 동물, 소환수 등에게 피해를 입히지 않게 해줘.\n4. 몸통박치기가 실제로 소환수나 조련한 동물이 박아야 적용되게 해줘.\n5. 소환수나 조련한 동물이 처치하면 주인이 처치한 판정.\n6. 소환수나 조련한 동물이 소환될 때 전부 회복 된 상태로 소환되고, 자연 회복이 어느정도 되게 해줘.\n7. 강태공 한 40번 낚았는데 특별한 물고기가 안나오더라. 이게 내가 운이 없었던건지 확인해줘\n8. 증강 아이콘 제작 안된거 이제 하나씩 다 제작하자."
+    "text": "1. 내가 시너지에 메모로 ~ 전용 시너지라고 적어두면 해당 증강만 갖고있는 전용 시너지야. 증강 카드에 표시될 때 연한 보라색으로 표시되게 해줘. 증강 현황에 시너지 목록에서는 항상 이 전용 시너지들이 가장 위에 위치하고, 연한 보라색으로 활성화 표시해줘.\n- 천둥검 시너지인 천둥은 지금 보면 전용 시너지 같은데 추후에 다른 증강을 추가할거 같아서 메모에 넣지 않았어.\n2. 치트 2시너지로 가려진 ??? 증강을 획득했을 때 무작위 획득 증강처럼 채팅창에 획득한 증강을 보여줘.\n3. 몸통박지기가 소환수, 동물이 대상을 바라본 후 돌진하게 해줘\n4. 빙결은 26.4 바닐라 빙결 효과(minecraft:freezing)로 바꿔줘. 바닐라 효과는 단계를 보지 않으니 빙결 II 이상은 단계마다 구속을 하나씩 더하는 방식으로 해줘(얼음과 불의 춤의 \"한 단계 상승\"도 같은 규칙).\n5. 불사조 알을 보니까 마그마큐브로 구현해뒀던데, 불사조 알 전용 엔티티를 하나 만들자. 엔티티를 새롭게 제작할 때도 레퍼런스들을 참고해서 제작. 엔티티를 제작할 때 참고하는 레퍼런스는 마인크래프트의 모드와 같이 마크 생명체처럼 보이게끔 레퍼런스를 조사해줘.\n6. 상점에 증강 선택권은 구매할 때마다 가격이 2씩 증가\n7. 해골 기사단 - 해골 궁수가 쏜 화살은 주인에게 맞지 않음.\n8. 철 골렘 경호원 - 속도가 느리므로 주인을 따라오지 못할 확률이 높음. 이동속도가 주인과의 거리에 비례해 대폭 증가.\n9. 조련사 증강 동물이나 소환수들이 주인과 매우 멀리 떨어지면 주인에게 순간이동(마크 펫 순간이동 효과) 하는 기능이 있는지, 없다면 추가\n10. 일반 모드 전용 증강 기능 제작. 자장가, 소리 죽이기 같은 증강이 이에 속함. 전투 기능이 없더라도 농부, 강태공 처럼 증강 조각을 획득할 수 있는 증강은 일반 모드 전용 증강이 아님.",
+    "updated": "2026-12-13T00:34:11",
+    "checkedText": "1. 내가 시너지에 메모로 ~ 전용 시너지라고 적어두면 해당 증강만 갖고있는 전용 시너지야. 증강 카드에 표시될 때 연한 보라색으로 표시되게 해줘. 증강 현황에 시너지 목록에서는 항상 이 전용 시너지들이 가장 위에 위치하고, 연한 보라색으로 활성화 표시해줘.\n- 천둥검 시너지인 천둥은 지금 보면 전용 시너지 같은데 추후에 다른 증강을 추가할거 같아서 메모에 넣지 않았어.\n2. 치트 2시너지로 가려진 ??? 증강을 획득했을 때 무작위 획득 증강처럼 채팅창에 획득한 증강을 보여줘.\n3. 몸통박지기가 소환수, 동물이 대상을 바라본 후 돌진하게 해줘\n4. 빙결은 26.4 바닐라 빙결 효과(minecraft:freezing)로 바꿔줘. 바닐라 효과는 단계를 보지 않으니 빙결 II 이상은 단계마다 구속을 하나씩 더하는 방식으로 해줘(얼음과 불의 춤의 \"한 단계 상승\"도 같은 규칙).\n5. 불사조 알을 보니까 마그마큐브로 구현해뒀던데, 불사조 알 전용 엔티티를 하나 만들자. 엔티티를 새롭게 제작할 때도 레퍼런스들을 참고해서 제작. 엔티티를 제작할 때 참고하는 레퍼런스는 마인크래프트의 모드와 같이 마크 생명체처럼 보이게끔 레퍼런스를 조사해줘.\n6. 상점에 증강 선택권은 구매할 때마다 가격이 2씩 증가\n7. 해골 기사단 - 해골 궁수가 쏜 화살은 주인에게 맞지 않음.\n8. 철 골렘 경호원 - 속도가 느리므로 주인을 따라오지 못할 확률이 높음. 이동속도가 주인과의 거리에 비례해 대폭 증가.\n9. 조련사 증강 동물이나 소환수들이 주인과 매우 멀리 떨어지면 주인에게 순간이동(마크 펫 순간이동 효과) 하는 기능이 있는지, 없다면 추가\n10. 일반 모드 전용 증강 기능 제작. 자장가, 소리 죽이기 같은 증강이 이에 속함. 전투 기능이 없더라도 농부, 강태공 처럼 증강 조각을 획득할 수 있는 증강은 일반 모드 전용 증강이 아님."
   }
 }

@@ -1,0 +1,20 @@
+{
+  "tier": "iron",
+  "tags": [
+    "wanderer"
+  ],
+  "icon": "minecraft:campfire",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:camp_spawn",
+      "amount": 1
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "mayhem:hunger_rate",
+      "amount": -0.5,
+      "source": "alone"
+    }
+  ]
+}

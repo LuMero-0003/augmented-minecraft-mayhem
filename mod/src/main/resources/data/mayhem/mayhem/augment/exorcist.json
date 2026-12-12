@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "cleric"
+  ],
+  "icon": "minecraft:golden_sword",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:undead_damage",
+      "amount": 0.3
+    }
+  ]
+}

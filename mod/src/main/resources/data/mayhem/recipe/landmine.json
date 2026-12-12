@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#mayhem:pressure_plates",
+    "T": "minecraft:tnt"
+  },
+  "pattern": [
+    "P",
+    "T"
+  ],
+  "result": {
+    "id": "mayhem:landmine"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "merchant"
+  ],
+  "icon": "minecraft:lead",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "call_trader",
+      "cooldown": 12000
+    }
+  ]
+}

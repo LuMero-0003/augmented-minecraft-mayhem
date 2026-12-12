@@ -1,0 +1,17 @@
+{
+  "tier": "gold",
+  "tags": [
+    "wanderer",
+    "musician"
+  ],
+  "icon": "minecraft:goat_horn",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "mayhem:bard_lyre",
+      "components": {
+        "mayhem:bound": {}
+      }
+    }
+  ]
+}

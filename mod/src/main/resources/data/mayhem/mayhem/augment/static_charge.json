@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "thunder"
+  ],
+  "icon": "minecraft:copper_ingot",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:static_charge",
+      "amount": 4
+    }
+  ]
+}

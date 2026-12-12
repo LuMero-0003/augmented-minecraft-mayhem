@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "cleric"
+  ],
+  "icon": "minecraft:bell",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "healing_bell",
+      "cooldown": 600
+    }
+  ]
+}

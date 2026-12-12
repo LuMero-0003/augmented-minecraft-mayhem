@@ -30,18 +30,18 @@ public final class CombatClient {
 				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, AxeThrow.KEY.identifier());
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, key,
 				(EntityRendererProvider<com.mayhem.combat.ThrownAxe>) ThrownAxeRenderer::new);
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(
+				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, com.mayhem.engineer.Turret.KEY.identifier()),
+				(EntityRendererProvider<com.mayhem.engineer.Turret>) TurretRenderer::new);
 		// 스킬 월드 이펙트
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(
 				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, com.mayhem.fx.SkillFx.KEY.identifier()),
 				(EntityRendererProvider<com.mayhem.fx.SkillFx>) com.mayhem.client.fx.SkillFxRenderer::new);
-		// 불사조 알: 바닐라 마그마 큐브 렌더러(PhoenixEgg는 MagmaCube를 상속)
+		// 불사조 알: 금 간 불꽃 알 전용 렌더러(서버 개체는 MagmaCube 상속 그대로)
 		ResourceKey<EntityRendererProvider<?>> egg = ResourceKey.create(
 				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, com.mayhem.combat.Phoenix.KEY.identifier());
-		@SuppressWarnings({"unchecked", "rawtypes"})
-		EntityRendererProvider<com.mayhem.combat.PhoenixEgg> eggRenderer =
-				(EntityRendererProvider) (EntityRendererProvider<net.minecraft.world.entity.monster.cubemob.MagmaCube>)
-						net.minecraft.client.renderer.entity.MagmaCubeRenderer::new;
-		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, egg, eggRenderer);
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, egg,
+				(EntityRendererProvider<com.mayhem.combat.PhoenixEgg>) PhoenixEggRenderer::new);
 	}
 
 	public static void tick(Minecraft client) {

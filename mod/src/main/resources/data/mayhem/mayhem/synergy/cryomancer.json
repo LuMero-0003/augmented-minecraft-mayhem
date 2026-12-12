@@ -1,0 +1,36 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:freeze_resist",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "trigger",
+          "event": "hit",
+          "skill": "melee_freeze",
+          "chance": 0.15,
+          "power": 3
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:frozen_armor_pierce",
+          "amount": 4
+        }
+      ]
+    }
+  ]
+}

@@ -144,7 +144,7 @@ public final class ScaledEffects {
 			case COMBAT -> CombatTracker.ticksSince(player) <= effect.seconds() * 20 ? 1 : 0;
 			case RAMPAGE -> BuffTimers.ticksSince(player, "rampage") <= effect.seconds() * 20 ? 1 : 0;
 			case SHRINK -> BuffTimers.ticksSince(player, "shrink") <= effect.seconds() * 20 ? 1 : 0;
-			case ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER -> 0;
+			case ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES -> 0;
 			case SPRINT -> {
 				rampSeen.add(modifierId);
 				Map<Identifier, Float> ramp = RAMP.computeIfAbsent(player.getUUID(), id -> new HashMap<>());

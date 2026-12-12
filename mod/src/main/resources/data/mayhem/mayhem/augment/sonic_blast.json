@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "musician"
+  ],
+  "icon": "minecraft:echo_shard",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "sonic_blast",
+      "cooldown": 400
+    }
+  ]
+}

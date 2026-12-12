@@ -60,6 +60,15 @@ public final class ClearService {
 		return state.clearSettings().mode() == ClearSettings.Mode.COOP ? COOP_KEY : player.getStringUUID();
 	}
 
+	/** 지금 플레이어끼리 피해를 줄 수 있는가(진행 중이 아니면 바닐라대로 true). */
+	public static boolean pvpNow(net.minecraft.server.MinecraftServer server) {
+		GameState state = GameState.get(server);
+		if (state.phase() != GamePhase.RUNNING) {
+			return true;
+		}
+		return state.battleRoyale() ? BattleRoyale.pvpAllowed(state) : state.clearSettings().pvp();
+	}
+
 	/** 야생 모드 PVP 꺼짐·배틀로얄 평화 시간에는 플레이어 간 피해를 막는다(투사체는 쏜 사람 기준). */
 	private static boolean allowDamage(LivingEntity target, net.minecraft.world.damagesource.DamageSource source,
 			float amount) {

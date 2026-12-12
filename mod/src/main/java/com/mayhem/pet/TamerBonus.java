@@ -134,7 +134,8 @@ public final class TamerBonus {
 		if (entity instanceof OwnableEntity ownable && ownable.getOwnerReference() != null) {
 			return ownable.getOwnerReference().getUUID();
 		}
-		return null;
+		// 벌의 군주가 부른 벌(10초 소환)
+		return com.mayhem.skill.MoreSkills.beeOwnerId(entity);
 	}
 
 	/** 두 개체가 모두 길들인 동물이고, 어느 한쪽 주인이 조련사 1단계(pet_peace)를 가졌으면 true */

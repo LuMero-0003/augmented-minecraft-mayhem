@@ -42,6 +42,7 @@ public final class PlayerReset {
 		revokeAdvancements(player);
 		resetStats(player);
 		BoundItems.clear(player);
+		com.mayhem.augment.MiscPassives.clear(player);
 		ItemGrants.clearPending(player);
 		com.mayhem.item.BackpackItem.clear(player);
 		player.inventoryMenu.broadcastFullState();

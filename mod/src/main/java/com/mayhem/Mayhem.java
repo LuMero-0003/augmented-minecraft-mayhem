@@ -95,6 +95,14 @@ public class Mayhem implements ModInitializer {
 		ShopService.register();
 		ShopNetworking.register();
 		com.mayhem.skill.SkillService.register();
+		com.mayhem.combat.TimedModifiers.register();
+		com.mayhem.combat.Frost.register();
+		com.mayhem.combat.Cleric.register();
+		com.mayhem.combat.Hunter.register();
+		com.mayhem.engineer.Engineer.register();
+		com.mayhem.engineer.Turret.init();
+		com.mayhem.skill.MoreSkills.register();
+		com.mayhem.augment.MiscPassives.register();
 		com.mayhem.augment.CombatTracker.register();
 		com.mayhem.augment.NetheriteRewards.register();
 		com.mayhem.augment.ScaledEffects.register();

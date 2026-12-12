@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "tags": [
+    "engineer"
+  ],
+  "icon": "minecraft:tripwire_hook",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "mayhem:grappling_hook",
+      "components": {
+        "mayhem:bound": {}
+      }
+    }
+  ]
+}

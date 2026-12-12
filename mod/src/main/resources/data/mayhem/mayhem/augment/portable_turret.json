@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "engineer"
+  ],
+  "icon": "minecraft:dispenser",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "turret",
+      "cooldown": 1800
+    }
+  ]
+}

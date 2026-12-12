@@ -83,9 +83,12 @@ public final class ShopService {
 			Mayhem.LOGGER.warn("Shop entry {} has an unknown item {}", id, reward.item());
 			return AugmentService.Result.UNKNOWN_ITEM;
 		}
-		int price = price(player, entry.get().cost());
+		int price = price(player, id, entry.get());
 		if (!AugmentService.spendFragments(player, price)) {
 			return AugmentService.Result.NOT_ENOUGH_FRAGMENTS;
+		}
+		if (entry.get().priceStep() > 0) {
+			com.mayhem.augment.AugmentMarks.add(player, "shop:" + id, 1);
 		}
 		switch (reward.type()) {
 			case TOKEN -> AugmentService.grantTokens(player, reward.amount());
@@ -174,6 +177,11 @@ public final class ShopService {
 	}
 
 	/** 속성 mayhem:shop_discount(0~0.9)를 적용한 가격. 반올림, 최소 1. */
+	/** 오름 가격(price_step × 이번 게임 구매 수)을 더한 뒤 할인 */
+	public static int price(ServerPlayer player, Identifier id, ShopEntry entry) {
+		return price(player, entry.cost() + entry.priceStep() * com.mayhem.augment.AugmentMarks.get(player, "shop:" + id, 0));
+	}
+
 	public static int price(ServerPlayer player, int cost) {
 		net.minecraft.world.entity.ai.attributes.AttributeInstance discount = player.getAttribute(DISCOUNT);
 		double d = discount == null ? 0 : discount.getValue();
@@ -211,7 +219,7 @@ public final class ShopService {
 						Component.translatable("mayhem.shop.sell_desc", sell.get().count(), describe(holder.value().reward())),
 						ShopEntry.Type.FRAGMENT, icon);
 			}
-			return new ShopStatePayload.Entry(id, price(player, holder.value().cost()),
+			return new ShopStatePayload.Entry(id, price(player, id, holder.value()),
 					Component.translatable("shop." + id.getNamespace() + "." + id.getPath()),
 					describe(holder.value().reward()), holder.value().reward().type(),
 					holder.value().reward().type() != ShopEntry.Type.ITEM ? ItemStack.EMPTY

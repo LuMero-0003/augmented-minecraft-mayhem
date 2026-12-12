@@ -82,6 +82,19 @@ public final class Scout {
 		return Math.acos(Math.max(-1, Math.min(1, to.normalize().dot(look))));
 	}
 
+	/** 다른 증강이 개체를 ticks 동안 표시(발광)한다(사냥꾼 추적자의 눈). */
+	public static void mark(ServerPlayer viewer, Entity entity, int ticks) {
+		MARKS.computeIfAbsent(viewer.getUUID(), id -> new LinkedHashMap<>())
+				.put(entity, viewer.level().getServer().getTickCount() + ticks);
+	}
+
+	public static void unmark(ServerPlayer viewer, Entity entity) {
+		Map<Entity, Integer> marks = MARKS.get(viewer.getUUID());
+		if (marks != null) {
+			marks.remove(entity);
+		}
+	}
+
 	public static boolean marked(ServerPlayer viewer, Entity entity) {
 		Map<Entity, Integer> marks = MARKS.get(viewer.getUUID());
 		return marks != null && marks.containsKey(entity);

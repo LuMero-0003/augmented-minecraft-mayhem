@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "wanderer"
+  ],
+  "icon": "minecraft:filled_map",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:biome_xp",
+      "amount": 15
+    }
+  ]
+}

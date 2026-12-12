@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "cryomancer"
+  ],
+  "icon": "minecraft:snowball",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "blizzard",
+      "cooldown": 600
+    }
+  ]
+}

@@ -22,6 +22,13 @@ import net.minecraft.world.phys.HitResult;
  */
 public class ThrownAxe extends ThrowableItemProjectile {
 	private float damage;
+	/** 부메랑 도끼(2026-12-13): 맞은 뒤 주인에게 돌아오는 중. 돌아오는 길에 맞힌 대상은 한 번씩 */
+	private boolean returning;
+	private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> RETURNING =
+			net.minecraft.network.syncher.SynchedEntityData.defineId(ThrownAxe.class,
+					net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+	private int returnTicks;
+	private final java.util.Set<Entity> returnHits = new java.util.HashSet<>();
 
 	public ThrownAxe(EntityType<? extends ThrownAxe> type, Level level) {
 		super(type, level);
@@ -38,16 +45,84 @@ public class ThrownAxe extends ThrowableItemProjectile {
 	}
 
 	@Override
+	protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(RETURNING, false);
+	}
+
+	@Override
+	public void tick() {
+		if (level().isClientSide() && entityData.get(RETURNING)) {
+			// 클라이언트: 돌아오는 도끼는 중력·충돌 없이 서버가 보낸 속도로만 움직인다
+			baseTick();
+			setPos(position().add(getDeltaMovement()));
+			return;
+		}
+		if (!returning) {
+			super.tick();
+			return;
+		}
+		baseTick();
+		if (!(level() instanceof ServerLevel level) || !(getOwner() instanceof net.minecraft.server.level.ServerPlayer owner)
+				|| owner.level() != level || !owner.isAlive()) {
+			dropHere();
+			return;
+		}
+		net.minecraft.world.phys.Vec3 to = owner.getEyePosition().subtract(0, 0.4, 0).subtract(position());
+		if (to.length() < 1.5 || ++returnTicks > 100) {
+			com.mayhem.augment.ItemGrants.give(owner, getItem().copy());
+			discard();
+			return;
+		}
+		net.minecraft.world.phys.Vec3 motion = to.normalize().scale(Math.min(1.6, to.length()));
+		setDeltaMovement(motion);
+		needsSync = true;
+		for (Entity target : level.getEntities(this, getBoundingBox().expandTowards(motion).inflate(0.4),
+				e -> e instanceof LivingEntity living && living.isAlive() && e != owner && !returnHits.contains(e)
+						&& !owner.getUUID().equals(com.mayhem.pet.TamerBonus.owner(living)))) {
+			returnHits.add(target);
+			hitTarget(level, target);
+		}
+		setPos(position().add(motion));
+	}
+
+	private void dropHere() {
+		if (level() instanceof ServerLevel level && !isRemoved()) {
+			ItemEntity drop = new ItemEntity(level, getX(), getY(), getZ(), getItem().copy());
+			drop.setDeltaMovement(0, 0.1, 0);
+			AxeThrow.claim(drop, getOwner());
+			level.addFreshEntity(drop);
+			discard();
+		}
+	}
+
+	private void hitTarget(ServerLevel level, Entity target) {
+		if (target.hurtServer(level, damageSources().thrown(this, getOwner()), damage)) {
+			level.playSound(null, target.getX(), target.getY(), target.getZ(), com.mayhem.skill.ModSounds.SKILL_AXE_HIT,
+					net.minecraft.sounds.SoundSource.PLAYERS, 1F, 0.9F + random.nextFloat() * 0.2F);
+			level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, target.getX(), target.getY(0.6),
+					target.getZ(), 8, 0.3, 0.3, 0.3, 0.2);
+		}
+	}
+
+	/** 부메랑 도끼 속성이 있는 주인이면 돌아오기 시작한다 */
+	private boolean startReturn() {
+		if (returning || !(getOwner() instanceof net.minecraft.server.level.ServerPlayer owner)
+				|| com.mayhem.augment.ModAttributes.value(owner, com.mayhem.augment.ModAttributes.BOOMERANG_AXE) <= 0) {
+			return false;
+		}
+		returning = true;
+		entityData.set(RETURNING, true);
+		noPhysics = true;
+		setNoGravity(true);
+		return true;
+	}
+
+	@Override
 	protected void onHitEntity(EntityHitResult hit) {
 		super.onHitEntity(hit);
 		if (level() instanceof ServerLevel level && hit.getEntity() != getOwner()) {
-			Entity target = hit.getEntity();
-			if (target.hurtServer(level, damageSources().thrown(this, getOwner()), damage)) {
-				level.playSound(null, target.getX(), target.getY(), target.getZ(), com.mayhem.skill.ModSounds.SKILL_AXE_HIT,
-						net.minecraft.sounds.SoundSource.PLAYERS, 1F, 0.9F + random.nextFloat() * 0.2F);
-				level.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, target.getX(), target.getY(0.6),
-						target.getZ(), 8, 0.3, 0.3, 0.3, 0.2);
-			}
+			hitTarget(level, hit.getEntity());
 		}
 	}
 
@@ -58,13 +133,12 @@ public class ThrownAxe extends ThrowableItemProjectile {
 
 	@Override
 	protected void onHit(HitResult hit) {
+		if (returning) {
+			return;
+		}
 		super.onHit(hit);
-		if (level() instanceof ServerLevel level && !isRemoved()) {
-			ItemEntity drop = new ItemEntity(level, getX(), getY(), getZ(), getItem().copy());
-			drop.setDeltaMovement(0, 0.1, 0);
-			AxeThrow.claim(drop, getOwner());
-			level.addFreshEntity(drop);
-			discard();
+		if (level() instanceof ServerLevel && !isRemoved() && !startReturn()) {
+			dropHere();
 		}
 	}
 

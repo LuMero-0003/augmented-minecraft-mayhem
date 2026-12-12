@@ -16,6 +16,7 @@ public abstract class PlayerDeathBoundMixin {
 	private void mayhem$stashBound(ServerLevel level, CallbackInfo ci) {
 		if ((Object) this instanceof ServerPlayer player) {
 			BoundItems.stashOnDeath(player);
+			com.mayhem.augment.MiscPassives.stashOnDeath(player);
 		}
 	}
 }

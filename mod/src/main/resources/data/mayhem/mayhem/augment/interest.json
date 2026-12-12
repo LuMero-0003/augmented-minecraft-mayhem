@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "merchant"
+  ],
+  "icon": "minecraft:gold_nugget",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:fragment_interest",
+      "amount": 1
+    }
+  ]
+}

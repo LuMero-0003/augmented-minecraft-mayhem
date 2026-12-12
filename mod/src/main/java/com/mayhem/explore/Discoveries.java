@@ -42,7 +42,8 @@ public final class Discoveries {
 	/** items에 이 id가 있으면 수집가 기록을 시작한 것(그 전 보유 아이템은 보상 없이 기록) */
 	private static final Identifier COLLECTING = Mayhem.id("collector_started");
 
-	public record Data(int gameId, Set<Identifier> structures, Set<Identifier> paidStructures, Set<Identifier> items) {
+	public record Data(int gameId, Set<Identifier> structures, Set<Identifier> paidStructures, Set<Identifier> items,
+			Set<Identifier> biomes) {
 		static final Codec<Data> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 				Codec.INT.fieldOf("game_id").forGetter(Data::gameId),
 				Identifier.CODEC.listOf().xmap(l -> (Set<Identifier>) new HashSet<>(l), List::copyOf)
@@ -50,15 +51,18 @@ public final class Discoveries {
 				Identifier.CODEC.listOf().xmap(l -> (Set<Identifier>) new HashSet<>(l), List::copyOf)
 						.optionalFieldOf("paid_structures", Set.of()).forGetter(Data::paidStructures),
 				Identifier.CODEC.listOf().xmap(l -> (Set<Identifier>) new HashSet<>(l), List::copyOf)
-						.optionalFieldOf("items", Set.of()).forGetter(Data::items)
+						.optionalFieldOf("items", Set.of()).forGetter(Data::items),
+				Identifier.CODEC.listOf().xmap(l -> (Set<Identifier>) new HashSet<>(l), List::copyOf)
+						.optionalFieldOf("biomes", Set.of()).forGetter(Data::biomes)
 		).apply(instance, Data::new));
 
 		static Data fresh(int gameId) {
-			return new Data(gameId, new HashSet<>(), new HashSet<>(), new HashSet<>());
+			return new Data(gameId, new HashSet<>(), new HashSet<>(), new HashSet<>(), new HashSet<>());
 		}
 
 		Data copy() {
-			return new Data(gameId, new HashSet<>(structures), new HashSet<>(paidStructures), new HashSet<>(items));
+			return new Data(gameId, new HashSet<>(structures), new HashSet<>(paidStructures), new HashSet<>(items),
+					new HashSet<>(biomes));
 		}
 	}
 
@@ -95,6 +99,7 @@ public final class Discoveries {
 		boolean changed = recordStructure(player, data);
 		changed |= payStructures(player, data);
 		changed |= collect(player, data);
+		changed |= biome(player, data);
 		if (changed) {
 			player.setAttached(ATTACHMENT, data);
 		}
@@ -117,6 +122,22 @@ public final class Discoveries {
 			}
 		}
 		return changed;
+	}
+
+	/** 지도 제작자 {@code mayhem:biome_xp}(경험치): 처음 들어간 생물 군계마다 */
+	private static boolean biome(ServerPlayer player, Data data) {
+		int xp = (int) ModAttributes.value(player, ModAttributes.BIOME_XP);
+		if (xp <= 0) {
+			return false;
+		}
+		Identifier id = player.level().getBiome(player.blockPosition()).unwrapKey().map(k -> k.identifier()).orElse(null);
+		if (id == null || !data.biomes().add(id)) {
+			return false;
+		}
+		AugmentService.addXp(player, xp);
+		player.sendSystemMessage(Component.translatable("mayhem.explore.biome",
+				Component.translatable("biome." + id.getNamespace() + "." + id.getPath()), xp), true);
+		return true;
 	}
 
 	private static boolean payStructures(ServerPlayer player, Data data) {

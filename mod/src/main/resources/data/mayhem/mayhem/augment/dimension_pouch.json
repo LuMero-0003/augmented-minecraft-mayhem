@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "mystic"
+  ],
+  "icon": "minecraft:ender_chest",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:keep_hotbar",
+      "amount": 1
+    }
+  ]
+}

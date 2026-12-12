@@ -23,13 +23,15 @@ import net.minecraft.world.item.Items;
  *
  * @param target 엔티티·아이템·발전과제·바닐라 사용자 통계(minecraft:custom, 예: minecraft:walk_one_cm) id
  */
-public record UnlockCondition(Type type, Identifier target, int count) {
+public record UnlockCondition(Type type, Identifier target, int count, java.util.List<Identifier> also) {
 	public static final int MAX_COUNT = 10_000_000;
 
 	public static final Codec<UnlockCondition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Type.CODEC.fieldOf("type").forGetter(UnlockCondition::type),
 			Identifier.CODEC.fieldOf("target").forGetter(UnlockCondition::target),
-			Codec.intRange(1, MAX_COUNT).optionalFieldOf("count", 1).forGetter(UnlockCondition::count)
+			Codec.intRange(1, MAX_COUNT).optionalFieldOf("count", 1).forGetter(UnlockCondition::count),
+			// synergy: target과 함께 켜져 있어야 하는 다른 시너지들
+			Identifier.CODEC.listOf().optionalFieldOf("also", java.util.List.of()).forGetter(UnlockCondition::also)
 	).apply(instance, UnlockCondition::new));
 
 	public enum Type implements StringRepresentable {
@@ -42,7 +44,9 @@ public record UnlockCondition(Type type, Identifier target, int count) {
 		/** 대상 발전과제 달성 */
 		ADVANCEMENT,
 		/** 바닐라 사용자 통계(minecraft:custom)가 이번 게임에 count만큼 증가 */
-		STAT;
+		STAT,
+		/** 시너지 target(과 also의 시너지들)의 첫 단계가 모두 켜짐(2026-12-13, 얼음과 불의 춤) */
+		SYNERGY;
 
 		public static final Codec<Type> CODEC = StringRepresentable.fromEnum(Type::values);
 
@@ -83,11 +87,34 @@ public record UnlockCondition(Type type, Identifier target, int count) {
 				AdvancementHolder holder = player.level().getServer().getAdvancements().get(target);
 				yield holder != null && player.getAdvancements().getOrStartProgress(holder).isDone() ? 1 : 0;
 			}
+			case SYNERGY -> synergiesActive(player) ? 1 : 0;
 		};
 	}
 
+	private java.util.List<Identifier> synergies() {
+		java.util.List<Identifier> all = new java.util.ArrayList<>();
+		all.add(target);
+		all.addAll(also);
+		return all;
+	}
+
+	private boolean synergiesActive(ServerPlayer player) {
+		MinecraftServer server = player.level().getServer();
+		java.util.Map<String, Integer> counts = AugmentService.tagCounts(server, AugmentService.data(player));
+		boolean battleRoyale = com.mayhem.game.GameState.get(server).battleRoyale();
+		var registry = AugmentRegistry.synergies(server);
+		for (Identifier id : synergies()) {
+			var synergy = registry.get(net.minecraft.resources.ResourceKey.create(registry.key(), id));
+			if (synergy.isEmpty() || synergy.get().value().levels().isEmpty()
+					|| !synergy.get().value().isActive(0, counts.getOrDefault(id.getPath(), 0), battleRoyale)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public int goal() {
-		return type == Type.ADVANCEMENT ? 1 : count;
+		return type == Type.ADVANCEMENT || type == Type.SYNERGY ? 1 : count;
 	}
 
 	private Optional<Item> item() {
@@ -100,6 +127,7 @@ public record UnlockCondition(Type type, Identifier target, int count) {
 			case CRAFT_ITEM, COLLECT_ITEM -> item().isPresent();
 			case STAT -> BuiltInRegistries.CUSTOM_STAT.containsKey(target);
 			case ADVANCEMENT -> server.getAdvancements().get(target) != null;
+			case SYNERGY -> true;
 		};
 	}
 
@@ -117,6 +145,17 @@ public record UnlockCondition(Type type, Identifier target, int count) {
 			case ADVANCEMENT -> Component.translatable(key, Optional.ofNullable(server.getAdvancements().get(target))
 					.map(AdvancementHolder::value).flatMap(adv -> adv.name())
 					.orElse(Component.literal(target.toString())));
+			case SYNERGY -> {
+				net.minecraft.network.chat.MutableComponent names = Component.empty();
+				java.util.List<Identifier> list = synergies();
+				for (int i = 0; i < list.size(); i++) {
+					if (i > 0) {
+						names.append(", ");
+					}
+					names.append(Component.translatable("synergy." + list.get(i).getNamespace() + "." + list.get(i).getPath()));
+				}
+				yield Component.translatable(key, names);
+			}
 		};
 	}
 }

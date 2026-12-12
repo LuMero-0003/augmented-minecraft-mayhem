@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "summoner"
+  ],
+  "icon": "minecraft:honeycomb",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "bee_lord",
+      "cooldown": 600
+    }
+  ]
+}

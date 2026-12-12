@@ -84,6 +84,15 @@ public final class Musician {
 		});
 	}
 
+	/** 자장가 {@code mayhem:lullaby}(반경): 음악을 트는 동안 그 안의 적대 몹은 이 플레이어를 대상으로 잡지 않는다 */
+	public static boolean lullaby(net.minecraft.world.entity.Mob mob, net.minecraft.world.entity.LivingEntity target) {
+		if (!(target instanceof ServerPlayer player) || !(mob instanceof net.minecraft.world.entity.monster.Enemy)) {
+			return false;
+		}
+		double radius = com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.LULLABY);
+		return radius > 0 && mob.distanceToSqr(player) <= radius * radius && isPlaying(player);
+	}
+
 	public static boolean isPlaying(ServerPlayer player) {
 		return PLAYING.containsKey(player.getUUID());
 	}

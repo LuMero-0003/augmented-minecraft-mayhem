@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "farmer"
+  ],
+  "icon": "minecraft:carved_pumpkin",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:scarecrow",
+      "amount": 16
+    }
+  ]
+}

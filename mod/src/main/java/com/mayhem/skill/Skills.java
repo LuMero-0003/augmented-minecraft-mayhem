@@ -52,7 +52,23 @@ public final class Skills {
 			Map.entry("fire_zone", com.mayhem.combat.Pyromancer::fireZone),
 			Map.entry("dragon_breath", com.mayhem.combat.Pyromancer::dragonBreath),
 			Map.entry("ink", com.mayhem.combat.Pyromancer::ink),
-			Map.entry("body_slam", com.mayhem.combat.Pyromancer::bodySlam));
+			Map.entry("body_slam", com.mayhem.combat.Pyromancer::bodySlam),
+			Map.entry("freeze", com.mayhem.combat.Frost::freezeSkill),
+			Map.entry("melee_freeze", com.mayhem.combat.Frost::meleeFreeze),
+			Map.entry("frost_zone", com.mayhem.combat.Frost::frostZone),
+			Map.entry("blizzard", com.mayhem.combat.Frost::blizzard),
+			Map.entry("healing_bell", com.mayhem.combat.Cleric::healingBell),
+			Map.entry("turret", com.mayhem.engineer.Engineer::turret),
+			Map.entry("tnt_toss", com.mayhem.engineer.Engineer::tntToss),
+			Map.entry("flame_dash", MoreSkills::flameDash),
+			Map.entry("meteor", MoreSkills::meteor),
+			Map.entry("war_drum", MoreSkills::warDrum),
+			Map.entry("sonic_blast", MoreSkills::sonicBlast),
+			Map.entry("smoke_bomb", MoreSkills::smokeBomb),
+			Map.entry("summon_storm", MoreSkills::summonStorm),
+			Map.entry("call_trader", MoreSkills::callTrader),
+			Map.entry("time_rewind", MoreSkills::timeRewind),
+			Map.entry("bee_lord", MoreSkills::beeLord));
 	/** 순간이동 최대 거리(power 1 기준) */
 	public static final double TELEPORT_RANGE = 20;
 

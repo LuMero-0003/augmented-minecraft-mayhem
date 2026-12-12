@@ -38,6 +38,25 @@ public final class ModSounds {
 	public static final Holder<SoundEvent> SKILL_INK = register("skill.ink");
 	public static final Holder<SoundEvent> SKILL_BODY_SLAM = register("skill.body_slam");
 	public static final Holder<SoundEvent> SKILL_FIRE_ZONE = register("skill.fire_zone");
+	// 2026-12-13: 새 스킬(전부 바닐라 이벤트를 가리킨다)
+	public static final Holder<SoundEvent> SKILL_FROST = register("skill.frost");
+	public static final Holder<SoundEvent> SKILL_SONIC_BLAST = register("skill.sonic_blast");
+	public static final Holder<SoundEvent> SKILL_WAR_DRUM = register("skill.war_drum");
+	public static final Holder<SoundEvent> SKILL_HEAL_BELL = register("skill.heal_bell");
+	public static final Holder<SoundEvent> SKILL_SMOKE_BOMB = register("skill.smoke_bomb");
+	public static final Holder<SoundEvent> SKILL_METEOR = register("skill.meteor");
+	public static final Holder<SoundEvent> SKILL_TRAP = register("skill.trap");
+	public static final Holder<SoundEvent> SKILL_TURRET = register("skill.turret");
+	public static final Holder<SoundEvent> SKILL_GRAPPLE = register("skill.grapple");
+	public static final Holder<SoundEvent> SKILL_REWIND = register("skill.rewind");
+	public static final Holder<SoundEvent> SKILL_STORM = register("skill.storm");
+	public static final Holder<SoundEvent> SKILL_STATIC = register("skill.static");
+	public static final Holder<SoundEvent> SKILL_DIVINE = register("skill.divine");
+	public static final Holder<SoundEvent> SKILL_TRADER = register("skill.trader");
+	public static final Holder<SoundEvent> SKILL_TNT_TOSS = register("skill.tnt_toss");
+	public static final Holder<SoundEvent> SKILL_FLAME_DASH = register("skill.flame_dash");
+	public static final Holder<SoundEvent> SKILL_SUMMON = register("skill.summon");
+	public static final Holder<SoundEvent> SKILL_LYRE = register("skill.lyre");
 	public static final Holder<SoundEvent> UI_COOLDOWN_READY = register("ui.cooldown_ready");
 	public static final Holder<SoundEvent> UI_SKILL_DENIED = register("ui.skill_denied");
 

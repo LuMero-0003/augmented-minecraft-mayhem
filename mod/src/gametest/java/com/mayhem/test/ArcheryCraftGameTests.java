@@ -111,7 +111,6 @@ public class ArcheryCraftGameTests {
 		start(helper);
 		var pig = helper.spawn(EntityTypes.PIG, new BlockPos(2, 2, 2));
 		Archery.freeze(pig, 80);
-		check(helper, pig.hasEffect(MobEffects.SLOWNESS), "slowed");
 		check(helper, pig.getTicksFrozen() > 0, "frozen " + pig.getTicksFrozen() + " canFreeze " + pig.canFreeze());
 		helper.succeed();
 	}

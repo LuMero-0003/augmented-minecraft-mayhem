@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "cryomancer"
+  ],
+  "icon": "minecraft:chainmail_chestplate",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "hurt",
+      "skill": "freeze",
+      "power": 2
+    }
+  ]
+}

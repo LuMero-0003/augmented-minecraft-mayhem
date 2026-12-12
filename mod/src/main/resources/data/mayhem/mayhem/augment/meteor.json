@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "pyromancer"
+  ],
+  "icon": "minecraft:fire_charge",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "meteor",
+      "cooldown": 800
+    }
+  ]
+}

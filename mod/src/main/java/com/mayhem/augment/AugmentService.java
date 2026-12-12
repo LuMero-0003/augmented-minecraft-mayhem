@@ -153,7 +153,7 @@ public final class AugmentService {
 				if (!picked.isEmpty()) {
 					List<AugmentOffer.Slot> slots = mysticUpgrade(player, data, tier, slotsFor(player, picked));
 					save(player, data.withNetheriteTokens(data.netheriteTokens() - 1).withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
-							.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data)))));
+							.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data, slots.size())))));
 					noticeShortOffer(player, tier, picked.size(), OFFER_SIZE);
 					return Result.OK;
 				}
@@ -179,7 +179,7 @@ public final class AugmentService {
 						.withIronStreak(tier == AugmentTier.IRON ? data.ironStreak() + 1 : 0)
 						.withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
 						.withNextOffer(Optional.empty())
-						.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data)))));
+						.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data, slots.size())))));
 				noticeShortOffer(player, tier, picked.size(), size);
 				return Result.OK;
 			}
@@ -277,6 +277,10 @@ public final class AugmentService {
 			// 지급하지 않는다: 다음 선택에서도 후보가 없으면 다시 나온다
 			save(player, data.withOffer(Optional.empty()));
 			return Result.OK;
+		}
+		if (offer.slots().get(slotIndex).hidden()) {
+			// 치트 2단계의 가려진 카드: 무엇을 얻었는지 무작위 획득처럼 채팅으로 알린다(2026-12-13)
+			announceGain(player, chosen);
 		}
 		addAugment(player, data.withOffer(Optional.empty()), chosen);
 		if (offer.tier() == AugmentTier.EMERALD) {
@@ -534,13 +538,13 @@ public final class AugmentService {
 	}
 
 	/** 후보 1회에 더해지는 공용 무료 리롤 수(보유 증강 중첩 × amount + 켜진 시너지 단계). */
-	public static int freeRerollBonus(MinecraftServer server, PlayerAugmentData data) {
+	public static int freeRerollBonus(MinecraftServer server, PlayerAugmentData data, int slotCount) {
 		boolean battleRoyale = GameState.get(server).battleRoyale();
 		int total = 0;
 		for (Map.Entry<Identifier, Integer> owned : data.owned().entrySet()) {
 			total += AugmentRegistry.get(server, owned.getKey()).map(def -> def.effects().stream()
 					.filter(e -> e instanceof com.mayhem.augment.effect.FreeRerollsEffect)
-					.mapToInt(e -> ((com.mayhem.augment.effect.FreeRerollsEffect) e).amount()).sum()).orElse(0)
+					.mapToInt(e -> ((com.mayhem.augment.effect.FreeRerollsEffect) e).total(slotCount)).sum()).orElse(0)
 					* owned.getValue();
 		}
 		Map<String, Integer> tagCounts = tagCounts(server, data);
@@ -551,7 +555,7 @@ public final class AugmentService {
 				if (synergy.isActive(level, count, battleRoyale)) {
 					total += synergy.levels().get(level).effects().stream()
 							.filter(e -> e instanceof com.mayhem.augment.effect.FreeRerollsEffect)
-							.mapToInt(e -> ((com.mayhem.augment.effect.FreeRerollsEffect) e).amount()).sum();
+							.mapToInt(e -> ((com.mayhem.augment.effect.FreeRerollsEffect) e).total(slotCount)).sum();
 				}
 			}
 		}
@@ -688,6 +692,10 @@ public final class AugmentService {
 		if (holder.key().identifier().equals(NO_AUGMENT)) {
 			return false;
 		}
+		// 연계 증강: requires의 증강을 모두 가지고 있어야 나온다
+		if (holder.value().requires().stream().anyMatch(id -> data.stacks(id) == 0)) {
+			return false;
+		}
 		return data.owned().values().stream().mapToInt(Integer::intValue).sum() < POLYMORPH_MAX_OWNED
 				|| holder.value().effects().stream().noneMatch(e -> e instanceof com.mayhem.augment.effect.PolymorphEffect);
 	}
@@ -749,6 +757,12 @@ public final class AugmentService {
 				}
 				return;
 			}
+			case com.mayhem.augment.effect.OneShotEffect shot -> {
+				if (multiplier > 0 && ItemGrants.claim(player, modifierId.toString())) {
+					deferred.add(() -> oneShot(player, shot));
+				}
+				return;
+			}
 			case com.mayhem.augment.effect.PolymorphEffect polymorph -> {
 				if (multiplier > 0 && ItemGrants.claim(player, modifierId.toString())) {
 					deferred.add(() -> polymorph(player, polymorph.tier()));
@@ -782,6 +796,35 @@ public final class AugmentService {
 			} else {
 				instance.removeModifier(modifierId);
 			}
+		}
+	}
+
+	/** 획득 시 1회 동작(effect/OneShotEffect) */
+	private static void oneShot(ServerPlayer player, com.mayhem.augment.effect.OneShotEffect shot) {
+		MinecraftServer server = player.level().getServer();
+		switch (shot.action()) {
+			case "charges" -> AugmentMarks.add(player, shot.key(), shot.amount());
+			case "tokens" -> {
+				boolean early = shot.earlyTicks() > 0 && GameState.get(server).elapsedTicks() < shot.earlyTicks();
+				int tokens = early ? shot.earlyAmount() : shot.amount();
+				update(player, d -> d.withTokens(d.tokens() + tokens));
+				player.sendSystemMessage(Component.translatable("mayhem.augment.bonus_tokens", tokens));
+			}
+			case "mirror" -> {
+				List<Identifier> stackable = data(player).owned().entrySet().stream()
+						.filter(e -> AugmentRegistry.get(server, e.getKey()).map(d -> e.getValue() < d.maxStacks()).orElse(false))
+						.map(Map.Entry::getKey).sorted().toList();
+				if (stackable.isEmpty()) {
+					player.sendSystemMessage(Component.translatable("mayhem.augment.mirror_none"));
+					return;
+				}
+				Identifier pick = stackable.get(player.getRandom().nextInt(stackable.size()));
+				giveAugment(player, pick, 1);
+				player.sendSystemMessage(Component.translatable("mayhem.augment.mirror", Component.translatable(
+						"augment." + pick.getNamespace() + "." + pick.getPath())));
+			}
+			case "late_bloomer" -> AugmentMarks.set(player, "late_bloomer_start", data(player).level());
+			default -> Mayhem.LOGGER.warn("Unknown one_shot action {}", shot.action());
 		}
 	}
 

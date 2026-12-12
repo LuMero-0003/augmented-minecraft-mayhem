@@ -113,7 +113,7 @@ public final class Archery {
 					&& arrow.getOwner() instanceof ServerPlayer owner && appliesTo(owner, arrow.getWeaponItem())) {
 				double seconds = owner.getAttributeValue(FREEZE);
 				if (seconds > 0) {
-					freeze(entity, (int) Math.round(seconds * 20));
+					Frost.freeze(entity, (int) Math.round(seconds * 20), 0, owner);
 				}
 			}
 		});
@@ -354,16 +354,8 @@ public final class Archery {
 
 	/** 빙결: 구속 I + 얼어붙는 화면(바닐라 가루눈 동결 tick) */
 	public static void freeze(LivingEntity entity, int ticks) {
-		entity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, 0));
-		if (entity.canFreeze()) {
-			entity.setTicksFrozen(Math.max(entity.getTicksFrozen(), entity.getTicksRequiredToFreeze() + ticks / 2));
-		}
-		if (entity.level() instanceof ServerLevel level) {
-			level.sendParticles(ParticleTypes.SNOWFLAKE, entity.getX(), entity.getY() + entity.getBbHeight() / 2,
-					entity.getZ(), 12, 0.3, 0.4, 0.3, 0.02);
-		}
+		Frost.freeze(entity, ticks, 0, null);
 	}
-
 	public static void init() {
 	}
 }

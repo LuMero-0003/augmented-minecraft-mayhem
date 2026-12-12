@@ -1,0 +1,16 @@
+{
+  "tier": "diamond",
+  "icon": "minecraft:chest",
+  "effects": [
+    {
+      "type": "random_augment",
+      "tier": "diamond",
+      "count": 2
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": -4
+    }
+  ]
+}

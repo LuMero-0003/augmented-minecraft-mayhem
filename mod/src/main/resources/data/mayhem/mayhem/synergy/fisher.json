@@ -7,6 +7,14 @@
           "type": "attribute",
           "attribute": "mayhem:fishing_xp",
           "amount": 1
+        },
+        {
+          "type": "grant_item",
+          "item": "minecraft:fishing_rod",
+          "components": {
+            "minecraft:unbreakable": {},
+            "mayhem:bound": {}
+          }
         }
       ]
     }

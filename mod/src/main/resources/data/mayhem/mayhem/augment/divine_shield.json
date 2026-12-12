@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "cleric"
+  ],
+  "icon": "minecraft:totem_of_undying",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:divine_will",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "lumberjack"
+  ],
+  "icon": "minecraft:golden_axe",
+  "requires": [
+    "mayhem:axe_throw"
+  ],
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:boomerang_axe",
+      "amount": 1
+    }
+  ]
+}

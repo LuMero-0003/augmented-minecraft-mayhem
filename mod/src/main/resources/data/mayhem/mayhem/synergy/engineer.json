@@ -1,0 +1,34 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:own_explosion_immune",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:device_damage",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:device_slots",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

@@ -112,6 +112,11 @@ public final class ModItems {
 			.component(BOUND, net.minecraft.util.Unit.INSTANCE)
 			.rarity(net.minecraft.world.item.Rarity.EPIC), GoldenCrownItem::new);
 
+	/** 떠돌이 음유시인의 수금(모델은 바닐라 염소 뿔 임시) */
+	public static final Item BARD_LYRE = register("bard_lyre", new Item.Properties().stacksTo(1), BardLyreItem::new);
+	/** 귀환 주문서(모델은 바닐라 종이 임시) */
+	public static final Item RECALL_SCROLL = register("recall_scroll", new Item.Properties().stacksTo(16), RecallScrollItem::new);
+
 	private static Item armor(String path, net.minecraft.world.item.equipment.ArmorType type) {
 		return register(path, new Item.Properties().humanoidArmor(STEEL_ARMOR, type), Item::new);
 	}

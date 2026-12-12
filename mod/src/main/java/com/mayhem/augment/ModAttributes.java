@@ -90,6 +90,55 @@ public final class ModAttributes {
 	/** 상태창!(치트, 2026-12-12): >0이면 커서 근처 대상의 체력·방어력을 머리 위에 표시(클라이언트 StatusWindowClient). */
 	public static final Holder<Attribute> STATUS_WINDOW = synced("status_window", 1);
 
+	// ---- 2026-12-13 반영분 ----
+	// 냉기술사·얼음과 불의 춤(combat/Frost)
+	public static final Holder<Attribute> FREEZE_RESIST = server("freeze_resist", 1);
+	public static final Holder<Attribute> FREEZE_BOOST = server("freeze_boost", 3);
+	public static final Holder<Attribute> FROZEN_ARMOR_PIERCE = server("frozen_armor_pierce", 30);
+	public static final Holder<Attribute> OWN_FIRE_DAMAGE = server("own_fire_damage", 10);
+	public static final Holder<Attribute> ICE_PATH = server("ice_path", 8);
+	// 음악가(music/MusicSkills)
+	public static final Holder<Attribute> LULLABY = server("lullaby", 32);
+	/** 떠돌이 음유시인: 리라 연주 중 반경(칸) */
+	public static final Holder<Attribute> BARD = server("bard", 32);
+	// 성직자(combat/Cleric)
+	public static final Holder<Attribute> HEAL_RECEIVED = server("heal_received", 5);
+	public static final Holder<Attribute> HEAL_GIVEN = server("heal_given", 5);
+	public static final Holder<Attribute> HEAL_ABSORB = server("heal_absorb", 20);
+	public static final Holder<Attribute> UNDEAD_DAMAGE = server("undead_damage", 10);
+	public static final Holder<Attribute> DIVINE_WILL = server("divine_will", 1);
+	public static final Holder<Attribute> HOLY_WATER = server("holy_water", 1);
+	// 사냥꾼(combat/Hunter)
+	public static final Holder<Attribute> LOOT_REROLL = server("loot_reroll", 5);
+	public static final Holder<Attribute> TANNER = server("tanner", 5);
+	public static final Holder<Attribute> HUNTER_STREAK = server("hunter_streak", 1);
+	public static final Holder<Attribute> ELITE_FRAGMENT = server("elite_fragment", 10);
+	public static final Holder<Attribute> TRACKER_EYE = server("tracker_eye", 60);
+	public static final Holder<Attribute> TAXIDERMIST = server("taxidermist", 1);
+	public static final Holder<Attribute> TRAP_RECIPE = server("trap_recipe", 1);
+	// 기술자(combat/Engineer)
+	public static final Holder<Attribute> OWN_EXPLOSION_IMMUNE = server("own_explosion_immune", 1);
+	public static final Holder<Attribute> DEVICE_DAMAGE = server("device_damage", 10);
+	public static final Holder<Attribute> DEVICE_SLOTS = server("device_slots", 10);
+	public static final Holder<Attribute> LANDMINE_RECIPE = server("landmine_recipe", 1);
+	// 상인(shop/Merchant)
+	public static final Holder<Attribute> TRADE_DISCOUNT = server("trade_discount", 0.9);
+	public static final Holder<Attribute> FRAGMENT_INTEREST = server("fragment_interest", 10);
+	// 암살자·천둥
+	public static final Holder<Attribute> BACKSTAB_POISON = server("backstab_poison", 30);
+	public static final Holder<Attribute> STATIC_CHARGE = server("static_charge", 100);
+	// 농부·나무꾼·방랑자
+	public static final Holder<Attribute> HARVEST_DOUBLE = server("harvest_double", 1);
+	public static final Holder<Attribute> SCARECROW = server("scarecrow", 64);
+	public static final Holder<Attribute> ARBOR_DAY = server("arbor_day", 1);
+	public static final Holder<Attribute> BOOMERANG_AXE = server("boomerang_axe", 1);
+	public static final Holder<Attribute> BIOME_XP = server("biome_xp", 1000);
+	public static final Holder<Attribute> CAMP_SPAWN = server("camp_spawn", 1);
+	// 신비·시너지 없음
+	public static final Holder<Attribute> KEEP_HOTBAR = server("keep_hotbar", 1);
+	/** 대기만성: 획득 뒤 오른 증강 레벨당 최대 체력(augment/LateBloomer) */
+	public static final Holder<Attribute> LATE_BLOOMER = server("late_bloomer", 10);
+
 	private ModAttributes() {
 	}
 

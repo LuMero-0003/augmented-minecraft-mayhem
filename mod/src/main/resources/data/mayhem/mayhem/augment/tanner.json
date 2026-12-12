@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "hunter"
+  ],
+  "icon": "minecraft:leather",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:tanner",
+      "amount": 1
+    }
+  ]
+}

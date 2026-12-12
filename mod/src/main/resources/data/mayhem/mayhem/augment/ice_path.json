@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "cryomancer"
+  ],
+  "icon": "minecraft:ice",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:ice_path",
+      "amount": 2
+    }
+  ]
+}

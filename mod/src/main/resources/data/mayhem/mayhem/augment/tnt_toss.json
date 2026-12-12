@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "engineer"
+  ],
+  "icon": "minecraft:tnt",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "tnt_toss",
+      "cooldown": 400
+    }
+  ]
+}

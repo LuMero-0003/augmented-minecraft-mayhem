@@ -246,7 +246,8 @@ public class AugmentPickerScreen extends Screen {
 				g.fill(x + 6, y - 1, x + 10 + CATEGORY_WIDTH, y + ROW - 1, 0x20FFFFFF);
 			}
 			boolean penalty = AugmentText.PENALTY_SYNERGIES.contains(key);
-			g.text(font, categoryName(key), x + 10, y + 1, penalty ? AugmentText.PENALTY : MayhemUi.TEXT);
+			g.text(font, categoryName(key), x + 10, y + 1, penalty ? AugmentText.PENALTY
+					: AugmentText.EXCLUSIVE_SYNERGIES.contains(key) ? AugmentText.EXCLUSIVE : MayhemUi.TEXT);
 			String count = String.valueOf(categories.get(key));
 			g.text(font, count, x + 6 + CATEGORY_WIDTH - font.width(count), y + 1, MayhemUi.TEXT_MUTED);
 		}

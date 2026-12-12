@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MobTargetMixin {
 	@Inject(method = "setTarget", at = @At("HEAD"), cancellable = true)
 	private void mayhem$racePeace(@Nullable LivingEntity target, CallbackInfo ci) {
-		if (target != null && Races.peaceful((Mob) (Object) this, target)) {
+		if (target != null && (Races.peaceful((Mob) (Object) this, target) || com.mayhem.music.Musician.lullaby((Mob) (Object) this, target))) {
 			ci.cancel();
 		}
 	}

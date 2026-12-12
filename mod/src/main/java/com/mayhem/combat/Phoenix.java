@@ -145,6 +145,7 @@ public final class Phoenix {
 				player.teleportTo(entity.getX(), entity.getY(), entity.getZ());
 				player.setDeltaMovement(0, 0, 0);
 			}
+			embers(entity, now);
 			if (now % 10 == 0) {
 				burn(player, entity, battleRoyale);
 			}
@@ -152,6 +153,20 @@ public final class Phoenix {
 				iterator.remove();
 				hatch(player, entity);
 			}
+		}
+	}
+
+	/** 알 둘레를 도는 불씨 3개(높이가 오르내림)와 가끔 튀는 용암 불똥. */
+	private static void embers(PhoenixEgg egg, int now) {
+		ServerLevel level = (ServerLevel) egg.level();
+		for (int i = 0; i < 3; i++) {
+			double angle = now * 0.35 + i * Math.PI * 2 / 3;
+			double y = egg.getY() + 0.65 + Math.sin(now * 0.2 + i * 2.1) * 0.45;
+			level.sendParticles(ParticleTypes.SMALL_FLAME, egg.getX() + Math.cos(angle) * 0.95, y,
+					egg.getZ() + Math.sin(angle) * 0.95, 1, 0, 0, 0, 0);
+		}
+		if (now % 6 == 0) {
+			level.sendParticles(ParticleTypes.LAVA, egg.getX(), egg.getY() + 0.9, egg.getZ(), 1, 0.2, 0.2, 0.2, 0);
 		}
 	}
 

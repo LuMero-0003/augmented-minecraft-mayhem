@@ -78,6 +78,12 @@ public final class Assassin {
 				int start = SNEAK_START.computeIfAbsent(player.getUUID(), id -> now);
 				if (now - start >= SNEAK_VANISH_TICKS && now % 5 == 0) {
 					player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 10, 0, true, false, true));
+					// 2026-12-12: 은신도 완전 투명화(장비 숨김). 웅크리기를 풀면 10 tick 안에 장비가 다시 보인다
+					boolean already = VANISHED.containsKey(player.getUUID());
+					VANISHED.merge(player.getUUID(), now + 10, Math::max);
+					if (!already) {
+						sendEquipment(player, true);
+					}
 				}
 			} else {
 				SNEAK_START.remove(player.getUUID());
@@ -134,9 +140,11 @@ public final class Assassin {
 	 * 근접 공격이면 확정 치명타가 된다({@link com.mayhem.combat.Crits}).
 	 */
 	public static boolean backstabs(ServerPlayer attacker, LivingEntity target) {
-		if (attacker.getAttributeValue(BACKSTAB) <= 0) {
-			return false;
-		}
+		return attacker.getAttributeValue(BACKSTAB) > 0 && behind(attacker, target);
+	}
+
+	/** 공격자가 대상의 등 쪽(몸 방향과 반대 반구)에 있는가 */
+	public static boolean behind(LivingEntity attacker, LivingEntity target) {
 		Vec3 facing = Vec3.directionFromRotation(0, target.getYHeadRot()).multiply(1, 0, 1);
 		Vec3 toAttacker = attacker.position().subtract(target.position()).multiply(1, 0, 1);
 		return facing.lengthSqr() >= 1.0E-4 && toAttacker.lengthSqr() >= 1.0E-4

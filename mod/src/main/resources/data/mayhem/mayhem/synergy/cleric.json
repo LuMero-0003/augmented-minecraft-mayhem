@@ -1,0 +1,29 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:heal_received",
+          "amount": 0.25
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:heal_given",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:heal_absorb",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

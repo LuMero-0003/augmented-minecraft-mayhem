@@ -1,0 +1,11 @@
+{
+  "tier": "gold",
+  "icon": "minecraft:recovery_compass",
+  "effects": [
+    {
+      "type": "one_shot",
+      "action": "charges",
+      "key": "rewind_death"
+    }
+  ]
+}

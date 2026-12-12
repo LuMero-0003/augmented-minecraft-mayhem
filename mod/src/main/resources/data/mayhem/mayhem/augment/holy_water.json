@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "cleric",
+    "alchemist"
+  ],
+  "icon": "minecraft:splash_potion",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:holy_water",
+      "amount": 1
+    }
+  ]
+}

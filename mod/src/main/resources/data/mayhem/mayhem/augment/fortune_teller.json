@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "mystic",
+    "gambler"
+  ],
+  "icon": "minecraft:amethyst_shard",
+  "effects": [
+    {
+      "type": "free_rerolls",
+      "amount": 1,
+      "per_card": true
+    }
+  ]
+}

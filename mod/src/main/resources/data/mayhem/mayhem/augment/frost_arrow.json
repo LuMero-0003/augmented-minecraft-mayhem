@@ -1,7 +1,8 @@
 {
   "tier": "iron",
   "tags": [
-    "archer"
+    "archer",
+    "cryomancer"
   ],
   "icon": "mayhem:augment_icon/frost_arrow",
   "effects": [

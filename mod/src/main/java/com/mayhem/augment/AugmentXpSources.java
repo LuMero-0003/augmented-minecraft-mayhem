@@ -46,13 +46,16 @@ public final class AugmentXpSources {
 				GameState state = GameState.get(level.getServer());
 				// 처치 난이도(최대 체력) 비례 + 강화 몹은 강화 수만큼 추가 경험치
 				int augments = MonsterAugments.applied(mob).size();
-				AugmentService.addXp(player, MobXp.xp(level.getServer(), mob) + augments * state.monsterRules().xpPerAugment());
+				int xp = MobXp.xp(level.getServer(), mob) + augments * state.monsterRules().xpPerAugment();
+				// 박제사: 보스 처치 증강 경험치 2배
+				AugmentService.addXp(player, com.mayhem.combat.Hunter.bossMultiplier(player, mob) * xp);
 				if (!(killed instanceof Enemy)) {
 					return;
 				}
 				// 강화 몹은 강화 수가 많을수록 높은 확률로 증강 조각 1개
 				if (state.isPlaying()
-						&& player.getRandom().nextDouble() < state.monsterRules().fragmentChance(augments)) {
+						&& player.getRandom().nextDouble() < Math.min(1, state.monsterRules().fragmentChance(augments)
+								* (1 + ModAttributes.value(player, ModAttributes.ELITE_FRAGMENT)))) {
 					AugmentService.addFragments(player, 1);
 					player.sendSystemMessage(Component.translatable("mayhem.monster.fragment_drop"), true);
 				}

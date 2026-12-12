@@ -5,6 +5,7 @@
     "explorer"
   ],
   "icon": "mayhem:augment_icon/muffled_steps",
+  "mode": "survival",
   "effects": [
     {
       "type": "attribute",

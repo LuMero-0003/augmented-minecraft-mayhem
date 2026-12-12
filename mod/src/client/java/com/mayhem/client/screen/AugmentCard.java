@@ -165,8 +165,10 @@ public class AugmentCard extends Button {
 			for (Component tag : row) {
 				int tw = font.width(tag) + 8;
 				boolean penalty = com.mayhem.client.AugmentText.isPenaltySynergy(tag);
-				g.fill(tx, tagY - 2, tx + tw, tagY + 9, penalty ? 0x70A03030 : 0x6030A050);
-				g.centeredText(font, tag, tx + tw / 2, tagY, penalty ? com.mayhem.client.AugmentText.PENALTY : 0xFFA8F0A8);
+				boolean exclusive = com.mayhem.client.AugmentText.isExclusiveSynergy(tag);
+				g.fill(tx, tagY - 2, tx + tw, tagY + 9, penalty ? 0x70A03030 : exclusive ? 0x706A3FA0 : 0x6030A050);
+				g.centeredText(font, tag, tx + tw / 2, tagY, penalty ? com.mayhem.client.AugmentText.PENALTY
+						: exclusive ? com.mayhem.client.AugmentText.EXCLUSIVE : 0xFFA8F0A8);
 				tx += tw + TAG_GAP;
 			}
 			tagY -= 13;
@@ -185,6 +187,8 @@ public class AugmentCard extends Button {
 			Component name = Component.translatableWithFallback("synergy.mayhem." + tag, tag);
 			if (com.mayhem.client.AugmentText.PENALTY_SYNERGIES.contains(tag)) {
 				name = name.copy().withStyle(style -> style.withInsertion(com.mayhem.client.AugmentText.PENALTY_MARK));
+			} else if (com.mayhem.client.AugmentText.EXCLUSIVE_SYNERGIES.contains(tag)) {
+				name = name.copy().withStyle(style -> style.withInsertion(com.mayhem.client.AugmentText.EXCLUSIVE_MARK));
 			}
 			int tw = font.width(name) + 8;
 			if (!row.isEmpty() && width + TAG_GAP + tw > maxWidth) {

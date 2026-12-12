@@ -67,8 +67,11 @@ public final class DamageHooks {
 				&& (source.is(DamageTypes.CACTUS) || source.is(DamageTypes.SWEET_BERRY_BUSH))) {
 			return true;
 		}
-		if (Phoenix.shielded(target)) {
+		if (Phoenix.shielded(target) || Cleric.shielded(target)) {
 			return !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+		}
+		if (com.mayhem.engineer.Engineer.ownExplosion(target, source)) {
+			return true;
 		}
 		return dodged(target, source);
 	}
@@ -110,6 +113,10 @@ public final class DamageHooks {
 		if (fire > 0 && source.is(DamageTypeTags.IS_FIRE) && ModAttributes.drawback(target)) {
 			amount *= 1 + (float) fire;
 		}
+		amount = Frost.modify(target, source, amount);
+		amount = Cleric.modify(target, source, amount);
+		amount = Hunter.modify(target, source, amount);
+		amount = com.mayhem.engineer.Engineer.modify(target, source, amount);
 		return amount;
 	}
 

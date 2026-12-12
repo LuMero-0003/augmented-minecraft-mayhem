@@ -26,7 +26,7 @@ public final class Conditions {
 	}
 
 	public enum When implements StringRepresentable {
-		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER;
+		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES;
 
 		public static final Codec<When> CODEC = StringRepresentable.fromEnum(When::values);
 
@@ -48,12 +48,20 @@ public final class Conditions {
 				case DRAWBACK -> ModAttributes.drawback(player);
 				case IN_WATER -> player.isInWater();
 				case OUT_OF_WATER -> !player.isInWater();
+				case NEAR_LEAVES -> nearLeaves(player);
 			};
 		}
 	}
 
 	private static boolean hasDayCycle(ServerLevel level) {
 		return level.dimensionType().hasSkyLight() && !level.dimensionType().hasFixedTime();
+	}
+
+	/** 숲의 정령: 반경 3칸 안에 나뭇잎이 있음 */
+	public static boolean nearLeaves(ServerPlayer player) {
+		return net.minecraft.core.BlockPos.betweenClosedStream(player.blockPosition().offset(-3, -2, -3),
+				player.blockPosition().offset(3, 4, 3)).anyMatch(p -> player.level().getBlockState(p)
+						.is(net.minecraft.tags.BlockTags.LEAVES));
 	}
 
 	public static boolean night(ServerPlayer player) {

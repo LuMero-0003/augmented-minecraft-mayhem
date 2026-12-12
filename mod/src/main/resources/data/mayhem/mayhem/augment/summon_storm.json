@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "thunder"
+  ],
+  "icon": "minecraft:lightning_rod",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "summon_storm",
+      "cooldown": 1200
+    }
+  ]
+}
