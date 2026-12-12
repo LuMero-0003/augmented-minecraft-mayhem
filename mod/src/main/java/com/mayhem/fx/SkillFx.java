@@ -54,6 +54,18 @@ public class SkillFx extends Entity {
 		level.addFreshEntity(fx);
 	}
 
+	/** 클라이언트 전용 미리보기(조준 범위 등): 서버에 없는 엔티티를 만든다. 레벨에 넣고 빼는 건 호출한 쪽이 한다. */
+	public static SkillFx preview(Level level, String kind, float radius) {
+		SkillFx fx = new SkillFx(TYPE, level);
+		fx.entityData.set(KIND, kind);
+		fx.entityData.set(RADIUS, radius);
+		return fx;
+	}
+
+	public void setRadius(float radius) {
+		entityData.set(RADIUS, radius);
+	}
+
 	public static void register() {
 		// 클래스 로딩으로 엔티티 타입 등록
 	}

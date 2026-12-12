@@ -86,6 +86,7 @@ public class MayhemClient implements ClientModInitializer {
 			EspClient.reset();
 			ScoutClient.reset();
 			EnchantRevealClient.reset();
+			SkillAimClient.reset();
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			AugmentKeys.tick(client);
@@ -98,6 +99,7 @@ public class MayhemClient implements ClientModInitializer {
 		com.mayhem.client.fx.DamageNumbers.tick(client);
 			OreSenseClient.tick(client);
 			StatusWindowClient.tick(client);
+			SkillAimClient.tick(client);
 		});
 		HudElementRegistry.addLast(Mayhem.id("augment_hint"), new AugmentHud());
 		HudElementRegistry.addLast(Mayhem.id("clear_objectives"), new ClearHud());

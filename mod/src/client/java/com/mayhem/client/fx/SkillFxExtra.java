@@ -74,6 +74,14 @@ final class SkillFxExtra {
 					band(p, b, s.radius * 0.9F, 1.0F, 5.3F, spin * 0.9F + 3F, TAU * 0.55F, 0.3F * fade);
 				});
 			}
+			case "aim_ring" -> {
+				// 조준 범위(SkillAimClient, 클라이언트 전용): 블리자드 바닥 테두리 고리만 그대로
+				float pulse = 0.85F + 0.15F * (float) Math.sin(s.time * 0.25F);
+				collector.submitCustomGeometry(poseStack, additive(FROST_RING), (p, b) -> {
+					ring(p, b, s.radius - 1.1F, s.radius + 0.1F, 0.08F, 0.95F * pulse);
+					ring(p, b, s.radius - 0.35F, s.radius + 0.05F, 0.1F, 0.8F * pulse);
+				});
+			}
 			case "frost_zone" -> {
 				float fade = fadeInOut(s, 4F, 20F);
 				float grow = easeOut(s.time / 12F);
