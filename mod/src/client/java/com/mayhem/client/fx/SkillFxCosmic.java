@@ -36,6 +36,7 @@ final class SkillFxCosmic {
 	private static final float TAU = (float) (Math.PI * 2);
 	private static final float HOLE = (float) ExtraSkills.GRAVITY_HOLE;
 	private static final int STREAKS = 56;
+	private static final float GHOST_DELAY = 4F;
 	private static final int OUTER = 1;
 	private static final int INNER = 2;
 
@@ -148,7 +149,11 @@ final class SkillFxCosmic {
 	// ---------------------------------------------------------------- 산데비스탄 잔상
 
 	private static void ghost(SkillFxRenderer.State s, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-		float t = Math.clamp(s.time / s.lifetime, 0F, 1F);
+		// 생긴 뒤 0.2초(GHOST_DELAY tick)는 숨긴다: 그동안 본인이 앞으로 지나가 1인칭 화면을 뚫고 나오는 잔상이 줄어든다(2026-12-13)
+		if (s.time < GHOST_DELAY) {
+			return;
+		}
+		float t = Math.clamp((s.time - GHOST_DELAY) / Math.max(1F, s.lifetime - GHOST_DELAY), 0F, 1F);
 		float bright = 0.28F * (float) Math.pow(1 - t, 1.5);
 		if (bright <= 0.01F) {
 			return;

@@ -1,4 +1,4 @@
-"""스킬 월드 이펙트 텍스처 3차(2026-12-13: 중력장 블랙홀·우주, 산데비스탄 잔상, 광역 강타).
+"""스킬 월드 이펙트 텍스처 3차(2026-12-13: 중력장 블랙홀·우주, 산데비스탄 입체 잔상 면, 광역 강타).
 
 기존 텍스처(gen_fx_textures.ps1, gen_fx_textures_b.ps1)는 다시 만들지 않는다.
 실행(mod 폴더 기준, numpy·Pillow가 있는 Python): python tools/gen_fx_textures_c.py
@@ -127,35 +127,9 @@ color = np.stack([0.75 + 0.25 * uu, 0.7 + 0.3 * uu, np.ones_like(uu)], axis=-1)
 rgb, a = additive(color, intensity)
 save("star_streak.png", rgb, a, clamp=True)
 
-# ---------------------------------------------------------------- 산데비스탄 잔상: 마인크래프트 사람 형상(앞모습) 청록 실루엣
-# 픽셀 단위 원본 비율(가로 16 × 세로 32): 머리 8×8, 몸 8×12, 팔 4×12, 다리 4×12. 테두리가 밝고 안은 옅게 + 가로 주사선.
-S = 12
-W, H = 16 * S + 2 * S, 32 * S + 2 * S
-mask = np.zeros((H, W))
-edge = np.zeros((H, W))
-from PIL import ImageFilter
-def box(x0, y0, w, h):
-    # 부위마다 따로 테두리를 그려 팔·몸·다리가 구분되게 한다
-    part = np.zeros((H, W))
-    part[S + y0 * S:S + (y0 + h) * S, S + x0 * S:S + (x0 + w) * S] = 1
-    blur = np.asarray(Image.fromarray((part * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(S * 0.3))) / 255.0
-    edge[:] = np.maximum(edge, np.clip(part * (1 - blur) * 3.2, 0, 1))
-    mask[:] = np.maximum(mask, part)
-box(4, 0, 8, 8)      # 머리
-box(4, 8, 8, 12)     # 몸
-box(0, 8, 4, 12)     # 오른팔
-box(12, 8, 4, 12)    # 왼팔
-box(4, 20, 4, 12)    # 오른다리
-box(8, 20, 4, 12)    # 왼다리
-glow = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(S * 0.9))) / 255.0
-scan = 0.82 + 0.18 * np.sin(np.arange(H)[:, None] / S * TAU * 2.0)
-intensity = np.clip(mask * 0.32 * scan + edge * 0.75 + glow * (1 - mask) * 0.35, 0, 1)
+# ---------------------------------------------------------------- 산데비스탄 잔상(입체): 머리·몸·팔·다리 상자의 각 면에 붙이는 한 장. 테두리가 밝고 안은 옅게 + 가로 주사선
+# (2026-12-13 평면 실루엣 sandevistan_ghost.png는 입체 모형으로 바뀌며 지웠다)
 teal = np.array([0.55, 1.0, 0.9])
-color = np.broadcast_to(teal, (H, W, 3)) * (0.75 + 0.25 * edge[..., None])
-rgb, a = additive(np.clip(color, 0, 1), intensity)
-save("sandevistan_ghost.png", rgb, a, clamp=True)
-
-# 입체 잔상(2026-12-13): 머리·몸·팔·다리 상자의 각 면에 붙이는 한 장. 테두리가 밝고 안은 옅게 + 가로 주사선
 N = 128
 yy, xx = np.mgrid[0:N, 0:N] / (N - 1)
 d = np.minimum(np.minimum(xx, 1 - xx), np.minimum(yy, 1 - yy))  # 가장자리까지 거리(0~0.5)

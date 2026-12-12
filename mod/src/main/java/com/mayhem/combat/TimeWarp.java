@@ -187,16 +187,15 @@ public final class TimeWarp {
 		}
 	}
 
-	/** 산데비스탄 잔상: 움직이는 동안 매 tick(멈춰 있으면 3 tick마다) 연한 청록 입체 사람 형상(SkillFx sandevistan_ghost, 몸 방향·팔다리 흔들림 포함)을 남긴다. */
+	/** 산데비스탄 잔상: 수평으로 움직이는 동안 매 tick 연한 청록 입체 사람 형상(SkillFx sandevistan_ghost, 몸 방향·팔다리 흔들림 포함)을 남긴다. */
 	private static void afterimage(ServerPlayer player, int now) {
 		// 걸은 거리로 팔다리 흔들림을 계산한다(바닐라 걷기 애니메이션: 위치 ≈ 거리 × 4, 각도 = cos(위치 × 0.6662) × 1.4 × 속도)
 		Vec3 pos = player.position();
 		Vec3 last = GHOST_LAST.put(player.getUUID(), pos);
 		double step = last == null ? 0 : Math.min(1, Math.hypot(pos.x - last.x, pos.z - last.z));
 		double walked = GHOST_WALK.merge(player.getUUID(), step, Double::sum);
-		boolean moving = step > 0.05 || !player.onGround();
-		// 2026-12-13: 더 자주(움직이면 매 tick, 멈춰 있으면 3 tick마다)
-		if (now % (moving ? 1 : 3) != 0) {
+		// 수평으로 움직일 때만 매 tick(제자리·제자리 점프는 내 위치에 겹쳐 1인칭 화면을 가리므로 남기지 않는다, 2026-12-13)
+		if (step <= 0.05) {
 			return;
 		}
 		float speed = (float) Math.min(1, step * 4);
