@@ -47,7 +47,15 @@ PROMPTS = {
     "skill/blizzard_b": ("winter storm spell cast, cold whooshing wind vortex with sharp ice crystal shimmer, frosty, " + COMMON, 3.0),
     "skill/rewind": ("time rewind magic, reversed whoosh with ticking clock and warping shimmer sucking backwards, sci-fi fantasy, " + COMMON, 2.0),
     "skill/rewind_b": ("rewinding time spell, tape rewind warble with ethereal reverse chime and clock tick, " + COMMON, 2.0),
-    "skill/frenzy": ("quick electric power up, energetic rising zap with crackle, speed boost, " + COMMON, 1.2),
+    # 2026-12-13 산데비스탄(사이버펑크 2077 산데비스탄 느낌: 깊은 저음 쿵 + 디지털 스윕 + 시간이 늘어지는 울림), 중력장(블랙홀)
+    "skill/sandevistan": ("cyberpunk sandevistan implant activation, deep sub bass whoomp followed by a rising digital synth sweep and electric glitch shimmer, time slowing down into slow motion, sci-fi, " + COMMON, 2.5),
+    "skill/sandevistan_b": ("sci-fi time dilation activation, heavy bass drop with warped slow-motion whoosh and crackling neon electricity, cyberware speed boost, " + COMMON, 2.5),
+    "skill/sandevistan_c": ("futuristic chrome implant overclock, sharp digital zap into deep pitched-down rumble and stretched heartbeat thump, bullet time start, " + COMMON, 2.5),
+    "skill/sandevistan_end": ("time snapping back to normal speed, reversed sci-fi whoosh ending with a sharp digital click and quick bass pop, cyberware deactivation, " + COMMON, 1.5),
+    "skill/gravity_well": ("black hole forming, deep cosmic sub bass swell with warping space distortion and eerie sci-fi hum, gravity spell cast, " + COMMON, 3.0),
+    "skill/gravity_well_b": ("singularity opening, low rumbling vortex with otherworldly reverse swell and dark energy shimmer, space magic, " + COMMON, 3.0),
+    "skill/gravity_pull": ("gravitational vortex pulling everything inward, deep rushing wind sucked into a void with low rumble, " + COMMON, 2.5),
+    "skill/gravity_hit": ("object crushed into a black hole, heavy deep implosion thud with warped metallic crunch, short, " + COMMON, 1.0),    "skill/frenzy": ("quick electric power up, energetic rising zap with crackle, speed boost, " + COMMON, 1.2),
     "ui/cooldown_ready": ("short bright magical ding, crystal bell ping, ability ready notification, UI, " + COMMON, 0.8),
     "ui/skill_denied": ("short dull error buzz, muted low thud, action denied, UI interface, " + COMMON, 0.6),
     # 기존 UI(현재 바닐라 소리 재사용) 교체 후보
@@ -105,7 +113,7 @@ def generate(only, count, steps):
 
 LABELS = {
     "skill/dash": "돌진", "skill/shockwave": "충격파", "skill/berserk": "광폭화", "skill/lifesteal": "흡혈 일격",
-    "skill/second_wind": "기사회생", "skill/spin_hit": "회전 베기 적중 A(칼날 절삭)", "skill/spin_hit_b": "회전 베기 적중 B(빠른 베기)", "skill/spin_hit_c": "회전 베기 적중 C(MMO 근접 타격)", "skill/spin_hit_d": "회전 베기 적중 D(MMO 묵직한 베기)", "skill/frenzy": "연쇄 처치", "skill/crit": "치명타 A(칭+베기+쿵)", "skill/crit_b": "치명타 B(강철 베기+저음)", "skill/crit_c": "치명타 C(RPG 반짝 타격)", "skill/crit_d": "치명타 D(베기 끝 금속 충돌)", "ui/cooldown_ready": "스킬 준비 완료",
+    "skill/second_wind": "기사회생", "skill/spin_hit": "회전 베기 적중 A(칼날 절삭)", "skill/spin_hit_b": "회전 베기 적중 B(빠른 베기)", "skill/spin_hit_c": "회전 베기 적중 C(MMO 근접 타격)", "skill/spin_hit_d": "회전 베기 적중 D(MMO 묵직한 베기)", "skill/frenzy": "연쇄 처치", "skill/sandevistan": "산데비스탄 A", "skill/sandevistan_b": "산데비스탄 B", "skill/sandevistan_c": "산데비스탄 C", "skill/sandevistan_end": "산데비스탄 종료", "skill/gravity_well": "중력장 시전 A", "skill/gravity_well_b": "중력장 시전 B", "skill/gravity_pull": "중력장 끌어당김", "skill/gravity_hit": "블랙홀 충돌", "skill/crit": "치명타 A(칭+베기+쿵)", "skill/crit_b": "치명타 B(강철 베기+저음)", "skill/crit_c": "치명타 C(RPG 반짝 타격)", "skill/crit_d": "치명타 D(베기 끝 금속 충돌)", "ui/cooldown_ready": "스킬 준비 완료",
     "ui/skill_denied": "스킬 대기 중(거절)", "ui/reveal_iron": "증강 등장 - 철", "ui/reveal_gold": "증강 등장 - 금",
     "ui/reveal_diamond": "증강 등장 - 다이아", "ui/reveal_netherite": "증강 등장 - 네더라이트", "ui/pick": "증강 선택",
     "ui/reroll": "리롤", "ui/forfeit": "내려놓기(포기)", "ui/buy": "상점 구매", "ui/token_gained": "선택권 획득",

@@ -104,6 +104,7 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.skill.MoreSkills.register();
 		com.mayhem.augment.MiscPassives.register();
 		com.mayhem.augment.SimplePassives.register();
+		com.mayhem.skill.ExtraSkills.register();
 		com.mayhem.combat.DamageMods.register();
 		com.mayhem.combat.TimeWarp.register();
 		com.mayhem.augment.CombatTracker.register();

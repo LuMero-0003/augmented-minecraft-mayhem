@@ -74,6 +74,8 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> EnchantRevealClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.TimeWarpPayload.TYPE,
 				(payload, context) -> com.mayhem.client.fx.TimeWarpClient.receive(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.TimeZonesPayload.TYPE,
+				(payload, context) -> com.mayhem.client.fx.TimeWarpClient.receiveZones(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			com.mayhem.client.fx.TimeWarpClient.reset();
 			com.mayhem.client.mobility.MovementPerksClient.reset();

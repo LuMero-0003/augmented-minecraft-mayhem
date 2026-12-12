@@ -130,6 +130,9 @@ final class SkillFxExtra {
 				}
 			}
 			default -> {
+				if (SkillFxCosmic.submit(s, poseStack, collector, camera)) {
+					return;
+				}
 				if (s.kind.startsWith("icon:") && s.hasMouth) {
 					headIcon(s, poseStack, collector, camera);
 				}

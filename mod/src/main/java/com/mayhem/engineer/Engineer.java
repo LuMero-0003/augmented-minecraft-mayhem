@@ -200,12 +200,17 @@ public final class Engineer {
 		Vec3 at = hit.getType() == HitResult.Type.MISS ? player.position().add(player.getLookAngle().multiply(1.5, 0, 1.5))
 				: hit.getLocation().add(Vec3.atLowerCornerOf(hit.getDirection().getUnitVec3i()).scale(0.5));
 		List<Turret> turrets = TURRETS.computeIfAbsent(player.getUUID(), id -> new ArrayList<>());
-		turrets.removeIf(Turret::isRemoved);
-		while (turrets.size() >= slots(player, TURRET_BASE)) {
-			turrets.remove(0).discard();
+		// 기술자 4(2026-12-13 편집기 메모): 한 번 시전에 칸 수만큼(기본 1, 4시너지 2) 나란히 설치하고 이전 포탑은 지운다
+		turrets.forEach(Turret::discard);
+		turrets.clear();
+		int count = slots(player, TURRET_BASE);
+		Vec3 side = new Vec3(-player.getLookAngle().z, 0, player.getLookAngle().x);
+		side = side.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : side.normalize();
+		for (int i = 0; i < count; i++) {
+			Vec3 spot = at.add(side.scale((i - (count - 1) / 2.0) * 1.2));
+			turrets.add(Turret.place(player, spot, (int) Math.round(Turret.LIFETIME * Math.max(1, c.power()))));
+			player.level().sendParticles(ParticleTypes.CLOUD, spot.x, spot.y + 0.4, spot.z, 8, 0.3, 0.2, 0.3, 0.02);
 		}
-		turrets.add(Turret.place(player, at, (int) Math.round(Turret.LIFETIME * Math.max(1, c.power()))));
-		player.level().sendParticles(ParticleTypes.CLOUD, at.x, at.y + 0.4, at.z, 8, 0.3, 0.2, 0.3, 0.02);
 		Skills.sound(player, ModSounds.SKILL_TURRET, 1F);
 		return true;
 	}

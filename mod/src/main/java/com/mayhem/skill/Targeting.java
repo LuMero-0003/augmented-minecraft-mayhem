@@ -27,7 +27,8 @@ public final class Targeting {
 	public static final int AIM_TICKS = 200;
 	/** 스킬 id → (반경, 최대 거리) */
 	private static final Map<String, float[]> TARGETED = Map.of(
-			"blizzard", new float[] {(float) com.mayhem.combat.Frost.BLIZZARD_RADIUS, (float) com.mayhem.combat.Frost.BLIZZARD_RANGE});
+			"blizzard", new float[] {(float) com.mayhem.combat.Frost.BLIZZARD_RADIUS, (float) com.mayhem.combat.Frost.BLIZZARD_RANGE},
+			"gravity_well", new float[] {(float) ExtraSkills.GRAVITY_RADIUS, (float) ExtraSkills.GRAVITY_RANGE});
 
 	private record Aim(Identifier augment, ActiveEffect effect, float scale, int expires) {
 	}
@@ -75,7 +76,7 @@ public final class Targeting {
 		}
 		float[] shape = TARGETED.get(effect.skill());
 		AIMS.put(player.getUUID(), new Aim(augment, effect, scale, player.level().getServer().getTickCount() + AIM_TICKS));
-		send(player, new SkillAimPayload(true, shape[0] * (effect.skill().equals("blizzard") ? 1 : scale), shape[1], AIM_TICKS));
+		send(player, new SkillAimPayload(true, shape[0] * (TARGETED.containsKey(effect.skill()) ? 1 : scale), shape[1], AIM_TICKS));
 	}
 
 	private static void confirm(ServerPlayer player) {

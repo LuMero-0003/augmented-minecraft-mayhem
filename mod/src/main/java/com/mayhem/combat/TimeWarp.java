@@ -4,10 +4,12 @@ import com.mayhem.augment.NetheriteRewards;
 import com.mayhem.fx.SkillFx;
 import com.mayhem.mixin.LivingEntityTimeAccessor;
 import com.mayhem.network.TimeWarpPayload;
+import com.mayhem.network.TimeZonesPayload;
 import com.mayhem.pet.TamerBonus;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.Skill;
 import com.mayhem.skill.Skills;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -31,7 +33,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -53,8 +57,10 @@ public final class TimeWarp {
 	public static final double SANDEVISTAN_RADIUS = 10;
 	public static final int SANDEVISTAN_TICKS = 80;
 	public static final int IMMUNE_TICKS = 60;
+	/** 산데비스탄 잔상 하나가 사라지는 시간 */
+	public static final int GHOST_TICKS = 12;
 
-	private record Zone(ServerPlayer owner, double radius, float ratio, int endTick) {
+	private record Zone(ServerPlayer owner, double radius, float ratio, int endTick, boolean sandevistan) {
 	}
 
 	private static final List<Zone> ZONES = new ArrayList<>();
@@ -69,6 +75,7 @@ public final class TimeWarp {
 
 	public static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(TimeWarpPayload.TYPE, TimeWarpPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(TimeZonesPayload.TYPE, TimeZonesPayload.CODEC);
 		ServerTickEvents.START_SERVER_TICK.register(TimeWarp::update);
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> forget(handler.player));
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> reset(newPlayer));
@@ -102,7 +109,8 @@ public final class TimeWarp {
 
 	private static boolean open(ServerPlayer player, double radius, int ticks, boolean accelerate) {
 		int now = player.level().getServer().getTickCount();
-		ZONES.add(new Zone(player, radius, RATIO, now + ticks));
+		ZONES.add(new Zone(player, radius, RATIO, now + ticks, accelerate));
+		zonesChanged = true;
 		ServerLevel level = player.level();
 		SkillFx.spawn(level, player.position(), "aim_ring", (float) radius, ticks, player);
 		for (int i = 0; i < 72; i++) {
@@ -113,7 +121,9 @@ public final class TimeWarp {
 		if (accelerate) {
 			ACCELERATED.put(player.getUUID(), now + ticks);
 			Skills.sound(player, ModSounds.SKILL_SANDEVISTAN, 1F);
-			Skills.cue(player, "frenzy", ticks);
+			// 사이버펑크 산데비스탄 연출: 시작 물결 → 지속 청록·가속 화면 → 종료 물결(update에서)
+			Skills.cue(player, "sandevistan_start", 10);
+			Skills.cue(player, "sandevistan", ticks);
 		} else {
 			Skills.sound(player, ModSounds.SKILL_TIME_SLOW, 1F);
 			Skills.cue(player, "teleport", 10);
@@ -135,7 +145,17 @@ public final class TimeWarp {
 				IMMUNE.put(e.getUUID(), now + IMMUNE_TICKS);
 			}
 			ServerPlayer owner = zone.owner();
-			owner.level().playSound(null, owner.getX(), owner.getY(), owner.getZ(), ModSounds.SKILL_TIME_END, SoundSource.PLAYERS, 0.8F, 1F);
+			if (zone.sandevistan()) {
+				owner.level().playSound(null, owner.getX(), owner.getY(), owner.getZ(), ModSounds.SKILL_SANDEVISTAN_END, SoundSource.PLAYERS,
+						0.9F, 1F);
+				if (owner.isAlive()) {
+					Skills.cue(owner, "sandevistan_end", 10);
+				}
+			} else {
+				owner.level().playSound(null, owner.getX(), owner.getY(), owner.getZ(), ModSounds.SKILL_TIME_END, SoundSource.PLAYERS, 0.8F,
+						1F);
+			}
+			zonesChanged = true;
 			return true;
 		});
 		FACTOR.clear();
@@ -152,9 +172,72 @@ public final class TimeWarp {
 			}
 			if (factor < 1F) {
 				slowPlayerActions(player, factor);
+				capSpeed(player, factor);
+			} else {
+				HISTORY.remove(player.getUUID());
 			}
-			if (ACCELERATED.containsKey(player.getUUID()) && now % 2 == 0) {
-				player.level().sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1, player.getZ(), 2, 0.2, 0.5, 0.2, 0);
+			if (ACCELERATED.containsKey(player.getUUID())) {
+				afterimage(player, now);
+			}
+		}
+		if (zonesChanged) {
+			zonesChanged = false;
+			broadcastZones(server);
+		}
+	}
+
+	/** 산데비스탄 잔상: 움직이는 동안 2 tick마다(멈춰 있으면 6 tick마다) 연한 청록 사람 형상(SkillFx sandevistan_ghost)을 남긴다. */
+	private static void afterimage(ServerPlayer player, int now) {
+		boolean moving = player.getDeltaMovement().horizontalDistanceSqr() > 0.0025 || !player.onGround();
+		if (now % (moving ? 2 : 6) != 0) {
+			return;
+		}
+		SkillFx.spawn(player.level(), player.position(), "sandevistan_ghost", player.getBbHeight() / 1.8F, GHOST_TICKS, null);
+	}
+
+	// ---- 서버 속도 제한(조작한 클라이언트가 감속 영역에서 빨리 움직이지 못하게) ----
+
+	/** 최근 위치(감속 중인 플레이어만) */
+	private static final Map<UUID, ArrayDeque<Vec3>> HISTORY = new HashMap<>();
+	private static final int HISTORY_TICKS = 10;
+
+	/**
+	 * 감속 중 10 tick 동안의 수평 이동 거리가 (속도 속성 × 4 + 0.05) × 배율 × 10 + 1.5칸을 넘으면 10 tick 전 위치로 되돌린다.
+	 * 정상 클라이언트는 tick 속도가 배율만큼 느려 이 한도 안에서 움직인다. 탈것·겉날개·크리에이티브·피격 직후(넉백)는 검사하지 않는다.
+	 */
+	private static void capSpeed(ServerPlayer player, float factor) {
+		ArrayDeque<Vec3> history = HISTORY.computeIfAbsent(player.getUUID(), id -> new ArrayDeque<>());
+		if (player.isPassenger() || player.isFallFlying() || player.isCreative() || player.isSpectator() || player.hurtTime > 0) {
+			history.clear();
+			return;
+		}
+		history.addLast(player.position());
+		if (history.size() <= HISTORY_TICKS) {
+			return;
+		}
+		Vec3 oldest = history.removeFirst();
+		double perTick = player.getAttributeValue(Attributes.MOVEMENT_SPEED) * 4 + 0.05;
+		double limit = perTick * factor * HISTORY_TICKS + 1.5;
+		if (oldest.distanceToSqr(player.getX(), oldest.y, player.getZ()) > limit * limit) {
+			player.connection.teleport(oldest.x, oldest.y, oldest.z, player.getYRot(), player.getXRot());
+			history.clear();
+			com.mayhem.Mayhem.LOGGER.debug("{} moved too fast inside a time slow zone", player.getPlainTextName());
+		}
+	}
+
+	// ---- 클라이언트 보간용 영역 목록(S2C mayhem:time_zones) ----
+
+	private static boolean zonesChanged;
+
+	private static void broadcastZones(MinecraftServer server) {
+		List<TimeZonesPayload.Zone> list = new ArrayList<>();
+		for (Zone zone : ZONES) {
+			list.add(new TimeZonesPayload.Zone(zone.owner().getId(), (float) zone.radius(), zone.ratio()));
+		}
+		TimeZonesPayload payload = new TimeZonesPayload(list);
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			if (ServerPlayNetworking.canSend(player, TimeZonesPayload.TYPE)) {
+				ServerPlayNetworking.send(player, payload);
 			}
 		}
 	}
@@ -275,7 +358,10 @@ public final class TimeWarp {
 		if (player == null) {
 			return;
 		}
-		ZONES.removeIf(zone -> zone.owner() == player);
+		if (ZONES.removeIf(zone -> zone.owner() == player)) {
+			zonesChanged = true;
+		}
+		HISTORY.remove(player.getUUID());
 		ACCELERATED.remove(player.getUUID());
 		SENT.remove(player.getUUID());
 	}

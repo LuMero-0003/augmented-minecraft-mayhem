@@ -1000,7 +1000,7 @@
 	"synergy.mayhem.engineer": "기술자",
 	"synergy.mayhem.engineer.step.0": "자신의 TNT·폭발 장치 피해를 받지 않습니다.",
 	"synergy.mayhem.engineer.step.1": "내 장치(포탑·지뢰) 피해 +50%",
-	"synergy.mayhem.engineer.step.2": "장치를 하나 더 설치할 수 있습니다.",
+	"synergy.mayhem.engineer.step.2": "포탑 설치 시 포탑을 두 기 설치합니다. 지뢰를 하나 더 설치할 수 있습니다.",
 	"attribute.name.mayhem.freeze_resist": "빙결 피해 감소",
 	"attribute.name.mayhem.freeze_boost": "빙결 강화",
 	"attribute.name.mayhem.frozen_armor_pierce": "빙결 대상 방어 무시",
@@ -1182,7 +1182,7 @@
 	"augment.mayhem.shield_generator": "보호막 발생기",
 	"augment.mayhem.shield_generator.desc": "5초 동안 피해를 받지 않으면 흡수 체력 2가 충전됩니다. (최대 4)",
 	"augment.mayhem.gravity_well": "중력장",
-	"augment.mayhem.gravity_well.desc": "[액티브] 주변 8칸의 적을 끌어당기고 2초 동안 구속 III (쿨다운 30초)",
+	"augment.mayhem.gravity_well.desc": "[액티브] 원하는 곳에 블랙홀을 만들어 8칸 안의 모든 대상을 끌어당깁니다.\n블랙홀에 닿은 대상은 8의 피해를 입고 2초간 구속 III에 걸립니다. (재사용 30초)",
 	"augment.mayhem.cleave": "광역 강타",
 	"augment.mayhem.cleave.desc": "근접 공격 시 대상 주변 2칸의 적에게 30%의 피해를 입힙니다.",
 	"augment.mayhem.insurance_2": "사망 보험 II",
@@ -1245,5 +1245,7 @@
 	"attribute.name.mayhem.acrobat": "곡예사",
 	"attribute.name.mayhem.climb_speed": "오르기 속도",
 	"attribute.name.mayhem.crouch_leap": "높이뛰기",
-	"attribute.name.mayhem.cart_driver": "탈것 속도"
+	"attribute.name.mayhem.cart_driver": "탈것 속도",
+	"subtitles.mayhem.skill.gravity_pull": "중력에 끌려감",
+	"subtitles.mayhem.skill.sandevistan_end": "산데비스탄 해제"
 }

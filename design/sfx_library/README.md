@@ -10,4 +10,5 @@
 | `blade_clash_1.ogg` | 검이 튕기는 소리 | `skill/spin_hit` c4 (칼날 절삭) |
 | `blade_clash_2.ogg` | 검이 튕기는 소리 | `skill/spin_hit_c` c3 (MMO 근접 타격) |
 | `blade_clash_3.ogg` | 검이 튕기는 소리 | `skill/spin_hit_c` c4 (MMO 근접 타격) |
-| `blunt_hit_1.ogg` | 묵직한 타격: 주먹·둔기로 때리는 소리 | `skill/spin_hit_d` c1 (MMO 묵직한 베기) |
+
+사용함: `blunt_hit_1.ogg` → `sounds/ai/skill/cleave.ogg`(광역 강타 적중, 2026-12-13).

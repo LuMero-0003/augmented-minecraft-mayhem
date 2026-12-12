@@ -526,10 +526,8 @@
   "skill.cleave": {
     "sounds": [
       {
-        "name": "minecraft:entity.player.attack.sweep",
-        "type": "event",
-        "volume": 1.0,
-        "pitch": 0.8
+        "name": "mayhem:ai/skill/cleave",
+        "volume": 1.0
       }
     ],
     "subtitle": "subtitles.mayhem.skill.cleave"
@@ -548,10 +546,8 @@
   "skill.gravity_well": {
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.deplete",
-        "type": "event",
-        "volume": 1.0,
-        "pitch": 0.6
+        "name": "mayhem:ai/skill/gravity_well",
+        "volume": 1.0
       }
     ],
     "subtitle": "subtitles.mayhem.skill.gravity_well"
@@ -559,10 +555,8 @@
   "skill.gravity_hit": {
     "sounds": [
       {
-        "name": "minecraft:entity.enderman.teleport",
-        "type": "event",
-        "volume": 0.8,
-        "pitch": 0.6
+        "name": "mayhem:ai/skill/gravity_hit",
+        "volume": 1.0
       }
     ],
     "subtitle": "subtitles.mayhem.skill.gravity_hit"
@@ -581,10 +575,8 @@
   "skill.sandevistan": {
     "sounds": [
       {
-        "name": "minecraft:block.beacon.activate",
-        "type": "event",
-        "volume": 1.0,
-        "pitch": 1.6
+        "name": "mayhem:ai/skill/sandevistan",
+        "volume": 1.0
       }
     ],
     "subtitle": "subtitles.mayhem.skill.sandevistan"
@@ -599,5 +591,23 @@
       }
     ],
     "subtitle": "subtitles.mayhem.skill.time_end"
+  },
+  "skill.gravity_pull": {
+    "sounds": [
+      {
+        "name": "mayhem:ai/skill/gravity_pull",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.gravity_pull"
+  },
+  "skill.sandevistan_end": {
+    "sounds": [
+      {
+        "name": "mayhem:ai/skill/sandevistan_end",
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.sandevistan_end"
   }
 }

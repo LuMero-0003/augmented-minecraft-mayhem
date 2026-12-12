@@ -164,7 +164,8 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 
 			// 7b) 스킬 후처리 연출이 적용된다(셰이더 로드 오류는 runClientGameTest 로그)
 			context.runOnClient(mc -> ClientSettings.get().postEffectLevel = ClientSettings.PostEffectLevel.HIGH);
-			for (String cue : java.util.List.of("crit", "thorns", "lightning", "breath", "teleport", "shadow_step")) {
+			for (String cue : java.util.List.of("crit", "thorns", "lightning", "breath", "teleport", "shadow_step", "sandevistan",
+					"sandevistan_start", "sandevistan_end")) {
 				context.runOnClient(mc -> {
 					com.mayhem.client.fx.VisualCueManager.stop();
 					com.mayhem.client.fx.VisualCueManager.play(cue, 12);

@@ -26,6 +26,10 @@ SKILL_CUES = {
     # 2026-12-12: 순간이동(가운데로 빨려 드는 흐림·보랏빛), 그림자 밟기(연기 어둠·색 빠짐)
     "teleport": dict(shader="warp_tunnel", block="WarpTunnelConfig", tint=[0.62, 0.3, 1.0], frames=8, mode="progress"),
     "shadow_step": dict(shader="shadow_veil", block="ShadowVeilConfig", tint=[0.22, 0.12, 0.3], frames=10, mode="progress"),
+    # 2026-12-13 산데비스탄(사이버펑크 2077 연출 참고): 연한 청록 물들임 + 가속 흐림·색수차·속도선, 시작·종료 순간 물결
+    "sandevistan": dict(shader="sandevistan", block="SandevistanConfig", tint=[0.55, 1.0, 0.92], frames=8, mode="intensity", pulse=1.0),
+    "sandevistan_start": dict(shader="sandevistan_burst", block="SandevistanBurstConfig", tint=[0.55, 1.0, 0.92], frames=10, mode="progress", extra={"Fade": 0.0}),
+    "sandevistan_end": dict(shader="sandevistan_burst", block="SandevistanBurstConfig", tint=[0.55, 1.0, 0.92], frames=10, mode="progress", extra={"Fade": 1.0}),
 }
 
 FRAMES = 16  # VisualCueManager.REVEAL_FRAMES 와 같아야 한다

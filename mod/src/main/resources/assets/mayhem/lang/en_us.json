@@ -1000,7 +1000,7 @@
 	"synergy.mayhem.engineer": "Engineer",
 	"synergy.mayhem.engineer.step.0": "Immune to your own TNT and explosive devices.",
 	"synergy.mayhem.engineer.step.1": "+50% damage from your devices (turrets, mines).",
-	"synergy.mayhem.engineer.step.2": "You can place one more device.",
+	"synergy.mayhem.engineer.step.2": "The turret skill places two turrets. You can place one more landmine.",
 	"attribute.name.mayhem.freeze_resist": "Freeze Damage Reduction",
 	"attribute.name.mayhem.freeze_boost": "Freeze Boost",
 	"attribute.name.mayhem.frozen_armor_pierce": "Armor Pierce vs Frozen",
@@ -1182,7 +1182,7 @@
 	"augment.mayhem.shield_generator": "Shield Generator",
 	"augment.mayhem.shield_generator.desc": "After 5 seconds without taking damage, charge 2 absorption. (Max 4)",
 	"augment.mayhem.gravity_well": "Gravity Well",
-	"augment.mayhem.gravity_well.desc": "[Active] Pull enemies within 8 blocks and apply Slowness III for 2 seconds (Cooldown 30s)",
+	"augment.mayhem.gravity_well.desc": "[Active] Open a black hole at a chosen spot that pulls everything within 8 blocks.\nTargets that touch it take 8 damage and get Slowness III for 2 seconds. (Cooldown 30s)",
 	"augment.mayhem.cleave": "Cleave",
 	"augment.mayhem.cleave.desc": "Melee attacks deal 30% damage to enemies within 2 blocks of the target.",
 	"augment.mayhem.insurance_2": "Death Insurance II",
@@ -1245,5 +1245,7 @@
 	"attribute.name.mayhem.acrobat": "Acrobat",
 	"attribute.name.mayhem.climb_speed": "Climb speed",
 	"attribute.name.mayhem.crouch_leap": "High jump",
-	"attribute.name.mayhem.cart_driver": "Vehicle speed"
+	"attribute.name.mayhem.cart_driver": "Vehicle speed",
+	"subtitles.mayhem.skill.gravity_pull": "Gravity pulls",
+	"subtitles.mayhem.skill.sandevistan_end": "Sandevistan ends"
 }

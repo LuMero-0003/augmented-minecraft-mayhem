@@ -24,6 +24,14 @@ import net.minecraft.world.phys.Vec3;
 /** 시너지 없는 증강 50종의 스킬(2026-12-13). 연출은 바닐라 입자·소리 임시. */
 public final class ExtraSkills {
 	public static final double GRAVITY_RADIUS = 8;
+	public static final double GRAVITY_RANGE = 24;
+	/** 블랙홀 높이(지정 지점 위), 반경 */
+	public static final double GRAVITY_HEIGHT = 1.6;
+	public static final double GRAVITY_HOLE = 0.8;
+	public static final float GRAVITY_DAMAGE = 8F;
+	/** 전체 3초: 0.5초 동안 우주 이펙트가 범위를 감싸고 나머지 2.5초 동안 끌어당긴다 */
+	public static final int GRAVITY_TICKS = 60;
+	public static final int GRAVITY_FORM_TICKS = 10;
 	public static final int GRAVITY_SLOW_TICKS = 40;
 	public static final int THRILL_TICKS = 60;
 	public static final int THRILL_MAX = 3;
@@ -90,41 +98,100 @@ public final class ExtraSkills {
 		return true;
 	}
 
-	/** 중력장(액티브): 8칸 안 적을 끌어당기고 2초 동안 구속 III. */
+	/**
+	 * 중력장(조준형, 2026-12-13 개편): 지정한 곳 1.6칸 위에 블랙홀이 생기고 {@link #GRAVITY_FORM_TICKS} 동안 우주 이펙트가 범위를
+	 * 감싼 뒤, 남은 시간 동안 반경 안 모든 대상을 블랙홀로 끌어당긴다. 블랙홀(반경 {@link #GRAVITY_HOLE}칸)에 닿은 대상은 한 번
+	 * {@link #GRAVITY_DAMAGE} × power 피해 + 구속 III 2초.
+	 */
 	public static boolean gravityWell(Skill.Context c) {
+		if (c.pos() == null) {
+			return false;
+		}
 		ServerPlayer player = c.player();
 		ServerLevel level = player.level();
-		double radius = GRAVITY_RADIUS * c.power();
-		List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(radius),
-				e -> Targets.canHit(player, e) && e.distanceToSqr(player) <= radius * radius);
-		Vec3 center = player.position().add(0, 0.5, 0);
-		for (LivingEntity e : targets) {
-			Vec3 pull = center.subtract(e.position());
-			double distance = pull.length();
-			if (distance > 0.5) {
-				e.setDeltaMovement(pull.normalize().scale(Math.min(distance * 0.3, 2.0)).add(0, 0.25, 0));
-				e.needsSync = true;
-				if (e instanceof ServerPlayer other) {
-					other.connection.send(new ClientboundSetEntityMotionPacket(other));
-				}
-			}
-			e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, GRAVITY_SLOW_TICKS, 2), player);
-			level.sendParticles(ParticleTypes.PORTAL, e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(), 10, 0.3, 0.4, 0.3, 0.5);
-		}
-		for (int i = 0; i < 64; i++) {
-			double angle = Math.PI * 2 * i / 64;
-			level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX() + Math.cos(angle) * radius, player.getY() + 0.2,
-					player.getZ() + Math.sin(angle) * radius, 1, 0, 0.1, 0, 0.01);
-		}
-		level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.6, 0.4, 0.4);
-		Skills.sound(player, ModSounds.SKILL_GRAVITY_WELL, 1F);
-		if (!targets.isEmpty()) {
-			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.SKILL_GRAVITY_HIT, SoundSource.PLAYERS, 0.8F, 1F);
-		}
+		Vec3 center = Vec3.atBottomCenterOf(c.pos()).add(0, GRAVITY_HEIGHT, 0);
+		WELLS.add(new Well(player.getUUID(), level, center, level.getServer().getTickCount(), GRAVITY_DAMAGE * c.power(),
+				new java.util.HashSet<>()));
+		com.mayhem.fx.SkillFx.spawn(level, center, "gravity_well", (float) GRAVITY_RADIUS, GRAVITY_TICKS, null);
+		level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_GRAVITY_WELL, SoundSource.PLAYERS, 1.2F, 1F);
 		Skills.cue(player, "teleport", 10);
 		return true;
 	}
 
+	private record Well(UUID owner, ServerLevel level, Vec3 center, int start, float damage, java.util.Set<UUID> hit) {
+	}
+
+	private static final List<Well> WELLS = new java.util.ArrayList<>();
+
+	public static void register() {
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(ExtraSkills::tickWells);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> WELLS.clear());
+	}
+
+	private static void tickWells(net.minecraft.server.MinecraftServer server) {
+		if (WELLS.isEmpty()) {
+			return;
+		}
+		int now = server.getTickCount();
+		WELLS.removeIf(well -> {
+			int age = now - well.start();
+			ServerPlayer owner = server.getPlayerList().getPlayer(well.owner());
+			if (age >= GRAVITY_TICKS || owner == null || owner.level() != well.level()) {
+				return true;
+			}
+			ServerLevel level = well.level();
+			Vec3 center = well.center();
+			if (age < GRAVITY_FORM_TICKS) {
+				return false;
+			}
+			if (age == GRAVITY_FORM_TICKS) {
+				level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_GRAVITY_PULL, SoundSource.PLAYERS, 1F, 1F);
+			}
+			net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(center, center).inflate(GRAVITY_RADIUS);
+			boolean hitAny = false;
+			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box,
+					e -> Targets.canHit(owner, e) && e.getBoundingBox().getCenter().distanceToSqr(center) <= GRAVITY_RADIUS * GRAVITY_RADIUS)) {
+				Vec3 body = e.getBoundingBox().getCenter();
+				Vec3 pull = center.subtract(body);
+				double distance = pull.length();
+				double reach = GRAVITY_HOLE + Math.max(e.getBbWidth(), e.getBbHeight()) * 0.5;
+				if (distance <= reach) {
+					// 블랙홀 안: 붙잡아 두고 처음 닿은 한 번만 피해
+					e.setDeltaMovement(pull.scale(0.5));
+					if (well.hit().add(e.getUUID())) {
+						SkillService.runGuarded(() -> com.mayhem.combat.AugmentDamage.deal(owner, e,
+								owner.damageSources().indirectMagic(owner, owner), well.damage(), false));
+						e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, GRAVITY_SLOW_TICKS, 2), owner);
+						level.sendParticles(ParticleTypes.REVERSE_PORTAL, body.x, body.y, body.z, 24, 0.3, 0.3, 0.3, 0.3);
+						hitAny = true;
+					}
+				} else {
+					// 가까울수록 빨라진다(0.3 → 0.9칸/tick), 중력은 상쇄
+					double speed = Math.min(distance, 0.3 + 0.6 * (1 - distance / GRAVITY_RADIUS));
+					e.setDeltaMovement(pull.normalize().scale(speed));
+				}
+				e.fallDistance = 0;
+				e.needsSync = true;
+				if (e instanceof ServerPlayer target) {
+					target.connection.send(new ClientboundSetEntityMotionPacket(target));
+				}
+			}
+			if (hitAny) {
+				level.playSound(null, center.x, center.y, center.z, ModSounds.SKILL_GRAVITY_HIT, SoundSource.PLAYERS, 1F, 1F);
+			}
+			if (age % 2 == 0) {
+				// 범위 가장자리에서 블랙홀로 빨려 드는 입자
+				for (int i = 0; i < 6; i++) {
+					double a = level.getRandom().nextDouble() * Math.PI * 2;
+					double y = (level.getRandom().nextDouble() - 0.5) * 2;
+					double r = Math.sqrt(1 - y * y) * GRAVITY_RADIUS;
+					level.sendParticles(ParticleTypes.PORTAL, center.x + Math.cos(a) * r, center.y + y * GRAVITY_RADIUS * 0.6,
+							center.z + Math.sin(a) * r, 0, -Math.cos(a) * r, -y * GRAVITY_RADIUS * 0.6, -Math.sin(a) * r, 0.12);
+				}
+			}
+			return false;
+		});
+	}
 	public static void clear(ServerPlayer player) {
 		THRILL.remove(player.getUUID());
 	}

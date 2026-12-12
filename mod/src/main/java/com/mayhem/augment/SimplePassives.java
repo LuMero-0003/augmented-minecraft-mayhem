@@ -372,9 +372,12 @@ public final class SimplePassives {
 		SkillService.runGuarded(() -> around.forEach(e -> AugmentDamage.deal(attacker, e, attacker.damageSources().playerAttack(attacker),
 				damage, false)));
 		ServerLevel level = (ServerLevel) target.level();
+		// 대상 둘레를 도는 휘두름 궤적 + 반경(2칸)까지 퍼지는 고리(SkillFx cleave), 적중음은 한 번(전용 묵직한 타격음)
+		com.mayhem.fx.SkillFx.spawn(level, target.position().add(0, target.getBbHeight() * 0.5, 0), "cleave", (float) CLEAVE_RADIUS, 9,
+				null);
 		level.sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 1, 0,
 				0, 0, 0);
-		level.playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.SKILL_CLEAVE, SoundSource.PLAYERS, 0.8F, 1F);
+		level.playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.SKILL_CLEAVE, SoundSource.PLAYERS, 1F, 1F);
 	}
 
 	public static void init() {

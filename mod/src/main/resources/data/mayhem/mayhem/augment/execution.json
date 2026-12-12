@@ -1,5 +1,8 @@
 {
   "tier": "diamond",
+  "tags": [
+    "weak_point"
+  ],
   "icon": "mayhem:augment_icon/execution",
   "effects": [
     {

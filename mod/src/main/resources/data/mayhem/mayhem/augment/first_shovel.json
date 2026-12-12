@@ -1,5 +1,6 @@
 {
   "tier": "iron",
+  "mode": "survival",
   "icon": "mayhem:augment_icon/first_shovel",
   "effects": [
     {

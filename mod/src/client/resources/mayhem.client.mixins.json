@@ -9,7 +9,9 @@
 		"LocalPlayerPostEffectsMixin",
 		"MinecraftGlowingMixin",
 		"EnchantmentScreenMixin",
-		"LocalPlayerJumpMixin"
+		"LocalPlayerJumpMixin",
+		"InterpolationStepsAccessor",
+		"SoundEngineTimeWarpMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

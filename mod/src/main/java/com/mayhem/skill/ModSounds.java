@@ -68,6 +68,8 @@ public final class ModSounds {
 	public static final Holder<SoundEvent> SKILL_CLEAVE = register("skill.cleave");
 	public static final Holder<SoundEvent> SKILL_SOUL_ABSORB = register("skill.soul_absorb");
 	public static final Holder<SoundEvent> SKILL_GRAVITY_WELL = register("skill.gravity_well");
+	public static final Holder<SoundEvent> SKILL_SANDEVISTAN_END = register("skill.sandevistan_end");
+	public static final Holder<SoundEvent> SKILL_GRAVITY_PULL = register("skill.gravity_pull");
 	public static final Holder<SoundEvent> SKILL_GRAVITY_HIT = register("skill.gravity_hit");
 	public static final Holder<SoundEvent> SKILL_TIME_SLOW = register("skill.time_slow");
 	public static final Holder<SoundEvent> SKILL_SANDEVISTAN = register("skill.sandevistan");
