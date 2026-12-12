@@ -55,6 +55,10 @@ public final class GroundSlam {
 				}
 				boolean landed = age >= MIN_TICKS && (player.onGround() || player.isInWater() || player.onClimbable());
 				if (landed || age > MAX_TICKS) {
+					// 착지 판정과 낙하 피해 처리 순서가 어긋나도 맞지 않게, 착지 순간에 낙하 거리를 지우고 보호를 다시 건다
+					// (FallGuard는 다시 건 뒤 최소 5 tick 유지, 아직 공중이면 실제 착지까지).
+					player.resetFallDistance();
+					FallGuard.protect(player);
 					SkillService.runGuarded(() -> slam.accept(player, pending.power()));
 					return true;
 				}

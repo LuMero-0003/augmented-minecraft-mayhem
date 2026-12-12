@@ -154,22 +154,77 @@ public final class Pyromancer {
 		if (pets.isEmpty()) {
 			return false;
 		}
+		// 2026-12-12: 동물이 실제로 대상에게 부딪혀야 피해(SlamCast, 최대 SLAM_TICKS 동안 대상 쪽으로 돌진)
+		SlamCast cast = new SlamCast();
+		int end = level.getServer().getTickCount() + SLAM_TICKS;
 		for (Mob pet : pets) {
 			Vec3 to = target.position().subtract(pet.position());
-			pet.setDeltaMovement(to.normalize().scale(Math.min(2.5, 0.6 + to.length() * 0.12)).add(0, 0.35, 0));
+			pet.setDeltaMovement(to.multiply(1, 0, 1).normalize().scale(slamSpeed(to)).add(0, 0.35, 0));
 			pet.needsSync = true;
 			pet.setTarget(target);
 			double attack = pet.getAttributes().hasAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
 					? pet.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) : 2;
 			float damage = (float) (Math.max(2, attack) * 1.5 * c.power());
-			AugmentDamage.deal(player, target, level.damageSources().mobAttack(pet), damage, false);
+			SLAMS.add(new Slam(player.getUUID(), pet, target, damage, end, cast));
 			level.sendParticles(ParticleTypes.CLOUD, pet.getX(), pet.getY() + 0.5, pet.getZ(), 10, 0.3, 0.2, 0.3, 0.05);
 		}
-		target.setDeltaMovement(target.getDeltaMovement().add(target.position().subtract(player.position()).multiply(1, 0, 1)
-				.normalize().scale(0.8)).add(0, 0.3, 0));
-		target.needsSync = true;
-		level.playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.SKILL_BODY_SLAM, SoundSource.PLAYERS, 1F, 1F);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.SKILL_DASH, SoundSource.PLAYERS, 0.7F, 0.8F);
 		return true;
+	}
+
+	/** 몸통박치기 돌진 최대 시간(tick)과 속도(칸/tick, 먼 동물일수록 빠르게) */
+	public static final int SLAM_TICKS = 40;
+
+	private static double slamSpeed(Vec3 to) {
+		return Math.clamp(to.horizontalDistance() / 15, 0.8, 2.0);
+	}
+
+	/** 한 번의 시전: 맞힘 소리는 여러 마리가 맞혀도 한 번 */
+	private static final class SlamCast {
+		boolean hit;
+	}
+
+	private record Slam(UUID owner, Mob pet, LivingEntity target, float damage, int endTick, SlamCast cast) {
+	}
+
+	private static final List<Slam> SLAMS = new ArrayList<>();
+
+	private static void tickSlams(MinecraftServer server, int now) {
+		SLAMS.removeIf(slam -> {
+			Mob pet = slam.pet();
+			LivingEntity target = slam.target();
+			ServerPlayer owner = server.getPlayerList().getPlayer(slam.owner());
+			if (owner == null || now > slam.endTick() || !pet.isAlive() || pet.isRemoved() || !target.isAlive()
+					|| target.isRemoved() || pet.level() != target.level()) {
+				return true;
+			}
+			if (pet.getBoundingBox().inflate(0.4).intersects(target.getBoundingBox())) {
+				ServerLevel level = (ServerLevel) target.level();
+				AugmentDamage.deal(owner, target, level.damageSources().mobAttack(pet), slam.damage(), false);
+				Vec3 push = target.position().subtract(pet.position()).multiply(1, 0, 1);
+				if (push.lengthSqr() > 1.0E-4) {
+					target.setDeltaMovement(target.getDeltaMovement().add(push.normalize().scale(0.8)).add(0, 0.3, 0));
+					target.needsSync = true;
+				}
+				level.sendParticles(ParticleTypes.CLOUD, target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ(), 14,
+						0.4, 0.3, 0.4, 0.08);
+				if (!slam.cast().hit) {
+					slam.cast().hit = true;
+					level.playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.SKILL_BODY_SLAM, SoundSource.PLAYERS,
+							1F, 1F);
+				}
+				return true;
+			}
+			// 대상 쪽으로 계속 돌진(높이 속도는 그대로: 점프·낙하는 물리대로)
+			Vec3 to = target.position().subtract(pet.position());
+			Vec3 flat = to.multiply(1, 0, 1);
+			if (flat.lengthSqr() > 1.0E-4) {
+				Vec3 dash = flat.normalize().scale(slamSpeed(to));
+				pet.setDeltaMovement(dash.x, pet.getDeltaMovement().y, dash.z);
+				pet.needsSync = true;
+			}
+			return false;
+		});
 	}
 
 	/** 조준선 10° 안, range칸 안에서 시야가 닿는 가장 정면의 생명체 */
@@ -188,6 +243,9 @@ public final class Pyromancer {
 		int now = server.getTickCount();
 		ZONES.removeIf(zone -> now >= zone.endTick());
 		BREATHS.removeIf(breath -> now >= breath.endTick());
+		if (!SLAMS.isEmpty()) {
+			tickSlams(server, now);
+		}
 		for (Zone zone : ZONES) {
 			ServerPlayer owner = server.getPlayerList().getPlayer(zone.owner());
 			ServerLevel level = zone.level();

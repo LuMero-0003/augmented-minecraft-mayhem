@@ -4,6 +4,7 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"FishingHookMixin",
+		"FishingRodLureMixin",
 		"MobTargetMixin",
 		"LivingEntityClimbMixin",
 		"EntityWebMixin",

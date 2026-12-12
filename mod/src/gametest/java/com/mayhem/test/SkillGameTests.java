@@ -83,9 +83,11 @@ public class SkillGameTests {
 		player.teleportTo(zombie.getX() - 1.5, zombie.getY(), zombie.getZ());
 		float before = zombie.getHealth();
 		check(helper, SkillService.useActive(player, 0) == SkillService.Result.OK, "shockwave used");
-		// 2026-12-12: 도약 → 내리찍기 → 착지 시 피해(GroundSlam). mock 플레이어는 이동 계산이 없어 착지(onGround)가 켜지지 않으므로 최대 대기 뒤 내리찍는다
+		// 2026-12-12: 도약 → 내리찍기 → 착지 시 피해(GroundSlam). mock 플레이어는 이동 계산이 없으므로 착지를 직접 켠다
+		// (최대 대기 60 tick을 기다리면 다른 테스트가 게임 상태를 바꿔 가끔 실패했다)
 		check(helper, zombie.getHealth() == before, "no damage before landing");
-		helper.runAfterDelay(com.mayhem.skill.GroundSlam.MAX_TICKS + 5, () -> {
+		helper.runAfterDelay(6, () -> player.setOnGround(true));
+		helper.runAfterDelay(9, () -> {
 			check(helper, zombie.getHealth() < before, "shockwave damaged zombie on landing");
 			helper.succeed();
 		});

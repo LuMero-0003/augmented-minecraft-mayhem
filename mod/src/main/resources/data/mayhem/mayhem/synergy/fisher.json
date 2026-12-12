@@ -1,0 +1,14 @@
+{
+  "levels": [
+    {
+      "count": 1,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:fishing_xp",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

@@ -228,7 +228,8 @@ public final class BattleRoyale {
 		if (!isRunning(state) || run.livesOf(uuid) <= 0) {
 			return;
 		}
-		if (source.getEntity() instanceof ServerPlayer killer && killer != victim) {
+		if (com.mayhem.pet.TamerBonus.creditedPlayer(victim.level().getServer(), source.getEntity()) instanceof ServerPlayer killer
+				&& killer != victim) {
 			AugmentService.addXp(killer, state.battleRoyaleSettings().killXp());
 		}
 		int left = run.livesOf(uuid) - 1;

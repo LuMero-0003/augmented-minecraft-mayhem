@@ -1,10 +1,12 @@
 package com.mayhem.pet;
 
 import com.mayhem.Mayhem;
+import com.mayhem.combat.AugmentDamage;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -12,6 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -47,6 +50,7 @@ public final class TamerBonus {
 	}
 
 	public static void register() {
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !ownSkillHit(entity, source));
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
 			if (!(source.getEntity() instanceof LivingEntity attacker) || attacker == entity
 					|| attacker.level().getServer() == null || !peaceful(attacker.level().getServer(), attacker, entity)) {
@@ -62,6 +66,28 @@ public final class TamerBonus {
 				update(server);
 			}
 		});
+		// 소환수·길들인 동물이 처치하면 주인이 처치한 것으로(2026-12-12): 처치 이벤트를 주인을 처치자로 한 번 더 보낸다.
+		// 증강 경험치·조각, 처치 트리거, 클리어 조건, 결과 통계가 모두 이 이벤트를 쓴다.
+		ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((level, killer, killed, source) -> {
+			if (killer instanceof LivingEntity pet && !(killer instanceof Player)) {
+				ServerPlayer owner = creditedPlayer(level.getServer(), pet);
+				if (owner != null && owner != killed) {
+					ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.invoker().afterKilledOtherEntity(level, owner, killed, source);
+				}
+			}
+		});
+	}
+
+	/** 처치·피해를 귀속할 플레이어: 플레이어면 그대로, 소환수·길들인 동물이면 접속 중인 주인. 없으면 null. */
+	public static ServerPlayer creditedPlayer(MinecraftServer server, Entity entity) {
+		if (entity instanceof ServerPlayer player) {
+			return player;
+		}
+		if (!(entity instanceof LivingEntity living) || entity instanceof Player) {
+			return null;
+		}
+		UUID ownerId = owner(living);
+		return ownerId == null ? null : server.getPlayerList().getPlayer(ownerId);
 	}
 
 	static void update(MinecraftServer server) {
@@ -71,9 +97,33 @@ public final class TamerBonus {
 					player.getBoundingBox().inflate(RANGE), e -> !(e instanceof Player))) {
 				if (done.add(entity.getUUID())) {
 					apply(server, entity);
+					regenerate(server, entity);
 				}
 			}
 		}
+	}
+
+	/**
+	 * 주인의 증강·스킬이 자기 소환수·길들인 동물을 맞히면 true(피해 없음, 2026-12-12): 증강 피해({@link AugmentDamage}),
+	 * 주인이 쏜 투사체·던진 도끼 등 간접 피해, 주인이 일으킨 폭발. 주인이 손으로 직접 때리는 근접 공격은 바닐라대로 둔다.
+	 * 주인이 일으킨 번개는 EntityThunderMixin이 막는다.
+	 */
+	public static boolean ownSkillHit(LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
+		if (entity instanceof Player) {
+			return false;
+		}
+		UUID ownerId = owner(entity);
+		if (ownerId == null) {
+			return false;
+		}
+		AugmentDamage.Hit augment = AugmentDamage.current();
+		if (augment != null) {
+			return augment.attacker().getUUID().equals(ownerId);
+		}
+		if (!(source.getEntity() instanceof Player player) || !player.getUUID().equals(ownerId)) {
+			return false;
+		}
+		return source.getDirectEntity() != player || source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION);
 	}
 
 	public static UUID owner(LivingEntity entity) {
@@ -116,6 +166,18 @@ public final class TamerBonus {
 				+ (summon ? com.mayhem.augment.ModAttributes.value(owner, com.mayhem.augment.ModAttributes.SUMMON_HEALTH) : 0));
 		set(entity, Attributes.ATTACK_DAMAGE, owner == null ? 0 : owner.getAttributeValue(DAMAGE)
 				+ (summon ? com.mayhem.augment.ModAttributes.value(owner, com.mayhem.augment.ModAttributes.SUMMON_DAMAGE) : 0));
+	}
+
+	/** 자연 회복(2026-12-12): 주인이 접속 중인 소환수·길들인 동물은 5초 동안 몹에게 맞지 않았으면 1초마다 최대 체력의 2%. */
+	static final float REGEN_FRACTION = 0.02F;
+	static final int REGEN_DELAY_TICKS = 100;
+
+	private static void regenerate(MinecraftServer server, LivingEntity entity) {
+		if (!entity.isAlive() || entity.getHealth() >= entity.getMaxHealth() || creditedPlayer(server, entity) == null
+				|| entity.tickCount - entity.getLastHurtByMobTimestamp() < REGEN_DELAY_TICKS && entity.getLastHurtByMobTimestamp() > 0) {
+			return;
+		}
+		entity.heal(entity.getMaxHealth() * REGEN_FRACTION);
 	}
 
 	private static void raise(LivingEntity entity, Holder<Attribute> attribute, double value) {

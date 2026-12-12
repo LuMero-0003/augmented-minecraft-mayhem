@@ -24,9 +24,17 @@ public class AugmentStatusScreen extends Screen {
 	private static final int REFRESH_TICKS = 40;
 	private static final int LINE = 12;
 
+	/** 목록 첫 줄 높이(제목 아래) */
+	private static final int LIST_TOP = 64 + LINE + 2;
+
 	private String selected;
 	private int ticks;
 	private int knownPlayers = -1;
+	/** 보유 증강·시너지 목록 스크롤(줄 단위, 2026-12-12) */
+	private int augmentScroll;
+	private int synergyScroll;
+	private int augmentRows;
+	private int synergyRows;
 
 	public AugmentStatusScreen() {
 		super(Component.translatable("mayhem.screen.status.title"));
@@ -42,6 +50,10 @@ public class AugmentStatusScreen extends Screen {
 		int y = 30;
 		for (AugmentRosterPayload.Entry entry : players) {
 			Button button = MayhemButton.builder(Component.literal("    " + entry.name()), b -> {
+				if (!entry.name().equals(selected)) {
+					augmentScroll = 0;
+					synergyScroll = 0;
+				}
 				selected = entry.name();
 				rebuildWidgets();
 			}).bounds(8, y, LIST_WIDTH, 18).style(MayhemButton.Style.TAB).selected(entry.name().equals(selected)).build();
@@ -106,7 +118,12 @@ public class AugmentStatusScreen extends Screen {
 		if (entry.owned().isEmpty()) {
 			graphics.text(font, Component.translatable("mayhem.screen.status.none"), left, y, 0xFF808080);
 		}
-		for (AugmentRosterPayload.Owned owned : entry.owned()) {
+		int rows = visibleRows();
+		augmentRows = entry.owned().size();
+		augmentScroll = clampScroll(augmentScroll, augmentRows);
+		scrollbar(graphics, left + columnWidth - 6, augmentScroll, augmentRows);
+		for (AugmentRosterPayload.Owned owned : entry.owned().subList(augmentScroll,
+				Math.min(augmentRows, augmentScroll + rows))) {
 			Identifier id = owned.augment();
 			String key = "augment." + id.getNamespace() + "." + id.getPath();
 			MutableComponent line = Component.translatable(key);
@@ -147,17 +164,30 @@ public class AugmentStatusScreen extends Screen {
 		if (entry.synergies().isEmpty()) {
 			graphics.text(font, Component.translatable("mayhem.screen.status.none"), synergyLeft, y, 0xFF808080);
 		}
-		for (AugmentRosterPayload.Synergy synergy : entry.synergies()) {
+		// 2026-12-12: 켜진 시너지 → 보유 수가 많은 시너지 순. 단계는 현재 모드에서 켜질 수 있는 것만 숫자로
+		boolean battleRoyale = ClientAugmentState.roster().battleRoyale();
+		List<AugmentRosterPayload.Synergy> synergies = entry.synergies().stream()
+				.sorted(java.util.Comparator.comparing((AugmentRosterPayload.Synergy s) -> !s.anyActive())
+						.thenComparing(java.util.Comparator.comparingInt(AugmentRosterPayload.Synergy::count).reversed()))
+				.toList();
+		synergyRows = synergies.size();
+		synergyScroll = clampScroll(synergyScroll, synergyRows);
+		scrollbar(graphics, synergyLeft + columnWidth - 6, synergyScroll, synergyRows);
+		for (AugmentRosterPayload.Synergy synergy : synergies.subList(synergyScroll,
+				Math.min(synergyRows, synergyScroll + rows))) {
 			Identifier id = synergy.synergy();
 			String key = "synergy." + id.getNamespace() + "." + id.getPath();
 			boolean active = synergy.anyActive();
 			MutableComponent line = Component.translatable(key).append(" (" + synergy.count() + ")  ");
-			// 누적 적용: 켜진 단계는 노랑, 꺼진 단계는 회색. 모드 전용 단계는 BR/야생 표시
-			for (int i = 0; i < synergy.steps().size(); i++) {
-				AugmentRosterPayload.Step step = synergy.steps().get(i);
-				String mark = step.mode() == 2 ? "BR" : step.mode() == 1 ? "S" : "";
-				line.append(Component.literal((i > 0 ? " / " : "") + step.count() + mark)
+			// 누적 적용: 켜진 단계는 노랑, 꺼진 단계는 회색. 다른 모드 전용 단계는 숨긴다
+			boolean first = true;
+			for (AugmentRosterPayload.Step step : synergy.steps()) {
+				if (step.mode() == (battleRoyale ? 1 : 2)) {
+					continue;
+				}
+				line.append(Component.literal((first ? "" : " / ") + step.count())
 						.withColor(step.active() ? com.mayhem.client.AugmentText.STEP_ACTIVE : 0xFF707070));
+				first = false;
 			}
 			boolean penalty = com.mayhem.client.AugmentText.PENALTY_SYNERGIES.contains(id.getPath());
 			graphics.text(font, line, synergyLeft, y, penalty ? com.mayhem.client.AugmentText.PENALTY
@@ -169,6 +199,42 @@ public class AugmentStatusScreen extends Screen {
 			hoverTooltip(graphics, synergyLeft, y, columnWidth, tip);
 			y += LINE;
 		}
+	}
+
+	private int visibleRows() {
+		return Math.max(1, (height - 10 - LIST_TOP) / LINE);
+	}
+
+	private int clampScroll(int scroll, int total) {
+		return Math.max(0, Math.min(scroll, total - visibleRows()));
+	}
+
+	/** 목록이 넘칠 때만 오른쪽 가는 막대 */
+	private void scrollbar(GuiGraphicsExtractor graphics, int x, int scroll, int total) {
+		int rows = visibleRows();
+		if (total <= rows) {
+			return;
+		}
+		int trackH = rows * LINE;
+		int barH = Math.max(10, trackH * rows / total);
+		int barY = LIST_TOP + (trackH - barH) * scroll / Math.max(1, total - rows);
+		graphics.fill(x, barY, x + 2, barY + barH, MayhemUi.TEXT_MUTED);
+	}
+
+	@Override
+	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+		int left = LIST_WIDTH + 20;
+		int columnWidth = (width - left - 10) / 2;
+		int step = scrollY > 0 ? -1 : 1;
+		if (mx >= left && mx < left + columnWidth) {
+			augmentScroll = clampScroll(augmentScroll + step, augmentRows);
+			return true;
+		}
+		if (mx >= left + columnWidth) {
+			synergyScroll = clampScroll(synergyScroll + step, synergyRows);
+			return true;
+		}
+		return super.mouseScrolled(mx, my, scrollX, scrollY);
 	}
 
 	/** 첫 줄(제목) 아래에 한 줄씩, 긴 줄은 접는다. */

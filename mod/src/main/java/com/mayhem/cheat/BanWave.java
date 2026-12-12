@@ -69,7 +69,7 @@ public final class BanWave {
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (Companion.is(entity, KIND)) {
-				if (source.getEntity() instanceof ServerPlayer killer) {
+				if (com.mayhem.pet.TamerBonus.creditedPlayer(entity.level().getServer(), source.getEntity()) instanceof ServerPlayer killer) {
 					AugmentService.addFragments(killer, REWARD);
 					killer.sendSystemMessage(Component.translatable("mayhem.ban_wave.killed", REWARD)
 							.withStyle(ChatFormatting.GOLD), false);

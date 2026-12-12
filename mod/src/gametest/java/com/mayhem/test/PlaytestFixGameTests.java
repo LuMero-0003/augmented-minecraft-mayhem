@@ -137,9 +137,29 @@ public class PlaytestFixGameTests {
 		AugmentService.giveAugment(player, id("vampiric_strike"), 1);
 		player.setHealth(4);
 		Pig pig = helper.spawn(EntityTypes.PIG, new BlockPos(2, 2, 2));
-		SkillService.runGuarded(() -> pig.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 8));
+		SkillService.runGuarded(() -> pig.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 4)); // 치명타(×1.5)가 터져도 돼지(체력 10)가 살아 있어야 피해 후 이벤트가 온다
 		check(helper, player.getHealth() > 4, "lifesteal healed from skill damage: " + player.getHealth());
 		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void ownSkillsSparePetsAndPetKillsCreditOwner(GameTestHelper helper) {
+		ServerPlayer player = start(helper);
+		var wolf = helper.spawn(EntityTypes.WOLF, new BlockPos(2, 2, 2));
+		wolf.tame(player);
+		float before = wolf.getHealth();
+		// 주인의 증강 피해는 들어가지 않는다
+		check(helper, !com.mayhem.combat.AugmentDamage.deal(player, wolf, helper.getLevel().damageSources().playerAttack(player), 4,
+				false), "augment damage must not hurt own pet");
+		check(helper, wolf.getHealth() == before, "pet health unchanged: " + wolf.getHealth());
+		// 소환수·길들인 동물의 처치는 주인의 처치(증강 경험치)
+		var zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(3, 2, 3));
+		int xp = AugmentService.data(player).xp();
+		net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.invoker()
+				.afterKilledOtherEntity(helper.getLevel(), wolf, zombie, helper.getLevel().damageSources().mobAttack(wolf));
+		zombie.discard();
+		check(helper, AugmentService.data(player).xp() > xp, "pet kill gives owner augment xp");
 		helper.succeed();
 	}
 

@@ -176,9 +176,11 @@ public final class Companions {
 			bear.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.3);
 			mob = bear;
 		}
-		mob.setHealth(mob.getMaxHealth());
 		mob.setPersistenceRequired();
 		mob.setAttached(Companion.ATTACHMENT, new Companion(player.getUUID(), kind.id));
+		// 조련사·소환사 체력 보너스를 먼저 붙이고 가득 채운다(예전에는 보너스가 1초 뒤 붙어 덜 찬 채로 소환됐다)
+		TamerBonus.apply(level.getServer(), mob);
+		mob.setHealth(mob.getMaxHealth());
 		mob.snapTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0);
 		summoning = true;
 		try {

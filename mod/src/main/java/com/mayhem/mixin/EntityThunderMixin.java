@@ -18,6 +18,13 @@ public abstract class EntityThunderMixin {
 			ci.cancel();
 			return;
 		}
+		// 내가 일으킨 번개는 내 소환수·길들인 동물을 맞히지 않는다(2026-12-12)
+		if (bolt.getCause() != null && (Object) this instanceof net.minecraft.world.entity.LivingEntity living
+				&& !((Object) this instanceof net.minecraft.world.entity.player.Player)
+				&& bolt.getCause().getUUID().equals(com.mayhem.pet.TamerBonus.owner(living))) {
+			ci.cancel();
+			return;
+		}
 		com.mayhem.combat.DamageCredit.noteLightning((Entity) (Object) this, bolt.getCause());
 	}
 }

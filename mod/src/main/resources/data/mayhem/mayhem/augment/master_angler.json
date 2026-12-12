@@ -2,7 +2,8 @@
   "tier": "gold",
   "tags": [
     "merchant",
-    "wanderer"
+    "wanderer",
+    "fisher"
   ],
   "icon": "mayhem:augment_icon/master_angler",
   "effects": [
@@ -10,6 +11,11 @@
       "type": "attribute",
       "attribute": "minecraft:luck",
       "amount": 2
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:fishing_lure",
+      "amount": 10
     },
     {
       "type": "attribute",

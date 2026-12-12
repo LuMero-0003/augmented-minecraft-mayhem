@@ -50,6 +50,10 @@ public final class ModAttributes {
 	public static final Holder<Attribute> SPECIAL_FISH = server("special_fish", 1);
 	public static final Holder<Attribute> SELL_GOLD = server("sell_gold", 1);
 	public static final Holder<Attribute> SELL_FISH = server("sell_fish", 1);
+	/** 강태공: 입질까지 걸리는 시간 감소(초, 바닐라 미끼 인챈트 1레벨 = 5초와 같은 단위) */
+	public static final Holder<Attribute> FISHING_LURE = server("fishing_lure", 30);
+	/** 낚시꾼 시너지: 낚을 때마다 증강 경험치 = 광석 경험치(xp_rules.ore_mined) × 값 */
+	public static final Holder<Attribute> FISHING_XP = server("fishing_xp", 10);
 	public static final Holder<Attribute> COLLECTOR = server("collector", 10);
 	public static final Holder<Attribute> STRUCTURE_XP = server("structure_xp", 1000);
 	public static final Holder<Attribute> WANDERER_RADIUS_CUT = server("wanderer_radius_cut", 1000);
