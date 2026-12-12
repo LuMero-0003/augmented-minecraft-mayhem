@@ -6,7 +6,6 @@ import com.mayhem.augment.AugmentRegistry;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.augment.PlayerAugmentData;
 import com.mayhem.augment.TierWeights;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -132,7 +131,7 @@ final class AugmentCommands {
 
 	private static int giveXp(CommandContext<CommandSourceStack> ctx, int amount) throws CommandSyntaxException {
 		Collection<ServerPlayer> targets = EntityArgument.getPlayers(ctx, "targets");
-		if (GameState.get(ctx.getSource().getServer()).phase() != GamePhase.RUNNING) {
+		if (!GameState.get(ctx.getSource().getServer()).isPlaying()) {
 			ctx.getSource().sendFailure(Component.translatable(AugmentService.Result.NOT_RUNNING.translationKey()));
 			return 0;
 		}

@@ -2,7 +2,6 @@ package com.mayhem.augment;
 
 import com.mayhem.Mayhem;
 import com.mayhem.game.ClearSettings;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -92,7 +91,7 @@ public final class EmeraldUnlocks {
 
 	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			if (server.getTickCount() % 20 == 0 && GameState.get(server).phase() == GamePhase.RUNNING) {
+			if (server.getTickCount() % 20 == 0 && GameState.get(server).isPlaying()) {
 				server.getPlayerList().getPlayers().forEach(EmeraldUnlocks::tick);
 			}
 		});

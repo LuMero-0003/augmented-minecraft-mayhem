@@ -1,7 +1,6 @@
 package com.mayhem.augment;
 
 import com.mayhem.Mayhem;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import java.util.Map;
 import net.minecraft.advancements.AdvancementHolder;
@@ -27,7 +26,7 @@ public final class ModAdvancements {
 
 	public static void check(ServerPlayer player, PlayerAugmentData data) {
 		MinecraftServer server = player.level().getServer();
-		if (GameState.get(server).phase() != GamePhase.RUNNING) {
+		if (!GameState.get(server).isPlaying()) {
 			return;
 		}
 		boolean diamond = false;

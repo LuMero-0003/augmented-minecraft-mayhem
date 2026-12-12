@@ -3,7 +3,6 @@ package com.mayhem.explore;
 import com.mayhem.Mayhem;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.augment.ModAttributes;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -75,7 +74,7 @@ public final class Discoveries {
 				return;
 			}
 			GameState state = GameState.get(server);
-			if (state.phase() != GamePhase.RUNNING) {
+			if (!state.isPlaying()) {
 				return;
 			}
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {

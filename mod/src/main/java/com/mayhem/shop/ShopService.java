@@ -2,7 +2,6 @@ package com.mayhem.shop;
 
 import com.mayhem.Mayhem;
 import com.mayhem.augment.AugmentService;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import com.mayhem.network.ShopStatePayload;
 import java.util.Comparator;
@@ -68,7 +67,7 @@ public final class ShopService {
 	/** 게임 진행 중에만 구매 가능. 조각이 모자라거나 품목이 없으면 아무것도 바꾸지 않는다. */
 	public static AugmentService.Result buy(ServerPlayer player, Identifier id) {
 		MinecraftServer server = player.level().getServer();
-		if (GameState.get(server).phase() != GamePhase.RUNNING) {
+		if (!GameState.get(server).isPlaying()) {
 			return AugmentService.Result.NOT_RUNNING;
 		}
 		Optional<ShopEntry> entry = get(server, id);
@@ -218,7 +217,7 @@ public final class ShopService {
 					holder.value().reward().type() != ShopEntry.Type.ITEM ? ItemStack.EMPTY
 							: itemOf(holder.value().reward()).map(ItemStack::new).orElse(ItemStack.EMPTY));
 		}).toList();
-		return new ShopStatePayload(open, GameState.get(server).phase() == GamePhase.RUNNING,
+		return new ShopStatePayload(open, GameState.get(server).isPlaying(),
 				AugmentService.data(player).fragments(), list);
 	}
 }

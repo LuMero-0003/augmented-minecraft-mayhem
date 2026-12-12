@@ -3,7 +3,6 @@ package com.mayhem.monster;
 import com.mayhem.Mayhem;
 import com.mayhem.augment.effect.AttributeEffect;
 import com.mayhem.augment.effect.AugmentEffect;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import java.util.ArrayList;
 import java.util.List;
@@ -115,7 +114,7 @@ public final class MonsterAugments {
 		GameState state = GameState.get(server);
 		MonsterRules rules = state.monsterRules();
 		// M7: 평화로움에서는 강화하지 않는다(다른 난이도는 같은 규칙, 수치는 관리자 메뉴로 조정)
-		if (state.phase() != GamePhase.RUNNING || state.battleRoyale() || !rules.enabled()
+		if (!state.isPlaying() || state.battleRoyale() || !rules.enabled()
 				|| mob.level().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
 			return;
 		}

@@ -778,5 +778,6 @@
 	"mayhem.admin.picker.all": "전체",
 	"mayhem.admin.picker.no_synergy": "시너지 없음",
 	"mayhem.admin.picker.count": "%s개",
-	"mayhem.admin.picker.empty": "맞는 증강이 없습니다"
+	"mayhem.admin.picker.empty": "맞는 증강이 없습니다",
+	"mayhem.clear.continue": "대기실로 돌아가기 전까지 증강·상점·스킬을 계속 쓰며 플레이할 수 있습니다."
 }

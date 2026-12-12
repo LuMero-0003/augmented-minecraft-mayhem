@@ -162,9 +162,18 @@ public final class GameState extends SavedData {
 		setDirty();
 	}
 
-	/** 매 서버 tick 호출. RUNNING일 때만 시간이 흐른다. */
+	/**
+	 * 게임 플레이(증강·경험치·스킬·상점·몬스터 강화)가 동작하는지. 진행 중이거나, 야생 모드에서 클리어로
+	 * 끝났지만 아직 대기실로 돌아가지 않은 뒤풀이(2026-12-12 결정). 배틀로얄은 우승자가 나오면 멈춘다.
+	 * 클리어 판정·결과 통계는 RUNNING만 본다.
+	 */
+	public boolean isPlaying() {
+		return phase == GamePhase.RUNNING || (phase == GamePhase.ENDED && !battleRoyale);
+	}
+
+	/** 매 서버 tick 호출. 게임 플레이 중일 때만 시간이 흐른다. */
 	public void tickRunning() {
-		if (phase == GamePhase.RUNNING) {
+		if (isPlaying()) {
 			elapsedTicks++;
 			setDirty();
 		}
@@ -245,7 +254,7 @@ public final class GameState extends SavedData {
 		setDirty();
 	}
 
-	/** 클리어로 게임 종료. 증강 획득·몬스터 시간도 멈춘다. */
+	/** 클리어로 게임 종료. 클리어 판정은 멈추고, 야생 모드는 대기실로 돌아갈 때까지 계속 플레이한다({@link #isPlaying}). */
 	public void end() {
 		phase = GamePhase.ENDED;
 		setDirty();

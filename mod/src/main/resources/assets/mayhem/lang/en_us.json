@@ -778,5 +778,6 @@
 	"mayhem.admin.picker.all": "All",
 	"mayhem.admin.picker.no_synergy": "No synergy",
 	"mayhem.admin.picker.count": "%s",
-	"mayhem.admin.picker.empty": "No matching augments"
+	"mayhem.admin.picker.empty": "No matching augments",
+	"mayhem.clear.continue": "Keep playing with augments, the shop and skills until the game returns to the lobby."
 }

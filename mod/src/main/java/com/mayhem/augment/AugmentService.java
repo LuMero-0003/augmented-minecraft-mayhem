@@ -4,7 +4,6 @@ import com.mayhem.Mayhem;
 import com.mayhem.augment.effect.AttributeEffect;
 import com.mayhem.augment.effect.AugmentEffect;
 import com.mayhem.augment.effect.RerollTicketsEffect;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import com.mayhem.network.AugmentNetworking;
 import java.util.ArrayList;
@@ -104,7 +103,7 @@ public final class AugmentService {
 	public static int addXp(ServerPlayer player, int amount) {
 		MinecraftServer server = player.level().getServer();
 		GameState state = GameState.get(server);
-		if (amount <= 0 || state.phase() != GamePhase.RUNNING) {
+		if (amount <= 0 || !state.isPlaying()) {
 			return 0;
 		}
 		XpRules rules = state.xpRules();
@@ -133,7 +132,7 @@ public final class AugmentService {
 	/** 열린 후보가 있으면 그대로 두고, 없으면 선택권 1개를 써서 새 후보를 만든다. */
 	public static Result open(ServerPlayer player) {
 		MinecraftServer server = player.level().getServer();
-		if (GameState.get(server).phase() != GamePhase.RUNNING) {
+		if (!GameState.get(server).isPlaying()) {
 			return Result.NOT_RUNNING;
 		}
 		PlayerAugmentData data = data(player);
@@ -207,7 +206,7 @@ public final class AugmentService {
 	public static boolean openEmerald(ServerPlayer player, Identifier augment) {
 		PlayerAugmentData data = data(player);
 		if (data.offer().isPresent() || CombatTracker.inCombat(player)
-				|| GameState.get(player.level().getServer()).phase() != GamePhase.RUNNING) {
+				|| !GameState.get(player.level().getServer()).isPlaying()) {
 			return false;
 		}
 		save(player, data.withSeen(Set.of(augment)).withOffer(Optional.of(
@@ -411,7 +410,7 @@ public final class AugmentService {
 	public static int catchUp(ServerPlayer player, java.util.Collection<ServerPlayer> others) {
 		MinecraftServer server = player.level().getServer();
 		GameState state = GameState.get(server);
-		if (state.phase() != GamePhase.RUNNING) {
+		if (!state.isPlaying()) {
 			return 0;
 		}
 		int average = (int) others.stream()

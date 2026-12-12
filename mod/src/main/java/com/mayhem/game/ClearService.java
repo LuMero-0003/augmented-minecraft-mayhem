@@ -205,6 +205,11 @@ public final class ClearService {
 		GameState.get(server).end();
 		Mayhem.LOGGER.info("Game cleared: {}", message.getString());
 		server.getPlayerList().broadcastSystemMessage(message, false);
+		if (GameState.get(server).isPlaying()) {
+			// 야생 모드 뒤풀이: 대기실로 돌아가기 전까지 증강·상점·스킬을 계속 쓴다
+			server.getPlayerList().broadcastSystemMessage(
+					Component.translatable("mayhem.clear.continue").withStyle(net.minecraft.ChatFormatting.GRAY), false);
+		}
 		GameResults.broadcast(server, message);
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			player.level().playSound(null, player.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,

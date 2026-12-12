@@ -91,7 +91,7 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.getInput().pressKey(AugmentKeys.STATUS);
 			context.waitForScreen(AugmentStatusScreen.class);
 			context.waitFor(mc -> ClientAugmentState.roster().players().size() == 1
-					&& ClientAugmentState.roster().players().getFirst().owned().size() == 1);
+					&& !ClientAugmentState.roster().players().getFirst().owned().isEmpty());
 			context.waitTicks(2);
 			context.takeScreenshot(TestScreenshotOptions.of("status_screen"));
 			// 툴팁: 증강(이름 + 설명 줄, 등급 문구 없음, 야생에서는 배틀로얄 추가 효과 숨김), 시너지(단계별 줄·활성 색)
@@ -197,14 +197,21 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			int ownedBefore = world.getServer().computeOnServer(s -> data(s).owned().size());
 			// 증강 선택기: 선택 버튼(플레이어 탭 y=78, 폭 176) → 시너지 카테고리 → 검색 → 클릭으로 선택
 			double pickerGui = context.computeOnClient(mc -> mc.getWindow().getGuiScale());
-			// (테스트 마우스 입력은 바닐라 버튼에 왼쪽 클릭으로 인식되지 않아 이름으로 누른다)
-			String pickerLabel = context.computeOnClient(mc -> mc.gui.screen().children().stream()
+			// 실제 왼쪽 클릭(26.4 SDL3: 왼쪽 = 1)으로 연다
+			int[] pickerButton = context.computeOnClient(mc -> mc.gui.screen().children().stream()
 					.filter(w -> w instanceof net.minecraft.client.gui.components.Button b && b.getY() == 78 && b.getWidth() == 176)
-					.map(w -> ((net.minecraft.client.gui.components.Button) w).getMessage().getString())
-					.findFirst().orElseThrow());
-			context.clickScreenButton(pickerLabel);
+					.map(w -> (net.minecraft.client.gui.components.Button) w)
+					.map(b -> new int[] {b.getX() + b.getWidth() / 2, b.getY() + 9}).findFirst().orElseThrow());
+			context.getInput().setCursorPos(pickerButton[0] * pickerGui, pickerButton[1] * pickerGui);
+			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitForScreen(com.mayhem.client.screen.AugmentPickerScreen.class);
-			context.runOnClient(mc -> ((com.mayhem.client.screen.AugmentPickerScreen) mc.gui.screen()).selectCategory("miner"));
+			// 카테고리 목록에서 광부 줄을 실제로 클릭(카테고리 x = 왼쪽 + 10, 줄 = 위 16 + 44 + 12 × 순서)
+			int[] minerRow = context.computeOnClient(mc -> {
+				var picker = (com.mayhem.client.screen.AugmentPickerScreen) mc.gui.screen();
+				return new int[] {(picker.width - 420) / 2 + 40, 16 + 44 + 12 * picker.categoryIndex("miner") + 5};
+			});
+			context.getInput().setCursorPos(minerRow[0] * pickerGui, minerRow[1] * pickerGui);
+			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitTicks(2);
 			context.takeScreenshot(TestScreenshotOptions.of("admin_picker_miner"));
 			require(context.computeOnClient(mc -> {
@@ -219,7 +226,7 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			// 첫 줄 클릭(목록 x = 왼쪽 + 148, y = 위 16 + 44)
 			int[] firstRow = context.computeOnClient(mc -> new int[] {(mc.gui.screen().width - 420) / 2 + 160, 16 + 44 + 5});
 			context.getInput().setCursorPos(firstRow[0] * pickerGui, firstRow[1] * pickerGui);
-			context.getInput().pressMouse(0);
+			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitForScreen(AdminScreen.class);
 			context.clickScreenButton("+A");
 			require(waitServer(context, world, s -> data(s).owned().size() == ownedBefore + 1
@@ -437,21 +444,21 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			int[] stored = context.computeOnClient(mc -> ((com.mayhem.client.screen.ActiveLoadoutScreen) mc.gui.screen()).storageCenter(0));
 			int[] third = context.computeOnClient(mc -> ((com.mayhem.client.screen.ActiveLoadoutScreen) mc.gui.screen()).slotCenter(2));
 			context.getInput().setCursorPos(stored[0] * loadoutGui, stored[1] * loadoutGui);
-			context.getInput().pressMouse(0);
+			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.getInput().setCursorPos(third[0] * loadoutGui, third[1] * loadoutGui);
-			context.getInput().pressMouse(0);
+			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitFor(mc -> com.mayhem.client.ClientSkillState.slots().get(2).augment().equals(Mayhem.id("teleport"))
 					&& com.mayhem.client.ClientSkillState.storage().stream().anyMatch(e -> e.augment().equals(Mayhem.id("berserk"))));
 			int[] first = context.computeOnClient(mc -> ((com.mayhem.client.screen.ActiveLoadoutScreen) mc.gui.screen()).slotCenter(0));
 			int[] end = context.computeOnClient(mc -> ((com.mayhem.client.screen.ActiveLoadoutScreen) mc.gui.screen()).storageEnd());
 			context.getInput().setCursorPos(first[0] * loadoutGui, first[1] * loadoutGui);
-			context.getInput().holdMouse(0);
+			context.getInput().holdMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitTicks(1);
 			context.getInput().setCursorPos((first[0] + 10) * loadoutGui, (first[1] + 10) * loadoutGui);
 			context.waitTicks(1);
 			context.getInput().setCursorPos(end[0] * loadoutGui, end[1] * loadoutGui);
 			context.waitTicks(1);
-			context.getInput().releaseMouse(0);
+			context.getInput().releaseMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitFor(mc -> com.mayhem.client.ClientSkillState.slots().get(0).isEmpty()
 					&& com.mayhem.client.ClientSkillState.storage().size() == 2);
 			context.waitTicks(2);

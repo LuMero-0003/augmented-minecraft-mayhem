@@ -2,7 +2,6 @@ package com.mayhem.augment;
 
 import com.mayhem.Mayhem;
 import com.mayhem.augment.effect.GrantItemEffect;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -158,7 +157,7 @@ public final class ItemGrants {
 	 */
 	static boolean claim(ServerPlayer player, String key) {
 		GameState state = GameState.get(player.level().getServer());
-		if (state.phase() != GamePhase.RUNNING) {
+		if (!state.isPlaying()) {
 			return false;
 		}
 		Granted granted = player.getAttachedOrElse(ATTACHMENT, Granted.EMPTY);
@@ -173,7 +172,7 @@ public final class ItemGrants {
 	/** 아직 이번 게임에 주지 않았으면 지급한다. 인벤토리가 가득 차면 대기열에 둔다. */
 	static void grant(ServerPlayer player, String key, GrantItemEffect effect) {
 		GameState state = GameState.get(player.level().getServer());
-		if (state.phase() != GamePhase.RUNNING) {
+		if (!state.isPlaying()) {
 			return;
 		}
 		Granted granted = player.getAttachedOrElse(ATTACHMENT, Granted.EMPTY);

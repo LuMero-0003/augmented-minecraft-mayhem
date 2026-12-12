@@ -48,6 +48,17 @@ public class ClearGameTests {
 		ClearService.checkStateConditions(server, List.of(a, b));
 		check(helper, state.phase() == GamePhase.ENDED, "co-op clear ends the game, progress "
 				+ state.clearProgress(ClearService.COOP_KEY));
+		// 야생 뒤풀이: 대기실로 돌아가기 전까지 증강 경험치·선택이 계속 동작한다
+		check(helper, state.isPlaying(), "wild mode keeps playing after the clear");
+		int xpBefore = com.mayhem.augment.AugmentService.data(a).xp();
+		com.mayhem.augment.AugmentService.addXp(a, 5);
+		check(helper, com.mayhem.augment.AugmentService.data(a).xp() == xpBefore + 5, "augment xp after the clear");
+		com.mayhem.augment.AugmentService.grantTokens(a, 1);
+		check(helper, com.mayhem.augment.AugmentService.open(a) == com.mayhem.augment.AugmentService.Result.OK,
+				"augment offer opens after the clear");
+		long elapsed = state.elapsedTicks();
+		state.tickRunning();
+		check(helper, state.elapsedTicks() == elapsed + 1, "monster time keeps running after the clear");
 		finish(state);
 		helper.succeed();
 	}

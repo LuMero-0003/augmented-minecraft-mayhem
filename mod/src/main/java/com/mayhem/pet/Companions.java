@@ -1,7 +1,6 @@
 package com.mayhem.pet;
 
 import com.mayhem.Mayhem;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import com.mayhem.mixin.MobAccessor;
 import java.util.EnumMap;
@@ -104,7 +103,7 @@ public final class Companions {
 	private static boolean wanted(ServerPlayer player, Kind kind) {
 		AttributeInstance attr = player.getAttribute(kind.attribute);
 		return attr != null && attr.getValue() > 0 && player.isAlive() && !player.isSpectator()
-				&& GameState.get(player.level().getServer()).phase() == GamePhase.RUNNING;
+				&& GameState.get(player.level().getServer()).isPlaying();
 	}
 
 	public static void tick(ServerPlayer player) {

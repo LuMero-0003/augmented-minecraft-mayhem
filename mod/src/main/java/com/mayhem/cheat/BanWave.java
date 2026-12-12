@@ -2,7 +2,6 @@ package com.mayhem.cheat;
 
 import com.mayhem.Mayhem;
 import com.mayhem.augment.AugmentService;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import com.mayhem.mixin.MobAccessor;
 import com.mayhem.pet.Companion;
@@ -100,7 +99,7 @@ public final class BanWave {
 	private static boolean active(ServerPlayer player) {
 		AttributeInstance attr = player.getAttribute(ATTRIBUTE);
 		return attr != null && attr.getValue() > 0 && player.isAlive() && !player.isSpectator()
-				&& GameState.get(player.level().getServer()).phase() == GamePhase.RUNNING;
+				&& GameState.get(player.level().getServer()).isPlaying();
 	}
 
 	static void tick(ServerPlayer player) {

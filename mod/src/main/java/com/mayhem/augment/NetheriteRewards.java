@@ -1,7 +1,6 @@
 package com.mayhem.augment;
 
 import com.mayhem.Mayhem;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import java.util.List;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -59,7 +58,7 @@ public final class NetheriteRewards {
 
 	public static void onDeath(LivingEntity entity) {
 		if (!entity.getType().builtInRegistryHolder().is(BOSSES) || !(entity.level() instanceof ServerLevel level)
-				|| GameState.get(level.getServer()).phase() != GamePhase.RUNNING) {
+				|| !GameState.get(level.getServer()).isPlaying()) {
 			return;
 		}
 		Identifier boss = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
@@ -84,7 +83,7 @@ public final class NetheriteRewards {
 	}
 
 	public static InteractionResult useIngot(ServerPlayer player) {
-		if (GameState.get(player.level().getServer()).phase() != GamePhase.RUNNING || player.isSpectator()) {
+		if (!GameState.get(player.level().getServer()).isPlaying() || player.isSpectator()) {
 			return InteractionResult.PASS;
 		}
 		PlayerAugmentData data = AugmentService.data(player);

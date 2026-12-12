@@ -88,6 +88,7 @@ public class BattleRoyaleGameTests {
 		ServerLivingEntityEvents.AFTER_DEATH.invoker().afterDeath(b, a.damageSources().playerAttack(a));
 		check(helper, state.battleRoyaleRun().aliveCount() == 1, "eliminated at zero lives");
 		check(helper, state.phase() == GamePhase.ENDED, "last one standing ends the game");
+		check(helper, !state.isPlaying(), "battle royale stops playing after the win");
 		check(helper, state.winners().equals(List.of(a.getPlainTextName())), "winner recorded " + state.winners());
 		finish(server);
 		helper.succeed();

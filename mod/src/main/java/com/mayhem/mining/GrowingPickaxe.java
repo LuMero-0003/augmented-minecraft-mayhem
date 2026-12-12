@@ -1,7 +1,6 @@
 package com.mayhem.mining;
 
 import com.mayhem.Mayhem;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import com.mayhem.item.ModItems;
 import java.util.ArrayList;
@@ -41,7 +40,7 @@ public final class GrowingPickaxe {
 	public static void register() {
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
 			if (player instanceof ServerPlayer serverPlayer && state.is(MiningBonus.ORES)
-					&& GameState.get(serverPlayer.level().getServer()).phase() == GamePhase.RUNNING
+					&& GameState.get(serverPlayer.level().getServer()).isPlaying()
 					&& serverPlayer.getMainHandItem().has(ModItems.GROWING_PICKAXE)
 					&& serverPlayer.getRandom().nextFloat() < GROW_CHANCE) {
 				grow(serverPlayer);

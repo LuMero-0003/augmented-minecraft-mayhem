@@ -1,7 +1,6 @@
 package com.mayhem.skill;
 
 import com.mayhem.Mayhem;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import java.util.Comparator;
 import java.util.Optional;
@@ -37,7 +36,7 @@ public final class KillAura {
 
 	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			if (server.getTickCount() % PERIOD != 0 || GameState.get(server).phase() != GamePhase.RUNNING) {
+			if (server.getTickCount() % PERIOD != 0 || !GameState.get(server).isPlaying()) {
 				return;
 			}
 			server.getPlayerList().getPlayers().forEach(KillAura::tick);

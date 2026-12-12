@@ -7,7 +7,6 @@ import com.mayhem.augment.AugmentService;
 import com.mayhem.augment.effect.ActiveEffect;
 import com.mayhem.augment.effect.AugmentEffect;
 import com.mayhem.augment.effect.TriggerEffect;
-import com.mayhem.game.GamePhase;
 import com.mayhem.game.GameState;
 import com.mayhem.network.ActiveStatePayload;
 import com.mayhem.network.UseActivePayload;
@@ -114,7 +113,7 @@ public final class SkillService {
 	}
 
 	private static boolean active(ServerPlayer player) {
-		return GameState.get(player.level().getServer()).phase() == GamePhase.RUNNING && !player.isSpectator()
+		return GameState.get(player.level().getServer()).isPlaying() && !player.isSpectator()
 				&& player.isAlive();
 	}
 

@@ -189,8 +189,8 @@ public class ActiveLoadoutScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		// isLeftMouse()는 테스트 입력에서 false가 나와 버튼 번호(0 = 왼쪽)로 본다
-		if (event.button() == 0) {
+		// 26.4는 SDL3 버튼 번호(왼쪽 = 1)를 쓴다. 번호를 직접 비교하지 않는다
+		if (event.isLeftMouse()) {
 			Hit hit = hitAt(event.x(), event.y());
 			if (hit != null) {
 				pressed = hit;

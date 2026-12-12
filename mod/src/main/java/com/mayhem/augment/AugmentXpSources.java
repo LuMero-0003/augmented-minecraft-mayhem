@@ -2,7 +2,6 @@ package com.mayhem.augment;
 
 import com.mayhem.game.GameState;
 import net.minecraft.network.chat.Component;
-import com.mayhem.game.GamePhase;
 import com.mayhem.monster.MonsterAugments;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
@@ -52,7 +51,7 @@ public final class AugmentXpSources {
 					return;
 				}
 				// 강화 몹은 강화 수가 많을수록 높은 확률로 증강 조각 1개
-				if (state.phase() == GamePhase.RUNNING
+				if (state.isPlaying()
 						&& player.getRandom().nextDouble() < state.monsterRules().fragmentChance(augments)) {
 					AugmentService.addFragments(player, 1);
 					player.sendSystemMessage(Component.translatable("mayhem.monster.fragment_drop"), true);

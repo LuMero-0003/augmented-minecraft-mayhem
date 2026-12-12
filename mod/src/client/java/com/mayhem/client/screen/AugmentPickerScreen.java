@@ -153,6 +153,11 @@ public class AugmentPickerScreen extends Screen {
 		return visible;
 	}
 
+	/** 테스트용: 카테고리 목록에서의 줄 번호(스크롤 전). */
+	public int categoryIndex(String tag) {
+		return new ArrayList<>(categories.keySet()).indexOf(tag);
+	}
+
 	/** 테스트용: 카테고리 선택. */
 	public void selectCategory(String tag) {
 		category = tag;
@@ -181,7 +186,7 @@ public class AugmentPickerScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == 0) {
+		if (event.isLeftMouse()) {
 			String clickedCategory = categoryAt(event.x(), event.y());
 			if (clickedCategory != null) {
 				selectCategory(clickedCategory);
