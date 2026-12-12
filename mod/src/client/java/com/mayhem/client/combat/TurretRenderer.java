@@ -15,7 +15,6 @@ import net.minecraft.world.item.Items;
 
 /** 휴대용 포탑: 발사기 블록(아이템 모델)을 바닥에 세워 대상 쪽으로 돌린다(서버가 yRot을 보냄). 전용 모델은 추후. */
 public class TurretRenderer extends EntityRenderer<Turret, TurretRenderer.State> {
-	private static final ItemStack DISPENSER = new ItemStack(Items.DISPENSER);
 	private static final float SCALE = 1.8F;
 
 	public static class State extends ThrownItemRenderState {
@@ -23,6 +22,8 @@ public class TurretRenderer extends EntityRenderer<Turret, TurretRenderer.State>
 	}
 
 	private final ItemModelResolver itemModelResolver;
+	/** 처음 그릴 때 만든다. 렌더러는 리소스 로드 중(아이템 컴포넌트 바인딩 전)에 만들어지므로 그때 ItemStack을 만들면 로드가 실패한다. */
+	private ItemStack dispenser;
 
 	public TurretRenderer(EntityRendererProvider.Context context) {
 		super(context);
@@ -37,7 +38,10 @@ public class TurretRenderer extends EntityRenderer<Turret, TurretRenderer.State>
 	@Override
 	public void extractRenderState(Turret entity, State state, float partialTick) {
 		super.extractRenderState(entity, state, partialTick);
-		itemModelResolver.updateForNonLiving(state.item, DISPENSER, ItemDisplayContext.FIXED, entity);
+		if (dispenser == null) {
+			dispenser = new ItemStack(Items.DISPENSER);
+		}
+		itemModelResolver.updateForNonLiving(state.item, dispenser, ItemDisplayContext.FIXED, entity);
 		state.yaw = entity.getYRot(partialTick);
 	}
 
