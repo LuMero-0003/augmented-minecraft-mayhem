@@ -64,6 +64,8 @@ public class SkillFxRenderer extends EntityRenderer<SkillFx, SkillFxRenderer.Sta
 		Vec3 look = new Vec3(0, 0, 1);
 		/** 내 화면 1인칭에서 내 브레스: 시야를 덜 가리게 흐리게·조금 앞에서 시작. */
 		boolean ownView;
+		/** 따라가는 대상의 키(머리 위 아이콘 높이). */
+		float ownerHeight;
 		/** 엔티티마다 다른 각도(치명타 별·불똥 방향). */
 		int seed;
 	}
@@ -91,6 +93,7 @@ public class SkillFxRenderer extends EntityRenderer<SkillFx, SkillFxRenderer.Sta
 			Vec3 look = owner.getViewVector(partialTick);
 			Vec3 eye = owner.getEyePosition(partialTick);
 			state.look = look;
+			state.ownerHeight = owner.getBbHeight();
 			state.mouth = eye.add(look.scale(0.5)).add(0, -0.2, 0).subtract(state.x, state.y, state.z);
 			Minecraft minecraft = Minecraft.getInstance();
 			state.ownView = owner == minecraft.getCameraEntity() && minecraft.options.getCameraType().isFirstPerson();

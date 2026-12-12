@@ -91,6 +91,11 @@ public class SkillFx extends Entity {
 		if (follow != null && follow.isAlive() && !"grapple".equals(kind())) {
 			setPos(follow.position());
 		}
+		// 따라가던 대상이 사라지거나 죽으면 같이 끝난다(머리 위 아이콘 등)
+		if (!level().isClientSide() && entityData.get(FOLLOW) >= 0 && (follow == null || !follow.isAlive())) {
+			discard();
+			return;
+		}
 		if (!level().isClientSide() && tickCount >= lifetime()) {
 			discard();
 		}

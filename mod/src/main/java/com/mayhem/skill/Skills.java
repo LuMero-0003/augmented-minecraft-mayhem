@@ -124,7 +124,7 @@ public final class Skills {
 		ServerLevel level = player.level();
 		double radius = 5 * power;
 		List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
-				new AABB(player.blockPosition()).inflate(radius), e -> e != player && e.isAlive()
+				new AABB(player.blockPosition()).inflate(radius), e -> com.mayhem.combat.Targets.canHit(player, e)
 						&& e.distanceToSqr(player) <= radius * radius);
 		for (LivingEntity target : targets) {
 			boolean hurt = com.mayhem.combat.AugmentDamage.deal(player, target, player.damageSources().playerAttack(player), 6F * power, false);
@@ -283,7 +283,7 @@ public final class Skills {
 		ServerLevel level = player.level();
 		double radius = 3;
 		List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
-				new AABB(player.blockPosition()).inflate(radius), e -> e != player && e.isAlive()
+				new AABB(player.blockPosition()).inflate(radius), e -> com.mayhem.combat.Targets.canHit(player, e)
 						&& e.distanceToSqr(player) <= radius * radius);
 		for (LivingEntity target : targets) {
 			com.mayhem.combat.AugmentDamage.deal(player, target, player.damageSources().thorns(player), 4F * c.power(), false);

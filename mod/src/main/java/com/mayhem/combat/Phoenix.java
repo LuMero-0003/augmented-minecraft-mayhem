@@ -176,8 +176,7 @@ public final class Phoenix {
 				BURN_RADIUS / 2, 0.02);
 		for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(egg.blockPosition()).inflate(BURN_RADIUS),
 				e -> e != owner && e != egg && e.isAlive() && e.distanceToSqr(egg) <= BURN_RADIUS * BURN_RADIUS
-						&& (e instanceof Enemy && !(e instanceof PhoenixEgg)
-								|| battleRoyale && e instanceof Player other && !other.isSpectator()))) {
+						&& !(e instanceof PhoenixEgg) && Targets.canHit(owner, e))) {
 			target.igniteForSeconds(3);
 		}
 	}

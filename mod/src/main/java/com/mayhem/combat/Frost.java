@@ -115,18 +115,9 @@ public final class Frost {
 		return 0;
 	}
 
-	/** 적: 적대 몹, PVP가 켜진 상황의 다른 플레이어. 주인 소환수·길들인 동물 제외. */
+	/** 증강 대상(Targets.canHit): 모든 생명체, 자신·아군·자기/아군 동물 제외. */
 	public static boolean enemy(ServerPlayer player, LivingEntity e) {
-		if (e == player || !e.isAlive() || e.isSpectator()) {
-			return false;
-		}
-		if (com.mayhem.pet.TamerBonus.owner(e) != null && player.getUUID().equals(com.mayhem.pet.TamerBonus.owner(e))) {
-			return false;
-		}
-		if (e instanceof Player other) {
-			return !other.isCreative() && com.mayhem.game.ClearService.pvpNow(player.level().getServer());
-		}
-		return e instanceof Enemy;
+		return Targets.canHit(player, e);
 	}
 
 	// ---- 스킬 ----
@@ -224,10 +215,13 @@ public final class Frost {
 					ring(level, center, zone.radius(), 0.2);
 				}
 			} else {
-				level.sendParticles(ParticleTypes.SNOWFLAKE, center.x, center.y + 1.5, center.z, 30, zone.radius() * 0.6, 1.0,
+				level.sendParticles(ParticleTypes.SNOWFLAKE, center.x, center.y + 3, center.z, 40, zone.radius() * 0.6, 2.2,
 						zone.radius() * 0.6, 0.15);
-				level.sendParticles(ParticleTypes.CLOUD, center.x, center.y + 2.5, center.z, 4, zone.radius() * 0.5, 0.3,
+				level.sendParticles(ParticleTypes.CLOUD, center.x, center.y + 6, center.z, 5, zone.radius() * 0.5, 0.3,
 						zone.radius() * 0.5, 0.01);
+				if (now % 10 == 0) {
+					ring(level, center, zone.radius(), 0.2);
+				}
 			}
 			if ((zone.endTick() - now) % zone.period() != 0) {
 				return false;

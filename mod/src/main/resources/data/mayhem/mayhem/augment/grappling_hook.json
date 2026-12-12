@@ -1,7 +1,8 @@
 {
   "tier": "gold",
   "tags": [
-    "engineer"
+    "engineer",
+    "explorer"
   ],
   "icon": "mayhem:augment_icon/grappling_hook",
   "effects": [

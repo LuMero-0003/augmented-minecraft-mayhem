@@ -34,7 +34,15 @@ public final class KillAura {
 	private KillAura() {
 	}
 
+	/** 플레이어가 먼저 때린 비적대 생명체(동물·주민 등) → 때린 플레이어들. 킬 오라는 적대 몹·플레이어 말고는 여기 있는 대상만 친다. */
+	private static final java.util.Map<LivingEntity, java.util.Set<java.util.UUID>> PROVOKED = new java.util.WeakHashMap<>();
+
 	public static void register() {
+		com.mayhem.combat.DamageCredit.DEALT.register(hit -> {
+			if (!(hit.target() instanceof Enemy) && !(hit.target() instanceof ServerPlayer)) {
+				PROVOKED.computeIfAbsent(hit.target(), k -> new java.util.HashSet<>()).add(hit.attacker().getUUID());
+			}
+		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % PERIOD != 0 || !GameState.get(server).isPlaying()) {
 				return;
@@ -56,19 +64,18 @@ public final class KillAura {
 		target(player).ifPresent(target -> strike(player, target, (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * ratio)));
 	}
 
-	/** 우선순위: (플레이어 우선 속성이면) 플레이어 → 적대 몹, 각각 가장 가까운 것. */
+	/**
+	 * 대상: 증강 대상(Targets.canHit) 중 적대 몹, 플레이어(플레이어 우선 속성이 있을 때만), 그리고 이 플레이어가 먼저 때린 동물·주민 등.
+	 * 우선순위 Targets.PRIORITY, 같은 순위는 가까운 것.
+	 */
 	public static Optional<LivingEntity> target(ServerPlayer player) {
 		var box = player.getBoundingBox().inflate(RANGE);
 		var candidates = player.level().getEntitiesOfClass(LivingEntity.class, box, e -> e != player && e.isAlive()
 				&& !e.isSpectator() && player.distanceTo(e) <= RANGE + e.getBbWidth() / 2 && player.hasLineOfSight(e));
-		Comparator<LivingEntity> nearest = Comparator.comparingDouble(player::distanceToSqr);
-		if (value(player, PLAYERS) > 0) {
-			Optional<LivingEntity> enemyPlayer = candidates.stream().filter(e -> e instanceof ServerPlayer).min(nearest);
-			if (enemyPlayer.isPresent()) {
-				return enemyPlayer;
-			}
-		}
-		return candidates.stream().filter(e -> e instanceof Enemy).min(nearest);
+		boolean players = value(player, PLAYERS) > 0;
+		return candidates.stream().filter(e -> com.mayhem.combat.Targets.canHit(player, e) && (e instanceof ServerPlayer ? players
+				: e instanceof Enemy || PROVOKED.getOrDefault(e, java.util.Set.of()).contains(player.getUUID())))
+				.min(com.mayhem.combat.Targets.PRIORITY.thenComparingDouble(player::distanceToSqr));
 	}
 
 	static void strike(ServerPlayer player, LivingEntity target, float damage) {

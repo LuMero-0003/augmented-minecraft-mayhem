@@ -57,14 +57,21 @@ final class SkillFxExtra {
 		switch (s.kind) {
 			case "blizzard" -> {
 				float fade = fadeInOut(s, 5F, 12F);
-				collector.submitCustomGeometry(poseStack, additive(FROST_GROUND), (p, b) -> disc(p, b, s.radius, 0.06F, 0.25F * fade));
-				collector.submitCustomGeometry(poseStack, additive(FROST_RING),
-						(p, b) -> ring(p, b, s.radius - 1.1F, s.radius + 0.1F, 0.08F, 0.55F * fade));
+				// 밝은 지형(눈·모래) 위에서도 보이게 바닥 범위를 진하게, 눈 소용돌이는 6칸 높이까지
+				collector.submitCustomGeometry(poseStack, additive(FROST_GROUND), (p, b) -> disc(p, b, s.radius, 0.06F, 0.5F * fade));
+				collector.submitCustomGeometry(poseStack, additive(FROST_RING), (p, b) -> {
+					ring(p, b, s.radius - 1.1F, s.radius + 0.1F, 0.08F, 0.95F * fade);
+					ring(p, b, s.radius - 0.35F, s.radius + 0.05F, 0.1F, 0.8F * fade);
+				});
 				collector.submitCustomGeometry(poseStack, additive(SNOW_SWIRL), (p, b) -> {
 					float spin = s.time * 0.32F;
+					cylinder(p, b, s.radius * 0.97F, 0.1F, 6.5F, spin * 0.6F, 0.35F * fade);
+					cylinder(p, b, s.radius * 0.7F, 0.3F, 5.5F, -spin * 0.8F + 1F, 0.25F * fade);
 					band(p, b, s.radius * 0.85F, 1.3F, 0.6F, spin, TAU * 0.8F, 0.45F * fade);
-					band(p, b, s.radius * 0.55F, 1.0F, 1.5F, spin * 1.3F + 2F, TAU * 0.7F, 0.4F * fade);
-					band(p, b, s.radius * 0.95F, 0.9F, 2.4F, spin * 0.8F + 4F, TAU * 0.6F, 0.35F * fade);
+					band(p, b, s.radius * 0.55F, 1.0F, 1.7F, spin * 1.3F + 2F, TAU * 0.7F, 0.4F * fade);
+					band(p, b, s.radius * 0.95F, 0.9F, 2.9F, spin * 0.8F + 4F, TAU * 0.6F, 0.38F * fade);
+					band(p, b, s.radius * 0.7F, 1.1F, 4.1F, spin * 1.15F + 1F, TAU * 0.65F, 0.34F * fade);
+					band(p, b, s.radius * 0.9F, 1.0F, 5.3F, spin * 0.9F + 3F, TAU * 0.55F, 0.3F * fade);
 				});
 			}
 			case "frost_zone" -> {
@@ -72,9 +79,9 @@ final class SkillFxExtra {
 				float grow = easeOut(s.time / 12F);
 				float r = s.radius * grow;
 				float pulse = 0.8F + 0.2F * (float) Math.sin(s.time * 0.3F);
-				collector.submitCustomGeometry(poseStack, additive(FROST_GROUND), (p, b) -> disc(p, b, r, 0.07F, 0.32F * fade));
+				// 가장자리 선만(2026-12-13 요청)
 				collector.submitCustomGeometry(poseStack, additive(FROST_RING),
-						(p, b) -> ring(p, b, Math.max(0F, r - 1.5F), r + 0.1F, 0.09F, 0.5F * fade * pulse));
+						(p, b) -> ring(p, b, Math.max(0F, r - 0.3F), r + 0.05F, 0.09F, 0.85F * fade * pulse));
 			}
 			case "meteor" -> meteor(s, poseStack, collector, camera);
 			case "sonic_blast" -> {
@@ -116,8 +123,29 @@ final class SkillFxExtra {
 				}
 			}
 			default -> {
+				if (s.kind.startsWith("icon:") && s.hasMouth) {
+					headIcon(s, poseStack, collector, camera);
+				}
 			}
 		}
+	}
+
+	/** kind "icon:<증강 아이콘 이름>": 따라가는 대상 머리 위에 증강 아이콘(textures/item/augment_icon)을 띄운다(전쟁의 북 적용 중 표시). */
+	private static void headIcon(SkillFxRenderer.State s, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+		Identifier texture = Mayhem.id("textures/item/augment_icon/" + s.kind.substring(5) + ".png");
+		float bob = (float) Math.sin(s.time * 0.15F) * 0.05F;
+		poseStack.pushPose();
+		poseStack.translate(0, s.ownerHeight + 0.75F + bob, 0);
+		poseStack.rotate(camera.orientation);
+		collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(texture), (p, b) -> {
+			Vec3 n = new Vec3(0, 0, 1);
+			float h = 0.3F;
+			solid(p, b, new Vec3(-h, -h, 0), 0, 1, n);
+			solid(p, b, new Vec3(h, -h, 0), 1, 1, n);
+			solid(p, b, new Vec3(h, h, 0), 1, 0, n);
+			solid(p, b, new Vec3(-h, h, 0), 0, 0, n);
+		});
+		poseStack.popPose();
 	}
 
 	// ---------------------------------------------------------------- 메테오
@@ -287,6 +315,29 @@ final class SkillFxExtra {
 			vertex(pose, buffer, c1 * outer, y, s1 * outer, f1, 1, b1, 0, -1, 0);
 			vertex(pose, buffer, c1 * inner, y, s1 * inner, f1, 0, b1, 0, -1, 0);
 			vertex(pose, buffer, c0 * inner, y, s0 * inner, f0, 0, b0, 0, -1, 0);
+		}
+	}
+
+	/** 세로 원통 벽(양면): y0~y1, 텍스처 세로 = 높이(가운데가 밝은 띠 텍스처라 위아래가 흐려진다). */
+	private static void cylinder(PoseStack.Pose pose, VertexConsumer buffer, float radius, float y0, float y1, float spin, float bright) {
+		if (bright <= 0.01F) {
+			return;
+		}
+		int segments = 96;
+		for (int i = 0; i < segments; i++) {
+			float a0 = i * TAU / segments + spin;
+			float a1 = (i + 1) * TAU / segments + spin;
+			float u0 = i / (float) segments;
+			float u1 = (i + 1) / (float) segments;
+			float c0 = (float) Math.cos(a0), s0 = (float) Math.sin(a0), c1 = (float) Math.cos(a1), s1 = (float) Math.sin(a1);
+			vertex(pose, buffer, c0 * radius, y0, s0 * radius, u0, 0, bright, c0, 0, s0);
+			vertex(pose, buffer, c1 * radius, y0, s1 * radius, u1, 0, bright, c1, 0, s1);
+			vertex(pose, buffer, c1 * radius, y1, s1 * radius, u1, 1, bright, c1, 0, s1);
+			vertex(pose, buffer, c0 * radius, y1, s0 * radius, u0, 1, bright, c0, 0, s0);
+			vertex(pose, buffer, c0 * radius, y1, s0 * radius, u0, 1, bright, -c0, 0, -s0);
+			vertex(pose, buffer, c1 * radius, y1, s1 * radius, u1, 1, bright, -c1, 0, -s1);
+			vertex(pose, buffer, c1 * radius, y0, s1 * radius, u1, 0, bright, -c1, 0, -s1);
+			vertex(pose, buffer, c0 * radius, y0, s0 * radius, u0, 0, bright, -c0, 0, -s0);
 		}
 	}
 

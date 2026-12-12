@@ -75,15 +75,9 @@ public final class Pyromancer {
 		return new DamageSource(player.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(type), player);
 	}
 
-	/** 적: 적대 몹, 배틀로얄이면 다른 플레이어도(관전 제외) */
+	/** 증강 대상(Targets.canHit) */
 	private static boolean enemy(ServerPlayer owner, LivingEntity entity) {
-		if (entity == owner || !entity.isAlive() || entity.isSpectator()) {
-			return false;
-		}
-		if (entity instanceof Player) {
-			return GameState.get(owner.level().getServer()).battleRoyale();
-		}
-		return entity instanceof Enemy;
+		return Targets.canHit(owner, entity);
 	}
 
 	public static boolean meleeIgnite(Skill.Context c) {
@@ -239,7 +233,7 @@ public final class Pyromancer {
 		Vec3 look = player.getLookAngle();
 		return player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(range),
 				e -> e != player && e.isAlive() && !e.isSpectator() && e.distanceToSqr(player) <= range * range
-						&& !player.getUUID().equals(TamerBonus.owner(e)) && player.hasLineOfSight(e)
+						&& Targets.canHit(player, e) && player.hasLineOfSight(e)
 						&& e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > Math.cos(Math.toRadians(10)))
 				.stream().min(Comparator.comparingDouble(e -> -e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look)))
 				.orElse(null);
@@ -313,7 +307,7 @@ public final class Pyromancer {
 				e -> e != owner && e.isAlive() && !e.isSpectator()
 						&& e.getBoundingBox().getCenter().distanceToSqr(eye) <= BREATH_RANGE * BREATH_RANGE
 						&& e.getBoundingBox().getCenter().subtract(eye).normalize().dot(look) > Math.cos(Math.toRadians(30))
-						&& owner.hasLineOfSight(e) && !owner.getUUID().equals(TamerBonus.owner(e)))) {
+						&& owner.hasLineOfSight(e) && Targets.canHit(owner, e))) {
 			AugmentDamage.dealOverTime(owner, entity, source(owner, DamageTypes.DRAGON_BREATH),
 					BREATH_HIT_DAMAGE * breath.power() * (entity instanceof net.minecraft.world.entity.monster.Enemy ? BREATH_MONSTER_MULTIPLIER : 1F));
 		}

@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 /** 갈고리 총(기술자): 사용하면 바라보는 블록(최대 {@link #RANGE}칸) 쪽으로 끌려간다. 재사용 {@link #COOLDOWN} tick. */
 public class GrapplingHookItem extends Item {
 	public static final double RANGE = 28;
-	public static final int COOLDOWN = 30;
+	public static final int COOLDOWN = 90;
 
 	public GrapplingHookItem(Properties properties) {
 		super(properties);

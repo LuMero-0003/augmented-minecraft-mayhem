@@ -603,8 +603,7 @@
           "battleRoyale": false,
           "effect": "내가 회복시킨 아군에게 흡수 체력 2칸"
         }
-      ],
-      "note": "추천안(2026-12-13)"
+      ]
     },
     {
       "id": "hunter",
@@ -625,8 +624,7 @@
           "battleRoyale": false,
           "effect": "정예 몹 처치 시 증강 조각 확률 2배"
         }
-      ],
-      "note": "추천안(2026-12-13)"
+      ]
     },
     {
       "id": "engineer",
@@ -647,8 +645,7 @@
           "battleRoyale": false,
           "effect": "장치를 하나 더 설치할 수 있습니다"
         }
-      ],
-      "note": "추천안(2026-12-13)"
+      ]
     }
   ],
   "augments": [
@@ -1986,8 +1983,7 @@
       ],
       "battleRoyale": false,
       "description": "파괴되지 않는 금 투구를 장착한 해골 궁수 2마리를 소환합니다. 해골 궁수는 주변의 적을 공격하며, 사망 시 90초 후 부활합니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "bee_lord",
@@ -1998,8 +1994,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 꿀벌 3마리를 소환합니다. 꿀벌은 주변의 적을 공격합니다. 쿨다운 30초\n10초가 지나면 소환됐던 꿀벌이 모두 소환 해제됩니다.",
-      "battleRoyaleExtra": "적 플레이어를 우선 목표로 설정합니다.",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": "적 플레이어를 우선 목표로 설정합니다."
     },
     {
       "id": "golem_guard",
@@ -2010,8 +2005,7 @@
       ],
       "battleRoyale": false,
       "description": "작은 철 골렘을 소환합니다. 철 골렘은 주인을 공격한 대상을 우선 공격합니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "fortune_teller",
@@ -2023,8 +2017,7 @@
       ],
       "battleRoyale": false,
       "description": "매 증강 획득 시 선택지마다 무료 리롤 +1",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "dimension_pouch",
@@ -2035,8 +2028,7 @@
       ],
       "battleRoyale": false,
       "description": "사망 시 단축바의 아이템을 잃지 않습니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "time_rewind",
@@ -2047,8 +2039,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 5초 전의 위치와 체력으로 되돌아갑니다. (쿨다운 90초)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "arbor_day",
@@ -2060,8 +2051,7 @@
       ],
       "battleRoyale": false,
       "description": "나무를 베면 자동으로 묘목을 심습니다. 원목을 캘 때 가끔 사과를 얻습니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "forest_spirit",
@@ -2072,8 +2062,7 @@
       ],
       "battleRoyale": false,
       "description": "나뭇잎 근처에 있으면 재생 I 효과를 얻습니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "boomerang_axe",
@@ -2084,8 +2073,7 @@
       ],
       "battleRoyale": false,
       "description": "투척한 도끼가 주인에게 돌아오며, 돌아오는 길에 한 번 더 피해를 입힙니다.\n[연계 증강 - 도끼 투척을 보유했을 때만 등장할 수 있습니다.]",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "cartographer",
@@ -2096,8 +2084,7 @@
       ],
       "battleRoyale": false,
       "description": "처음 가 본 생물 군계마다 증강 경험치를 얻습니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "camp_master",
@@ -2108,8 +2095,7 @@
       ],
       "battleRoyale": false,
       "description": "주변에 다른 플레이어가 없으면 허기 소모 -50%. 모닥불을 우클릭하면 스폰 지점으로 지정합니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "war_drum",
@@ -2120,8 +2106,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 10초 동안 주변 아군의 공격력 +20% (쿨다운 40초)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "lullaby",
@@ -2133,7 +2118,6 @@
       "battleRoyale": false,
       "description": "음악을 재생하는 동안 6블록 안의 적대 몹이 공격 대상을 잡지 않습니다.",
       "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)",
       "survivalOnly": true
     },
     {
@@ -2145,8 +2129,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 앞쪽 부채꼴 범위의 적을 밀쳐내고 피해를 입힙니다. (쿨다운 20초)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "frost_armor",
@@ -2157,8 +2140,7 @@
       ],
       "battleRoyale": false,
       "description": "나를 공격한 대상에게 2초 동안 빙결을 부여합니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "ice_path",
@@ -2169,8 +2151,7 @@
       ],
       "battleRoyale": false,
       "description": "물 위를 걸으면 발밑의 물이 얼음으로 변합니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "blizzard",
@@ -2182,7 +2163,7 @@
       "battleRoyale": false,
       "description": "[액티브] 시전 시 영역을 지정할 수 있고(최대 24블록), 좌클릭 시 지정한 영역(반경 4블록)에 3초 동안 눈보라를 일으켜 0.2초마다 1.5의 피해를 입히고 빙결 I를 부여합니다. (쿨다운 30초)\n\n영역 지정 중 재시전 시 스킬 시전을 취소합니다.",
       "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13), 영역 지정용 이펙트 추가 구현 필요. 최대 시전 가능 거리 적당하게 설정해줘."
+      "note": "영역 지정용 이펙트 추가 구현 필요. 최대 시전 가능 거리 적당하게 설정해줘."
     },
     {
       "id": "flame_dash",
@@ -2193,8 +2174,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 앞으로 돌진하며 지나간 자리에 불길을 남깁니다. (쿨다운 15초)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "meteor",
@@ -2205,8 +2185,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 바라보는 위치에 폭발하는 화염구를 떨어뜨립니다. (쿨다운 40초)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "bumper_harvest",
@@ -2217,8 +2196,7 @@
       ],
       "battleRoyale": false,
       "description": "농작물 수확 시 30% 확률로 수확물이 2배가 됩니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "scarecrow",
@@ -2229,8 +2207,7 @@
       ],
       "battleRoyale": false,
       "description": "주변 농작물이 밟혀도 망가지지 않고, 동물이 농작물을 먹지 않습니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "regular_customer",
@@ -2241,8 +2218,7 @@
       ],
       "battleRoyale": false,
       "description": "주민 거래 가격 -30%",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "call_trader",
@@ -2253,8 +2229,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 떠돌이 상인을 소환합니다. (쿨다운 10분)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "interest",
@@ -2265,8 +2240,7 @@
       ],
       "battleRoyale": false,
       "description": "보유한 증강 조각 10개마다 5분에 1개씩 이자를 받습니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "poison_blade",
@@ -2277,8 +2251,7 @@
       ],
       "battleRoyale": false,
       "description": "뒤에서 공격하면 대상에게 3초 동안 독 II를 부여합니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "smoke_bomb",
@@ -2289,8 +2262,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 주변 적에게 실명을 걸고 자신은 신속을 얻습니다. (쿨다운 30초)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "summon_storm",
@@ -2301,8 +2273,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 10초 동안 주변 적에게 낙뢰가 5번 떨어집니다. (쿨다운 60초)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "static_charge",
@@ -2313,8 +2284,7 @@
       ],
       "battleRoyale": false,
       "description": "근접 공격 3번째마다 주변 적 3명에게 연쇄 번개가 튑니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "healing_touch",
@@ -2326,7 +2296,7 @@
       "battleRoyale": false,
       "description": "[액티브] 8블록 안의 모든 아군 체력을 6 회복시킵니다. (쿨다운 30초)",
       "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13), 이런 아군 체력을 회복시키는 증강들의 아군의 범위는 말 그대로 아군 플레이어, 자신과 아군 플레이어가 소환한 소환수 및 조련한 동물 전부가 아군의 범위임"
+      "note": "이런 아군 체력을 회복시키는 증강들의 아군의 범위는 말 그대로 아군 플레이어, 자신과 아군 플레이어가 소환한 소환수 및 조련한 동물 전부가 아군의 범위임"
     },
     {
       "id": "holy_water",
@@ -2338,8 +2308,7 @@
       ],
       "battleRoyale": false,
       "description": "내가 던진 물약은 아군에게 회복 효과로 적용됩니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "exorcist",
@@ -2350,8 +2319,7 @@
       ],
       "battleRoyale": false,
       "description": "언데드에게 주는 피해 +30%",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "divine_shield",
@@ -2362,8 +2330,7 @@
       ],
       "battleRoyale": false,
       "description": "체력이 20% 이하가 되면 1초 동안 무적이 됩니다. (쿨다운 3분)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "tanner",
@@ -2374,8 +2341,7 @@
       ],
       "battleRoyale": false,
       "description": "동물 처치 시 가죽과 고기를 2배로 얻습니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "tracker_eye",
@@ -2386,8 +2352,7 @@
       ],
       "battleRoyale": false,
       "description": "마지막으로 피해를 입힌 대상이 최대 10초 동안 발광합니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "trapper",
@@ -2400,7 +2365,7 @@
       "battleRoyale": false,
       "description": "덫을 3개 획득하고 덫 제작법을 획득합니다. (5, 7, 9번칸에 철 주괴, 8번 칸에 철 조각 → 덫 2개)\n설치된 덫을 밟은 몹 및 플레이어는 3초 동안 움직이지 못합니다. 발동한 덫은 파괴됩니다.",
       "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13), 본인도 밟을 수 있음"
+      "note": "본인도 밟을 수 있음"
     },
     {
       "id": "taxidermist",
@@ -2412,7 +2377,7 @@
       "battleRoyale": false,
       "description": "보스 처치시 얻는 모든 보상이 2배가 됩니다.",
       "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13), 적용되는 보상의 범위 경험치, 증강 경험치와 조각, 드롭 아이템, 획득하는 네더라이드 등급 증강 선택권 등)"
+      "note": "적용되는 보상의 범위 경험치, 증강 경험치와 조각, 드롭 아이템, 획득하는 네더라이드 등급 증강 선택권 등)"
     },
     {
       "id": "portable_turret",
@@ -2423,8 +2388,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 화살을 쏘는 포탑을 설치합니다. 포탑은 20초 동안 유지됩니다. (쿨다운 90초)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "landmine",
@@ -2436,19 +2400,19 @@
       "battleRoyale": false,
       "description": "보이지 않는 압력판 폭탄을 하나 획득하고 제작법도 습득합니다. (제작법: TNT 위에 아무 압력판)\n설치한 사람에게만 위치가 보이며, 다른 생명체가 밟으면 폭발합니다. 블록은 부서지지 않습니다. (최대 3개)",
       "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13), 저기 괄호 안에 m을 제작법 설정해서 적어줘."
+      "note": "저기 괄호 안에 m을 제작법 설정해서 적어줘."
     },
     {
       "id": "grappling_hook",
       "name": "갈고리 총",
       "tier": "gold",
       "synergies": [
-        "engineer"
+        "engineer",
+        "explorer"
       ],
       "battleRoyale": false,
       "description": "갈고리 총을 획득합니다. 맞힌 블록이나 생명체 쪽으로 끌려갑니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "tnt_toss",
@@ -2459,8 +2423,7 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 불이 붙은 TNT를 던집니다. (쿨다운 20초)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "insurance",
@@ -2469,8 +2432,7 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "다음 1번의 사망은 인벤토리를 잃지 않습니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "recall_scroll",
@@ -2479,8 +2441,7 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "사용하면 스폰 지점으로 귀환하는 1회용 주문서 3장을 획득합니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "late_bloomer",
@@ -2489,8 +2450,7 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "증강 레벨이 오를 때마다 최대 체력 +0.5 (최대 +10)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "beginners_luck",
@@ -2499,8 +2459,7 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "게임 시작 10분 안에 획득하면 증강 선택권 +2, 그 뒤에는 +1",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "rewind_death",
@@ -2509,8 +2468,7 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "사망 시 1번, 사망 직전 위치에서 부활합니다.",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "cursed_treasure",
@@ -2519,8 +2477,7 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "무작위 다이아 증강 2개를 획득합니다. 대신 최대 체력 -4 (영구)",
-      "battleRoyaleExtra": "",
-      "note": "추천안(2026-12-13)"
+      "battleRoyaleExtra": ""
     },
     {
       "id": "mirror_image",
@@ -11380,6 +11337,29 @@
         "description": {
           "before": "[액티브] 화살을 쏘는 포탑을 설치합니다. 포탑은 30초 동안 유지됩니다. (쿨다운 90초)",
           "after": "[액티브] 화살을 쏘는 포탑을 설치합니다. 포탑은 20초 동안 유지됩니다. (쿨다운 90초)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 377,
+      "time": "2026-12-13T03:04:27",
+      "action": "edit",
+      "kind": "augment",
+      "id": "grappling_hook",
+      "name": "갈고리 총",
+      "changes": {
+        "synergies": {
+          "before": [
+            "engineer"
+          ],
+          "after": [
+            "engineer",
+            "explorer"
+          ]
+        },
+        "note": {
+          "before": "추천안(2026-12-13)"
         }
       },
       "applied": true

@@ -81,6 +81,7 @@ public final class MoreSkills {
 	public static final double STORM_RADIUS = 12;
 	public static final int STORM_PERIOD = 40;
 	public static final int STORM_STRIKES = 5;
+	public static final int STORM_DURATION = STORM_PERIOD * STORM_STRIKES;
 	public static final double ALLY_RADIUS = 16;
 	public static final int REWIND_TICKS = 100;
 	public static final int BEE_TICKS = 200;
@@ -111,10 +112,13 @@ public final class MoreSkills {
 		int next;
 		int left;
 		final float power;
+		/** 지속 시간 끝(10초): 남은 낙뢰가 있어도 여기서 끝난다 */
+		final int endTick;
 
 		Storm(UUID owner, int next, int left, float power) {
 			this.owner = owner;
 			this.next = next;
+			this.endTick = next + STORM_DURATION;
 			this.left = left;
 			this.power = power;
 		}
@@ -278,6 +282,8 @@ public final class MoreSkills {
 					AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ticks);
 			player.level().sendParticles(ParticleTypes.NOTE, ally.getX(), ally.getY() + ally.getBbHeight() + 0.4, ally.getZ(), 3, 0.3,
 					0.1, 0.3, 1);
+			// 적용 중 표시: 머리 위 전쟁의 북 아이콘(효과 시간 동안, 대상을 따라감)
+			com.mayhem.fx.SkillFx.spawn(player.level(), ally.position(), "icon:war_drum", 0.3F, ticks, ally);
 		}
 		ring(player.level(), player.position(), ALLY_RADIUS, ParticleTypes.CRIT);
 		Skills.sound(player, ModSounds.SKILL_WAR_DRUM, 1.4F);
@@ -360,13 +366,7 @@ public final class MoreSkills {
 		STORMS.removeIf(s -> s.owner.equals(player.getUUID()));
 		STORMS.add(new Storm(player.getUUID(), player.level().getServer().getTickCount(), STORM_STRIKES, c.power()));
 		Skills.sound(player, ModSounds.SKILL_STORM, 1.2F);
-		// 낙뢰 범위(STORM_RADIUS)를 그리는 먹구름 고리 + 시전자 주변 전기
-		int points = (int) Math.ceil(STORM_RADIUS * 3);
-		for (int i = 0; i < points; i++) {
-			double angle = Math.PI * 2 * i / points;
-			player.level().sendParticles(ParticleTypes.LARGE_SMOKE, player.getX() + Math.cos(angle) * STORM_RADIUS, player.getY() + 4,
-					player.getZ() + Math.sin(angle) * STORM_RADIUS, 2, 0.4, 0.2, 0.4, 0.01);
-		}
+		stormCloud(player);
 		player.level().sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1, player.getZ(), 30, 0.5, 0.8, 0.5,
 				0.2);
 		Skills.cue(player, "lightning", 10);
@@ -376,8 +376,11 @@ public final class MoreSkills {
 	private static void tickStorms(MinecraftServer server, int now) {
 		STORMS.removeIf(storm -> {
 			ServerPlayer player = server.getPlayerList().getPlayer(storm.owner);
-			if (player == null || !player.isAlive() || storm.left <= 0) {
+			if (player == null || !player.isAlive() || storm.left <= 0 || now >= storm.endTick) {
 				return true;
+			}
+			if (now % 4 == 0) {
+				stormCloud(player);
 			}
 			if (now < storm.next) {
 				return false;
@@ -390,7 +393,10 @@ public final class MoreSkills {
 				return false;
 			}
 			storm.left--;
-			LivingEntity target = targets.get(player.getRandom().nextInt(targets.size()));
+			// 우선순위가 가장 높은 무리 안에서 무작위(Targets.PRIORITY: 적 플레이어 → 적대 → 평화 → 중립)
+			int best = targets.stream().mapToInt(com.mayhem.combat.Targets::rank).min().orElse(0);
+			List<LivingEntity> top = targets.stream().filter(e -> com.mayhem.combat.Targets.rank(e) == best).toList();
+			LivingEntity target = top.get(player.getRandom().nextInt(top.size()));
 			LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(player.level(), EntitySpawnReason.TRIGGERED);
 			if (bolt != null) {
 				bolt.snapTo(target.getX(), target.getY(), target.getZ());
@@ -400,6 +406,24 @@ public final class MoreSkills {
 			}
 			return false;
 		});
+	}
+
+	/** 먹구름: 시전자 위 5~6칸에 낙뢰 범위(STORM_RADIUS)만큼 퍼진 연기 + 가끔 전기. 지속 시간 동안 4 tick마다. */
+	private static void stormCloud(ServerPlayer player) {
+		ServerLevel level = player.level();
+		var random = player.getRandom();
+		for (int i = 0; i < 40; i++) {
+			double r = STORM_RADIUS * Math.sqrt(random.nextDouble());
+			double angle = random.nextDouble() * Math.PI * 2;
+			level.sendParticles(ParticleTypes.LARGE_SMOKE, player.getX() + Math.cos(angle) * r, player.getY() + 5.5 + random.nextDouble() * 0.8,
+					player.getZ() + Math.sin(angle) * r, 1, 0.3, 0.1, 0.3, 0.0);
+		}
+		if (random.nextInt(3) == 0) {
+			double angle = random.nextDouble() * Math.PI * 2;
+			double r = STORM_RADIUS * random.nextDouble();
+			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX() + Math.cos(angle) * r, player.getY() + 5.5,
+					player.getZ() + Math.sin(angle) * r, 6, 0.5, 0.2, 0.5, 0.1);
+		}
 	}
 
 	/** EntityThunderMixin(Swordsman.immuneToLightning): 폭풍 소환 낙뢰는 시전자와 그 동물을 맞히지 않는다 */
@@ -515,9 +539,7 @@ public final class MoreSkills {
 	private static LivingEntity beeTarget(ServerPlayer player) {
 		List<LivingEntity> enemies = player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(BEE_RANGE),
 				e -> Frost.enemy(player, e) && e.distanceToSqr(player) <= BEE_RANGE * BEE_RANGE);
-		boolean battleRoyale = GameState.get(player.level().getServer()).battleRoyale();
-		return enemies.stream().min(Comparator.<LivingEntity>comparingInt(e -> battleRoyale && e instanceof Player ? 0 : 1)
-				.thenComparingDouble(e -> e.distanceToSqr(player))).orElse(null);
+		return enemies.stream().min(com.mayhem.combat.Targets.PRIORITY.thenComparingDouble(e -> e.distanceToSqr(player))).orElse(null);
 	}
 
 	/** 벌의 군주 벌이면 주인 UUID(TamerBonus.owner: 처치 귀속·자기 스킬 보호) */

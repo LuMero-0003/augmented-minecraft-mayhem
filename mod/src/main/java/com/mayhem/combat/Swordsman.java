@@ -77,7 +77,7 @@ public final class Swordsman {
 
 	private static List<LivingEntity> targets(ServerPlayer player, AABB box) {
 		return player.level().getEntitiesOfClass(LivingEntity.class, box, e -> e != player && e.isAlive()
-				&& !(e instanceof ArmorStand) && !e.isAlliedTo(player) && !(e.isSpectator()));
+				&& !(e instanceof ArmorStand) && !e.isAlliedTo(player) && !(e.isSpectator()) && Targets.canHit(player, e));
 	}
 
 	/** 회전 베기: 검이 없으면 발동하지 않는다(쿨다운 없음). */

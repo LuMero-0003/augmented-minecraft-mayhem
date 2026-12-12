@@ -123,7 +123,7 @@ public final class Races {
 		for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
 				new AABB(player.blockPosition()).inflate(radius), e -> e != player && e.isAlive()
 						&& e.distanceToSqr(player) <= radius * radius
-						&& (e instanceof Enemy || battleRoyale && e instanceof Player other && !other.isSpectator()))) {
+						&& com.mayhem.combat.Targets.canHit(player, e))) {
 			com.mayhem.combat.Frost.freeze(target, 40, 0, player);
 		}
 	}
