@@ -155,6 +155,17 @@ color = np.broadcast_to(teal, (H, W, 3)) * (0.75 + 0.25 * edge[..., None])
 rgb, a = additive(np.clip(color, 0, 1), intensity)
 save("sandevistan_ghost.png", rgb, a, clamp=True)
 
+# 입체 잔상(2026-12-13): 머리·몸·팔·다리 상자의 각 면에 붙이는 한 장. 테두리가 밝고 안은 옅게 + 가로 주사선
+N = 128
+yy, xx = np.mgrid[0:N, 0:N] / (N - 1)
+d = np.minimum(np.minimum(xx, 1 - xx), np.minimum(yy, 1 - yy))  # 가장자리까지 거리(0~0.5)
+rim = np.exp(-d / 0.045)
+scan = 0.8 + 0.2 * np.sin(yy * TAU * 6)
+intensity = np.clip(0.22 * scan + rim * 0.78, 0, 1)
+color = np.broadcast_to(teal, (N, N, 3)) * (0.75 + 0.25 * rim[..., None])
+rgb, a = additive(np.clip(color, 0, 1), intensity)
+save("sandevistan_ghost_face.png", rgb, a, clamp=True)
+
 # ---------------------------------------------------------------- 광역 강타: 휘두른 궤적 띠(가로 = 원호 머리 0 → 꼬리 1, 세로 0 안쪽 → 1 바깥)
 W, H = 512, 64
 uu, vv = np.meshgrid((np.arange(W) + 0.5) / W, (np.arange(H) + 0.5) / H)

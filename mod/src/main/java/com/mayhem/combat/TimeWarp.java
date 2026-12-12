@@ -58,7 +58,8 @@ public final class TimeWarp {
 	public static final int SANDEVISTAN_TICKS = 80;
 	public static final int IMMUNE_TICKS = 60;
 	/** 산데비스탄 잔상 하나가 사라지는 시간 */
-	public static final int GHOST_TICKS = 12;
+	/** 잔상 수명: 2026-12-13 1초 더 오래(12 → 32 tick). */
+	public static final int GHOST_TICKS = 32;
 
 	private record Zone(ServerPlayer owner, double radius, float ratio, int endTick, boolean sandevistan) {
 	}
@@ -186,14 +187,27 @@ public final class TimeWarp {
 		}
 	}
 
-	/** 산데비스탄 잔상: 움직이는 동안 2 tick마다(멈춰 있으면 6 tick마다) 연한 청록 사람 형상(SkillFx sandevistan_ghost)을 남긴다. */
+	/** 산데비스탄 잔상: 움직이는 동안 매 tick(멈춰 있으면 3 tick마다) 연한 청록 입체 사람 형상(SkillFx sandevistan_ghost, 몸 방향·팔다리 흔들림 포함)을 남긴다. */
 	private static void afterimage(ServerPlayer player, int now) {
-		boolean moving = player.getDeltaMovement().horizontalDistanceSqr() > 0.0025 || !player.onGround();
-		if (now % (moving ? 2 : 6) != 0) {
+		// 걸은 거리로 팔다리 흔들림을 계산한다(바닐라 걷기 애니메이션: 위치 ≈ 거리 × 4, 각도 = cos(위치 × 0.6662) × 1.4 × 속도)
+		Vec3 pos = player.position();
+		Vec3 last = GHOST_LAST.put(player.getUUID(), pos);
+		double step = last == null ? 0 : Math.min(1, Math.hypot(pos.x - last.x, pos.z - last.z));
+		double walked = GHOST_WALK.merge(player.getUUID(), step, Double::sum);
+		boolean moving = step > 0.05 || !player.onGround();
+		// 2026-12-13: 더 자주(움직이면 매 tick, 멈춰 있으면 3 tick마다)
+		if (now % (moving ? 1 : 3) != 0) {
 			return;
 		}
-		SkillFx.spawn(player.level(), player.position(), "sandevistan_ghost", player.getBbHeight() / 1.8F, GHOST_TICKS, null);
+		float speed = (float) Math.min(1, step * 4);
+		float swing = (float) (Math.cos(walked * 4 * 0.6662) * 1.4 * speed);
+		SkillFx.spawn(player.level(), pos, "sandevistan_ghost", player.getBbHeight() / 1.8F, GHOST_TICKS, null,
+				player.yBodyRot, (float) Math.toDegrees(Math.clamp(swing, -1.4F, 1.4F)));
 	}
+
+	/** 잔상 팔다리 흔들림용: 마지막 위치·누적 걸은 거리(산데비스탄 중인 플레이어만, 메모리). */
+	private static final Map<UUID, Vec3> GHOST_LAST = new HashMap<>();
+	private static final Map<UUID, Double> GHOST_WALK = new HashMap<>();
 
 	// ---- 서버 속도 제한(조작한 클라이언트가 감속 영역에서 빨리 움직이지 못하게) ----
 

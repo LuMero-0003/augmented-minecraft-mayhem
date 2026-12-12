@@ -68,6 +68,9 @@ public class SkillFxRenderer extends EntityRenderer<SkillFx, SkillFxRenderer.Sta
 		float ownerHeight;
 		/** 엔티티마다 다른 각도(치명타 별·불똥 방향). */
 		int seed;
+		/** 산데비스탄 잔상: 몸 방향(도)·팔다리 흔들림(도). 엔티티 yRot·xRot으로 온다. */
+		float bodyYaw;
+		float swing;
 	}
 
 	public SkillFxRenderer(EntityRendererProvider.Context context) {
@@ -87,6 +90,8 @@ public class SkillFxRenderer extends EntityRenderer<SkillFx, SkillFxRenderer.Sta
 		state.time = entity.tickCount + partialTick;
 		state.lifetime = Math.max(1, entity.lifetime());
 		state.seed = entity.getId();
+		state.bodyYaw = entity.getYRot();
+		state.swing = entity.getXRot();
 		Entity owner = entity.followed();
 		state.hasMouth = owner != null;
 		if (owner != null && !"grapple".equals(state.kind)) {

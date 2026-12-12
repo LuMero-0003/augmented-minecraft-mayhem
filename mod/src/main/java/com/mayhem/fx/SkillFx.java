@@ -45,8 +45,15 @@ public class SkillFx extends Entity {
 
 	/** 서버: 이펙트를 띄운다. follow가 있으면 그 엔티티를 따라간다. */
 	public static void spawn(ServerLevel level, Vec3 at, String kind, float radius, int lifetime, Entity follow) {
+		spawn(level, at, kind, radius, lifetime, follow, 0F, 0F);
+	}
+
+	/** yRot·xRot은 생성 패킷으로 함께 가는 값: kind마다 쓰는 뜻이 다르다(산데비스탄 잔상 = 몸 방향·팔다리 흔들림 각도). */
+	public static void spawn(ServerLevel level, Vec3 at, String kind, float radius, int lifetime, Entity follow, float yRot, float xRot) {
 		SkillFx fx = new SkillFx(TYPE, level);
 		fx.setPos(at);
+		fx.setYRot(yRot);
+		fx.setXRot(xRot);
 		fx.entityData.set(KIND, kind);
 		fx.entityData.set(RADIUS, radius);
 		fx.entityData.set(LIFETIME, lifetime);

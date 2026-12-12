@@ -18,7 +18,7 @@ import org.joml.Quaternionf;
  * <ul>
  * <li>gravity_well: 0.5초 동안 범위를 감싸며 커지는 우주(성운·별) 구 2겹 → 가운데 검은 블랙홀 + 광자 고리 + 기울어진 강착 원반 2장,
  * 끌어당기는 동안 별빛 줄기가 블랙홀로 빨려 든다. 끝나기 직전 블랙홀이 쪼그라들며 닫힌다.</li>
- * <li>sandevistan_ghost: 연한 반투명 청록 사람 형상(카메라 쪽으로 세로축만 돌린 판), 수명 동안 옅어진다.</li>
+ * <li>sandevistan_ghost: 연한 반투명 청록 입체 사람 형상(머리·몸·팔·다리 상자, 몸 방향·팔다리 흔들림은 엔티티 yRot·xRot, 크기 = 플레이어 키), 수명 동안 옅어진다.</li>
  * <li>cleave: 대상 둘레를 한 바퀴 도는 붉은 휘두름 궤적 + 반경까지 퍼지는 충격 고리.</li>
  * </ul>
  */
@@ -29,7 +29,7 @@ final class SkillFxCosmic {
 	private static final Identifier HOLE_CORE = tex("hole_core");
 	private static final Identifier HOLE_GLOW = tex("hole_glow");
 	private static final Identifier STAR_STREAK = tex("star_streak");
-	private static final Identifier GHOST = tex("sandevistan_ghost");
+	private static final Identifier GHOST_FACE = tex("sandevistan_ghost_face");
 	private static final Identifier CLEAVE_ARC = tex("cleave_arc");
 	private static final Identifier SHOCK_RING = tex("shock_ring");
 	private static final int FULL_BRIGHT = 0xF000F0;
@@ -149,29 +149,67 @@ final class SkillFxCosmic {
 
 	private static void ghost(SkillFxRenderer.State s, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
 		float t = Math.clamp(s.time / s.lifetime, 0F, 1F);
-		float bright = 0.45F * (float) Math.pow(1 - t, 1.5);
+		float bright = 0.28F * (float) Math.pow(1 - t, 1.5);
 		if (bright <= 0.01F) {
 			return;
 		}
-		// 텍스처는 사람 형상 16×32칸 + 둘레 여백 1칸 → 키 1.8칸(× 크기)에 맞춘다
+		// 마인크래프트 사람 모델 비율(픽셀: 키 32 = 1.8칸) × 플레이어 크기(radius = 키 / 1.8)
 		float unit = 1.8F / 32F * Math.max(0.2F, s.radius);
-		float halfW = unit * 9F;
-		float height = unit * 34F;
-		Vec3 toCamera = camera.pos.subtract(s.x, s.y, s.z);
-		float yaw = (float) Math.atan2(toCamera.x, toCamera.z);
+		float swing = (float) Math.toRadians(s.swing);
 		poseStack.pushPose();
-		poseStack.rotate(new Quaternionf().rotateY(yaw));
-		collector.submitCustomGeometry(poseStack, additive(GHOST), (p, b) -> {
-			float y0 = -unit;
-			float y1 = y0 + height;
-			vertex(p, b, -halfW, y0, 0, 0, 1, bright, 0, 0, 1);
-			vertex(p, b, halfW, y0, 0, 1, 1, bright, 0, 0, 1);
-			vertex(p, b, halfW, y1, 0, 1, 0, bright, 0, 0, 1);
-			vertex(p, b, -halfW, y1, 0, 0, 0, bright, 0, 0, 1);
+		poseStack.rotate(new Quaternionf().rotateY((float) Math.toRadians(-s.bodyYaw)));
+		poseStack.scale(unit, unit, unit);
+		collector.submitCustomGeometry(poseStack, additive(GHOST_FACE), (p, b) -> {
+			cuboid(p, b, -4, 24, -4, 4, 32, 4, bright);   // 머리
+			cuboid(p, b, -4, 12, -2, 4, 24, 2, bright);   // 몸
 		});
+		limb(poseStack, collector, -6, 22, swing * -0.7F, 2, -10, bright);  // 오른팔(어깨 축, 다리와 반대로)
+		limb(poseStack, collector, 6, 22, swing * 0.7F, 2, -10, bright);    // 왼팔
+		limb(poseStack, collector, -2, 12, swing, 0, -12, bright);          // 오른다리(엉덩이 축)
+		limb(poseStack, collector, 2, 12, -swing, 0, -12, bright);          // 왼다리
 		poseStack.popPose();
 	}
 
+	/** 축(px, py)에서 X축으로 angle만큼 흔든 4×12×4 팔다리. top·bottom은 축 기준 세로 범위. */
+	private static void limb(PoseStack poseStack, SubmitNodeCollector collector, float px, float py, float angle, float top, float bottom,
+			float bright) {
+		poseStack.pushPose();
+		poseStack.translate(px, py, 0);
+		poseStack.rotate(new Quaternionf().rotateX(angle));
+		collector.submitCustomGeometry(poseStack, additive(GHOST_FACE), (p, b) -> cuboid(p, b, -2, bottom, -2, 2, top, 2, bright));
+		poseStack.popPose();
+	}
+
+	/** 면 6장짜리 상자(바깥에서 반시계 방향). 각 면에 GHOST_FACE 한 장. */
+	private static void cuboid(PoseStack.Pose p, VertexConsumer b, float x0, float y0, float z0, float x1, float y1, float z1, float bright) {
+		// 앞(+Z)·뒤(-Z)
+		vertex(p, b, x0, y0, z1, 0, 1, bright, 0, 0, 1);
+		vertex(p, b, x1, y0, z1, 1, 1, bright, 0, 0, 1);
+		vertex(p, b, x1, y1, z1, 1, 0, bright, 0, 0, 1);
+		vertex(p, b, x0, y1, z1, 0, 0, bright, 0, 0, 1);
+		vertex(p, b, x1, y0, z0, 0, 1, bright, 0, 0, -1);
+		vertex(p, b, x0, y0, z0, 1, 1, bright, 0, 0, -1);
+		vertex(p, b, x0, y1, z0, 1, 0, bright, 0, 0, -1);
+		vertex(p, b, x1, y1, z0, 0, 0, bright, 0, 0, -1);
+		// 오른쪽(+X)·왼쪽(-X)
+		vertex(p, b, x1, y0, z1, 0, 1, bright, 1, 0, 0);
+		vertex(p, b, x1, y0, z0, 1, 1, bright, 1, 0, 0);
+		vertex(p, b, x1, y1, z0, 1, 0, bright, 1, 0, 0);
+		vertex(p, b, x1, y1, z1, 0, 0, bright, 1, 0, 0);
+		vertex(p, b, x0, y0, z0, 0, 1, bright, -1, 0, 0);
+		vertex(p, b, x0, y0, z1, 1, 1, bright, -1, 0, 0);
+		vertex(p, b, x0, y1, z1, 1, 0, bright, -1, 0, 0);
+		vertex(p, b, x0, y1, z0, 0, 0, bright, -1, 0, 0);
+		// 위·아래
+		vertex(p, b, x0, y1, z1, 0, 1, bright, 0, 1, 0);
+		vertex(p, b, x1, y1, z1, 1, 1, bright, 0, 1, 0);
+		vertex(p, b, x1, y1, z0, 1, 0, bright, 0, 1, 0);
+		vertex(p, b, x0, y1, z0, 0, 0, bright, 0, 1, 0);
+		vertex(p, b, x0, y0, z0, 0, 1, bright, 0, -1, 0);
+		vertex(p, b, x1, y0, z0, 1, 1, bright, 0, -1, 0);
+		vertex(p, b, x1, y0, z1, 1, 0, bright, 0, -1, 0);
+		vertex(p, b, x0, y0, z1, 0, 0, bright, 0, -1, 0);
+	}
 	// ---------------------------------------------------------------- 광역 강타
 
 	private static void cleave(SkillFxRenderer.State s, PoseStack poseStack, SubmitNodeCollector collector) {

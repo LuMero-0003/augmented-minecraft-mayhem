@@ -61,6 +61,20 @@ def sustain(clip, sr, start, end, seconds, cross=0.25, fade_out=0.35):
     return out
 
 
+def audible(audio, sr, drive, sub_cut_db):
+    """초저음(80Hz 아래)뿐인 소리를 일반 스피커에서도 들리게 한다(2026-12-13: 중력장 소리가 거의 안 들림).
+    80~250Hz 대역을 tanh로 포화시켜 배음(160Hz~2kHz)을 만들어 섞고, 60Hz 아래를 sub_cut_db만큼 줄인다."""
+    from scipy import signal
+    low = signal.sosfilt(signal.butter(2, [30, 250], btype="bandpass", fs=sr, output="sos"), audio)
+    low /= np.abs(low).max() + 1e-9
+    harm = np.tanh(low * drive)
+    harm = signal.sosfilt(signal.butter(2, [150, 2500], btype="bandpass", fs=sr, output="sos"), harm)
+    harm /= np.abs(harm).max() + 1e-9
+    sub = signal.sosfilt(signal.butter(2, 60, fs=sr, output="sos"), audio)
+    out = audio - sub * (1 - 10 ** (-sub_cut_db / 20)) + harm * np.abs(audio).max() * 0.6
+    return out
+
+
 def finish(name, audio, sr, seconds=None):
     if seconds:
         audio = audio[: int(sr * seconds)]
@@ -77,11 +91,12 @@ def finish(name, audio, sr, seconds=None):
 # 중력장 시전: 서서히 부풀어 오르는 블랙홀(gravity_well_b c2) + 중음이 있는 공간 일그러짐(gravity_well c2)
 swell, sr = load("gravity_well_b", 2)
 warp, _ = load("gravity_well", 2)
-finish("gravity_well", place(swell * 0.9, warp * 0.7, 0), sr, 3.0)
+# 2026-12-13: 초저음뿐이라 거의 안 들려서 세 소리 모두 audible(배음 중간 6, 초저음 -9dB, 후보 a2)을 거친다
+finish("gravity_well", audible(place(swell * 0.9, warp * 0.7, 0)[:int(sr * 3.0)], sr, 6, 9), sr)
 
 # 끌어당김: 끌어당기는 2.5초(ExtraSkills.GRAVITY_TICKS - GRAVITY_FORM_TICKS) 내내 끊기지 않게 세기가 고른 구간을 이어 붙인다
 pull, sr = load("gravity_pull", 4)
-finish("gravity_pull", sustain(pull, sr, 0.1, 1.0, 2.6), sr)
+finish("gravity_pull", audible(sustain(pull, sr, 0.1, 1.0, 2.6), sr, 6, 9), sr)
 # 블랙홀 충돌
 hit, sr = load("gravity_hit", 1)
-finish("gravity_hit", hit, sr)
+finish("gravity_hit", audible(hit, sr, 6, 9), sr)
