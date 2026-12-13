@@ -1,5 +1,8 @@
 {
   "tier": "gold",
+  "tags": [
+    "blood"
+  ],
   "icon": "mayhem:augment_icon/spoils_absorb",
   "effects": [
     {

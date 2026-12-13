@@ -31,6 +31,14 @@ public abstract class AbstractArrowMixin {
 	private void mayhem$bounce(BlockHitResult hit, CallbackInfo ci) {
 		if (Archery.bounce((AbstractArrow) (Object) this, hit)) {
 			ci.cancel();
+			return;
 		}
+		com.mayhem.skill.Voidwalker.onArrowHit((AbstractArrow) (Object) this, hit.getLocation());
+	}
+
+	/** 블랙홀 화살(2026-12-14) */
+	@Inject(method = "onHitEntity", at = @At("HEAD"))
+	private void mayhem$blackHole(net.minecraft.world.phys.EntityHitResult hit, CallbackInfo ci) {
+		com.mayhem.skill.Voidwalker.onArrowHit((AbstractArrow) (Object) this, hit.getEntity().getBoundingBox().getCenter());
 	}
 }

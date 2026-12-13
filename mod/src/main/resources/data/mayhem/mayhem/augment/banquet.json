@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "gourmet",
+    "cleric"
+  ],
+  "icon": "mayhem:augment_icon/banquet",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:banquet",
+      "amount": 1
+    }
+  ]
+}

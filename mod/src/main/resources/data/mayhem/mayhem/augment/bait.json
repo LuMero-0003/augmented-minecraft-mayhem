@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "hunter"
+  ],
+  "icon": "mayhem:augment_icon/bait",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "bait",
+      "cooldown": 600
+    }
+  ]
+}

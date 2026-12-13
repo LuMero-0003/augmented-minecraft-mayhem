@@ -1,0 +1,22 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "survivor"
+  ],
+  "icon": "mayhem:augment_icon/last_stand",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:last_stand",
+      "amount": 1
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 1.0,
+      "operation": "add_multiplied_total",
+      "source": "last_stand",
+      "seconds": 3
+    }
+  ]
+}

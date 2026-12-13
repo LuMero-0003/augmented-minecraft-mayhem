@@ -30,7 +30,14 @@ import org.jspecify.annotations.Nullable;
  * </ul>
  */
 public final class ActiveLoadout {
+	/** 최대 칸 수. 4번째 칸은 무한의 건틀릿({@code mayhem:extra_active_slot})이 있을 때만 쓴다(2026-12-14). */
 	public static final int SLOTS = SkillService.MAX_ACTIVE_SLOTS;
+	public static final int BASE_SLOTS = 3;
+
+	/** 이 플레이어가 쓸 수 있는 칸 수 */
+	public static int slotCount(ServerPlayer player) {
+		return com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.EXTRA_ACTIVE_SLOT) > 0 ? SLOTS : BASE_SLOTS;
+	}
 
 	public record Data(int gameId, List<String> slots, Set<Identifier> known) {
 		static final Codec<Data> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -68,10 +75,11 @@ public final class ActiveLoadout {
 		List<Identifier> owned = ownedActives(player);
 		int gameId = AugmentService.data(player).gameId();
 		Data data = player.getAttached(ATTACHMENT);
-		Identifier[] slots = new Identifier[SLOTS];
+		int count = slotCount(player);
+		Identifier[] slots = new Identifier[count];
 		Set<Identifier> known = new LinkedHashSet<>();
 		if (data != null && data.gameId() == gameId) {
-			for (int i = 0; i < Math.min(SLOTS, data.slots().size()); i++) {
+			for (int i = 0; i < Math.min(count, data.slots().size()); i++) {
 				Identifier id = data.slots().get(i).isEmpty() ? null : Identifier.tryParse(data.slots().get(i));
 				slots[i] = id != null && owned.contains(id) ? id : null;
 			}
@@ -79,7 +87,7 @@ public final class ActiveLoadout {
 		}
 		for (Identifier id : owned) {
 			if (known.add(id) && !Arrays.asList(slots).contains(id)) {
-				for (int i = 0; i < SLOTS; i++) {
+				for (int i = 0; i < count; i++) {
 					if (slots[i] == null) {
 						slots[i] = id;
 						break;
@@ -104,7 +112,7 @@ public final class ActiveLoadout {
 	 * slot 0~2: 그 칸에 장착(다른 칸에서 왔으면 교환, 보관함에서 왔으면 원래 것은 보관함으로). slot -1: 보관함으로 뺀다.
 	 */
 	public static Result move(ServerPlayer player, Identifier augment, int slot) {
-		if (slot < -1 || slot >= SLOTS) {
+		if (slot < -1 || slot >= slotCount(player)) {
 			return Result.INVALID;
 		}
 		if (!ownedActives(player).contains(augment)) {

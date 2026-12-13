@@ -69,7 +69,10 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 		RAMPAGE,
 		/** 자기장 축소가 시작된 뒤 seconds초 동안 1(BuffTimers "shrink") */
 		SHRINK,
-		ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING;
+		/** 2026-12-14: 순간이동한 뒤(BuffTimers "teleport"), 부활한 뒤("respawn"), 최후의 저항이 발동한 뒤("last_stand") seconds초 동안 1 */
+		TELEPORTED, RESPAWNED, LAST_STAND,
+		ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING, LOW_HEALTH,
+		SOLO;
 
 		/** 조건형 source면 해당 조건, 아니면 null */
 		public com.mayhem.augment.Conditions.@org.jspecify.annotations.Nullable When condition() {
@@ -86,6 +89,8 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 				case OUT_OF_WATER -> com.mayhem.augment.Conditions.When.OUT_OF_WATER;
 				case NEAR_LEAVES -> com.mayhem.augment.Conditions.When.NEAR_LEAVES;
 				case MORNING -> com.mayhem.augment.Conditions.When.MORNING;
+				case LOW_HEALTH -> com.mayhem.augment.Conditions.When.LOW_HEALTH;
+				case SOLO -> com.mayhem.augment.Conditions.When.SOLO;
 				default -> null;
 			};
 		}

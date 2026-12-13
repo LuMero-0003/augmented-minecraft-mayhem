@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "musician"
+  ],
+  "icon": "mayhem:augment_icon/requiem",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:requiem",
+      "amount": 3
+    }
+  ]
+}

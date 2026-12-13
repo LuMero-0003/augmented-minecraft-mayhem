@@ -22,7 +22,8 @@ public abstract class BoatDriverMixin {
 		if (!inputUp || !(boat.getControllingPassenger() instanceof Player player)) {
 			return;
 		}
-		double bonus = ModAttributes.value(player, ModAttributes.CART_DRIVER);
+		// 항해사 2·해적 깃발 boat_speed(2026-12-14)는 보트에만
+		double bonus = ModAttributes.value(player, ModAttributes.CART_DRIVER) + ModAttributes.value(player, ModAttributes.BOAT_SPEED);
 		if (bonus <= 0) {
 			return;
 		}

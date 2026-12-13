@@ -1,5 +1,8 @@
 {
   "tier": "iron",
+  "tags": [
+    "gourmet"
+  ],
   "icon": "mayhem:augment_icon/cook",
   "effects": [
     {

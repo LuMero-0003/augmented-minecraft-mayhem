@@ -90,7 +90,8 @@ public class ActiveLoadoutScreen extends Screen {
 	}
 
 	private int slotX(int i) {
-		return width / 2 - SLOT / 2 + (i - 1) * SLOT_PITCH;
+		// 칸 수(3, 무한의 건틀릿이면 4)에 맞춰 가운데 정렬
+		return width / 2 - SLOT / 2 + Math.round((i - (ClientSkillState.slots().size() - 1) / 2F) * SLOT_PITCH);
 	}
 
 	private int slotY() {

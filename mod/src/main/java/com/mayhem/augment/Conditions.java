@@ -21,12 +21,16 @@ import net.minecraft.util.StringRepresentable;
 public final class Conditions {
 	public static final int DARK_LIGHT = 7;
 	public static final double ALONE_RADIUS = 100;
+	/** 불굴 2(2026-12-14): 체력 30% 이하 */
+	public static final float LOW_HEALTH_RATIO = 0.3F;
+	/** 외톨이 늑대(2026-12-14): 이 반경 안에 다른 플레이어가 없음(방랑자 반경 감소와 무관) */
+	public static final double SOLO_RADIUS = 32;
 
 	private Conditions() {
 	}
 
 	public enum When implements StringRepresentable {
-		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING;
+		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING, LOW_HEALTH, SOLO;
 
 		public static final Codec<When> CODEC = StringRepresentable.fromEnum(When::values);
 
@@ -50,6 +54,8 @@ public final class Conditions {
 				case OUT_OF_WATER -> !player.isInWater();
 				case NEAR_LEAVES -> nearLeaves(player);
 				case MORNING -> morning(player);
+				case LOW_HEALTH -> player.getHealth() <= player.getMaxHealth() * LOW_HEALTH_RATIO;
+				case SOLO -> solo(player);
 			};
 		}
 	}
@@ -81,6 +87,15 @@ public final class Conditions {
 	public static boolean dark(ServerPlayer player) {
 		return player.level().getMaxLocalRawBrightness(net.minecraft.core.BlockPos.containing(player.getEyePosition()))
 				<= DARK_LIGHT;
+	}
+
+	public static boolean solo(ServerPlayer player) {
+		for (ServerPlayer other : player.level().players()) {
+			if (other != player && other.isAlive() && !other.isSpectator() && other.distanceToSqr(player) <= SOLO_RADIUS * SOLO_RADIUS) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public static boolean alone(ServerPlayer player) {

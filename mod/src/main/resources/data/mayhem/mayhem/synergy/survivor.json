@@ -1,0 +1,37 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "mob_effect",
+          "effect": "minecraft:regeneration",
+          "when": "low_health"
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:death_guard",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:attack_damage",
+          "amount": 0.2,
+          "operation": "add_multiplied_total",
+          "source": "respawned",
+          "seconds": 30
+        }
+      ]
+    }
+  ]
+}

@@ -61,7 +61,8 @@ public final class TimeWarp {
 	/** 잔상 수명: 2026-12-13 1초 더 오래(12 → 32 tick). */
 	public static final int GHOST_TICKS = 32;
 
-	private record Zone(ServerPlayer owner, double radius, float ratio, int endTick, boolean sandevistan) {
+	/** mobsOnly: 시간정지(2026-12-14) — 플레이어는 멈추지 않고 몹·투사체만 */
+	private record Zone(ServerPlayer owner, double radius, float ratio, int endTick, boolean sandevistan, boolean mobsOnly) {
 	}
 
 	private static final List<Zone> ZONES = new ArrayList<>();
@@ -108,9 +109,33 @@ public final class TimeWarp {
 		return open(c.player(), SANDEVISTAN_RADIUS * c.power(), SANDEVISTAN_TICKS, true);
 	}
 
-	private static boolean open(ServerPlayer player, double radius, int ticks, boolean accelerate) {
+	/** 시간정지(액티브, 2026-12-14): 2초 동안 주변 8칸의 몹·투사체가 멈춘다(배율 {@link #FREEZE_RATIO}). 플레이어는 멈추지 않는다. */
+	public static boolean frozenMoment(Skill.Context c) {
+		ServerPlayer player = c.player();
+		int ticks = durationTicks(player, FREEZE_TICKS);
+		double radius = FREEZE_RADIUS * c.power();
+		ZONES.add(new Zone(player, radius, FREEZE_RATIO, player.level().getServer().getTickCount() + ticks, false, true));
+		zonesChanged = true;
+		ServerLevel level = player.level();
+		SkillFx.spawn(level, player.position(), "time_stop", (float) radius, ticks, player);
+		Skills.sound(player, ModSounds.SKILL_TIME_SLOW, 1F);
+		Skills.cue(player, "teleport", 10);
+		return true;
+	}
+
+	public static final float FREEZE_RATIO = 0.01F;
+	public static final double FREEZE_RADIUS = 8;
+	public static final int FREEZE_TICKS = 40;
+
+	/** 시간술사 3 {@code time_duration}: 시간 감속·가속·정지 지속시간 × (1 + 값) */
+	public static int durationTicks(ServerPlayer player, int base) {
+		return (int) Math.round(base * (1 + com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.TIME_DURATION)));
+	}
+
+	private static boolean open(ServerPlayer player, double radius, int baseTicks, boolean accelerate) {
 		int now = player.level().getServer().getTickCount();
-		ZONES.add(new Zone(player, radius, RATIO, now + ticks, accelerate));
+		int ticks = durationTicks(player, baseTicks);
+		ZONES.add(new Zone(player, radius, RATIO, now + ticks, accelerate, false));
 		zonesChanged = true;
 		ServerLevel level = player.level();
 		SkillFx.spawn(level, player.position(), "aim_ring", (float) radius, ticks, player);
@@ -152,7 +177,7 @@ public final class TimeWarp {
 				if (owner.isAlive()) {
 					Skills.cue(owner, "sandevistan_end", 10);
 				}
-			} else {
+			} else if (!zone.mobsOnly() || owner.isAlive()) {
 				owner.level().playSound(null, owner.getX(), owner.getY(), owner.getZ(), ModSounds.SKILL_TIME_END, SoundSource.PLAYERS, 0.8F,
 						1F);
 			}
@@ -162,7 +187,9 @@ public final class TimeWarp {
 		FACTOR.clear();
 		for (Zone zone : ZONES) {
 			for (Entity e : affected(zone)) {
-				FACTOR.merge(e, zone.ratio(), Math::min);
+				if (!(zone.mobsOnly() && e instanceof Player)) {
+					FACTOR.merge(e, zone.ratio(), Math::min);
+				}
 			}
 		}
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -263,15 +290,15 @@ public final class TimeWarp {
 	}
 
 	private static boolean affects(ServerPlayer owner, Entity e) {
+		// 투사체는 쏜 사람과 관계없이 영역 안이면 모두 느려진다(시전자·아군·가속 중인 사람의 것, 면역 시간 포함, 2026-12-14)
+		if (e instanceof Projectile) {
+			return true;
+		}
 		if (e == owner || e instanceof SkillFx || e.isSpectator() || e.getType().builtInRegistryHolder().is(NetheriteRewards.BOSSES)
 				|| IMMUNE.containsKey(e.getUUID()) || accelerated(e)) {
 			return false;
 		}
 		if (e instanceof LivingEntity living && !Targets.canHit(owner, living)) {
-			return false;
-		}
-		if (e instanceof Projectile projectile && projectile.getOwner() instanceof LivingEntity shooter
-				&& (shooter == owner || !Targets.canHit(owner, shooter))) {
 			return false;
 		}
 		for (Entity passenger : e.getPassengers()) {

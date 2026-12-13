@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "gourmet"
+  ],
+  "icon": "mayhem:augment_icon/special_stew",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:stew_safe",
+      "amount": 1
+    }
+  ]
+}

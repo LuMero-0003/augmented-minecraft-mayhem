@@ -32,8 +32,16 @@ public final class AugmentXpSources {
 	 * 경험치 = xp_rules.chest_opened × (1 + mayhem:chest_xp_bonus). 큰 상자는 반쪽마다 따로 센다.
 	 */
 	public static void onLootContainerOpened(ServerPlayer player) {
+		onLootContainerOpened(player, null);
+	}
+
+	/** table: 루트 테이블의 random_sequence(바닐라는 테이블 id). 해적 깃발 shipwreck_xp: 난파선·묻힌 보물 상자면 경험치 ×(1 + 값) */
+	public static void onLootContainerOpened(ServerPlayer player, net.minecraft.resources.@org.jspecify.annotations.Nullable Identifier table) {
 		int base = GameState.get(player.level().getServer()).xpRules().chestOpened();
 		double bonus = player.getAttributes().hasAttribute(CHEST_XP_BONUS) ? player.getAttributeValue(CHEST_XP_BONUS) : 0;
+		if (table != null && (table.getPath().startsWith("chests/shipwreck") || table.getPath().equals("chests/buried_treasure"))) {
+			base = (int) Math.round(base * (1 + ModAttributes.value(player, ModAttributes.SHIPWRECK_XP)));
+		}
 		int amount = (int) Math.round(base * (1 + bonus) * com.mayhem.game.StartEffects.treasureScale(player.level().getServer()));
 		if (amount <= 0 || !GameState.get(player.level().getServer()).isPlaying()) {
 			return;

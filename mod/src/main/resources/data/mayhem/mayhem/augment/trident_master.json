@@ -1,0 +1,19 @@
+{
+  "tier": "gold",
+  "tags": [
+    "sailor"
+  ],
+  "icon": "mayhem:augment_icon/trident_master",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:trident_flat",
+      "amount": 3
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:loyalty_speed",
+      "amount": 1
+    }
+  ]
+}

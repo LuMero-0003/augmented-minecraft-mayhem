@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "voidwalker"
+  ],
+  "icon": "mayhem:augment_icon/void_step",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:void_step",
+      "amount": 4
+    }
+  ]
+}

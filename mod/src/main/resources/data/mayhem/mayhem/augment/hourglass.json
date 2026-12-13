@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "chronomancer"
+  ],
+  "icon": "mayhem:augment_icon/hourglass",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:cooldown_reduction",
+      "amount": 0.08
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 {
   "tier": "iron",
   "tags": [
-    "explorer",
-    "race"
+    "race",
+    "sailor",
+    "explorer"
   ],
   "icon": "mayhem:augment_icon/dolphin_fin",
   "effects": [

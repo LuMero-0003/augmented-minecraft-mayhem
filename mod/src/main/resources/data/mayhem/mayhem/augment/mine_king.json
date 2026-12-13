@@ -1,0 +1,20 @@
+{
+  "tier": "emerald",
+  "tags": [
+    "miner",
+    "engineer"
+  ],
+  "icon": "mayhem:augment_icon/mine_king",
+  "unlock": {
+    "type": "stat",
+    "target": "mayhem:diamond_smelted",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "mayhem:lab_diamond_generator",
+      "count": 1
+    }
+  ]
+}

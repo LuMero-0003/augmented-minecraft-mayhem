@@ -36,7 +36,7 @@ import org.jspecify.annotations.Nullable;
  */
 public final class SkillService {
 	/** 액티브 슬롯(키) 수. 보유 액티브 수에는 제한이 없다(나머지는 보관함, ActiveLoadout). */
-	public static final int MAX_ACTIVE_SLOTS = 3;
+	public static final int MAX_ACTIVE_SLOTS = 4;
 	/** player → (키 → 사용 가능해지는 서버 tick). 키: 액티브 "증강id", 트리거 "증강id#순번" */
 	private static final Map<UUID, Map<String, Integer>> READY_AT = new HashMap<>();
 	/** 스킬이 낸 피해로 다시 트리거가 발동하는 연쇄를 막는다. */
@@ -288,7 +288,7 @@ public final class SkillService {
 		if (!run(effect.skill(), new Skill.Context(player, effect.power() * scale, null, 0))) {
 			return Result.NO_EFFECT;
 		}
-		cooldowns(player).put(id.toString(), now(player) + effect.cooldown());
+		startCooldown(player, id, effect.cooldown());
 		sync(player);
 		return Result.OK;
 	}
@@ -303,9 +303,49 @@ public final class SkillService {
 		if (!run(effect.skill(), new Skill.Context(player, effect.power() * scale, null, 0, null, pos, null))) {
 			return false;
 		}
-		cooldowns(player).put(id.toString(), now(player) + effect.cooldown());
+		startCooldown(player, id, effect.cooldown());
 		sync(player);
 		return true;
+	}
+
+	/** 액티브 쿨다운: 시간술사 2·모래시계·무한의 건틀릿 {@code cooldown_reduction}만큼 줄인다(최대 {@link #MAX_COOLDOWN_CUT}). */
+	public static int cooldownTicks(ServerPlayer player, int base) {
+		double cut = Math.min(MAX_COOLDOWN_CUT, com.mayhem.augment.ModAttributes.value(player,
+				com.mayhem.augment.ModAttributes.COOLDOWN_REDUCTION));
+		return (int) Math.round(base * (1 - cut));
+	}
+
+	public static final double MAX_COOLDOWN_CUT = 0.75;
+
+	/** 시간술사 4 {@code cooldown_reset_chance}: 확률로 쿨다운이 걸리지 않는다. */
+	private static void startCooldown(ServerPlayer player, Identifier id, int base) {
+		if (base > 0 && player.getRandom().nextDouble() < com.mayhem.augment.ModAttributes.value(player,
+				com.mayhem.augment.ModAttributes.COOLDOWN_RESET_CHANCE)) {
+			player.level().sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1,
+					player.getZ(), 20, 0.4, 0.6, 0.4, 0.05);
+			player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.SKILL_TIME_END,
+					net.minecraft.sounds.SoundSource.PLAYERS, 0.7F, 1.6F);
+			player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("mayhem.chronomancer.reset"), true);
+			return;
+		}
+		cooldowns(player).put(id.toString(), now(player) + cooldownTicks(player, base));
+	}
+
+	/** 시간 도둑: 보유 액티브의 남은 쿨다운을 ticks만큼 줄인다. */
+	public static void reduceActiveCooldowns(ServerPlayer player, int ticks) {
+		Map<String, Integer> map = cooldowns(player);
+		int now = now(player);
+		boolean changed = false;
+		for (Identifier id : ActiveLoadout.ownedActives(player)) {
+			Integer at = map.get(id.toString());
+			if (at != null && at > now) {
+				map.put(id.toString(), at - ticks);
+				changed = true;
+			}
+		}
+		if (changed) {
+			sync(player);
+		}
 	}
 
 	/** 쿨다운 초기화(새 게임·디버그). */
@@ -331,7 +371,7 @@ public final class SkillService {
 			ActiveEffect effect) {
 		int remaining = Math.max(0, cooldowns(player).getOrDefault(id.toString(), 0) - now(player));
 		ItemStack icon = com.mayhem.augment.AugmentIcons.stack(AugmentRegistry.get(server, id).flatMap(AugmentDefinition::icon));
-		return new ActiveStatePayload.Slot(id, icon, effect.cooldown(), remaining);
+		return new ActiveStatePayload.Slot(id, icon, cooldownTicks(player, effect.cooldown()), remaining);
 	}
 
 	public static void sync(ServerPlayer player) {

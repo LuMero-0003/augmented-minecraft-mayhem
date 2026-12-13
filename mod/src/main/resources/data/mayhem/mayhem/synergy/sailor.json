@@ -1,0 +1,60 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:boat_speed",
+          "amount": 0.5
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:submerged_mining_speed",
+          "amount": 0.8
+        },
+        {
+          "type": "attribute",
+          "attribute": "minecraft:oxygen_bonus",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "grant_item",
+          "item": "minecraft:trident",
+          "count": 1,
+          "components": {
+            "minecraft:enchantments": {
+              "minecraft:impaling": 5,
+              "minecraft:loyalty": 3
+            },
+            "minecraft:unbreakable": {},
+            "minecraft:custom_data": {
+              "mayhem_sailor": true
+            },
+            "mayhem:bound": {}
+          }
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:trident_damage",
+          "amount": 0.3
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:loyalty_speed",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

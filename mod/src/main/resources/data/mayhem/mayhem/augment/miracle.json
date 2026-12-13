@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "cleric"
+  ],
+  "mode": "survival",
+  "icon": "mayhem:augment_icon/miracle",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:miracle",
+      "amount": 1
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 {
   "tier": "iron",
   "tags": [
-    "miner"
+    "miner",
+    "builder"
   ],
   "icon": "mayhem:augment_icon/long_reach",
   "effects": [

@@ -127,7 +127,8 @@ public final class Pyromancer {
 			return false;
 		}
 		for (ServerPlayer target : targets) {
-			target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, Math.round(40 * c.power()), 1), player);
+			// 2026-12-14: 실명 대신 화면에 먹물이 튄다(후처리 ink, 2초 × power)
+			com.mayhem.skill.Skills.cue(target, "ink", Math.round(40 * c.power()));
 		}
 		player.level().sendParticles(ParticleTypes.SQUID_INK, player.getX(), player.getY() + 1, player.getZ(), 60,
 				INK_RADIUS / 3, 0.8, INK_RADIUS / 3, 0.05);

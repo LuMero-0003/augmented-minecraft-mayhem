@@ -33,6 +33,9 @@ public final class CombatClient {
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(
 				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, com.mayhem.engineer.Turret.KEY.identifier()),
 				(EntityRendererProvider<com.mayhem.engineer.Turret>) TurretRenderer::new);
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(
+				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, com.mayhem.engineer.Drone.KEY.identifier()),
+				(EntityRendererProvider<com.mayhem.engineer.Drone>) DroneRenderer::new);
 		// 스킬 월드 이펙트
 		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(
 				net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, com.mayhem.fx.SkillFx.KEY.identifier()),

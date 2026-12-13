@@ -2,7 +2,8 @@
   "tier": "iron",
   "tags": [
     "explorer",
-    "miner"
+    "miner",
+    "sailor"
   ],
   "icon": "mayhem:augment_icon/sea_blessing",
   "effects": [

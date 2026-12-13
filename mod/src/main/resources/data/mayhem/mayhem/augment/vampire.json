@@ -1,0 +1,29 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "blood",
+    "race"
+  ],
+  "icon": "mayhem:augment_icon/vampire",
+  "effects": [
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 0.2,
+      "operation": "add_multiplied_total",
+      "source": "night"
+    },
+    {
+      "type": "trigger",
+      "event": "hit",
+      "skill": "lifesteal",
+      "power": 0.4,
+      "cooldown": 10
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:sun_burn",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "blood"
+  ],
+  "icon": "mayhem:augment_icon/blood_scent",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:blood_scent",
+      "amount": 24
+    }
+  ]
+}

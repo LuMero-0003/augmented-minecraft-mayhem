@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "thunder"
+  ],
+  "icon": "mayhem:augment_icon/lightning_rod",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:lightning_rod",
+      "amount": 5
+    }
+  ]
+}

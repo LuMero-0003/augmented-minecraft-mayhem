@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "crusher"
+  ],
+  "icon": "mayhem:augment_icon/earthquake",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "earthquake",
+      "cooldown": 600
+    }
+  ]
+}

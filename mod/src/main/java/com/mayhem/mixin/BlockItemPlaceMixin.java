@@ -30,13 +30,15 @@ public abstract class BlockItemPlaceMixin {
 	@WrapMethod(method = "place")
 	private InteractionResult mayhem$infinite(BlockPlaceContext context, Operation<InteractionResult> original) {
 		ItemStack stack = context.getItemInHand();
-		if (!stack.has(ModItems.INFINITE)) {
-			return original.call(context);
-		}
+		// 건축가 3·비계 달인(2026-12-14): 확률·종류에 따라 줄지 않음, 건축가 4: 웅크려 놓으면 기둥
+		boolean keep = stack.has(ModItems.INFINITE) || com.mayhem.build.Builder.keepBlock(context.getPlayer(), stack);
 		int count = stack.getCount();
 		InteractionResult result = original.call(context);
-		if (stack.getCount() < count) {
+		if (keep && stack.getCount() < count) {
 			stack.setCount(count);
+		}
+		if (result.consumesAction()) {
+			com.mayhem.build.Builder.afterPlace(context, stack);
 		}
 		return result;
 	}

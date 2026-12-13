@@ -33,6 +33,8 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 		});
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			world.getConnection().waitForChunksRender(true, TestServerConnection.DEFAULT_CHUNK_LOAD_TIMEOUT);
+			// 새 월드는 시작 효과가 켜져 있다(연출 뒤 시작·후보 장 수 변화) → 테스트에서는 끈다
+			world.getServer().runOnServer(s -> com.mayhem.game.StartEffects.setMode(s, com.mayhem.game.StartEffects.Mode.OFF));
 			world.getServer().runCommand("mayhem start");
 			// 임시 증강은 다이아가 3개뿐이라 리롤 후보가 없을 수 있다 → 철(5개)만 나오게 고정
 			world.getServer().runOnServer(s -> GameState.get(s).setTierWeights(new com.mayhem.augment.TierWeights(1, 0, 0)));
@@ -230,7 +232,7 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			// 카테고리 목록에서 광부 줄을 실제로 클릭(카테고리 x = 왼쪽 + 10, 줄 = 위 16 + 44 + 12 × 순서)
 			int[] minerRow = context.computeOnClient(mc -> {
 				var picker = (com.mayhem.client.screen.AugmentPickerScreen) mc.gui.screen();
-				return new int[] {(picker.width - 420) / 2 + 40, 16 + 44 + 12 * picker.categoryIndex("miner") + 5};
+				return new int[] {(picker.width - 420) / 2 + 40, 16 + 44 + 12 * picker.revealCategory("miner") + 5};
 			});
 			context.getInput().setCursorPos(minerRow[0] * pickerGui, minerRow[1] * pickerGui);
 			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);

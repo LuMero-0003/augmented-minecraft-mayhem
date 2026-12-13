@@ -1,0 +1,12 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "icon": "mayhem:augment_icon/bounty_hunter",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:bounty_hunter",
+      "amount": 1
+    }
+  ]
+}

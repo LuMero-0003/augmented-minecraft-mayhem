@@ -1,5 +1,8 @@
 {
   "tier": "iron",
+  "tags": [
+    "builder"
+  ],
   "icon": "mayhem:augment_icon/torch_bearer",
   "effects": [
     {

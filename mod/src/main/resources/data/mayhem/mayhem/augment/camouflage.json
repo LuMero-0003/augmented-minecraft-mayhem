@@ -1,0 +1,12 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "icon": "mayhem:augment_icon/camouflage",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:camouflage",
+      "amount": 1
+    }
+  ]
+}

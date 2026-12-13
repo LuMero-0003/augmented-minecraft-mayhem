@@ -1,11 +1,14 @@
 {
   "tier": "iron",
+  "tags": [
+    "gourmet"
+  ],
   "icon": "mayhem:augment_icon/emergency_rations",
   "effects": [
     {
       "type": "grant_item",
       "item": "minecraft:bread",
-      "count": 16
+      "count": 32
     }
   ]
 }

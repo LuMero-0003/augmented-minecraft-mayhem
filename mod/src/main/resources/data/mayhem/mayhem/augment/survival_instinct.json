@@ -1,7 +1,8 @@
 {
   "tier": "gold",
   "tags": [
-    "wild"
+    "wild",
+    "survivor"
   ],
   "icon": "mayhem:augment_icon/survival_instinct",
   "effects": [

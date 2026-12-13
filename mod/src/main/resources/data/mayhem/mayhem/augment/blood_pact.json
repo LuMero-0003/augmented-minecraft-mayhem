@@ -1,5 +1,8 @@
 {
   "tier": "diamond",
+  "tags": [
+    "blood"
+  ],
   "icon": "mayhem:augment_icon/blood_pact",
   "effects": [
     {

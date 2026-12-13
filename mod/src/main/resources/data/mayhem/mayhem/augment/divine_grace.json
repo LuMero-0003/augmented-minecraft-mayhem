@@ -1,0 +1,13 @@
+{
+  "tier": "netherite",
+  "tags": [
+    "cleric"
+  ],
+  "icon": "mayhem:augment_icon/divine_grace",
+  "effects": [
+    {
+      "type": "synergy_bonus",
+      "amount": 1
+    }
+  ]
+}

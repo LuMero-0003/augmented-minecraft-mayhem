@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "tags": [
+    "hunter"
+  ],
+  "mode": "survival",
+  "icon": "mayhem:augment_icon/trophy_hunt",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:trophy_hunt",
+      "amount": 1
+    }
+  ]
+}

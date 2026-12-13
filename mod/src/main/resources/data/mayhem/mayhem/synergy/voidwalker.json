@@ -1,0 +1,39 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:pearl_safe",
+          "amount": 1
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:pearl_cooldown_cut",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:teleport_guard",
+          "amount": 0.3
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:teleport_well",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "survivor"
+  ],
+  "icon": "mayhem:augment_icon/tough_life",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:tough_life",
+      "amount": 0.3
+    }
+  ]
+}

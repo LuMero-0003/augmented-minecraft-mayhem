@@ -30,6 +30,8 @@ SKILL_CUES = {
     "sandevistan": dict(shader="sandevistan", block="SandevistanConfig", tint=[0.55, 1.0, 0.92], frames=8, mode="intensity", pulse=1.0),
     "sandevistan_start": dict(shader="sandevistan_burst", block="SandevistanBurstConfig", tint=[0.55, 1.0, 0.92], frames=10, mode="progress", extra={"Fade": 0.0}),
     "sandevistan_end": dict(shader="sandevistan_burst", block="SandevistanBurstConfig", tint=[0.55, 1.0, 0.92], frames=10, mode="progress", extra={"Fade": 1.0}),
+    # 2026-12-14 먹물 주머니: 화면에 먹물 얼룩이 붙었다 흘러내림(실명 대신)
+    "ink": dict(shader="ink_splat", block="InkSplatConfig", tint=[0.03, 0.02, 0.06], frames=16, mode="progress"),
 }
 
 FRAMES = 16  # VisualCueManager.REVEAL_FRAMES 와 같아야 한다

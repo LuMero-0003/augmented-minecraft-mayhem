@@ -76,6 +76,21 @@ public final class ModSounds {
 	public static final Holder<SoundEvent> SKILL_TIME_SLOW = register("skill.time_slow");
 	public static final Holder<SoundEvent> SKILL_SANDEVISTAN = register("skill.sandevistan");
 	public static final Holder<SoundEvent> SKILL_TIME_END = register("skill.time_end");
+	// 2026-12-14 편집기 반영분(바닐라 소리 매핑)
+	public static final Holder<SoundEvent> SKILL_EARTHQUAKE = register("skill.earthquake");
+	public static final Holder<SoundEvent> SKILL_TIDAL_WAVE = register("skill.tidal_wave");
+	public static final Holder<SoundEvent> SKILL_TIDAL_WAVE_LOOP = register("skill.tidal_wave_loop");
+	public static final Holder<SoundEvent> SKILL_TIME_STOP = register("skill.time_stop");
+	public static final Holder<SoundEvent> SKILL_BLOOD_MAGIC = register("skill.blood_magic");
+	public static final Holder<SoundEvent> SKILL_BLESSING = register("skill.blessing");
+	public static final Holder<SoundEvent> SKILL_THUNDER_GOD = register("skill.thunder_god");
+	public static final Holder<SoundEvent> SKILL_BAIT = register("skill.bait");
+	public static final Holder<SoundEvent> SKILL_INSTANT_FORT = register("skill.instant_fort");
+	public static final Holder<SoundEvent> SKILL_LANDING = register("skill.landing");
+	public static final Holder<SoundEvent> SKILL_VOID_STEP = register("skill.void_step");
+	public static final Holder<SoundEvent> SKILL_LAST_STAND = register("skill.last_stand");
+	public static final Holder<SoundEvent> SKILL_MIRACLE = register("skill.miracle");
+	public static final Holder<SoundEvent> SKILL_SUPPLY_DROP = register("skill.supply_drop");
 
 	private ModSounds() {
 	}

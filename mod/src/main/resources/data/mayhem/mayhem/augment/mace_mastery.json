@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "crusher"
+  ],
+  "icon": "mayhem:augment_icon/mace_mastery",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:mace_damage",
+      "amount": 0.2
+    }
+  ]
+}

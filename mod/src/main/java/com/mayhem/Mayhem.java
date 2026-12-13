@@ -117,6 +117,22 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.augment.ScaledEffects.register();
 		com.mayhem.augment.PersistentEffects.register();
 		com.mayhem.monster.MonsterSkills.register();
+		// 2026-12-14 편집기 반영(시간술사·공허·피·선원·분쇄자·건축가·미식가·생존자 시너지 등)
+		com.mayhem.build.Builder.init();
+		com.mayhem.mining.LabDiamond.init();
+		com.mayhem.augment.UnlockStats.register();
+		com.mayhem.skill.Voidwalker.register();
+		com.mayhem.skill.NatureSkills.register();
+		com.mayhem.combat.BloodArts.register();
+		com.mayhem.combat.Survivor.register();
+		com.mayhem.combat.Storm.register();
+		com.mayhem.combat.Crusher.register();
+		com.mayhem.wild.Sailor.register();
+		com.mayhem.wild.Vagabond.register();
+		com.mayhem.farm.Gourmet.register();
+		com.mayhem.pet.Minions.register();
+		com.mayhem.engineer.Drone.register();
+		com.mayhem.game.BrPerks.register();
 		// 증강 효과는 transient 모디파이어라 접속·리스폰 때마다 다시 계산한다.
 		ServerPlayerEvents.JOIN.register(player -> {
 			// 진행 중인 게임과 다른 게임의 데이터면 초기화(대기실에서는 지난 게임 결과를 그대로 둔다)

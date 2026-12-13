@@ -1,0 +1,34 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:block_interaction_range",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:block_save",
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:pillar",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "mystic",
+    "gambler"
+  ],
+  "icon": "mayhem:augment_icon/tarot",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:tarot",
+      "amount": 1
+    }
+  ]
+}

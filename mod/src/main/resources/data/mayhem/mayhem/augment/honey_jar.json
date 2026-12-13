@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "gourmet"
+  ],
+  "icon": "mayhem:augment_icon/honey_jar",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:honey_cure",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "builder"
+  ],
+  "icon": "mayhem:augment_icon/instant_fort",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "instant_fort",
+      "cooldown": 900
+    }
+  ]
+}

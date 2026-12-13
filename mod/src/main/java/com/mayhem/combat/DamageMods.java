@@ -62,6 +62,7 @@ public final class DamageMods {
 		amount *= taken(target, source);
 		if (source.getEntity() instanceof ServerPlayer attacker && attacker != target) {
 			amount *= dealt(attacker, target);
+			amount = NewDamageMods.dealt(attacker, target, source, amount);
 		}
 		return amount;
 	}
@@ -80,6 +81,7 @@ public final class DamageMods {
 		if (target instanceof ServerPlayer player && player.getFoodData().getFoodLevel() <= HUNGER_LIMIT) {
 			scale *= 1 - ModAttributes.value(target, ModAttributes.HUNGER_GUARD);
 		}
+		scale *= NewDamageMods.taken(target, source);
 		return (float) Math.max(0, scale);
 	}
 

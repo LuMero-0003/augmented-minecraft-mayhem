@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "voidwalker",
+    "archer"
+  ],
+  "icon": "mayhem:augment_icon/black_hole_arrow",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:black_hole_arrow",
+      "amount": 1
+    }
+  ]
+}

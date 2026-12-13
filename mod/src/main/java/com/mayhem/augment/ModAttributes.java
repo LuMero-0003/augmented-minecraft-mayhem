@@ -184,6 +184,75 @@ public final class ModAttributes {
 	public static final Holder<Attribute> CROUCH_LEAP = synced("crouch_leap", 5);
 	public static final Holder<Attribute> CART_DRIVER = synced("cart_driver", 5);
 
+	// ---- 2026-12-14 편집기 반영(시너지 8종·증강 52종). 값의 뜻은 각 기능 클래스 문서. ----
+	// 시간술사(skill/SkillService·TimeWarp)
+	public static final Holder<Attribute> COOLDOWN_REDUCTION = server("cooldown_reduction", 0.9);
+	public static final Holder<Attribute> COOLDOWN_RESET_CHANCE = server("cooldown_reset_chance", 1);
+	public static final Holder<Attribute> TIME_DURATION = server("time_duration", 5);
+	public static final Holder<Attribute> TIME_THIEF = server("time_thief", 60);
+	public static final Holder<Attribute> EXTRA_ACTIVE_SLOT = server("extra_active_slot", 1);
+	// 공허술사(skill/Voidwalker)
+	public static final Holder<Attribute> PEARL_SAFE = server("pearl_safe", 1);
+	public static final Holder<Attribute> PEARL_COOLDOWN_CUT = server("pearl_cooldown_cut", 0.9);
+	public static final Holder<Attribute> TELEPORT_GUARD = server("teleport_guard", 0.9);
+	public static final Holder<Attribute> TELEPORT_WELL = server("teleport_well", 1);
+	public static final Holder<Attribute> VOID_STEP = server("void_step", 16);
+	public static final Holder<Attribute> BLACK_HOLE_ARROW = server("black_hole_arrow", 1);
+	// 혈귀(combat/BloodArts)
+	public static final Holder<Attribute> BLEED_LIFESTEAL = server("bleed_lifesteal", 5);
+	public static final Holder<Attribute> BLOOD_GROWTH = server("blood_growth", 1);
+	public static final Holder<Attribute> BLOOD_SCENT = server("blood_scent", 64);
+	public static final Holder<Attribute> BLOOD_FEAST = server("blood_feast", 40);
+	public static final Holder<Attribute> SUN_BURN = server("sun_burn", 1);
+	// 항해사(wild/Sailor)
+	public static final Holder<Attribute> BOAT_SPEED = synced("boat_speed", 5);
+	public static final Holder<Attribute> TRIDENT_DAMAGE = server("trident_damage", 10);
+	public static final Holder<Attribute> TRIDENT_FLAT = server("trident_flat", 20);
+	public static final Holder<Attribute> LOYALTY_SPEED = server("loyalty_speed", 5);
+	public static final Holder<Attribute> SHIPWRECK_XP = server("shipwreck_xp", 5);
+	public static final Holder<Attribute> DROWN_GUARD = server("drown_guard", 1);
+	// 분쇄자(combat/Crusher)
+	public static final Holder<Attribute> MACE_DAMAGE = server("mace_damage", 10);
+	public static final Holder<Attribute> MACE_RADIUS = server("mace_radius", 5);
+	public static final Holder<Attribute> LANDING_SHOCK = server("landing_shock", 1);
+	public static final Holder<Attribute> HEAVY_LANDING = server("heavy_landing", 1);
+	public static final Holder<Attribute> SUPERHERO_LANDING = server("superhero_landing", 1);
+	// 건축가(build/Builder)
+	public static final Holder<Attribute> BLOCK_SAVE = server("block_save", 1);
+	public static final Holder<Attribute> PILLAR = server("pillar", 1);
+	public static final Holder<Attribute> SCAFFOLD_INFINITE = server("scaffold_infinite", 1);
+	// 미식가(farm/Gourmet)
+	public static final Holder<Attribute> EAT_SPEED = synced("eat_speed", 5);
+	public static final Holder<Attribute> FOOD_VARIETY = server("food_variety", 1);
+	public static final Holder<Attribute> GOLDEN_APPLE_BOOST = server("golden_apple_boost", 1);
+	public static final Holder<Attribute> HONEY_CURE = server("honey_cure", 1);
+	public static final Holder<Attribute> STEW_SAFE = server("stew_safe", 1);
+	public static final Holder<Attribute> BANQUET = server("banquet", 1);
+	// 불굴(combat/Survivor)
+	public static final Holder<Attribute> DEATH_GUARD = server("death_guard", 1);
+	public static final Holder<Attribute> TOUGH_LIFE = server("tough_life", 0.9);
+	public static final Holder<Attribute> LAST_STAND = server("last_stand", 1);
+	public static final Holder<Attribute> MIRACLE = server("miracle", 1);
+	// 천둥·성직자·음악가
+	public static final Holder<Attribute> LIGHTNING_ROD = server("lightning_rod", 60);
+	public static final Holder<Attribute> CHAIN_LIGHTNING = server("chain_lightning", 2);
+	public static final Holder<Attribute> PRAYER = server("prayer", 20);
+	public static final Holder<Attribute> MUSICIAN_ATTACK_SPEED = server("musician_attack_speed", 2);
+	public static final Holder<Attribute> REQUIEM = server("requiem", 20);
+	// 소환사·조련사·기술자·사냥꾼
+	public static final Holder<Attribute> UNDEAD_LEGION = server("undead_legion", 1);
+	public static final Holder<Attribute> WOLF_PACK = server("wolf_pack", 10);
+	public static final Holder<Attribute> DRONE = server("drone", 1);
+	public static final Holder<Attribute> TROPHY_HUNT = server("trophy_hunt", 1);
+	// 방랑자·신비·도박꾼
+	public static final Holder<Attribute> VAGABOND = synced("vagabond", 1);
+	public static final Holder<Attribute> TAROT = server("tarot", 1);
+	public static final Holder<Attribute> REROLL_REFUND = server("reroll_refund", 1);
+	// 배틀로얄 전용
+	public static final Holder<Attribute> CAMOUFLAGE = server("camouflage", 1);
+	public static final Holder<Attribute> SUPPLY_DROP = server("supply_drop", 1);
+	public static final Holder<Attribute> BOUNTY_HUNTER = server("bounty_hunter", 1);
+
 	private ModAttributes() {
 	}
 

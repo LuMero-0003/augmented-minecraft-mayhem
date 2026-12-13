@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "chronomancer"
+  ],
+  "icon": "mayhem:augment_icon/frozen_moment",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "frozen_moment",
+      "cooldown": 1200
+    }
+  ]
+}

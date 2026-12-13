@@ -1,0 +1,12 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "icon": "mayhem:augment_icon/supply_drop",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:supply_drop",
+      "amount": 1
+    }
+  ]
+}

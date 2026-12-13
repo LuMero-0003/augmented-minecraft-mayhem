@@ -1,0 +1,16 @@
+{
+  "tier": "netherite",
+  "icon": "mayhem:augment_icon/infinity_gauntlet",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:cooldown_reduction",
+      "amount": 0.25
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:extra_active_slot",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "tags": [
+    "mystic",
+    "gambler"
+  ],
+  "icon": "mayhem:augment_icon/thread_of_fate",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:reroll_refund",
+      "amount": 0.1
+    }
+  ]
+}

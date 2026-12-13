@@ -14,6 +14,9 @@ import org.spongepowered.asm.mixin.Mixin;
  */
 @Mixin(LootTable.class)
 public abstract class LootTableFillMixin {
+	@org.spongepowered.asm.mixin.Shadow
+	@org.spongepowered.asm.mixin.Final
+	private java.util.Optional<net.minecraft.resources.Identifier> randomSequence;
 	@WrapMethod(method = "fill")
 	private void mayhem$chestLootLuck(Container container, LootParams params, long seed, Operation<Void> original) {
 		double luck = ChestLootBonus.luckOf(params);
@@ -28,7 +31,7 @@ public abstract class LootTableFillMixin {
 		// 플레이어가 처음 연 전리품 상자: 증강 경험치(호퍼 등 플레이어 없이 열린 경우 제외)
 		if (params.contextMap().get(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY)
 				instanceof net.minecraft.server.level.ServerPlayer player) {
-			com.mayhem.augment.AugmentXpSources.onLootContainerOpened(player);
+			com.mayhem.augment.AugmentXpSources.onLootContainerOpened(player, randomSequence.orElse(null));
 		}
 	}
 }

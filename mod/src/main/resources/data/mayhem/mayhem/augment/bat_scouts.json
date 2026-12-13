@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "summoner"
+  ],
+  "icon": "mayhem:augment_icon/bat_scouts",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:summon_bat",
+      "amount": 1
+    }
+  ]
+}

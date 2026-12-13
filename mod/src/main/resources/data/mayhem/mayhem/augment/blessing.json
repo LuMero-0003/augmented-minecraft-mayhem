@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "cleric"
+  ],
+  "icon": "mayhem:augment_icon/blessing",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "blessing",
+      "cooldown": 1200
+    }
+  ]
+}

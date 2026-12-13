@@ -158,6 +158,15 @@ public class AugmentPickerScreen extends Screen {
 		return new ArrayList<>(categories.keySet()).indexOf(tag);
 	}
 
+	/** 테스트용: 그 카테고리가 보이게 카테고리 목록을 스크롤하고 화면상 줄 번호를 돌려준다(시너지가 많아 목록이 넘침). */
+	public int revealCategory(String tag) {
+		int index = categoryIndex(tag);
+		if (index < categoryScroll || index >= categoryScroll + visibleRows()) {
+			categoryScroll = Math.max(0, Math.min(index, categories.size() - visibleRows()));
+		}
+		return index - categoryScroll;
+	}
+
 	/** 테스트용: 카테고리 선택. */
 	public void selectCategory(String tag) {
 		category = tag;

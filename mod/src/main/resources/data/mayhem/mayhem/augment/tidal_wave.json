@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "sailor"
+  ],
+  "icon": "mayhem:augment_icon/tidal_wave",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "tidal_wave",
+      "cooldown": 500
+    }
+  ]
+}

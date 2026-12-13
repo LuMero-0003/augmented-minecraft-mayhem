@@ -195,6 +195,7 @@ public final class Assassin {
 				Vec3 face = target.position().subtract(at);
 				float yaw = (float) (Math.atan2(face.z, face.x) * 180 / Math.PI) - 90F;
 				player.teleportTo(level, at.x, at.y, at.z, java.util.Set.of(), yaw, player.getXRot(), true);
+				com.mayhem.skill.Voidwalker.onTeleport(player);
 				player.resetFallDistance();
 				level.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 1, at.z, 20, 0.3, 0.5, 0.3, 0.02);
 				Skills.sound(player, ModSounds.SKILL_TELEPORT, 0.8F);

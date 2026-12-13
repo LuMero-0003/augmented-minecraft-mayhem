@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "builder"
+  ],
+  "icon": "mayhem:augment_icon/scaffold_master",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:scaffold_infinite",
+      "amount": 1
+    }
+  ]
+}

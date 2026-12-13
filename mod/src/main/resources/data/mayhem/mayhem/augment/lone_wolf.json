@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "tags": [
+    "wanderer"
+  ],
+  "icon": "mayhem:augment_icon/lone_wolf",
+  "effects": [
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:attack_damage",
+      "amount": 0.15,
+      "operation": "add_multiplied_total",
+      "source": "solo"
+    }
+  ]
+}

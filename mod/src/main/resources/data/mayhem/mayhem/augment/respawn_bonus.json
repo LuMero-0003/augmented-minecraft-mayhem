@@ -1,5 +1,8 @@
 {
   "tier": "iron",
+  "tags": [
+    "survivor"
+  ],
   "icon": "mayhem:augment_icon/respawn_bonus",
   "effects": [
     {

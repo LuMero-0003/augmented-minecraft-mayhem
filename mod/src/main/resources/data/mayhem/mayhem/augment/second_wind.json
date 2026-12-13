@@ -1,7 +1,8 @@
 {
   "tier": "gold",
   "tags": [
-    "guardian"
+    "guardian",
+    "survivor"
   ],
   "icon": "mayhem:augment_icon/second_wind",
   "effects": [

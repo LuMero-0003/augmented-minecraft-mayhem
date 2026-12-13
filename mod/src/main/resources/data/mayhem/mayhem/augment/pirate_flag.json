@@ -1,0 +1,20 @@
+{
+  "tier": "gold",
+  "tags": [
+    "sailor",
+    "explorer"
+  ],
+  "icon": "mayhem:augment_icon/pirate_flag",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:boat_speed",
+      "amount": 0.5
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:shipwreck_xp",
+      "amount": 1
+    }
+  ]
+}

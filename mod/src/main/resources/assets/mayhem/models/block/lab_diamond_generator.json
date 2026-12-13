@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "mayhem:block/lab_diamond_generator_top",
+    "bottom": "mayhem:block/lab_diamond_generator_top",
+    "side": "mayhem:block/lab_diamond_generator"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:fall_damage_multiplier",
+          "amount": -0.5
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "grant_item",
+          "item": "minecraft:mace",
+          "count": 1
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:mace_radius",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:landing_shock",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

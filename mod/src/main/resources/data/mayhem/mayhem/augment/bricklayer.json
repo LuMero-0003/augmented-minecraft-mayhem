@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "builder"
+  ],
+  "icon": "mayhem:augment_icon/bricklayer",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:block_interaction_range",
+      "amount": 1
+    }
+  ]
+}

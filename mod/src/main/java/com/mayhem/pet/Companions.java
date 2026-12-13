@@ -66,7 +66,13 @@ public final class Companions {
 		SKELETON_KNIGHT("skeleton_knight", null, 1800),
 		SKELETON_KNIGHT_2("skeleton_knight_2", SKELETON_KNIGHT, 1800),
 		/** 골렘 경호원: 작은 철 골렘. 주인을 때린 대상을 공격, 주인과 멀수록 빨라진다 */
-		GOLEM_GUARD("golem_guard");
+		GOLEM_GUARD("golem_guard"),
+		/** 박쥐 정찰병(2026-12-14): 박쥐 2마리, 주변 적을 주인에게만 발광으로 보여 준다({@link com.mayhem.pet.Minions#batScouts}) */
+		BAT("bat", null, 600),
+		BAT_2("bat_2", BAT, 600),
+		/** 벡스 계약(2026-12-14): 벡스 2마리 */
+		VEX("vex", null, 1200),
+		VEX_2("vex_2", VEX, 1200);
 
 		public final String id;
 		public final Holder<Attribute> attribute;
@@ -207,6 +213,18 @@ public final class Companions {
 			golem.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60);
 			golem.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(10);
 			mob = golem;
+		} else if (kind == Kind.BAT || kind == Kind.BAT_2) {
+			net.minecraft.world.entity.ambient.Bat bat = EntityTypes.BAT.create(level, EntitySpawnReason.MOB_SUMMONED);
+			bat.setResting(false);
+			bat.getAttribute(Attributes.MAX_HEALTH).setBaseValue(12);
+			mob = bat;
+		} else if (kind == Kind.VEX || kind == Kind.VEX_2) {
+			net.minecraft.world.entity.monster.Vex vex = EntityTypes.VEX.create(level, EntitySpawnReason.MOB_SUMMONED);
+			vex.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(
+					net.minecraft.world.item.Items.IRON_SWORD));
+			vex.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
+			vex.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);
+			mob = vex;
 		} else {
 			PolarBear bear = EntityTypes.POLAR_BEAR.create(level, EntitySpawnReason.MOB_SUMMONED);
 			// 흉포한 북극곰(2026-12-13): 체력 60·공격력 10, 크기·이동 속도 +50%(1.5배·0.45)
@@ -260,6 +278,14 @@ public final class Companions {
 			}
 			return;
 		}
+		if (mob instanceof net.minecraft.world.entity.ambient.Bat || mob instanceof net.minecraft.world.entity.monster.Vex) {
+			// 나는 소환수: 길찾기 대신 주인 머리 위로 끌어온다
+			if (mob.getTarget() == null && mob.distanceTo(player) > 5) {
+				mob.teleportTo(player.getX() + (mob.getRandom().nextDouble() - 0.5) * 3, player.getY() + 2.5,
+						player.getZ() + (mob.getRandom().nextDouble() - 0.5) * 3);
+			}
+			return;
+		}
 		if ((mob instanceof PolarBear || mob instanceof net.minecraft.world.entity.monster.skeleton.Skeleton)
 				&& mob.getTarget() == null && mob.distanceTo(player) > 6) {
 			mob.getNavigation().moveTo(player, 1.2);
@@ -279,11 +305,12 @@ public final class Companions {
 			return;
 		}
 		var targets = ((MobAccessor) mob).mayhem$targetSelector();
-		if (kind == Kind.POLAR_BEAR || kind == Kind.SKELETON_KNIGHT || kind == Kind.SKELETON_KNIGHT_2 || kind == Kind.GOLEM_GUARD) {
+		if (kind == Kind.POLAR_BEAR || kind == Kind.SKELETON_KNIGHT || kind == Kind.SKELETON_KNIGHT_2 || kind == Kind.GOLEM_GUARD
+				|| kind == Kind.VEX || kind == Kind.VEX_2 || kind == Kind.BAT || kind == Kind.BAT_2) {
 			targets.removeAllGoals(goal -> true);
 		}
 		targets.removeAllGoals(goal -> goal instanceof EnemyTargetGoal);
-		if (kind != Kind.GOLEM_GUARD) {
+		if (kind != Kind.GOLEM_GUARD && kind != Kind.BAT && kind != Kind.BAT_2) {
 			targets.addGoal(kind == Kind.WOLF || kind == Kind.SWIFT_WOLF ? 5 : 1, new EnemyTargetGoal(mob));
 		}
 	}

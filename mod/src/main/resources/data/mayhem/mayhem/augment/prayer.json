@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "cleric"
+  ],
+  "icon": "mayhem:augment_icon/prayer",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:prayer",
+      "amount": 2
+    }
+  ]
+}

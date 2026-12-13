@@ -47,7 +47,7 @@ public class AugmentGameTests {
 		// mayhem_test 네임스페이스는 GameTest 전용 증강(src/gametest/resources)
 		long count = AugmentRegistry.lookup(server).listElements()
 				.filter(h -> h.key().identifier().getNamespace().equals(Mayhem.MOD_ID)).count();
-		check(helper, count == 224, "expected 224 augments, got " + count);
+		check(helper, count == 276, "expected 276 augments, got " + count);
 		AugmentDefinition heart = AugmentRegistry.get(server, Mayhem.id("sturdy_heart")).orElse(null);
 		check(helper, heart != null && heart.tier() == AugmentTier.IRON && heart.icon().isPresent(),
 				"sturdy_heart should be iron with an icon");
@@ -159,7 +159,7 @@ public class AugmentGameTests {
 	@GameTest
 	public void synergyLevelsAccumulate(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
-		check(helper, AugmentRegistry.synergies(server).listElements().count() == 30, "expected 30 synergies");
+		check(helper, AugmentRegistry.synergies(server).listElements().count() == 38, "expected 38 synergies");
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		double baseAttack = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
 		double baseArmor = player.getAttributeValue(Attributes.ARMOR);
@@ -168,19 +168,19 @@ public class AugmentGameTests {
 		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1));
 		check(helper, player.getAttributeValue(Attributes.ATTACK_DAMAGE) == baseAttack + 1, "warrior x1 has no synergy");
 
-		// 전사 2개: +1 (흡혈 일격은 공격력 없음)
-		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("vampiric_strike"), 1));
+		// 전사 2개: +1 (광폭화는 공격력 없음)
+		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("berserk"), 1));
 		check(helper, player.getAttributeValue(Attributes.ATTACK_DAMAGE) == baseAttack + 1 + 1, "warrior x2 gives +1");
 
 		// 전사 3개: 다음 단계(4) 미달성, 2단계 유지
 		double baseSpeed = player.getAttributeBaseValue(Attributes.ATTACK_SPEED);
-		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("vampiric_strike"), 1, Mayhem.id("colossus"), 1));
+		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("berserk"), 1, Mayhem.id("colossus"), 1));
 		double attack = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
 		check(helper, attack == baseAttack + 1 + 2 + 1, "warrior x3 keeps level 2 (거신 +2), got " + attack);
 		check(helper, player.getAttributeValue(Attributes.ATTACK_SPEED) == baseSpeed, "warrior x3 no attack speed yet");
 
 		// 전사 4개: 달성한 단계 누적(2단계 유지 + 4단계 공격 속도 +25%)
-		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("vampiric_strike"), 1, Mayhem.id("colossus"), 1,
+		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("berserk"), 1, Mayhem.id("colossus"), 1,
 				Mayhem.id("retaliation"), 1));
 		check(helper, player.getAttributeValue(Attributes.ATTACK_DAMAGE) == baseAttack + 1 + 2 + 1, "warrior x4 keeps level 2");
 		check(helper, Math.abs(player.getAttributeValue(Attributes.ATTACK_SPEED) - baseSpeed * 1.25) < 1e-6,
@@ -286,7 +286,7 @@ public class AugmentGameTests {
 	public void rosterAndLegacyData(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
-		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("vampiric_strike"), 1));
+		setOwned(player, Map.of(Mayhem.id("sharp_edge"), 1, Mayhem.id("berserk"), 1));
 		AugmentRosterPayload.Entry entry = AugmentNetworking.rosterEntry(server, player);
 		check(helper, entry.owned().size() == 2, "roster lists owned augments");
 		AugmentRosterPayload.Synergy warrior = entry.synergies().stream()

@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "thunder"
+  ],
+  "icon": "mayhem:augment_icon/thunder_god",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "thunder_god",
+      "cooldown": 800
+    }
+  ]
+}

@@ -618,5 +618,157 @@
       }
     ],
     "subtitle": "subtitles.mayhem.skill.sandevistan_end"
+  },
+  "skill.earthquake": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.emerge",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.earthquake"
+  },
+  "skill.tidal_wave": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.splash.high_speed",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.tidal_wave"
+  },
+  "skill.tidal_wave_loop": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.swim",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.tidal_wave_loop"
+  },
+  "skill.time_stop": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.time_stop"
+  },
+  "skill.blood_magic": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.prepare_attack",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.blood_magic"
+  },
+  "skill.blessing": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.blessing"
+  },
+  "skill.thunder_god": {
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.thunder",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.thunder_god"
+  },
+  "skill.bait": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.fishing_bobber.throw",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.bait"
+  },
+  "skill.instant_fort": {
+    "sounds": [
+      {
+        "name": "minecraft:block.piston.extend",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.instant_fort"
+  },
+  "skill.landing": {
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.landing"
+  },
+  "skill.void_step": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.void_step"
+  },
+  "skill.last_stand": {
+    "sounds": [
+      {
+        "name": "minecraft:item.totem.use",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.last_stand"
+  },
+  "skill.miracle": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.6
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.miracle"
+  },
+  "skill.supply_drop": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.firework_rocket.launch",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.mayhem.skill.supply_drop"
   }
 }

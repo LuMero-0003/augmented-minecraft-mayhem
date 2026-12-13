@@ -1,0 +1,19 @@
+{
+  "tier": "emerald",
+  "tags": [
+    "sailor"
+  ],
+  "icon": "mayhem:augment_icon/drowning",
+  "unlock": {
+    "type": "stat",
+    "target": "mayhem:drowned",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:drown_guard",
+      "amount": 1
+    }
+  ]
+}

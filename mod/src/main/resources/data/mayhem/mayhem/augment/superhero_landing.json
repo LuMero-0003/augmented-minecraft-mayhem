@@ -1,0 +1,16 @@
+{
+  "tier": "emerald",
+  "icon": "mayhem:augment_icon/superhero_landing",
+  "unlock": {
+    "type": "stat",
+    "target": "mayhem:fall_to_one",
+    "count": 1
+  },
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:superhero_landing",
+      "amount": 1
+    }
+  ]
+}

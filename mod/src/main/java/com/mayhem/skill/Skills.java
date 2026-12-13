@@ -77,7 +77,16 @@ public final class Skills {
 			Map.entry("kill_heal", ExtraSkills::killHeal),
 			Map.entry("gravity_well", ExtraSkills::gravityWell),
 			Map.entry("time_slow", com.mayhem.combat.TimeWarp::timeSlow),
-			Map.entry("sandevistan", com.mayhem.combat.TimeWarp::sandevistan));
+			Map.entry("sandevistan", com.mayhem.combat.TimeWarp::sandevistan),
+			// 2026-12-14 편집기 반영
+			Map.entry("frozen_moment", com.mayhem.combat.TimeWarp::frozenMoment),
+			Map.entry("blood_magic", com.mayhem.combat.BloodArts::bloodMagic),
+			Map.entry("blessing", com.mayhem.combat.Survivor::blessing),
+			Map.entry("thunder_god", com.mayhem.combat.Storm::thunderGod),
+			Map.entry("bait", NatureSkills::bait),
+			Map.entry("instant_fort", com.mayhem.build.Builder::instantFort),
+			Map.entry("earthquake", NatureSkills::earthquake),
+			Map.entry("tidal_wave", NatureSkills::tidalWave));
 	/** 순간이동 최대 거리(power 1 기준) */
 	public static final double TELEPORT_RANGE = 20;
 
@@ -196,6 +205,10 @@ public final class Skills {
 	private static boolean lifesteal(Skill.Context c) {
 		ServerPlayer player = c.player();
 		float heal = c.amount() * 0.25F * c.power();
+		// 혈귀 2(2026-12-14): 출혈 중인 대상에게서 흡혈 ×(1 + bleed_lifesteal)
+		if (c.target() != null && c.target().hasEffect(com.mayhem.combat.Bleed.BLEEDING)) {
+			heal *= 1 + (float) com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.BLEED_LIFESTEAL);
+		}
 		if (heal <= 0 || player.getHealth() >= player.getMaxHealth()) {
 			return false;
 		}
@@ -270,6 +283,7 @@ public final class Skills {
 					particles(level, ParticleTypes.PORTAL, from.x, from.y + 1, from.z, 40, 0.5);
 					player.teleportTo(at.x, at.y, at.z);
 					player.resetFallDistance();
+					Voidwalker.onTeleport(player);
 					particles(level, ParticleTypes.REVERSE_PORTAL, at.x, at.y + 1, at.z, 40, 0.5);
 					sound(player, ModSounds.SKILL_TELEPORT, 1F);
 					cue(player, "teleport", 8);

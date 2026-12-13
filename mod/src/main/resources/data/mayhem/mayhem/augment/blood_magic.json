@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "blood"
+  ],
+  "icon": "mayhem:augment_icon/blood_magic",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "blood_magic",
+      "cooldown": 600
+    }
+  ]
+}

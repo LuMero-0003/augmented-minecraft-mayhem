@@ -162,7 +162,7 @@ public final class AugmentService {
 				List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), netheriteSize, random);
 				if (!picked.isEmpty()) {
 					List<AugmentOffer.Slot> slots = withPerCardRerolls(server, data,
-							mysticUpgrade(player, data, tier, slotsFor(player, picked)));
+							tarot(player, data, tier, mysticUpgrade(player, data, tier, slotsFor(player, picked))));
 					save(player, data.withNetheriteTokens(data.netheriteTokens() - 1).withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
 							.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data, slots.size())))));
 					noticeShortOffer(player, tier, picked.size(), netheriteSize);
@@ -191,7 +191,7 @@ public final class AugmentService {
 			List<Identifier> picked = pickWithSynergyBias(server, data, candidates(server, data, tier, Set.of()), size, random);
 			if (!picked.isEmpty()) {
 				List<AugmentOffer.Slot> slots = withPerCardRerolls(server, data,
-						mysticUpgrade(player, data, tier, slotsFor(player, picked)));
+						tarot(player, data, tier, mysticUpgrade(player, data, tier, slotsFor(player, picked))));
 				save(player, data.withTokens(data.tokens() - 1)
 						.withIronStreak(tier == AugmentTier.IRON ? data.ironStreak() + 1 : 0)
 						.withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
@@ -272,7 +272,12 @@ public final class AugmentService {
 			return Result.NO_CANDIDATES;
 		}
 		Identifier replacement = picked.getFirst();
-		save(player, data.withRerolls(data.rerolls() - (useTicket ? 1 : 0)).withSeen(Set.of(replacement))
+		// 운명의 실(2026-12-14): 리롤권을 쓰면 reroll_refund 확률로 돌려받는다
+		boolean refund = useTicket && player.getRandom().nextDouble() < ModAttributes.value(player, ModAttributes.REROLL_REFUND);
+		if (refund) {
+			player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("mayhem.augment.reroll_refund"), true);
+		}
+		save(player, data.withRerolls(data.rerolls() - (useTicket && !refund ? 1 : 0)).withSeen(Set.of(replacement))
 				.withOffer(Optional.of(offer.withSlot(slotIndex, new AugmentOffer.Slot(replacement, true, current.hidden(), current.tier(),
 						current.extraFree() - (useExtra ? 1 : 0)))
 						.withBonusRerolls(offer.bonusRerolls() - (useBonus ? 1 : 0)))));
@@ -558,6 +563,34 @@ public final class AugmentService {
 		return copy;
 	}
 
+	/**
+	 * 타로(2026-12-14, {@code mayhem:tarot}): 일반 후보 중 무작위 1장의 등급을 50%로 한 단계 올리거나 내린다.
+	 * 철은 내릴 수 없어 올리고, 다이아는 올릴 수 없어 내린다. 바뀐 등급에 후보가 없으면 그대로.
+	 */
+	private static List<AugmentOffer.Slot> tarot(ServerPlayer player, PlayerAugmentData data, AugmentTier tier,
+			List<AugmentOffer.Slot> slots) {
+		if (slots.isEmpty() || ModAttributes.value(player, ModAttributes.TAROT) <= 0
+				|| tier != AugmentTier.IRON && tier != AugmentTier.GOLD && tier != AugmentTier.DIAMOND) {
+			return slots;
+		}
+		int index = player.getRandom().nextInt(slots.size());
+		AugmentTier current = slots.get(index).tierOr(tier);
+		boolean up = current == AugmentTier.IRON || current != AugmentTier.DIAMOND && player.getRandom().nextBoolean();
+		AugmentTier target = up ? (current == AugmentTier.IRON ? AugmentTier.GOLD : AugmentTier.DIAMOND)
+				: (current == AugmentTier.DIAMOND ? AugmentTier.GOLD : AugmentTier.IRON);
+		Set<Identifier> exclude = new HashSet<>();
+		slots.forEach(slot -> exclude.add(slot.augment()));
+		List<Identifier> picked = pickRandom(candidates(player.level().getServer(), data, target, exclude), 1, player.getRandom());
+		if (picked.isEmpty()) {
+			return slots;
+		}
+		List<AugmentOffer.Slot> copy = new ArrayList<>(slots);
+		copy.set(index, new AugmentOffer.Slot(picked.getFirst(), false, slots.get(index).hidden(), Optional.of(target)));
+		player.sendSystemMessage(net.minecraft.network.chat.Component.translatable(up ? "mayhem.augment.tarot_up"
+				: "mayhem.augment.tarot_down"), true);
+		return copy;
+	}
+
 	/** 카드마다 추가 무료 리롤(점술가 per_card)을 붙인다. */
 	private static List<AugmentOffer.Slot> withPerCardRerolls(MinecraftServer server, PlayerAugmentData data, List<AugmentOffer.Slot> slots) {
 		int extra = 0;
@@ -749,6 +782,12 @@ public final class AugmentService {
 		}
 		boolean battleRoyale = GameState.get(server).battleRoyale();
 		int bonus = 0;
+		// 보유 증강 자체의 synergy_bonus(신의 가호, 2026-12-14)
+		for (Identifier owned : data.owned().keySet()) {
+			bonus += AugmentRegistry.get(server, owned).map(def -> def.effects().stream()
+					.filter(e -> e instanceof com.mayhem.augment.effect.SynergyBonusEffect)
+					.mapToInt(e -> ((com.mayhem.augment.effect.SynergyBonusEffect) e).amount()).sum()).orElse(0);
+		}
 		for (var holder : AugmentRegistry.synergies(server).listElements().toList()) {
 			SynergyDefinition synergy = holder.value();
 			int count = counts.getOrDefault(holder.key().identifier().getPath(), 0);

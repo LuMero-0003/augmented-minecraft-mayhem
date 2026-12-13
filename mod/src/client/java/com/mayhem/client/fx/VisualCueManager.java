@@ -47,7 +47,8 @@ public final class VisualCueManager {
 			Map.entry("second_wind", new CueSpec("skill/second_wind", 8, true, Priority.BUFF)),
 			Map.entry("sandevistan", new CueSpec("skill/sandevistan", 8, true, Priority.BUFF)),
 			Map.entry("sandevistan_start", new CueSpec("skill/sandevistan_start", 10, false, Priority.IMPACT)),
-			Map.entry("sandevistan_end", new CueSpec("skill/sandevistan_end", 10, false, Priority.IMPACT)));
+			Map.entry("sandevistan_end", new CueSpec("skill/sandevistan_end", 10, false, Priority.IMPACT)),
+			Map.entry("ink", new CueSpec("skill/ink", 16, false, Priority.IMPACT)));
 
 	private static final class Running {
 		final String base;

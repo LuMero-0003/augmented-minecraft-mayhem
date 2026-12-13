@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "thunder"
+  ],
+  "icon": "mayhem:augment_icon/chain_lightning",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:chain_lightning",
+      "amount": 2
+    }
+  ]
+}

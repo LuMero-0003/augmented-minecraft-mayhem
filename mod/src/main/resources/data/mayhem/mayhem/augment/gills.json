@@ -1,0 +1,13 @@
+{
+  "tier": "iron",
+  "tags": [
+    "sailor"
+  ],
+  "icon": "mayhem:augment_icon/gills",
+  "effects": [
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:water_breathing"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "summoner"
+  ],
+  "icon": "mayhem:augment_icon/undead_legion",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:undead_legion",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "chronomancer"
+  ],
+  "icon": "mayhem:augment_icon/time_thief",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:time_thief",
+      "amount": 2
+    }
+  ]
+}

@@ -300,6 +300,12 @@ public final class MoreSkills {
 		TimedModifiers.apply(player, Attributes.SCALE, Mayhem.id("titan_scale"), 5, AttributeModifier.Operation.ADD_VALUE, ticks);
 		TimedModifiers.apply(player, Attributes.MOVEMENT_SPEED, Mayhem.id("titan_speed"), -0.7,
 				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ticks);
+		// 2026-12-14: 점프력 크게 증가 + 착지 폭발(com.mayhem.combat.Crusher.titanLanding), 높이 뛰어도 낙하 피해 없음
+		TimedModifiers.apply(player, Attributes.JUMP_STRENGTH, Mayhem.id("titan_jump"), 1.2,
+				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ticks);
+		TimedModifiers.apply(player, Attributes.SAFE_FALL_DISTANCE, Mayhem.id("titan_fall"), 40, AttributeModifier.Operation.ADD_VALUE,
+				ticks);
+		com.mayhem.combat.Crusher.startTitan(player, ticks, c.power());
 		player.level().sendParticles(ParticleTypes.EXPLOSION, player.getX(), player.getY() + 1, player.getZ(), 6, 1.5, 1, 1.5, 0);
 		ring(player.level(), player.position(), 3, ParticleTypes.CLOUD);
 		player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -465,6 +471,7 @@ public final class MoreSkills {
 		ServerLevel level = player.level();
 		level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.8, 0.4, 0.05);
 		player.teleportTo(level, past.pos().x, past.pos().y, past.pos().z, Set.of(), past.yRot(), past.xRot(), true);
+		Voidwalker.onTeleport(player);
 		player.setHealth(Math.min(player.getMaxHealth(), Math.max(player.getHealth(), past.health())));
 		player.fallDistance = 0;
 		level.sendParticles(ParticleTypes.REVERSE_PORTAL, past.pos().x, past.pos().y + 1, past.pos().z, 40, 0.4, 0.8, 0.4, 0.05);

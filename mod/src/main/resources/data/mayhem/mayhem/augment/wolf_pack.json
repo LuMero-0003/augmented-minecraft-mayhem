@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "tamer"
+  ],
+  "icon": "mayhem:augment_icon/wolf_pack",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:wolf_pack",
+      "amount": 3
+    }
+  ]
+}

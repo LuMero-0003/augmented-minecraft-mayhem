@@ -3,6 +3,9 @@
 	"package": "com.mayhem.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"FurnaceResultSlotMixin",
+		"ItemStackUseDurationMixin",
+		"LivingEntityBedMixin",
 		"FishingHookMixin",
 		"PlayerXpMixin",
 		"ExperienceOrbBonusMixin",

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mayhem:block/lab_diamond_generator"
+  }
+}

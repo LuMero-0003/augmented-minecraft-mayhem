@@ -1,5 +1,8 @@
 {
   "tier": "iron",
+  "tags": [
+    "survivor"
+  ],
   "mode": "survival",
   "icon": "mayhem:augment_icon/insurance",
   "effects": [

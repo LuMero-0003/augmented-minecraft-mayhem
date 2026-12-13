@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "voidwalker"
+  ],
+  "icon": "mayhem:augment_icon/ender_hand",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:pearl_cooldown_cut",
+      "amount": 0.5
+    }
+  ]
+}

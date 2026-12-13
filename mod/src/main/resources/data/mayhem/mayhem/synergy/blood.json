@@ -1,0 +1,49 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:bleed_lifesteal",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "scaled_attribute",
+          "attribute": "minecraft:attack_damage",
+          "amount": 0.15,
+          "operation": "add_multiplied_total",
+          "source": "health_below",
+          "threshold": 0.5
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "mode": "survival",
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:blood_growth",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "mode": "battle_royale",
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:blood_growth",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

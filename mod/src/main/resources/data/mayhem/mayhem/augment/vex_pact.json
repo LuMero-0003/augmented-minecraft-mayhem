@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "summoner"
+  ],
+  "icon": "mayhem:augment_icon/vex_pact",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:summon_vex",
+      "amount": 1
+    }
+  ]
+}

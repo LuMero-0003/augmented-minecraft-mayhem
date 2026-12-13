@@ -1,7 +1,8 @@
 {
   "tier": "gold",
   "tags": [
-    "mystic"
+    "mystic",
+    "voidwalker"
   ],
   "icon": "mayhem:augment_icon/dimension_pouch",
   "effects": [

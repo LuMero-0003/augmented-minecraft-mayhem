@@ -211,6 +211,8 @@ public final class BattleRoyale {
 				AugmentService.earnXp(player, settings.phaseXp());
 				// 탐험가 9단계(배틀로얄): scaled_attribute source shrink가 이 시각부터 seconds초 켜진다
 				com.mayhem.augment.BuffTimers.mark(player, "shrink");
+				// 보급 투하(2026-12-14)
+				BrPerks.supplyDrop(player);
 				player.level().playSound(null, player.blockPosition(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.MASTER,
 						0.6F, 1.2F);
 			}

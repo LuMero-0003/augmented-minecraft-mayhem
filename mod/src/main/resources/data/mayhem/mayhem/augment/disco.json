@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "musician"
+  ],
+  "icon": "mayhem:augment_icon/disco",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:musician_attack_speed",
+      "amount": 0.15
+    }
+  ]
+}

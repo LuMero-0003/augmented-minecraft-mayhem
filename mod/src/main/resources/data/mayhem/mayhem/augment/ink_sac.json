@@ -1,9 +1,18 @@
 {
   "tier": "iron",
-  "tags": [ "race" ],
+  "tags": [
+    "race",
+    "sailor"
+  ],
   "mode": "battle_royale",
   "icon": "mayhem:augment_icon/ink_sac",
   "effects": [
-    { "type": "trigger", "event": "low_health", "threshold": 0.3, "skill": "ink", "cooldown": 400 }
+    {
+      "type": "trigger",
+      "event": "low_health",
+      "threshold": 0.3,
+      "skill": "ink",
+      "cooldown": 400
+    }
   ]
 }

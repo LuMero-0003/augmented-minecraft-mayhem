@@ -1,9 +1,10 @@
 {
   "tier": "gold",
-  "mode": "battle_royale",
   "tags": [
-    "warrior"
+    "warrior",
+    "blood"
   ],
+  "mode": "battle_royale",
   "icon": "mayhem:augment_icon/blood_rage",
   "effects": [
     {

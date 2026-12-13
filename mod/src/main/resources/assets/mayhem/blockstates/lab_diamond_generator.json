@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mayhem:block/lab_diamond_generator"
+    }
+  }
+}

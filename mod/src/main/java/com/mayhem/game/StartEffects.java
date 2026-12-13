@@ -85,8 +85,9 @@ public final class StartEffects {
 		private int gameId;
 		private int vouchers;
 
+		/** 새 월드는 시작 효과 켜짐(2026-12-13 결정). 저장 Codec 기본값은 끄기(0) 그대로라 예전에 끈 월드는 꺼진 채 읽힌다. */
 		private Data() {
-			this(0, "", List.of(), "", -1, 0);
+			this(Mode.RANDOM.ordinal(), "", List.of(), "", -1, 0);
 		}
 
 		private Data(int mode, String selected, List<String> excluded, String active, int gameId, int vouchers) {

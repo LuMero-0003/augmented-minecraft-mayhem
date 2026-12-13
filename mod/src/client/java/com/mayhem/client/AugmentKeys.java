@@ -38,7 +38,10 @@ public final class AugmentKeys {
 			KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayhem.active_2", InputConstants.Type.KEYBOARD,
 					InputConstants.KEY_V, CATEGORY)),
 			KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayhem.active_3", InputConstants.Type.KEYBOARD,
-					InputConstants.KEY_Z, CATEGORY))};
+					InputConstants.KEY_Z, CATEGORY)),
+			// 4번째 칸: 무한의 건틀릿이 있을 때만 서버가 칸을 보낸다(2026-12-14)
+			KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mayhem.active_4", InputConstants.Type.KEYBOARD,
+					InputConstants.KEY_Y, CATEGORY))};
 
 	private AugmentKeys() {
 	}

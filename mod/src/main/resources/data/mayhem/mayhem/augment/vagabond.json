@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "wanderer"
+  ],
+  "icon": "mayhem:augment_icon/vagabond",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:vagabond",
+      "amount": 1
+    }
+  ]
+}

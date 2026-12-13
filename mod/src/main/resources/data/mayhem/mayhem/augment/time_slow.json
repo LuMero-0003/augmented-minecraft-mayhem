@@ -1,5 +1,8 @@
 {
   "tier": "diamond",
+  "tags": [
+    "chronomancer"
+  ],
   "icon": "mayhem:augment_icon/time_slow",
   "effects": [
     {

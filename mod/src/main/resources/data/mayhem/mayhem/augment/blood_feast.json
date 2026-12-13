@@ -1,0 +1,14 @@
+{
+  "tier": "gold",
+  "tags": [
+    "blood"
+  ],
+  "icon": "mayhem:augment_icon/blood_feast",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:blood_feast",
+      "amount": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tier": "iron",
+  "tags": [
+    "crusher"
+  ],
+  "icon": "mayhem:augment_icon/heavy_landing",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:heavy_landing",
+      "amount": 1
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:fall_damage_multiplier",
+      "amount": -0.3
+    }
+  ]
+}

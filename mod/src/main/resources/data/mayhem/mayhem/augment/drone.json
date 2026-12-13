@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "engineer"
+  ],
+  "icon": "mayhem:augment_icon/drone",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:drone",
+      "amount": 1
+    }
+  ]
+}

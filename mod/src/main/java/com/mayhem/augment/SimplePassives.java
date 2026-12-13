@@ -290,10 +290,15 @@ public final class SimplePassives {
 	/** FoodPropertiesMixin: 음식을 먹은 뒤 */
 	public static void afterEat(LivingEntity entity, ItemStack stack) {
 		double seconds = ModAttributes.value(entity, ModAttributes.MEAT_LOVER);
-		if (seconds > 0 && stack.is(ItemTags.MEAT)) {
+		// 2026-12-14: 익힌 고기만(아이템 태그 mayhem:cooked_meat)
+		if (seconds > 0 && stack.is(COOKED_MEAT)) {
 			entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, (int) Math.round(seconds * 20), 0));
 		}
+		com.mayhem.farm.Gourmet.afterEat(entity, stack);
 	}
+
+	public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> COOKED_MEAT = net.minecraft.tags.TagKey.create(
+			net.minecraft.core.registries.Registries.ITEM, com.mayhem.Mayhem.id("cooked_meat"));
 
 	/** LivingEntityEffectMixin: 해독제 */
 	public static MobEffectInstance antidote(LivingEntity entity, MobEffectInstance effect) {
