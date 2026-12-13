@@ -56,7 +56,7 @@ public final class Swordsman {
 	/** @return 휩쓸기를 했으면 true */
 	public static boolean airSweep(ServerPlayer player) {
 		if (ModAttributes.value(player, ModAttributes.AIR_SWEEP) <= 0 || !player.isAlive() || player.isSpectator()
-				|| !player.getMainHandItem().is(ItemTags.SWORDS) || player.getAttackStrengthScale(0.5F) < 0.9F) {
+				|| !com.mayhem.item.ModItems.isBlade(player.getMainHandItem()) || player.getAttackStrengthScale(0.5F) < 0.9F) {
 			return false;
 		}
 		ServerLevel level = player.level();
@@ -83,7 +83,7 @@ public final class Swordsman {
 	/** 회전 베기: 검이 없으면 발동하지 않는다(쿨다운 없음). */
 	public static boolean spinSlash(Skill.Context c) {
 		ServerPlayer player = c.player();
-		if (!player.getMainHandItem().is(ItemTags.SWORDS)) {
+		if (!com.mayhem.item.ModItems.isBlade(player.getMainHandItem())) {
 			return false;
 		}
 		ServerLevel level = player.level();

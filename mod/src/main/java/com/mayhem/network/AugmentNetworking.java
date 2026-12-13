@@ -63,9 +63,9 @@ public final class AugmentNetworking {
 				o.tier(), GameState.get(server).fragmentRules().forTier(o.tier()), o.bonusRerolls(),
 				o.slots().stream().map(slot -> slot.hidden()
 						// 가려진 카드는 내용을 보내지 않는다(서버 권위). 클라이언트는 augment.mayhem.hidden 문구로 그린다.
-						? new AugmentStatePayload.SlotView(com.mayhem.Mayhem.id("hidden"), slot.rerolled(), List.of(), Optional.empty(),
+						? new AugmentStatePayload.SlotView(com.mayhem.Mayhem.id("hidden"), slot.freeUsedUp(), List.of(), Optional.empty(),
 								slot.tierOr(o.tier()))
-						: new AugmentStatePayload.SlotView(slot.augment(), slot.rerolled(),
+						: new AugmentStatePayload.SlotView(slot.augment(), slot.freeUsedUp(),
 						AugmentRegistry.get(server, slot.augment()).map(AugmentDefinition::tags).orElse(List.of()),
 						AugmentRegistry.get(server, slot.augment()).flatMap(AugmentDefinition::icon), slot.tierOr(o.tier())))
 						.toList(), o.canReroll()));
@@ -97,7 +97,22 @@ public final class AugmentNetworking {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			entries.add(rosterEntry(server, player, visibility(server, viewer, player)));
 		}
-		return new AugmentRosterPayload(entries, GameState.get(server).battleRoyale());
+		return new AugmentRosterPayload(entries, GameState.get(server).battleRoyale(), selfStats(viewer));
+	}
+
+	/** 본인 능력치(서버 속성 값). 순서는 AugmentRosterPayload.Stat. */
+	public static List<Float> selfStats(ServerPlayer player) {
+		return List.of(
+				player.getMaxHealth(),
+				(float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE),
+				(float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR),
+				(float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS),
+				(float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED),
+				(float) com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.CRIT_CHANCE),
+				(float) com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.CRIT_DAMAGE),
+				(float) com.mayhem.augment.ModAttributes.value(player, com.mayhem.mining.MiningBonus.FORTUNE),
+				(float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.LUCK),
+				(float) com.mayhem.augment.ModAttributes.value(player, com.mayhem.loot.ChestLootBonus.ATTRIBUTE));
 	}
 
 	/** viewer가 target을 볼 때의 공개 범위. 자기 자신·야생·대기실은 전체 공개. */
@@ -116,7 +131,7 @@ public final class AugmentNetworking {
 		return switch (visibility) {
 			case FULL -> full;
 			case NAMES -> new AugmentRosterPayload.Entry(full.name(), visibility, new AugmentStatePayload.XpView(0, 0, 0, 0),
-					full.owned().stream().map(o -> new AugmentRosterPayload.Owned(o.augment(), o.tier(), 1, o.icon())).toList(),
+					full.owned().stream().map(o -> new AugmentRosterPayload.Owned(o.augment(), o.tier(), 1, o.icon(), o.tags())).toList(),
 					List.of());
 			case HIDDEN -> new AugmentRosterPayload.Entry(full.name(), visibility,
 					new AugmentStatePayload.XpView(0, 0, 0, 0), List.of(), List.of());
@@ -127,7 +142,7 @@ public final class AugmentNetworking {
 		PlayerAugmentData data = AugmentService.data(player);
 		List<AugmentRosterPayload.Owned> owned = new ArrayList<>();
 		data.owned().forEach((id, stacks) -> AugmentRegistry.get(server, id).ifPresent(
-				def -> owned.add(new AugmentRosterPayload.Owned(id, def.tier(), stacks, def.icon()))));
+				def -> owned.add(new AugmentRosterPayload.Owned(id, def.tier(), stacks, def.icon(), def.tags()))));
 		owned.sort(Comparator.comparing(AugmentRosterPayload.Owned::tier)
 				.thenComparing(o -> o.augment().toString()));
 		Map<String, Integer> tagCounts = AugmentService.tagCounts(server, data);

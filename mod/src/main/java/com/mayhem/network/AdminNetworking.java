@@ -45,7 +45,13 @@ public final class AdminNetworking {
 						.sorted(java.util.Comparator.comparing((net.minecraft.core.Holder.Reference<com.mayhem.augment.AugmentDefinition> h)
 								-> h.value().tier()).thenComparing(h -> h.key().identifier().toString()))
 						.map(h -> new AdminStatePayload.AugmentEntry(h.key().identifier(), h.value().tier(), h.value().tags()))
-						.toList()));
+						.toList(),
+				startEffectView(server)));
+	}
+
+	private static AdminStatePayload.StartEffectView startEffectView(MinecraftServer server) {
+		com.mayhem.game.StartEffects.Data data = com.mayhem.game.StartEffects.data(server);
+		return new AdminStatePayload.StartEffectView(data.mode().ordinal(), data.selected(), data.excluded());
 	}
 
 	static void handle(ServerPlayer admin, AdminActionPayload payload) {
@@ -102,6 +108,26 @@ public final class AdminNetworking {
 			}
 			case GIVE_TOKENS, GIVE_XP, GIVE_FRAGMENTS, CLEAR_PLAYER, GIVE_AUGMENT, REMOVE_AUGMENT, FORCE_OFFER ->
 					playerAction(server, admin, payload);
+			case START_EFFECT_MODE, START_EFFECT_SELECT, START_EFFECT_EXCLUDE -> {
+				if (!state.isConfigurable()) {
+					Mayhem.LOGGER.warn("Ignored start effect change from {}: phase {}", who, state.phase());
+				} else if (payload.action() == AdminActionPayload.Action.START_EFFECT_MODE) {
+					com.mayhem.game.StartEffects.Mode[] modes = com.mayhem.game.StartEffects.Mode.values();
+					if (payload.value() >= 0 && payload.value() < modes.length) {
+						com.mayhem.game.StartEffects.setMode(server, modes[payload.value()]);
+						Mayhem.LOGGER.info("{} set start effect mode {}", who, modes[payload.value()]);
+					}
+				} else {
+					com.mayhem.game.StartEffects.Effect.of(payload.target()).ifPresentOrElse(effect -> {
+						if (payload.action() == AdminActionPayload.Action.START_EFFECT_SELECT) {
+							com.mayhem.game.StartEffects.setSelected(server, effect);
+						} else {
+							com.mayhem.game.StartEffects.toggleExcluded(server, effect);
+						}
+						Mayhem.LOGGER.info("{} {} start effect {}", who, payload.action(), effect.id());
+					}, () -> Mayhem.LOGGER.warn("Ignored unknown start effect {} from {}", payload.target(), who));
+				}
+			}
 			case RESET_COOLDOWNS -> {
 				server.getPlayerList().getPlayers().forEach(com.mayhem.skill.SkillService::resetCooldowns);
 				Mayhem.LOGGER.info("[debug] {} reset all skill cooldowns", who);

@@ -59,7 +59,13 @@ public record AdminActionPayload(Action action, int value, String target, Option
 		/** G4 디버그: 접속자 전원 스킬 쿨다운 초기화 */
 		RESET_COOLDOWNS,
 		BR_NEXT_SHRINK,
-		BR_END_PEACE
+		BR_END_PEACE,
+		/** 시작 효과 방식(value = StartEffects.Mode 순서), 대기실에서만 */
+		START_EFFECT_MODE,
+		/** 시작 효과 선택(target = 효과 id) */
+		START_EFFECT_SELECT,
+		/** 시작 효과 무작위 제외 켜기/끄기(target = 효과 id) */
+		START_EFFECT_EXCLUDE
 	}
 
 	public static AdminActionPayload of(Action action) {

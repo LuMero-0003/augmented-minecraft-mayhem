@@ -113,6 +113,13 @@ public final class DamageHooks {
 		if (fire > 0 && source.is(DamageTypeTags.IS_FIRE) && ModAttributes.drawback(target)) {
 			amount *= 1 + (float) fire;
 		}
+		// 천둥 3 thunder_damage: 내가 일으킨 낙뢰 피해 +배율(정전기 연쇄는 MoreSkills.staticCharge)
+		if (source.is(net.minecraft.world.damagesource.DamageTypes.LIGHTNING_BOLT)) {
+			ServerPlayer caster = DamageCredit.lightningCaster(target);
+			if (caster != null) {
+				amount *= 1 + (float) ModAttributes.value(caster, ModAttributes.THUNDER_DAMAGE);
+			}
+		}
 		amount = Frost.modify(target, source, amount);
 		amount = Cleric.modify(target, source, amount);
 		amount = Hunter.modify(target, source, amount);

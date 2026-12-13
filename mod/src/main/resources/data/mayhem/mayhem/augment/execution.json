@@ -8,7 +8,7 @@
     {
       "type": "attribute",
       "attribute": "mayhem:execution",
-      "amount": 1
+      "amount": 0.2
     }
   ]
 }

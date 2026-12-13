@@ -55,13 +55,28 @@ public record AugmentOffer(AugmentTier tier, List<Slot> slots, int bonusRerolls,
 	 * @param tier 이 카드만의 등급(신비 3단계: 후보 등급 +1). 비면 후보 등급. 리롤도 이 등급에서 뽑는다.
 	 * 포기 보상·불운 보정은 후보 등급({@link AugmentOffer#tier})만 본다.
 	 */
-	public record Slot(Identifier augment, boolean rerolled, boolean hidden, java.util.Optional<AugmentTier> tier) {
+	/** @param extraFree 이 카드에만 쓸 수 있는 남은 추가 무료 리롤(점술가: 카드마다 +1, 기본 무료 1회를 쓴 뒤 사용) */
+	public record Slot(Identifier augment, boolean rerolled, boolean hidden, java.util.Optional<AugmentTier> tier, int extraFree) {
 		public static final Codec<Slot> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 				Identifier.CODEC.fieldOf("augment").forGetter(Slot::augment),
 				Codec.BOOL.optionalFieldOf("rerolled", false).forGetter(Slot::rerolled),
 				Codec.BOOL.optionalFieldOf("hidden", false).forGetter(Slot::hidden),
-				AugmentTier.CODEC.optionalFieldOf("tier").forGetter(Slot::tier)
+				AugmentTier.CODEC.optionalFieldOf("tier").forGetter(Slot::tier),
+				Codec.intRange(0, 100).optionalFieldOf("extra_free", 0).forGetter(Slot::extraFree)
 		).apply(instance, Slot::new));
+
+		public Slot(Identifier augment, boolean rerolled, boolean hidden, java.util.Optional<AugmentTier> tier) {
+			this(augment, rerolled, hidden, tier, 0);
+		}
+
+		/** 이 카드의 무료 리롤(기본 1회 + 추가)을 모두 썼는지 */
+		public boolean freeUsedUp() {
+			return rerolled && extraFree <= 0;
+		}
+
+		public Slot withExtraFree(int extraFree) {
+			return new Slot(augment, rerolled, hidden, tier, extraFree);
+		}
 
 		public Slot(Identifier augment, boolean rerolled) {
 			this(augment, rerolled, false, java.util.Optional.empty());

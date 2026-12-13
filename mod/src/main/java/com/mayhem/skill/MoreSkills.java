@@ -558,7 +558,8 @@ public final class MoreSkills {
 	// ---- 정전기(패시브) ----
 
 	private static void staticCharge(ServerPlayer attacker, LivingEntity first) {
-		double damage = ModAttributes.value(attacker, ModAttributes.STATIC_CHARGE);
+		double damage = ModAttributes.value(attacker, ModAttributes.STATIC_CHARGE)
+				* (1 + ModAttributes.value(attacker, ModAttributes.THUNDER_DAMAGE));
 		if (damage <= 0) {
 			return;
 		}

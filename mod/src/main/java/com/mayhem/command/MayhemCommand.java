@@ -169,7 +169,12 @@ public final class MayhemCommand {
 	}
 
 	/** 명령어·관리자 메뉴 공통 시작 경로. @return 대기실이 아니라 시작하지 못했으면 false */
+	/** 명령어·관리자 메뉴 공통 시작 요청: 시작 효과가 켜져 있으면 연출 뒤에 {@link #doStartGame}(StartEffects). */
 	public static boolean startGame(MinecraftServer server) {
+		return com.mayhem.game.StartEffects.requestStart(server);
+	}
+
+	public static boolean doStartGame(MinecraftServer server) {
 		GameState state = GameState.get(server);
 		if (!state.isConfigurable()) {
 			return false;

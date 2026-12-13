@@ -1,4 +1,13 @@
 {
+  "event.treasure": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.levelup",
+        "type": "event",
+        "pitch": 1.5
+      }
+    ]
+  },
   "skill.dash": {
     "sounds": [
       {

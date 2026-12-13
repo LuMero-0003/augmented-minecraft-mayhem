@@ -51,7 +51,7 @@ public abstract class FishingHookMixin {
 		if (xp > 0) {
 			int amount = (int) Math.round(GameState.get(player.level().getServer()).xpRules().oreMined() * xp);
 			if (amount > 0) {
-				AugmentService.addXp(player, amount);
+				AugmentService.earnXp(player, amount);
 			}
 		}
 		return loot;

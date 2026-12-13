@@ -10,13 +10,18 @@ public record FreeRerollsEffect(int amount, boolean perCard) implements AugmentE
 
 	public static final MapCodec<FreeRerollsEffect> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.intRange(1, 10).fieldOf("amount").forGetter(FreeRerollsEffect::amount),
-			// per_card: 후보 카드 수만큼 곱한다(점술가: 선택지마다 무료 리롤 +1)
+			// per_card: 공용이 아니라 카드마다 따로 amount회(점술가: 선택지마다 개별 무료 리롤 +1, 2026-12-13 수정)
 			Codec.BOOL.optionalFieldOf("per_card", false).forGetter(FreeRerollsEffect::perCard)
 	).apply(instance, FreeRerollsEffect::new));
 
-	/** 후보 1회에 더하는 무료 리롤 수 */
+	/** 후보 1회에 더하는 공용 무료 리롤 수(per_card면 0) */
 	public int total(int slotCount) {
-		return perCard ? amount * Math.max(1, slotCount) : amount;
+		return perCard ? 0 : amount;
+	}
+
+	/** 카드마다 더하는 무료 리롤 수(per_card가 아니면 0) */
+	public int perCardAmount() {
+		return perCard ? amount : 0;
 	}
 
 	@Override

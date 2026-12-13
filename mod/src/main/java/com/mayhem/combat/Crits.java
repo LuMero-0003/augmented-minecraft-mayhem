@@ -20,7 +20,8 @@ import net.minecraft.world.phys.Vec3;
  * <li>확률 {@code mayhem:crit_chance}(기본 0.2), 배율 {@code mayhem:crit_damage}(기본 1.5). 플레이어 공격만.</li>
  * <li>대상: 근접 공격(직접 친 {@code player_attack}), 플레이어가 쏜 투사체(화살·삼지창·던진 도끼 등),
  * 일반 공격 판정 증강 피해({@link AugmentDamage}, 킬 오라·쌍검). 그 밖의 증강 피해(스킬)는 치명타가 없다.</li>
- * <li>암살자 3단계 {@code mayhem:backstab}: 등 뒤에서 근접 공격하면 확정 치명타.</li>
+ * <li>암살자 3단계 {@code mayhem:backstab}: 등 뒤에서 근접 공격하면 확정 치명타. 처형: 체력 30% 이하 대상 확정 치명타.</li>
+ * <li>화살은 {@code mayhem:bow_crit_chance}를 더한다. 약점 타격 6 {@code mayhem:crit_overflow}: 100%를 넘은 확률 10%마다 피해 +값.</li>
  * <li>연출: 대상 위치 치명타·마법 타격 파티클 + 치명타 효과음(주변 모두).</li>
  * </ul>
  */
@@ -40,16 +41,68 @@ public final class Crits {
 			return amount;
 		}
 		boolean melee = source.getDirectEntity() == attacker;
+		boolean arrow = source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow
+				&& !(source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.ThrownTrident);
 		boolean sure = melee && Assassin.backstabs(attacker, target);
-		double chance = ModAttributes.value(attacker, ModAttributes.CRIT_CHANCE);
+		// 처형: 체력 EXECUTE_RATIO 이하 대상에게 확정 치명타
+		if (ModAttributes.value(attacker, ModAttributes.EXECUTION) > 0
+				&& target.getHealth() <= target.getMaxHealth() * DamageMods.EXECUTE_RATIO) {
+			sure = true;
+		}
+		double chance = ModAttributes.value(attacker, ModAttributes.CRIT_CHANCE)
+				+ (arrow ? ModAttributes.value(attacker, ModAttributes.BOW_CRIT_CHANCE) : 0);
+		// 약점 타격 6: 100%를 넘은 치명타 확률 10%마다 피해 +값
+		double overflow = ModAttributes.value(attacker, ModAttributes.CRIT_OVERFLOW);
+		if (overflow > 0 && chance > 1) {
+			amount += (float) (Math.floor((chance - 1) * 10 + 1e-6) * overflow);
+		}
 		if (!sure && attacker.getRandom().nextDouble() >= chance) {
 			return amount;
 		}
 		effects(attacker, target);
+		onCrit(attacker, target, melee, arrow);
 		float multiplier = (float) ModAttributes.value(attacker, ModAttributes.CRIT_DAMAGE);
 		DamageCredit.noteCrit(target, multiplier);
 		return amount * multiplier;
 	}
+
+	private record Pierce(ServerPlayer attacker, int tick) {
+	}
+
+	private static final java.util.Map<LivingEntity, Pierce> PIERCE = new java.util.WeakHashMap<>();
+
+	/** 찌르기(근접 치명타·찌르는 무기: 방어력 무시 + 출혈), 톱날 화살(화살 치명타: 출혈) */
+	private static void onCrit(ServerPlayer attacker, LivingEntity target, boolean melee, boolean arrow) {
+		if (melee && attacker.getMainHandItem().is(STAB_WEAPONS)) {
+			if (ModAttributes.value(attacker, ModAttributes.CRIT_ARMOR_PIERCE) > 0) {
+				PIERCE.put(target, new Pierce(attacker, attacker.level().getServer().getTickCount()));
+			}
+			double seconds = ModAttributes.value(attacker, ModAttributes.CRIT_BLEED);
+			if (seconds > 0) {
+				Bleed.apply(target, (int) Math.round(seconds * 20), 0, attacker);
+			}
+		}
+		if (arrow) {
+			double seconds = ModAttributes.value(attacker, ModAttributes.ARROW_CRIT_BLEED);
+			if (seconds > 0) {
+				Bleed.apply(target, (int) Math.round(seconds * 20), 0, attacker);
+			}
+		}
+	}
+
+	/** LivingEntityStealthMixin: 이번 피해가 찌르기 치명타면 무시할 방어력 */
+	public static double armorPierce(DamageSource source, LivingEntity target) {
+		Pierce pierce = PIERCE.get(target);
+		if (pierce == null || source.getEntity() != pierce.attacker()
+				|| pierce.attacker().level().getServer().getTickCount() != pierce.tick()) {
+			return 0;
+		}
+		return ModAttributes.value(pierce.attacker(), ModAttributes.CRIT_ARMOR_PIERCE);
+	}
+
+	/** 찌르기가 적용되는 무기: 검·창·삼지창·단검 */
+	public static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> STAB_WEAPONS = net.minecraft.tags.TagKey.create(
+			net.minecraft.core.registries.Registries.ITEM, com.mayhem.Mayhem.id("stab_weapons"));
 
 	static boolean eligible(ServerPlayer attacker, DamageSource source) {
 		AugmentDamage.Hit hit = AugmentDamage.current();

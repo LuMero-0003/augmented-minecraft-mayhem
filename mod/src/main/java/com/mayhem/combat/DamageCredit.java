@@ -132,6 +132,10 @@ public final class DamageCredit {
 				&& target.getLastHurtByPlayer() instanceof ServerPlayer player) {
 			attacker = player;
 			kind = Kind.FIRE;
+		} else if (source.is(DamageTypeTags.IS_FREEZING) && Frost.freezeOwner(target) != null) {
+			// 냉기술사 2: 내가 건 빙결 피해는 내 피해(처치 포함)
+			attacker = Frost.freezeOwner(target);
+			kind = Kind.AUGMENT;
 		}
 		if (attacker == null || attacker == target) {
 			return;
@@ -164,6 +168,12 @@ public final class DamageCredit {
 			LIGHTNING.put(living, new Bolt(caster, now(living)));
 			living.setLastHurtByPlayer(caster, 100);
 		}
+	}
+
+	/** 방금(2 tick 안) 이 대상을 맞힌 낙뢰를 일으킨 플레이어(천둥 3 피해 증가용) */
+	public static @Nullable ServerPlayer lightningCaster(LivingEntity target) {
+		Bolt bolt = LIGHTNING.get(target);
+		return bolt != null && now(target) - bolt.tick() <= 2 ? bolt.caster() : null;
 	}
 
 	private static void sendNumber(Hit hit) {

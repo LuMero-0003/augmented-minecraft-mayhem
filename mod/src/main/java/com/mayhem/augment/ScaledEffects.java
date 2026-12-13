@@ -121,14 +121,39 @@ public final class ScaledEffects {
 		}
 	}
 
+	/** 검 전용 보너스를 단검에 줄 때의 비율(2026-12-13 메모: 검 공격력 +1 = 단검 +0.5) */
+	public static final float DAGGER_SWORD_SCALE = 0.5F;
+	/** 검 조건인지 보는 표본(컴포넌트가 묶인 뒤 처음 쓸 때 만든다: 초기화 중 ItemStack 생성은 실패) */
+	private static net.minecraft.world.item.ItemStack swordProbe;
+
+	private static net.minecraft.world.item.ItemStack swordProbe() {
+		if (swordProbe == null) {
+			swordProbe = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+		}
+		return swordProbe;
+	}
+
 	static float factor(ServerPlayer player, ScaledAttributeEffect effect, Identifier modifierId, Set<Identifier> rampSeen) {
+		float heldScale = 1F;
 		if (effect.held().isPresent()) {
 			net.minecraft.world.item.ItemStack stack = effect.hand() == ScaledAttributeEffect.Hand.OFF_HAND
 					? player.getOffhandItem() : player.getMainHandItem();
-			if (stack.isEmpty() || !effect.held().get().matches(stack)) {
+			if (stack.isEmpty()) {
 				return 0;
 			}
+			if (!effect.held().get().matches(stack)) {
+				// 단검은 검 조건 보너스를 절반만 받는다
+				if (stack.is(com.mayhem.item.ModItems.DAGGERS) && effect.held().get().matches(swordProbe())) {
+					heldScale = DAGGER_SWORD_SCALE;
+				} else {
+					return 0;
+				}
+			}
 		}
+		return heldScale * baseFactor(player, effect, modifierId, rampSeen);
+	}
+
+	private static float baseFactor(ServerPlayer player, ScaledAttributeEffect effect, Identifier modifierId, Set<Identifier> rampSeen) {
 		if (effect.drawback() && !ModAttributes.drawback(player)) {
 			return 0;
 		}

@@ -35,7 +35,8 @@ import org.jspecify.annotations.Nullable;
  * 걸자마자 얼어붙은 모습이 보이도록 동결 tick을 바로 채운다.
  * <ul>
  * <li>냉기술사 2 {@code mayhem:freeze_resist}: 동결 피해 × (1 − 값)</li>
- * <li>냉기술사 4 {@code mayhem:frozen_armor_pierce}: 빙결된 적을 근접 공격하면 방어력 무시(LivingEntityStealthMixin)</li>
+ * <li>냉기술사 2 {@code mayhem:freeze_kill}: 내가 건 빙결의 동결 피해를 내 피해로(처치·피해량 표시)</li>
+ * <li>냉기술사 4 {@code mayhem:frozen_armor_pierce}: 빙결된 적에게 피해를 주면 방어력 무시(LivingEntityStealthMixin)</li>
  * <li>얼음과 불의 춤 {@code mayhem:freeze_boost}: 내가 거는 빙결 +단계, {@code mayhem:own_fire_damage}: 내가 붙인 불 피해 ×(1+값)</li>
  * <li>빙판길 {@code mayhem:ice_path}(반경): 물 위를 걸으면 발밑 물을 살얼음으로(바닐라 차가운 걸음과 같은 블록)</li>
  * </ul>
@@ -78,11 +79,31 @@ public final class Frost {
 		if (target.canFreeze()) {
 			target.setTicksFrozen(Math.max(target.getTicksFrozen(), target.getTicksRequiredToFreeze()));
 		}
+		if (source instanceof ServerPlayer player && player != target && ModAttributes.value(player, ModAttributes.FREEZE_KILL) > 0) {
+			// 냉기술사 2: 이 빙결로 생기는 동결 피해·처치를 시전자 몫으로
+			FREEZE_OWNER.put(target, player);
+			target.setLastHurtByPlayer(player, ticks + 20);
+		}
 		if (target.level() instanceof ServerLevel serverLevel) {
 			serverLevel.sendParticles(ParticleTypes.SNOWFLAKE, target.getX(), target.getY() + target.getBbHeight() / 2,
 					target.getZ(), 12, 0.3, 0.4, 0.3, 0.02);
 		}
 		return true;
+	}
+
+	private static final java.util.Map<LivingEntity, ServerPlayer> FREEZE_OWNER = new java.util.WeakHashMap<>();
+
+	/** 냉기술사 2: 지금 얼어 있는 대상에게 빙결을 건 플레이어(접속 중이고 같은 차원일 때만) */
+	public static @Nullable ServerPlayer freezeOwner(LivingEntity target) {
+		ServerPlayer owner = FREEZE_OWNER.get(target);
+		if (owner == null) {
+			return null;
+		}
+		if (!frozen(target) || owner.isRemoved() || owner.level() != target.level()) {
+			FREEZE_OWNER.remove(target);
+			return null;
+		}
+		return owner;
 	}
 
 	public static boolean frozen(LivingEntity entity) {
@@ -107,9 +128,12 @@ public final class Frost {
 		return amount;
 	}
 
-	/** 냉기술사 4: 빙결된 대상을 근접(플레이어 공격)으로 치면 무시할 방어력 */
+	/** 냉기술사 4: 빙결된 대상에게 피해를 줄 때 무시할 방어력 */
 	public static double armorPierce(DamageSource source, LivingEntity target) {
-		if (source.getEntity() instanceof ServerPlayer attacker && source.is(DamageTypes.PLAYER_ATTACK) && frozen(target)) {
+		// 2026-12-13: 근접뿐 아니라 내가 주는 모든 피해(투사체·증강 피해 포함)
+		ServerPlayer attacker = source.getEntity() instanceof ServerPlayer p ? p
+				: AugmentDamage.current() != null ? AugmentDamage.current().attacker() : null;
+		if (attacker != null && attacker != target && frozen(target)) {
 			return ModAttributes.value(attacker, ModAttributes.FROZEN_ARMOR_PIERCE);
 		}
 		return 0;

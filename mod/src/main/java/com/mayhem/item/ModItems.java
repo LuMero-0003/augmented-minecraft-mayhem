@@ -117,6 +117,46 @@ public final class ModItems {
 	/** 귀환 주문서(모델은 바닐라 종이 임시) */
 	public static final Item RECALL_SCROLL = register("recall_scroll", new Item.Properties().stacksTo(16), RecallScrollItem::new);
 
+	/**
+	 * 단검(2026-12-13 메모): 같은 재료 검의 피해 절반(검 총 피해 4 + 재료 보너스의 절반), 공격 속도 2배(1.6 → 3.2),
+	 * 엔티티 상호작용 거리 −1. 태그 mayhem:daggers. 검 전용 증강 보너스는 50%만 받는다(ScaledEffects).
+	 */
+	public static final net.minecraft.tags.TagKey<Item> DAGGERS = net.minecraft.tags.TagKey.create(Registries.ITEM, Mayhem.id("daggers"));
+	public static final Item WOODEN_DAGGER = dagger("wooden_dagger", net.minecraft.world.item.ToolMaterial.WOOD, new Item.Properties());
+	public static final Item STONE_DAGGER = dagger("stone_dagger", net.minecraft.world.item.ToolMaterial.STONE, new Item.Properties());
+	public static final Item IRON_DAGGER = dagger("iron_dagger", net.minecraft.world.item.ToolMaterial.IRON, new Item.Properties());
+	public static final Item GOLDEN_DAGGER = dagger("golden_dagger", net.minecraft.world.item.ToolMaterial.GOLD, new Item.Properties());
+	public static final Item DIAMOND_DAGGER = dagger("diamond_dagger", net.minecraft.world.item.ToolMaterial.DIAMOND, new Item.Properties());
+	public static final Item NETHERITE_DAGGER = dagger("netherite_dagger", net.minecraft.world.item.ToolMaterial.NETHERITE,
+			new Item.Properties().fireResistant());
+	public static final Item STEEL_DAGGER = dagger("steel_dagger", STEEL_TOOL, new Item.Properties());
+
+	/** 검 또는 단검(쌍검·공중 베기·회전 베기 판정) */
+	public static boolean isBlade(net.minecraft.world.item.ItemStack stack) {
+		return stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.is(DAGGERS);
+	}
+
+	private static Item dagger(String path, net.minecraft.world.item.ToolMaterial material, Item.Properties properties) {
+		float bonus = material.attackDamageBonus();
+		// 검(바닐라 sword 3.0F, -2.4F)의 총 피해 1 + 3 + bonus의 절반 → 모디파이어 = (2 + bonus) / 2
+		float damage = (2F + bonus) / 2F;
+		var attributes = net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+				.add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
+						new net.minecraft.world.entity.ai.attributes.AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage,
+								net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+						net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+				.add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED,
+						new net.minecraft.world.entity.ai.attributes.AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -0.8,
+								net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+						net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+				.add(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE,
+						new net.minecraft.world.entity.ai.attributes.AttributeModifier(Mayhem.id("dagger_range"), -1,
+								net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+						net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+				.build();
+		return register(path, properties.sword(material, 3.0F, -2.4F).attributes(attributes), Item::new);
+	}
+
 	private static Item armor(String path, net.minecraft.world.item.equipment.ArmorType type) {
 		return register(path, new Item.Properties().humanoidArmor(STEEL_ARMOR, type), Item::new);
 	}

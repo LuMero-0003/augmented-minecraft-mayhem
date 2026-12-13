@@ -4,6 +4,7 @@ import com.mayhem.client.AugmentHud;
 import com.mayhem.client.ClientAugmentState;
 import com.mayhem.network.AugmentActionPayload;
 import com.mayhem.network.AugmentRosterPayload;
+import com.mayhem.network.AugmentRosterPayload.Stat;
 import java.util.List;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -145,7 +146,14 @@ public class AugmentStatusScreen extends Screen {
 			});
 			graphics.text(font, line, left + 13, y, color);
 			List<Component> tip = new java.util.ArrayList<>();
-			tip.add(Component.translatable(key).withColor(color));
+			// 이름 옆 시너지 태그(2026-12-13 메모): 날 선 칼날 [검사] [전사]
+			MutableComponent title = Component.translatable(key).withColor(color);
+			for (String tag : owned.tags()) {
+				boolean penalty = com.mayhem.client.AugmentText.PENALTY_SYNERGIES.contains(tag);
+				title.append(Component.literal(" [").append(Component.translatable("synergy.mayhem." + tag)).append("]")
+						.withColor(penalty ? com.mayhem.client.AugmentText.PENALTY : 0xFF8FD18F));
+			}
+			tip.add(title);
 			boolean self = minecraft.player != null && entry.name().equals(minecraft.player.getPlainTextName());
 			if (owned.tier() == com.mayhem.augment.AugmentTier.EMERALD && !self) {
 				// 에메랄드(히든) 증강의 효과는 본인에게만 보인다
@@ -212,35 +220,41 @@ public class AugmentStatusScreen extends Screen {
 	private static final Identifier ICON_CRIT_CHANCE = com.mayhem.Mayhem.id("icon/crit_chance");
 	private static final Identifier ICON_CRIT_DAMAGE = com.mayhem.Mayhem.id("icon/crit_damage");
 
+	private static final Identifier ICON_LUCK = com.mayhem.Mayhem.id("icon/luck");
+
 	/**
-	 * 내 능력치(2026-12-13 메모): 장비·증강·시너지·버프가 모두 반영된 현재 속성 값. 공격력은 지금 든 무기 기준(바닐라가 주 손 아이템
-	 * 수치를 속성에 더한다), 이동 속도는 기본값(0.1) 대비 %, 치명타는 동기화된 모드 속성.
+	 * 내 능력치(2026-12-13 메모): 서버가 보낸 현재 속성 값(장비·든 무기·증강·시너지·버프 반영, 공격력은 지금 든 무기 기준).
+	 * 바닐라는 공격력 등을 클라이언트에 동기화하지 않으므로 클라이언트 값을 쓰지 않는다. 이동 속도는 기본값(0.1) 대비 %.
+	 * 칸 폭은 가장 긴 값에 맞춰 좁게, 4칸씩 두 줄. 마지막 칸은 행운(채광 | 낚시 | 전리품).
 	 */
 	private void drawStats(GuiGraphicsExtractor graphics, int x, int y, int w) {
-		var player = minecraft.player;
-		if (w < 120) {
+		java.util.List<Float> s = ClientAugmentState.roster().selfStats();
+		if (w < 120 || s.isEmpty()) {
 			return;
 		}
-		double speed = player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
 		String[] values = {
-				number(player.getMaxHealth()),
-				number(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)),
-				number(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR)),
-				number(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS)),
-				Math.round(speed / 0.1 * 100) + "%",
-				Math.round(com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.CRIT_CHANCE) * 100) + "%",
-				"x" + String.format(java.util.Locale.ROOT, "%.1f",
-						com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.CRIT_DAMAGE)) };
-		String[] keys = { "max_health", "attack_damage", "armor", "armor_toughness", "movement_speed", "crit_chance", "crit_damage" };
-		int perRow = w >= 4 * 54 ? 4 : 3;
-		int cell = w / perRow;
+				number(Stat.MAX_HEALTH.of(s)),
+				number(Stat.ATTACK_DAMAGE.of(s)),
+				number(Stat.ARMOR.of(s)),
+				number(Stat.ARMOR_TOUGHNESS.of(s)),
+				Math.round(Stat.MOVEMENT_SPEED.of(s) / 0.1 * 100) + "%",
+				Math.round(Stat.CRIT_CHANCE.of(s) * 100) + "%",
+				"x" + String.format(java.util.Locale.ROOT, "%.2f", Stat.CRIT_DAMAGE.of(s)),
+				"+" + number(Stat.MINING_LUCK.of(s)) + " | +" + number(Stat.FISHING_LUCK.of(s)) + " | +" + number(Stat.LOOT_LUCK.of(s)) };
+		String[] keys = { "max_health", "attack_damage", "armor", "armor_toughness", "movement_speed", "crit_chance", "crit_damage", "luck" };
+		int cell = 0;
+		for (int i = 0; i < values.length - 1; i++) {
+			cell = Math.max(cell, 13 + font.width(values[i]) + 8);
+		}
+		int perRow = Math.max(1, Math.min(4, w / cell));
 		for (int i = 0; i < values.length; i++) {
 			int cx = x + (i % perRow) * cell;
-			int cy = y + (i / perRow) * 14;
+			int cy = y + (i / perRow) * 12;
 			switch (i) {
 				case 0 -> MayhemUi.icon(graphics, ICON_HEART, cx + 1, cy, 9);
 				case 5 -> MayhemUi.icon(graphics, ICON_CRIT_CHANCE, cx, cy - 1, 11);
 				case 6 -> MayhemUi.icon(graphics, ICON_CRIT_DAMAGE, cx, cy - 1, 11);
+				case 7 -> MayhemUi.icon(graphics, ICON_LUCK, cx, cy - 1, 11);
 				default -> {
 					var item = new net.minecraft.world.item.ItemStack(switch (i) {
 						case 1 -> net.minecraft.world.item.Items.IRON_SWORD;
@@ -259,8 +273,17 @@ public class AugmentStatusScreen extends Screen {
 			graphics.text(font, Component.literal(values[i]), cx + 13, cy + 1, MayhemUi.TEXT);
 			int mx = graphics.mouseX();
 			int my = graphics.mouseY();
-			if (mx >= cx && mx < cx + cell && my >= cy - 2 && my < cy + 11) {
-				graphics.setTooltipForNextFrame(font.split(Component.translatable("mayhem.screen.status.stat." + keys[i]), 200), mx, my);
+			int cellW = i == 7 ? 13 + font.width(values[i]) : cell;
+			if (mx >= cx && mx < cx + cellW && my >= cy - 2 && my < cy + 10) {
+				Component tip = i == 7
+						? Component.translatable("mayhem.screen.status.stat.luck", number(Stat.MINING_LUCK.of(s)),
+								number(Stat.FISHING_LUCK.of(s)), number(Stat.LOOT_LUCK.of(s)))
+						: Component.translatable("mayhem.screen.status.stat." + keys[i]);
+				java.util.List<net.minecraft.util.FormattedCharSequence> lines = new java.util.ArrayList<>();
+				for (String part : tip.getString().split("\n")) {
+					lines.addAll(font.split(Component.literal(part), 200));
+				}
+				graphics.setTooltipForNextFrame(lines, mx, my);
 			}
 		}
 	}

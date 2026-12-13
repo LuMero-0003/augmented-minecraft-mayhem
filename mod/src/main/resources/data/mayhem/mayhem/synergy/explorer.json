@@ -25,6 +25,11 @@
           "components": {
             "mayhem:bound": {}
           }
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:chest_xp_bonus",
+          "amount": 0.5
         }
       ]
     },

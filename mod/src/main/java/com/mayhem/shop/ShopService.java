@@ -83,11 +83,17 @@ public final class ShopService {
 			Mayhem.LOGGER.warn("Shop entry {} has an unknown item {}", id, reward.item());
 			return AugmentService.Result.UNKNOWN_ITEM;
 		}
+		if (soldOut(player, id, entry.get())) {
+			return AugmentService.Result.SOLD_OUT;
+		}
+		if (reward.type() == ShopEntry.Type.GRAVEYARD && AugmentService.graveyardPool(player).isEmpty()) {
+			return AugmentService.Result.EMPTY_GRAVEYARD;
+		}
 		int price = price(player, id, entry.get());
 		if (!AugmentService.spendFragments(player, price)) {
 			return AugmentService.Result.NOT_ENOUGH_FRAGMENTS;
 		}
-		if (entry.get().priceStep() > 0) {
+		if (entry.get().priceStep() > 0 || entry.get().limit() > 0) {
 			com.mayhem.augment.AugmentMarks.add(player, "shop:" + id, 1);
 		}
 		switch (reward.type()) {
@@ -95,6 +101,7 @@ public final class ShopService {
 			case XP -> AugmentService.addXp(player, reward.amount());
 			case REROLL -> AugmentService.addRerolls(player, reward.amount());
 			case FRAGMENT -> AugmentService.addFragments(player, reward.amount());
+			case GRAVEYARD -> com.mayhem.augment.Graveyard.grant(player);
 			case ITEM -> {
 				ItemStack stack = new ItemStack(item.get(), reward.amount());
 				if (!player.getInventory().add(stack) && !stack.isEmpty()) {
@@ -139,6 +146,7 @@ public final class ShopService {
 			case XP -> AugmentService.addXp(player, reward.amount());
 			case TOKEN -> AugmentService.grantTokens(player, reward.amount());
 			case REROLL -> AugmentService.addRerolls(player, reward.amount());
+			case GRAVEYARD -> com.mayhem.augment.Graveyard.grant(player);
 			case ITEM -> itemOf(reward).ifPresent(item -> {
 				ItemStack stack = new ItemStack(item, reward.amount());
 				if (!player.getInventory().add(stack) && !stack.isEmpty()) {
@@ -185,7 +193,12 @@ public final class ShopService {
 	public static int price(ServerPlayer player, int cost) {
 		net.minecraft.world.entity.ai.attributes.AttributeInstance discount = player.getAttribute(DISCOUNT);
 		double d = discount == null ? 0 : discount.getValue();
-		return Math.max(1, (int) Math.round(cost * (1 - d)));
+		return Math.max(1, (int) Math.round(cost * (1 - d) * com.mayhem.game.StartEffects.shopScale(player.level().getServer())));
+	}
+
+	/** 게임당 구매 제한(limit)을 다 채웠는지 */
+	public static boolean soldOut(ServerPlayer player, Identifier id, ShopEntry entry) {
+		return entry.limit() > 0 && com.mayhem.augment.AugmentMarks.get(player, "shop:" + id, 0) >= entry.limit();
 	}
 
 	private static Optional<Item> itemOf(ShopEntry.Reward reward) {
@@ -199,6 +212,7 @@ public final class ShopService {
 			case XP -> Component.translatable("mayhem.shop.reward.xp", reward.amount());
 			case REROLL -> Component.translatable("mayhem.shop.reward.reroll", reward.amount());
 			case FRAGMENT -> Component.translatable("mayhem.shop.reward.fragment", reward.amount());
+			case GRAVEYARD -> Component.translatable("mayhem.shop.reward.graveyard");
 			case ITEM -> Component.translatable("mayhem.shop.reward.item", itemOf(reward)
 					.map(item -> (Component) Component.translatable(item.getDescriptionId()))
 					.orElse(Component.literal(String.valueOf(reward.item().orElse(null)))), reward.amount());
@@ -207,7 +221,8 @@ public final class ShopService {
 
 	public static ShopStatePayload view(ServerPlayer player, boolean open) {
 		MinecraftServer server = player.level().getServer();
-		List<ShopStatePayload.Entry> list = entries(server).stream().filter(holder -> canSee(player, holder.value()))
+		List<ShopStatePayload.Entry> list = entries(server).stream().filter(holder -> canSee(player, holder.value())
+						&& !soldOut(player, holder.key().identifier(), holder.value()))
 				.map(holder -> {
 			Identifier id = holder.key().identifier();
 			Optional<ShopEntry.Sell> sell = holder.value().sell();

@@ -34,10 +34,17 @@ public final class AugmentXpSources {
 	public static void onLootContainerOpened(ServerPlayer player) {
 		int base = GameState.get(player.level().getServer()).xpRules().chestOpened();
 		double bonus = player.getAttributes().hasAttribute(CHEST_XP_BONUS) ? player.getAttributeValue(CHEST_XP_BONUS) : 0;
-		int amount = (int) Math.round(base * (1 + bonus));
-		if (amount > 0) {
-			AugmentService.addXp(player, amount);
+		int amount = (int) Math.round(base * (1 + bonus) * com.mayhem.game.StartEffects.treasureScale(player.level().getServer()));
+		if (amount <= 0 || !GameState.get(player.level().getServer()).isPlaying()) {
+			return;
 		}
+		AugmentService.earnXp(player, amount);
+		// 첫 발견 알림(2026-12-13): 효과음 + 채팅, 표시 값은 관리자 배율을 곱한 실제 지급량
+		int shown = (int) Math.round(amount * GameState.get(player.level().getServer()).xpRules().multiplierPercent() / 100.0);
+		player.sendSystemMessage(Component.translatable("mayhem.augment.treasure_found", shown)
+				.withStyle(net.minecraft.ChatFormatting.GOLD));
+		player.level().playSound(null, player.blockPosition(), com.mayhem.skill.ModSounds.EVENT_TREASURE,
+				net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 1F);
 	}
 
 	public static void register() {
@@ -48,7 +55,10 @@ public final class AugmentXpSources {
 				int augments = MonsterAugments.applied(mob).size();
 				int xp = MobXp.xp(level.getServer(), mob) + augments * state.monsterRules().xpPerAugment();
 				// 박제사: 보스 처치 증강 경험치 2배
-				AugmentService.addXp(player, com.mayhem.combat.Hunter.bossMultiplier(player, mob) * xp);
+				// 사냥꾼 3 mob_xp_bonus: 몹 처치 경험치 +배율
+			double bonus = (1 + ModAttributes.value(player, ModAttributes.MOB_XP_BONUS))
+					* com.mayhem.game.StartEffects.monsterScale(player.level().getServer());
+			AugmentService.earnXp(player, (int) Math.round(com.mayhem.combat.Hunter.bossMultiplier(player, mob) * xp * bonus));
 				if (!(killed instanceof Enemy)) {
 					return;
 				}
@@ -65,7 +75,7 @@ public final class AugmentXpSources {
 			// 플레이어가 놓은 광석은 경험치 없음(섬세한 손길·고대 잔해 복사 방지)
 			if (player instanceof ServerPlayer serverPlayer && state.is(ConventionalBlockTags.ORES)
 					&& !com.mayhem.mining.PlacedOres.consume(serverPlayer.level(), pos)) {
-				AugmentService.addXp(serverPlayer, OreXp.xp(serverPlayer.level().getServer(), state));
+				AugmentService.earnXp(serverPlayer, OreXp.xp(serverPlayer.level().getServer(), state));
 			}
 		});
 	}
@@ -78,7 +88,7 @@ public final class AugmentXpSources {
 		}
 		XpRules rules = GameState.get(player.level().getServer()).xpRules();
 		// 도전(보라색) 발전과제는 더 많이
-		AugmentService.addXp(player, display.get().type() == net.minecraft.advancements.AdvancementType.CHALLENGE
+		AugmentService.earnXp(player, display.get().type() == net.minecraft.advancements.AdvancementType.CHALLENGE
 				? rules.advancementChallenge() : rules.advancement());
 	}
 }

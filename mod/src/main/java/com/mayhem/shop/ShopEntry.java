@@ -14,7 +14,8 @@ import net.minecraft.util.StringRepresentable;
  * @param sort 목록 정렬(작을수록 위, 같으면 id 순)
  * @param requires 선택: 이 속성이 0보다 큰 플레이어에게만 보이고 살 수 있다(예: 상인 4단계 mayhem:merchant_special)
  */
-public record ShopEntry(int cost, Reward reward, int sort, Optional<Sell> sell, Optional<Identifier> requires, int priceStep) {
+public record ShopEntry(int cost, Reward reward, int sort, Optional<Sell> sell, Optional<Identifier> requires, int priceStep,
+		int limit) {
 	public static final Codec<ShopEntry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Codec.intRange(0, 100_000).fieldOf("cost").forGetter(ShopEntry::cost),
 			Reward.CODEC.fieldOf("reward").forGetter(ShopEntry::reward),
@@ -22,7 +23,9 @@ public record ShopEntry(int cost, Reward reward, int sort, Optional<Sell> sell, 
 			Sell.CODEC.optionalFieldOf("sell").forGetter(ShopEntry::sell),
 			Identifier.CODEC.optionalFieldOf("requires").forGetter(ShopEntry::requires),
 			// 살 때마다 이번 게임의 이 플레이어 가격이 이만큼 오른다(2026-12-13, 증강 선택권 +2)
-			Codec.intRange(0, 10_000).optionalFieldOf("price_step", 0).forGetter(ShopEntry::priceStep)
+			Codec.intRange(0, 10_000).optionalFieldOf("price_step", 0).forGetter(ShopEntry::priceStep),
+			// 게임당 이 플레이어가 살 수 있는 수(0 = 제한 없음). 다 사면 목록에서 빠진다.
+			Codec.intRange(0, 10_000).optionalFieldOf("limit", 0).forGetter(ShopEntry::limit)
 	).apply(instance, ShopEntry::new));
 
 	/**
@@ -64,7 +67,9 @@ public record ShopEntry(int cost, Reward reward, int sort, Optional<Sell> sell, 
 		/** 바닐라 아이템 */
 		ITEM,
 		/** 증강 조각(판매 품목 보상) */
-		FRAGMENT;
+		FRAGMENT,
+		/** 묘지(이번 게임에 제시됐지만 고르지 않은 증강) 중 하나를 골라 얻기: Graveyard.grant */
+		GRAVEYARD;
 
 		public static final Codec<Type> CODEC = StringRepresentable.fromEnum(Type::values);
 

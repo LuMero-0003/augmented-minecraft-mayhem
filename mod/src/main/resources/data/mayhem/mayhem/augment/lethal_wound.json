@@ -1,0 +1,16 @@
+{
+  "tier": "iron",
+  "tags": [
+    "weak_point"
+  ],
+  "icon": "minecraft:redstone",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "hit",
+      "skill": "melee_bleed",
+      "chance": 0.15,
+      "power": 3
+    }
+  ]
+}

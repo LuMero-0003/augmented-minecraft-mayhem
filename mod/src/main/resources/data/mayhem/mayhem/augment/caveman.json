@@ -19,7 +19,7 @@
     {
       "type": "attribute",
       "attribute": "minecraft:armor",
-      "amount": 6
+      "amount": 10
     },
     {
       "type": "attribute",

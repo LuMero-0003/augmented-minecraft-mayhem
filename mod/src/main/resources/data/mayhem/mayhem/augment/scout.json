@@ -1,7 +1,8 @@
 {
   "tier": "emerald",
   "tags": [
-    "wild"
+    "wild",
+    "explorer"
   ],
   "icon": "mayhem:augment_icon/scout",
   "unlock": {

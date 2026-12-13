@@ -208,7 +208,7 @@ public final class BattleRoyale {
 				settings.phases(), (int) settings.sizeAfter(next)), false);
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (run.livesOf(player.getStringUUID()) > 0) {
-				AugmentService.addXp(player, settings.phaseXp());
+				AugmentService.earnXp(player, settings.phaseXp());
 				// 탐험가 9단계(배틀로얄): scaled_attribute source shrink가 이 시각부터 seconds초 켜진다
 				com.mayhem.augment.BuffTimers.mark(player, "shrink");
 				player.level().playSound(null, player.blockPosition(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.MASTER,
@@ -230,7 +230,7 @@ public final class BattleRoyale {
 		}
 		if (com.mayhem.pet.TamerBonus.creditedPlayer(victim.level().getServer(), source.getEntity()) instanceof ServerPlayer killer
 				&& killer != victim) {
-			AugmentService.addXp(killer, state.battleRoyaleSettings().killXp());
+			AugmentService.earnXp(killer, state.battleRoyaleSettings().killXp());
 		}
 		int left = run.livesOf(uuid) - 1;
 		run = run.withLives(uuid, left);

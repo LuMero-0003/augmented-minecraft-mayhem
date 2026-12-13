@@ -123,7 +123,7 @@ public final class FarmerSkills {
 		}
 		ExperienceOrb.award(level, Vec3.atCenterOf(pos), 1);
 		if (player.getRandom().nextDouble() < chance) {
-			AugmentService.addXp(player, GameState.get(level.getServer()).xpRules().oreMined());
+			AugmentService.earnXp(player, GameState.get(level.getServer()).xpRules().oreMined());
 			return true;
 		}
 		return false;

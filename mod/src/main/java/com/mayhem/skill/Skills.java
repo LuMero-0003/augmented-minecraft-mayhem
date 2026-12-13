@@ -55,6 +55,7 @@ public final class Skills {
 			Map.entry("body_slam", com.mayhem.combat.Pyromancer::bodySlam),
 			Map.entry("freeze", com.mayhem.combat.Frost::freezeSkill),
 			Map.entry("melee_freeze", com.mayhem.combat.Frost::meleeFreeze),
+			Map.entry("melee_bleed", com.mayhem.combat.Bleed::meleeBleed),
 			Map.entry("frost_zone", com.mayhem.combat.Frost::frostZone),
 			Map.entry("blizzard", com.mayhem.combat.Frost::blizzard),
 			Map.entry("healing_bell", com.mayhem.combat.Cleric::healingBell),

@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:swords",
+    "#minecraft:spears",
+    "minecraft:trident",
+    {
+      "id": "#mayhem:daggers",
+      "required": false
+    }
+  ]
+}

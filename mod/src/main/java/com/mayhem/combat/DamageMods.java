@@ -28,7 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public final class DamageMods {
 	public static final int HUNGER_LIMIT = 12;
-	public static final float EXECUTE_RATIO = 0.15F;
+	public static final float EXECUTE_RATIO = 0.3F;
 	public static final double GIANT_SCALE = 0.3;
 	public static final int COMBO_TICKS = 60;
 	public static final int COMBO_MAX = 5;

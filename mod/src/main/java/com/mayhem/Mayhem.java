@@ -60,6 +60,11 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.forge.PortableForge.register();
 		com.mayhem.stealth.Scout.register();
 		com.mayhem.augment.ModAttributes.init();
+		com.mayhem.combat.Bleed.init();
+		com.mayhem.game.StartEffects.register();
+		// 플레이어 첨부는 저장 데이터를 읽기 전에 등록돼 있어야 한다(지연 등록이면 재접속 때 값이 버려진다: 상점 가격 초기화 버그)
+		com.mayhem.augment.AugmentMarks.init();
+		java.util.Objects.requireNonNull(com.mayhem.skill.ActiveLoadout.ATTACHMENT);
 		com.mayhem.mining.AreaMine.register();
 		com.mayhem.mining.TreeFell.register();
 		com.mayhem.combat.Swordsman.register();
@@ -123,6 +128,8 @@ public class Mayhem implements ModInitializer {
 				// 진행 중 새로 들어온 플레이어는 평균 경험치까지 따라잡기(A13)
 				AugmentService.catchUp(player);
 			}
+			// 시작 효과의 시작 지급(게임당 1번, 늦게 들어온 플레이어 포함)
+			com.mayhem.game.StartEffects.applyTo(player);
 			AugmentService.applyEffects(player);
 			AugmentNetworking.sync(player);
 			com.mayhem.skill.SkillService.sync(player);

@@ -48,8 +48,8 @@ public final class DualBlades {
 	}
 
 	public static boolean wielding(ServerPlayer player) {
-		return ModAttributes.value(player, ModAttributes.DUAL_BLADES) > 0 && player.getMainHandItem().is(ItemTags.SWORDS)
-				&& player.getOffhandItem().is(ItemTags.SWORDS);
+		return ModAttributes.value(player, ModAttributes.DUAL_BLADES) > 0 && com.mayhem.item.ModItems.isBlade(player.getMainHandItem())
+				&& com.mayhem.item.ModItems.isBlade(player.getOffhandItem());
 	}
 
 	/** DamageHooks.modify(치명타 전): 직접 친 근접 공격이면 추가 타격 후보로 기억한다. */
@@ -101,7 +101,7 @@ public final class DualBlades {
 		ServerPlayer attacker = echo.attacker();
 		LivingEntity target = echo.target();
 		if (attacker.isRemoved() || !attacker.isAlive() || !target.isAlive() || target.level() != attacker.level()
-				|| target.distanceTo(attacker) > MAX_DISTANCE || !attacker.getOffhandItem().is(ItemTags.SWORDS)) {
+				|| target.distanceTo(attacker) > MAX_DISTANCE || !com.mayhem.item.ModItems.isBlade(attacker.getOffhandItem())) {
 			return;
 		}
 		ServerLevel level = attacker.level();

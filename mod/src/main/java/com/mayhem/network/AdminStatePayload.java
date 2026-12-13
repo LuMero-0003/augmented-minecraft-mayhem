@@ -13,8 +13,18 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 /** S2C: 관리자 메뉴 표시용 게임 상태·설정. open이면 클라이언트가 메뉴를 연다. 관리자에게만 보낸다. */
 public record AdminStatePayload(boolean open, GamePhase phase, boolean battleRoyale, long elapsedTicks, int threat,
 		AdminSettings settings, ClearSettings clear, List<String> players, List<String> presets,
-		List<AugmentEntry> augments)
+		List<AugmentEntry> augments, StartEffectView startEffects)
 		implements CustomPacketPayload {
+	/** 시작 효과 설정: mode = StartEffects.Mode 순서, selected·excluded = 효과 id */
+	public record StartEffectView(int mode, String selected, List<String> excluded) {
+		public static final StreamCodec<ByteBuf, StartEffectView> CODEC = StreamCodec.composite(
+				ByteBufCodecs.VAR_INT, StartEffectView::mode,
+				ByteBufCodecs.stringUtf8(64), StartEffectView::selected,
+				ByteBufCodecs.<ByteBuf, String, List<String>>collection(ArrayList::new, ByteBufCodecs.stringUtf8(64), 64),
+				StartEffectView::excluded,
+				StartEffectView::new);
+	}
+
 	/** 관리자 증강 선택기용: id·등급·시너지 태그. */
 	public record AugmentEntry(net.minecraft.resources.Identifier id, com.mayhem.augment.AugmentTier tier, List<String> tags) {
 		public static final StreamCodec<ByteBuf, AugmentEntry> CODEC = StreamCodec.composite(
@@ -42,6 +52,7 @@ public record AdminStatePayload(boolean open, GamePhase phase, boolean battleRoy
 			AdminStatePayload::presets,
 			ByteBufCodecs.<ByteBuf, AugmentEntry, List<AugmentEntry>>collection(ArrayList::new, AugmentEntry.CODEC, 4096),
 			AdminStatePayload::augments,
+			StartEffectView.CODEC, AdminStatePayload::startEffects,
 			AdminStatePayload::new);
 
 	@Override

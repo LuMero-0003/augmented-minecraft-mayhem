@@ -59,6 +59,16 @@
           "amount": 0.2
         }
       ]
+    },
+    {
+      "count": 6,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:crit_overflow",
+          "amount": 1
+        }
+      ]
     }
   ]
 }

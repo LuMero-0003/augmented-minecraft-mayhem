@@ -104,7 +104,8 @@ public final class Cleric {
 	/** mixin/LivingEntityHealMixin: 받는 회복량 */
 	public static float received(LivingEntity entity, float amount) {
 		double bonus = ModAttributes.value(entity, ModAttributes.HEAL_RECEIVED);
-		return bonus > 0 ? amount * (1 + (float) bonus) : amount;
+		amount = bonus > 0 ? amount * (1 + (float) bonus) : amount;
+		return amount * Bleed.healScale(entity);
 	}
 
 	public static float modify(LivingEntity target, DamageSource source, float amount) {

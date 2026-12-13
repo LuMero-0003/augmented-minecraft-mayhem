@@ -15,6 +15,8 @@ import net.minecraft.sounds.SoundEvent;
 public final class ModSounds {
 	private static final Map<String, Holder<SoundEvent>> ALL = new LinkedHashMap<>();
 
+	/** 전리품 상자 첫 발견(2026-12-13) */
+	public static final Holder<SoundEvent> EVENT_TREASURE = register("event.treasure");
 	public static final Holder<SoundEvent> SKILL_DASH = register("skill.dash");
 	public static final Holder<SoundEvent> SKILL_SHOCKWAVE = register("skill.shockwave");
 	public static final Holder<SoundEvent> SKILL_BERSERK = register("skill.berserk");

@@ -13,6 +13,10 @@
     "minecraft:netherite_axe",
     "minecraft:netherite_spear",
     "minecraft:trident",
-    "minecraft:mace"
+    "minecraft:mace",
+    "mayhem:iron_dagger",
+    "mayhem:diamond_dagger",
+    "mayhem:netherite_dagger",
+    "mayhem:steel_dagger"
   ]
 }

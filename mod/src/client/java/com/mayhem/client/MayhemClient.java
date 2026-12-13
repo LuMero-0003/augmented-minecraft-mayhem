@@ -60,6 +60,8 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> BattleRoyaleHud.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.LootSensePayload.TYPE,
 				(payload, context) -> LootSenseClient.apply(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.StartEffectPayload.TYPE,
+				(payload, context) -> StartEffectOverlay.accept(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.DamageNumberPayload.TYPE,
 				(payload, context) -> com.mayhem.client.fx.DamageNumbers.accept(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.OreSensePayload.TYPE,
@@ -113,5 +115,6 @@ public class MayhemClient implements ClientModInitializer {
 		HudElementRegistry.addLast(Mayhem.id("clear_objectives"), new ClearHud());
 		HudElementRegistry.addLast(Mayhem.id("battle_royale"), new BattleRoyaleHud());
 		HudElementRegistry.addLast(Mayhem.id("active_bar"), new ActiveBarHud());
+		HudElementRegistry.addLast(Mayhem.id("start_effect"), new StartEffectOverlay());
 	}
 }

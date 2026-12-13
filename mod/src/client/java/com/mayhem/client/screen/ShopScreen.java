@@ -96,7 +96,7 @@ public class ShopScreen extends Screen {
 				graphics.fakeItem(entry.icon(), x + 13, y + 6);
 			} else {
 				MayhemUi.icon(graphics, switch (entry.rewardType()) {
-					case TOKEN -> MayhemUi.ICON_TOKEN;
+					case TOKEN, GRAVEYARD -> MayhemUi.ICON_TOKEN;
 					case XP -> MayhemUi.ICON_XP;
 					case REROLL -> MayhemUi.ICON_TICKET;
 					case ITEM, FRAGMENT -> MayhemUi.ICON_FRAGMENT;

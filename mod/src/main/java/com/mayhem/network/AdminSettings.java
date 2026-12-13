@@ -27,17 +27,26 @@ public record AdminSettings(TierWeights tierWeights, XpRules xpRules, MonsterRul
 			ByteBufCodecs.VAR_INT, TierWeights::diamond,
 			TierWeights::new);
 
+	private record XpBase(int hostileKill, int oreMined, int advancement, int levelBase, int levelStep, int chestOpened) {
+	}
+
+	private static final StreamCodec<ByteBuf, XpBase> XP_BASE = StreamCodec.composite(
+			ByteBufCodecs.VAR_INT, XpBase::hostileKill,
+			ByteBufCodecs.VAR_INT, XpBase::oreMined,
+			ByteBufCodecs.VAR_INT, XpBase::advancement,
+			ByteBufCodecs.VAR_INT, XpBase::levelBase,
+			ByteBufCodecs.VAR_INT, XpBase::levelStep,
+			ByteBufCodecs.VAR_INT, XpBase::chestOpened,
+			XpBase::new);
+
 	private static final StreamCodec<ByteBuf, XpRules> XP_RULES = StreamCodec.composite(
-			ByteBufCodecs.VAR_INT, XpRules::hostileKill,
-			ByteBufCodecs.VAR_INT, XpRules::oreMined,
-			ByteBufCodecs.VAR_INT, XpRules::advancement,
-			ByteBufCodecs.VAR_INT, XpRules::levelBase,
-			ByteBufCodecs.VAR_INT, XpRules::levelStep,
-			ByteBufCodecs.VAR_INT, XpRules::chestOpened,
+			XP_BASE, r -> new XpBase(r.hostileKill(), r.oreMined(), r.advancement(), r.levelBase(), r.levelStep(), r.chestOpened()),
 			ByteBufCodecs.VAR_INT, XpRules::passiveKill,
 			ByteBufCodecs.VAR_INT, XpRules::advancementChallenge,
 			ByteBufCodecs.VAR_INT, XpRules::startTokens,
-			XpRules::new);
+			ByteBufCodecs.VAR_INT, XpRules::multiplierPercent,
+			(b, passive, challenge, start, multiplier) -> new XpRules(b.hostileKill(), b.oreMined(), b.advancement(),
+					b.levelBase(), b.levelStep(), b.chestOpened(), passive, challenge, start, multiplier));
 
 	private static final StreamCodec<ByteBuf, MonsterRules> MONSTER_RULES = StreamCodec.composite(
 			ByteBufCodecs.BOOL, MonsterRules::enabled,

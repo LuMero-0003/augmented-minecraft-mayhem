@@ -33,6 +33,9 @@ public final class ExtraSkills {
 	public static final int GRAVITY_TICKS = 60;
 	public static final int GRAVITY_FORM_TICKS = 10;
 	public static final int GRAVITY_SLOW_TICKS = 40;
+	/** 블랙홀 안에 머무는 대상: 0.2초마다 1 피해 */
+	public static final int GRAVITY_TICK_PERIOD = 4;
+	public static final float GRAVITY_TICK_DAMAGE = 1F;
 	/** 중력장 소리 음량: 1보다 크면 바닐라처럼 들리는 거리가 16칸 × 음량으로 늘어난다(3 = 48칸). */
 	public static final float GRAVITY_VOLUME = 3F;
 	public static final int THRILL_TICKS = 60;
@@ -166,6 +169,10 @@ public final class ExtraSkills {
 						e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, GRAVITY_SLOW_TICKS, 2), owner);
 						level.sendParticles(ParticleTypes.REVERSE_PORTAL, body.x, body.y, body.z, 24, 0.3, 0.3, 0.3, 0.3);
 						hitAny = true;
+					} else if ((age - GRAVITY_FORM_TICKS) % GRAVITY_TICK_PERIOD == 0) {
+						// 블랙홀 안에 머무는 동안 0.2초마다 지속 피해(2026-12-13 편집기)
+						SkillService.runGuarded(() -> com.mayhem.combat.AugmentDamage.dealOverTime(owner, e,
+								owner.damageSources().indirectMagic(owner, owner), GRAVITY_TICK_DAMAGE));
 					}
 				} else {
 					// 가까울수록 빨라진다(0.3 → 0.9칸/tick), 중력은 상쇄

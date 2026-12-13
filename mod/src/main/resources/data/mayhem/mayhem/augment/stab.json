@@ -1,0 +1,19 @@
+{
+  "tier": "gold",
+  "tags": [
+    "weak_point"
+  ],
+  "icon": "minecraft:iron_sword",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:crit_armor_pierce",
+      "amount": 3
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:crit_bleed",
+      "amount": 5
+    }
+  ]
+}

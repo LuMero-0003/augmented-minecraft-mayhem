@@ -1,0 +1,20 @@
+{
+  "tier": "gold",
+  "tags": [
+    "weak_point",
+    "archer"
+  ],
+  "icon": "minecraft:spectral_arrow",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:bow_crit_chance",
+      "amount": 0.3
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:arrow_crit_bleed",
+      "amount": 3
+    }
+  ]
+}

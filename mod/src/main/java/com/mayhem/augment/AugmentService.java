@@ -47,7 +47,9 @@ public final class AugmentService {
 		IN_COMBAT,
 		TOKEN_CAP,
 		CANNOT_REROLL,
-		NOT_ENOUGH_ITEMS;
+		NOT_ENOUGH_ITEMS,
+		SOLD_OUT,
+		EMPTY_GRAVEYARD;
 
 		public String translationKey() {
 			return "mayhem.augment.result." + name().toLowerCase(java.util.Locale.ROOT);
@@ -62,7 +64,7 @@ public final class AugmentService {
 	/** 보유 증강(중첩 포함)이 이 수 이상이면 폴리모프 효과가 있는 증강은 추첨·무작위 획득에서 빠진다. */
 	public static final int POLYMORPH_MAX_OWNED = 10;
 	/** A5: 철 등급이 이 횟수만큼 연속으로 나오면 다음은 금 이상. (임시 값) */
-	public static final int PITY_STREAK = 3;
+	public static final int PITY_STREAK = 2;
 
 	public static PlayerAugmentData data(ServerPlayer player) {
 		return player.getAttachedOrCreate(ModAttachments.PLAYER_AUGMENTS);
@@ -105,6 +107,13 @@ public final class AugmentService {
 	 * 증강 경험치를 더하고, 레벨 임계값을 넘을 때마다 선택권을 1개씩 지급한다. 진행 중(RUNNING)에만 쌓인다.
 	 * @return 오른 레벨 수
 	 */
+	/** 게임 플레이로 얻는 증강 경험치: 관리자 배율(xp_rules.multiplier_percent)을 곱해 {@link #addXp}. 명령어·상점·따라잡기는 addXp 그대로. */
+	public static int earnXp(ServerPlayer player, int amount) {
+		int percent = GameState.get(player.level().getServer()).xpRules().multiplierPercent();
+		return addXp(player, (int) Math.round(amount * percent / 100.0
+				* com.mayhem.game.StartEffects.xpScale(player.level().getServer())));
+	}
+
 	public static int addXp(ServerPlayer player, int amount) {
 		MinecraftServer server = player.level().getServer();
 		GameState state = GameState.get(server);
@@ -151,7 +160,8 @@ public final class AugmentService {
 			for (AugmentTier tier : fallbackOrder(AugmentTier.NETHERITE)) {
 				List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), OFFER_SIZE, random);
 				if (!picked.isEmpty()) {
-					List<AugmentOffer.Slot> slots = mysticUpgrade(player, data, tier, slotsFor(player, picked));
+					List<AugmentOffer.Slot> slots = withPerCardRerolls(server, data,
+							mysticUpgrade(player, data, tier, slotsFor(player, picked)));
 					save(player, data.withNetheriteTokens(data.netheriteTokens() - 1).withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
 							.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data, slots.size())))));
 					noticeShortOffer(player, tier, picked.size(), OFFER_SIZE);
@@ -167,14 +177,18 @@ public final class AugmentService {
 			// 연금술: 장 수를 줄이는 대신 등급을 정한다
 			rolled = data.nextOffer().get().tier();
 			size = data.nextOffer().get().slots();
+		} else if (com.mayhem.game.StartEffects.forcedTier(player) instanceof AugmentTier forced) {
+			// 시작 효과 다이아·금 축제: 첫 N번째 일반 후보까지 등급 고정
+			rolled = forced;
 		} else if (rolled == AugmentTier.IRON && data.ironStreak() >= PITY_STREAK) {
 			// 불운 보정: 금·다이아 가중치 비율로 다시 굴린다
 			rolled = new TierWeights(0, Math.max(1, weights.gold()), weights.diamond()).roll(random);
 		}
 		for (AugmentTier tier : fallbackOrder(rolled)) {
-			List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), size, random);
+			List<Identifier> picked = pickWithSynergyBias(server, data, candidates(server, data, tier, Set.of()), size, random);
 			if (!picked.isEmpty()) {
-				List<AugmentOffer.Slot> slots = mysticUpgrade(player, data, tier, slotsFor(player, picked));
+				List<AugmentOffer.Slot> slots = withPerCardRerolls(server, data,
+						mysticUpgrade(player, data, tier, slotsFor(player, picked)));
 				save(player, data.withTokens(data.tokens() - 1)
 						.withIronStreak(tier == AugmentTier.IRON ? data.ironStreak() + 1 : 0)
 						.withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
@@ -237,8 +251,10 @@ public final class AugmentService {
 		if (!offer.canReroll()) {
 			return Result.CANNOT_REROLL;
 		}
-		boolean paid = offer.slots().get(slotIndex).rerolled();
-		// 카드별 무료 1회를 쓴 카드는 후보 공용 무료 리롤 → 리롤권 순으로 쓴다
+		AugmentOffer.Slot before = offer.slots().get(slotIndex);
+		// 카드별 무료(기본 1회 + 점술가 추가)를 다 쓴 카드는 후보 공용 무료 리롤 → 리롤권 순으로 쓴다
+		boolean useExtra = before.rerolled() && before.extraFree() > 0;
+		boolean paid = before.freeUsedUp();
 		boolean useBonus = paid && offer.bonusRerolls() > 0;
 		boolean useTicket = paid && !useBonus;
 		if (useTicket && data.rerolls() <= 0) {
@@ -254,7 +270,8 @@ public final class AugmentService {
 		}
 		Identifier replacement = picked.getFirst();
 		save(player, data.withRerolls(data.rerolls() - (useTicket ? 1 : 0)).withSeen(Set.of(replacement))
-				.withOffer(Optional.of(offer.withSlot(slotIndex, new AugmentOffer.Slot(replacement, true, current.hidden(), current.tier()))
+				.withOffer(Optional.of(offer.withSlot(slotIndex, new AugmentOffer.Slot(replacement, true, current.hidden(), current.tier(),
+						current.extraFree() - (useExtra ? 1 : 0)))
 						.withBonusRerolls(offer.bonusRerolls() - (useBonus ? 1 : 0)))));
 		return Result.OK;
 	}
@@ -374,6 +391,7 @@ public final class AugmentService {
 	}
 
 	public static void addFragments(ServerPlayer player, int amount) {
+		amount = com.mayhem.game.StartEffects.fragmentBonus(player, amount);
 		PlayerAugmentData data = data(player);
 		save(player, data.withFragments(addClamped(data.fragments(), amount)));
 	}
@@ -535,6 +553,22 @@ public final class AugmentService {
 		List<AugmentOffer.Slot> copy = new ArrayList<>(slots);
 		copy.set(index, new AugmentOffer.Slot(picked.getFirst(), false, slots.get(index).hidden(), Optional.of(upper)));
 		return copy;
+	}
+
+	/** 카드마다 추가 무료 리롤(점술가 per_card)을 붙인다. */
+	private static List<AugmentOffer.Slot> withPerCardRerolls(MinecraftServer server, PlayerAugmentData data, List<AugmentOffer.Slot> slots) {
+		int extra = 0;
+		for (Map.Entry<Identifier, Integer> owned : data.owned().entrySet()) {
+			extra += AugmentRegistry.get(server, owned.getKey()).map(def -> def.effects().stream()
+					.filter(e -> e instanceof com.mayhem.augment.effect.FreeRerollsEffect)
+					.mapToInt(e -> ((com.mayhem.augment.effect.FreeRerollsEffect) e).perCardAmount()).sum()).orElse(0)
+					* owned.getValue();
+		}
+		if (extra <= 0) {
+			return slots;
+		}
+		int perCard = extra;
+		return slots.stream().map(slot -> slot.withExtraFree(perCard)).toList();
 	}
 
 	/** 후보 1회에 더해지는 공용 무료 리롤 수(보유 증강 중첩 × amount + 켜진 시너지 단계). */
@@ -885,6 +919,41 @@ public final class AugmentService {
 	public static int ownedActiveCount(MinecraftServer server, PlayerAugmentData data) {
 		return (int) data.owned().keySet().stream()
 				.filter(id -> AugmentRegistry.get(server, id).map(AugmentDefinition::isActive).orElse(false)).count();
+	}
+
+	/** 시너지 보정(2026-12-13, 임시 값): 일반 후보의 첫 카드가 이 확률로 보유 시너지 태그의 증강 중에서 뽑힌다. */
+	public static final double SYNERGY_BIAS_CHANCE = 0.3;
+
+	/**
+	 * 일반 후보 추첨. 첫 카드만 {@link #SYNERGY_BIAS_CHANCE} 확률로 "보유 증강의 시너지 태그를 가진 증강" 중에서 뽑고(없으면 보통),
+	 * 나머지는 보통 추첨이다.
+	 */
+	private static List<Identifier> pickWithSynergyBias(MinecraftServer server, PlayerAugmentData data, List<Identifier> pool,
+			int count, RandomSource random) {
+		if (pool.isEmpty() || count <= 0 || random.nextDouble() >= SYNERGY_BIAS_CHANCE) {
+			return pickRandom(pool, count, random);
+		}
+		Set<String> synergyTags = new HashSet<>();
+		AugmentRegistry.synergies(server).listElements().forEach(h -> synergyTags.add(h.key().identifier().getPath()));
+		Set<String> ownedTags = new HashSet<>();
+		for (Identifier owned : data.owned().keySet()) {
+			AugmentRegistry.get(server, owned).ifPresent(def -> def.tags().stream().filter(synergyTags::contains)
+					.forEach(ownedTags::add));
+		}
+		List<Identifier> matching = pool.stream().filter(id -> AugmentRegistry.get(server, id)
+				.map(def -> def.tags().stream().anyMatch(ownedTags::contains)).orElse(false)).toList();
+		if (matching.isEmpty()) {
+			return pickRandom(pool, count, random);
+		}
+		Identifier first = matching.get(random.nextInt(matching.size()));
+		List<Identifier> rest = new ArrayList<>(pool);
+		rest.remove(first);
+		List<Identifier> result = new ArrayList<>();
+		result.add(first);
+		result.addAll(pickRandom(rest, count - 1, random));
+		// 보정 카드가 늘 같은 자리에 있지 않게 섞는다
+		java.util.Collections.swap(result, 0, random.nextInt(result.size()));
+		return result;
 	}
 
 	private static List<Identifier> pickRandom(List<Identifier> pool, int count, RandomSource random) {

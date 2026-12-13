@@ -15,8 +15,8 @@
       "effects": [
         {
           "type": "attribute",
-          "attribute": "mayhem:hunter_streak",
-          "amount": 0.05
+          "attribute": "mayhem:mob_xp_bonus",
+          "amount": 0.5
         }
       ]
     },

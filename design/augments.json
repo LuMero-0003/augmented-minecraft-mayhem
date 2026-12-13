@@ -132,7 +132,7 @@
         {
           "count": 5,
           "battleRoyale": false,
-          "effect": "탐험가의 나침반 지급"
+          "effect": "탐험가의 나침반 지급, 전리품 상자 첫 발견 보너스 +50%"
         },
         {
           "count": 7,
@@ -441,6 +441,11 @@
           "count": 1,
           "battleRoyale": false,
           "effect": "자신이 사용한 번개 효과에 면역됩니다."
+        },
+        {
+          "count": 3,
+          "battleRoyale": false,
+          "effect": "천둥 증강의 피해량 +50%"
         }
       ],
       "note": ""
@@ -574,7 +579,7 @@
         {
           "count": 2,
           "battleRoyale": false,
-          "effect": "빙결 효과로 받는 피해 -50%"
+          "effect": "빙결 효과로 받는 피해 -50%, 내가 입히는 빙결 효과 피해가 적을 처치할 수 있음."
         },
         {
           "count": 3,
@@ -584,7 +589,7 @@
         {
           "count": 4,
           "battleRoyale": false,
-          "effect": "빙결 효과를 받고있는 적에게 근접 피해를 입힐 때 방어력을 4만큼 무시합니다."
+          "effect": "빙결 효과를 받고있는 적에게 피해를 입힐 때 방어력을 4만큼 무시합니다."
         }
       ],
       "note": ""
@@ -617,14 +622,15 @@
         {
           "count": 3,
           "battleRoyale": false,
-          "effect": "같은 종류의 몹을 연속 처치하면 그 종류에게 주는 피해가 누적 증가"
+          "effect": "몹 처치 시 증강 경험치 획득량 +50%"
         },
         {
           "count": 4,
           "battleRoyale": false,
           "effect": "정예 몹 처치 시 증강 조각 확률 2배"
         }
-      ]
+      ],
+      "note": ""
     },
     {
       "id": "engineer",
@@ -671,9 +677,14 @@
           "count": 5,
           "battleRoyale": false,
           "effect": "치명타 확률 +20%, 치명타 피해 +20%"
+        },
+        {
+          "count": 6,
+          "battleRoyale": false,
+          "effect": "초과된 치명타 확률 10%마다 공격력 +1"
         }
       ],
-      "note": "치명타 피해가 증가되면 대미지가 표시될 때 배율 반영이 잘 되어야함. +10% = 합연산, 약점 타격 5시너지가 켜지면 치명타 피해는 2배(150% + 10% + 10% + 10% + 20%)인것."
+      "note": ""
     }
   ],
   "augments": [
@@ -1109,7 +1120,6 @@
       "tier": "gold",
       "description": "용암 피해에 면역됩니다.\n용암에서 물처럼 수영할 수 있게 됩니다.",
       "synergies": [
-        "miner",
         "explorer",
         "pyromancer"
       ],
@@ -1434,7 +1444,8 @@
       "tier": "emerald",
       "description": "망원경으로 적을 보면 30초 동안 하이라이트되어 그 동안에는 벽 너머에서도 관측할 수 있습니다.",
       "synergies": [
-        "wild"
+        "wild",
+        "explorer"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": "적 플레이어의 경우 붉은색으로 하이라이트 됩니다.",
@@ -1657,7 +1668,7 @@
       "id": "caveman",
       "name": "원시인",
       "tier": "gold",
-      "description": "돌 티어 이하 무기와 가죽 방어구만 사용할 수 있습니다. (도구는 모든 티어 사용 가능)\n대신, 공격력 +4, 방어력 +6, 최대 체력 +4를 얻습니다.",
+      "description": "돌 티어 이하 무기와 가죽 방어구만 사용할 수 있습니다. (도구는 모든 티어 사용 가능)\n대신, 공격력 +4, 방어력 +10, 최대 체력 +4를 얻습니다.",
       "synergies": [
         "wild",
         "warrior"
@@ -2045,8 +2056,9 @@
         "gambler"
       ],
       "battleRoyale": false,
-      "description": "매 증강 획득 시 선택지마다 무료 리롤 +1",
-      "battleRoyaleExtra": ""
+      "description": "매 증강 획득 시 선택지마다 개별 무료 리롤 +1",
+      "battleRoyaleExtra": "",
+      "note": "이거 각 선택지마다 +1씩 되서 이 증강만 먹었을 때 기준으로 2무료리롤 2무료리롤 2무료리롤 이런 식으로 각 선택지마다만 +1씩 되어야 하는데, 지금 그냥 무료 리롤을 선택지 개수 대로 추가해주고 있는거 같아. 문구도 오해 없게 수정했으니 반영 바람"
     },
     {
       "id": "dimension_pouch",
@@ -2570,11 +2582,12 @@
     {
       "id": "acrobat",
       "name": "곡예사",
-      "tier": "iron",
+      "tier": "diamond",
       "synergies": [],
       "battleRoyale": false,
       "description": "공중에서 관성이 크게 작용해 속도가 계속 증가합니다. 땅에 착지 시 초기화.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "note": "속도 증폭률이 철 또는 금 수준이 아니라 엄청 커서 다이아 등급으로 올림."
     },
     {
       "id": "torch_bearer",
@@ -2612,7 +2625,7 @@
         "hunter"
       ],
       "battleRoyale": false,
-      "description": "몹을 처치하면 10% 확률로 경험치 구슬이 추가로 떨어집니다.",
+      "description": "몹을 처치하면 50% 확률로 경험치 구슬이 추가로 떨어집니다.",
       "battleRoyaleExtra": ""
     },
     {
@@ -2949,7 +2962,7 @@
         "weak_point"
       ],
       "battleRoyale": false,
-      "description": "체력이 15% 이하인 적에게 주는 피해 2배",
+      "description": "체력이 30% 이하인 적에게 확정 치명타 발생 및 피해 +20%",
       "battleRoyaleExtra": ""
     },
     {
@@ -3004,7 +3017,7 @@
       "tier": "diamond",
       "synergies": [],
       "battleRoyale": false,
-      "description": "[액티브] 원하는 곳에 블랙홀을 만들어 8칸 안의 모든 대상을 끌어당깁니다.\n블랙홀에 닿은 대상은 8의 피해를 입고 2초간 구속 III에 걸립니다. (재사용 30초)",
+      "description": "[액티브] 원하는 곳에 블랙홀을 만들어 8칸 안의 모든 대상을 끌어당깁니다.\n블랙홀에 처음 닿은 대상은 8의 피해를 입고 2초간 구속 III에 걸립니다.\n이후 블랙홀 내부에 계속 있는 대상은 0.2초마다 1의 피해를 입습니다.\n(쿨다운 30초)",
       "battleRoyaleExtra": ""
     },
     {
@@ -3034,6 +3047,75 @@
       "description": "[액티브] 4초 동안 주변 10칸의 시간을 1/3로 느리게 만들고, 자신은 가속 상태가 됩니다.\n가속 상태에서는 모든 시간 감속 효과를 무시합니다.\n자신·아군·보스는 영향을 받지 않습니다. (쿨다운 90초)",
       "battleRoyaleExtra": "",
       "note": "시간 효과 공통 규칙(2026-12-13 결정)\n- 플레이어가 아닌 엔티티(몹·투사체·아이템·점화된 TNT·크리퍼 퓨즈)는 서버에서 tick을 건너뛰어 감속. 블록(레드스톤·유체·작물)은 그대로.\n- 적 플레이어: 클라이언트 tick 속도·효과음 음높이·후처리로 슬로모션 + 서버에서 이동·공격 속도 상한(변조 클라이언트 대비). 공격 쿨다운·아이템 사용 시간도 서버에서 같은 비율로 늦춤(상태 효과·회복은 그대로).\n- 느려진 몹의 피격 무적 시간은 실제 시간으로 줄어들게 따로 처리.\n- 겹치면 가장 강한 배율 하나만(곱하지 않음), 영역별 지속시간은 따로. '자신 제외'는 자기 영역에만. 풀린 뒤 3초 시간 감속 면역. 위치 기준 매 tick 판정.\n- 가속 상태(산데비스탄): 시전자·그 투사체·소환수·탄 탈것은 모든 시간 감속 영역 무시. 가속끼리는 서로 정상 속도.\n- 탈것: 탄 사람과 함께 감속, 가속 상태는 탈것이 물려받음.\n- 보스(mayhem:netherite_bosses)는 시간 효과(감속·가속) 영향 없음. 관전자·크리에이티브 제외, PVP가 꺼지면 다른 플레이어·아군 동물 제외(Targets).\n- 복구: 감속 중 사망·접속 종료·차원 이동 시 클라이언트 tick 속도 원래대로.\n- 연출: 영역 경계 고리(가는 선), 들어가고 나갈 때 0.3초에 걸쳐 속도 변경, 영역 안 엔티티는 클라이언트가 보간 시간을 늘려 끊김 방지, 가속 상태 플레이어는 잔상 궤적 + 본인 화면 색수차 후처리.\n- 지속시간 기준: 동작(이동·공격·아이템 사용)은 느려지고, 시간으로 재는 것(상태 효과·불탐·빙결·증강 액티브 쿨다운·영역 지속시간)은 실제 시간으로 흐른다. 몹도 tick과 별개로 상태 효과·불탐 시간만 정상 속도로 줄인다(플레이어와 같은 기준). 빙결 지대·브레스 같은 지속 피해 증강은 시전자(서버) 시간 그대로."
+    },
+    {
+      "id": "stab",
+      "name": "찌르기",
+      "tier": "gold",
+      "description": "근접 치명타 공격이 대상의 방어력을 3만큼 무시하고 5초 동안 출혈 I을 부여합니다. \n*단검, 검, 창, 삼치장만 적용됩니다.",
+      "synergies": [
+        "weak_point"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "",
+      "note": "새로운 포션 효과(디버프) 제작 필요. 출혈 = 매초마다 최대 체력에 비례한 피해를 입고 회복량 -20%. 출혈 단계가 올라가면 피해를 입는 간격이 줄어들고, 회복량 감소량이 -20%씩 추가, 5가 최대(최대에서 0.2초마다 피해를 입고, 회복량 -100%)"
+    },
+    {
+      "id": "incision_1",
+      "name": "절개 I",
+      "tier": "iron",
+      "description": "치명타 확률 +10%, 치명타 피해 +5%",
+      "synergies": [
+        "weak_point"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "serrated_arrow",
+      "name": "톱날 화살",
+      "tier": "gold",
+      "description": "활의 치명타 확률 +30%. 화살 치명타 적중 시 대상에게 3초 동안 출혈 I 부여",
+      "synergies": [
+        "weak_point",
+        "archer"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "",
+      "note": "활 치명타 확률 계산이 약점 타격 6시너지의 초과 치명타 공격력 전환도 적용"
+    },
+    {
+      "id": "incision_2",
+      "name": "절개 II",
+      "tier": "gold",
+      "description": "치명타 확률 +15%, 치명타 피해 +8%",
+      "synergies": [
+        "weak_point"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "incision_3",
+      "name": "절개 III",
+      "tier": "diamond",
+      "description": "치명타 확률 +30%, 치명타 피해 +15%",
+      "synergies": [
+        "weak_point"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "lethal_wound",
+      "name": "치명적인 상처",
+      "tier": "iron",
+      "description": "근접 공격이 15% 확률로 대상을 3초 동안 출혈 I 상태로 만듭니다.",
+      "synergies": [
+        "weak_point"
+      ],
+      "battleRoyale": false,
+      "battleRoyaleExtra": ""
     }
   ],
   "log": [
@@ -13848,11 +13930,856 @@
         }
       },
       "applied": true
+    },
+    {
+      "seq": 491,
+      "time": "2026-12-13T07:22:35",
+      "action": "edit",
+      "kind": "augment",
+      "id": "gravity_well",
+      "name": "중력장",
+      "changes": {
+        "description": {
+          "before": "[액티브] 원하는 곳에 블랙홀을 만들어 8칸 안의 모든 대상을 끌어당깁니다.\n블랙홀에 닿은 대상은 8의 피해를 입고 2초간 구속 III에 걸립니다. (재사용 30초)",
+          "after": "[액티브] 원하는 곳에 블랙홀을 만들어 8칸 안의 모든 대상을 끌어당깁니다.\n블랙홀에 처음 닿은 대상은 8의 피해를 입고 2초간 구속 III에 걸립니다.\n이후 블랙홀 내부에 계속 있는 대상은 0.2초마다 1의 피해를 입습니다.\n(쿨다운 30초)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 492,
+      "time": "2026-12-13T16:52:57",
+      "action": "edit",
+      "kind": "augment",
+      "id": "volcano_born",
+      "name": "화산태생",
+      "changes": {
+        "synergies": {
+          "before": [
+            "miner",
+            "explorer",
+            "pyromancer"
+          ],
+          "after": [
+            "explorer",
+            "pyromancer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 493,
+      "time": "2026-12-13T16:53:07",
+      "action": "edit",
+      "kind": "augment",
+      "id": "scout",
+      "name": "정찰병",
+      "changes": {
+        "synergies": {
+          "before": [
+            "wild"
+          ],
+          "after": [
+            "wild",
+            "explorer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 494,
+      "time": "2026-12-13T17:37:51",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "explorer",
+      "name": "탐험가",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
+            },
+            {
+              "count": 9,
+              "battleRoyale": true,
+              "effect": "자기장 축소가 시작될 때 10초 동안 이동속도 +60%"
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "이동 속도 +25%, 오르막 높이 +0.5"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "탐험가의 나침반 지급, 전리품 상자 첫 발견 보너스 +50%"
+            },
+            {
+              "count": 7,
+              "battleRoyale": false,
+              "effect": "근처 미개봉 전리품 상자 강조, 전리품 상자 행운 +1"
+            },
+            {
+              "count": 9,
+              "battleRoyale": false,
+              "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
+            },
+            {
+              "count": 9,
+              "battleRoyale": true,
+              "effect": "자기장 축소가 시작될 때 10초 동안 이동속도 +60%"
+            },
+            {
+              "count": 11,
+              "battleRoyale": false,
+              "effect": "겉날개, 폭죽 획득. 겉날개의 내구도가 닳지 않으며 폭죽이 소모되지 않습니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 495,
+      "time": "2026-12-13T17:55:17",
+      "action": "edit",
+      "kind": "augment",
+      "id": "fortune_teller",
+      "name": "점술가",
+      "changes": {
+        "description": {
+          "before": "매 증강 획득 시 선택지마다 무료 리롤 +1",
+          "after": "매 증강 획득 시 선택지마다 개별 무료 리롤 +1"
+        },
+        "note": {
+          "after": "이거 각 선택지마다 +1씩 되서 이 증강만 먹었을 때 기준으로 2무료리롤 2무료리롤 2무료리롤 이런 식으로 각 선택지마다만 +1씩 되어야 하는데, 지금 그냥 무료 리롤을 선택지 개수 대로 추가해주고 있는거 같아. 문구도 오해 없게 수정했으니 반영 바람"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 496,
+      "time": "2026-12-13T18:07:51",
+      "action": "edit",
+      "kind": "augment",
+      "id": "execution",
+      "name": "처형",
+      "changes": {
+        "description": {
+          "before": "체력이 15% 이하인 적에게 주는 피해 2배",
+          "after": "체력이 25% 이하인 적에게 주는 피해 2배"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 497,
+      "time": "2026-12-13T18:08:00",
+      "action": "edit",
+      "kind": "augment",
+      "id": "execution",
+      "name": "처형",
+      "changes": {
+        "description": {
+          "before": "체력이 25% 이하인 적에게 주는 피해 2배",
+          "after": "체력이 20% 이하인 적에게 주는 피해 2배"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 498,
+      "time": "2026-12-13T18:16:38",
+      "action": "edit",
+      "kind": "augment",
+      "id": "caveman",
+      "name": "원시인",
+      "changes": {
+        "description": {
+          "before": "돌 티어 이하 무기와 가죽 방어구만 사용할 수 있습니다. (도구는 모든 티어 사용 가능)\n대신, 공격력 +4, 방어력 +6, 최대 체력 +4를 얻습니다.",
+          "after": "돌 티어 이하 무기와 가죽 방어구만 사용할 수 있습니다. (도구는 모든 티어 사용 가능)\n대신, 공격력 +4, 방어력 +10, 최대 체력 +4를 얻습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 499,
+      "time": "2026-12-13T18:18:01",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "hunter",
+      "name": "사냥꾼",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "몹 전리품을 한 번 더 굴립니다"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "같은 종류의 몹을 연속 처치하면 그 종류에게 주는 피해가 누적 증가"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "정예 몹 처치 시 증강 조각 확률 2배"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "몹 전리품을 한 번 더 굴립니다"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "몹 처치 시 증강 경험치 획득량 +50%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "정예 몹 처치 시 증강 조각 확률 2배"
+            }
+          ]
+        },
+        "note": {
+          "after": ""
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 500,
+      "time": "2026-12-13T18:18:38",
+      "action": "edit",
+      "kind": "augment",
+      "id": "hunting_instinct",
+      "name": "사냥 본능",
+      "changes": {
+        "description": {
+          "before": "몹을 처치하면 10% 확률로 경험치 구슬이 추가로 떨어집니다.",
+          "after": "몹을 처치하면 50% 확률로 경험치 구슬이 추가로 떨어집니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 501,
+      "time": "2026-12-13T18:26:11",
+      "action": "add",
+      "kind": "augment",
+      "id": "stab",
+      "name": "심장 찌르기",
+      "data": {
+        "id": "stab",
+        "name": "심장 찌르기",
+        "tier": "gold",
+        "description": "치명타 공격 발생 시 대상의 방어력을 3만큼 무시하고 5초 동안 출혈 I을 부여합니다. \n*검, 창, 삼치장을 들고있어야합니다.",
+        "synergies": [
+          "hunter",
+          "weak_point"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "",
+        "note": "새로운 포션 효과(디버프) 제작 필요. 출혈 = 매초마다 최대 체력에 비례한 피해를 입고 회복량 -20%. 출혈 단계가 올라가면 피해를 입는 간격이 줄어들고, 회복량 감소량이 -20%씩 추가, 5가 최대(최대에서 0.2초마다 피해를 입고, 회복량 -100%)"
+      },
+      "applied": true
+    },
+    {
+      "seq": 502,
+      "time": "2026-12-13T18:29:51",
+      "action": "edit",
+      "kind": "augment",
+      "id": "stab",
+      "name": "심장 찌르기",
+      "changes": {
+        "description": {
+          "before": "치명타 공격 발생 시 대상의 방어력을 3만큼 무시하고 5초 동안 출혈 I을 부여합니다. \n*검, 창, 삼치장을 들고있어야합니다.",
+          "after": "근접 치명타 공격이 대상의 방어력을 3만큼 무시하고 5초 동안 출혈 I을 부여합니다. \n*단검, 검, 창, 삼치장만 적용됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 503,
+      "time": "2026-12-13T18:41:16",
+      "action": "edit",
+      "kind": "augment",
+      "id": "acrobat",
+      "name": "곡예사",
+      "changes": {
+        "tier": {
+          "before": "iron",
+          "after": "diamond"
+        },
+        "note": {
+          "after": "속도 증폭률이 철 또는 금 수준이 아니라 엄청 커서 다이아 등급으로 올림."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 504,
+      "time": "2026-12-13T18:42:01",
+      "action": "edit",
+      "kind": "augment",
+      "id": "stab",
+      "name": "찌르기",
+      "changes": {
+        "name": {
+          "before": "심장 찌르기",
+          "after": "찌르기"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 505,
+      "time": "2026-12-13T18:42:49",
+      "action": "add",
+      "kind": "augment",
+      "id": "incision_1",
+      "name": "절개",
+      "data": {
+        "id": "incision_1",
+        "name": "절개",
+        "tier": "iron",
+        "description": "치명타 확률 +10%",
+        "synergies": [
+          "weak_point"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 506,
+      "time": "2026-12-13T18:43:37",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "weak_point",
+      "name": "약점 타격",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "치명타 확률 +10%, 치명타 피해 +10%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "치명타 확률 +10%, 치명타 피해 +10%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "치명타 확률 +10%, 치명타 피해 +10%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "치명타 확률 +20%, 치명타 피해 +20%"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "치명타 확률 +10%, 치명타 피해 +10%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "치명타 확률 +10%, 치명타 피해 +10%"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "치명타 확률 +10%, 치명타 피해 +10%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "치명타 확률 +20%, 치명타 피해 +20%"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "초과된 치명타 확률 10%마다 공격력 +1"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 507,
+      "time": "2026-12-13T18:50:45",
+      "action": "add",
+      "kind": "augment",
+      "id": "serrated_arrow",
+      "name": "톱날 화살",
+      "data": {
+        "id": "serrated_arrow",
+        "name": "톱날 화살",
+        "tier": "gold",
+        "description": "활의 치명타 확률 +30%. 화살 치명타 적중 시 대상에게 3초 동안 출혈 I 부여",
+        "synergies": [
+          "weak_point",
+          "archer"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "",
+        "note": "활 치명타 확률 계산이 약점 타격 6시너지의 초과 치명타 공격력 전환도 적용"
+      },
+      "applied": true
+    },
+    {
+      "seq": 508,
+      "time": "2026-12-13T18:51:10",
+      "action": "edit",
+      "kind": "augment",
+      "id": "stab",
+      "name": "찌르기",
+      "changes": {
+        "synergies": {
+          "before": [
+            "hunter",
+            "weak_point"
+          ],
+          "after": [
+            "weak_point"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 509,
+      "time": "2026-12-13T18:53:03",
+      "action": "edit",
+      "kind": "augment",
+      "id": "execution",
+      "name": "처형",
+      "changes": {
+        "description": {
+          "before": "체력이 20% 이하인 적에게 주는 피해 2배",
+          "after": "체력이 30% 이하인 적에게 확정 치명타 발생. 치명타 피해 +10%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 510,
+      "time": "2026-12-13T18:53:30",
+      "action": "edit",
+      "kind": "augment",
+      "id": "incision_1",
+      "name": "절개",
+      "changes": {
+        "description": {
+          "before": "치명타 확률 +10%",
+          "after": "치명타 확률 +10%, 치명타 피해 +5%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 511,
+      "time": "2026-12-13T18:53:35",
+      "action": "edit",
+      "kind": "augment",
+      "id": "incision_1",
+      "name": "절개 I",
+      "changes": {
+        "name": {
+          "before": "절개",
+          "after": "절개 I"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 512,
+      "time": "2026-12-13T18:53:50",
+      "action": "add",
+      "kind": "augment",
+      "id": "new_mxlo1wj8",
+      "name": "절개 II",
+      "data": {
+        "id": "new_mxlo1wj8",
+        "name": "절개 II",
+        "tier": "gold",
+        "description": "치명타 확률 +20%, 치명타 피해 +10%",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 513,
+      "time": "2026-12-13T18:53:59",
+      "action": "edit",
+      "kind": "augment",
+      "id": "execution",
+      "name": "처형",
+      "changes": {
+        "description": {
+          "before": "체력이 30% 이하인 적에게 확정 치명타 발생. 치명타 피해 +10%",
+          "after": "체력이 30% 이하인 적에게 확정 치명타 발생 및 치명타 피해 +20%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 514,
+      "time": "2026-12-13T18:54:23",
+      "action": "edit",
+      "kind": "augment",
+      "id": "execution",
+      "name": "처형",
+      "changes": {
+        "description": {
+          "before": "체력이 30% 이하인 적에게 확정 치명타 발생 및 치명타 피해 +20%",
+          "after": "체력이 30% 이하인 적에게 확정 치명타 발생 및 피해 +20%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 515,
+      "time": "2026-12-13T18:55:08",
+      "action": "add",
+      "kind": "augment",
+      "id": "incision_2",
+      "name": "절개 2",
+      "data": {
+        "id": "incision_2",
+        "name": "절개 2",
+        "tier": "gold",
+        "description": "치명타 확률 +15%, 치명타 피해 +8%",
+        "synergies": [
+          "weak_point"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 516,
+      "time": "2026-12-13T18:55:17",
+      "action": "delete",
+      "kind": "augment",
+      "id": "new_mxlo1wj8",
+      "name": "절개 II",
+      "data": {
+        "id": "new_mxlo1wj8",
+        "name": "절개 II",
+        "tier": "gold",
+        "description": "치명타 확률 +20%, 치명타 피해 +10%",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 517,
+      "time": "2026-12-13T18:55:20",
+      "action": "edit",
+      "kind": "augment",
+      "id": "incision_2",
+      "name": "절개 II",
+      "changes": {
+        "name": {
+          "before": "절개 2",
+          "after": "절개 II"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 518,
+      "time": "2026-12-13T19:20:59",
+      "action": "add",
+      "kind": "augment",
+      "id": "incision_3",
+      "name": "절개 III",
+      "data": {
+        "id": "incision_3",
+        "name": "절개 III",
+        "tier": "diamond",
+        "description": "치명타 확률 +30%, 치명타 피해 +15%",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 519,
+      "time": "2026-12-13T19:21:13",
+      "action": "edit",
+      "kind": "augment",
+      "id": "incision_3",
+      "name": "절개 III",
+      "changes": {
+        "synergies": {
+          "before": [],
+          "after": [
+            "weak_point"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 520,
+      "time": "2026-12-13T19:21:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cryomancer",
+      "name": "냉기술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "빙결 효과로 받는 피해 -50%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상에게 3초 동안 빙결 I를 부여합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "빙결 효과를 받고있는 적에게 근접 피해를 입힐 때 방어력을 4만큼 무시합니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "빙결 효과로 받는 피해 -50%, 냉기술사 증강과 빙결로 입히는 피해 +25%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상에게 3초 동안 빙결 I를 부여합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "빙결 효과를 받고있는 적에게 근접 피해를 입힐 때 방어력을 4만큼 무시합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 521,
+      "time": "2026-12-13T19:22:16",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cryomancer",
+      "name": "냉기술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "빙결 효과로 받는 피해 -50%, 냉기술사 증강과 빙결로 입히는 피해 +25%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상에게 3초 동안 빙결 I를 부여합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "빙결 효과를 받고있는 적에게 근접 피해를 입힐 때 방어력을 4만큼 무시합니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "빙결 효과로 받는 피해 -50%, 내가 입히는 빙결 효과 피해가 적을 처치할 수 있음."
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상에게 3초 동안 빙결 I를 부여합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "빙결 효과를 받고있는 적에게 근접 피해를 입힐 때 방어력을 4만큼 무시합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 522,
+      "time": "2026-12-13T19:22:31",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "cryomancer",
+      "name": "냉기술사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "빙결 효과로 받는 피해 -50%, 내가 입히는 빙결 효과 피해가 적을 처치할 수 있음."
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상에게 3초 동안 빙결 I를 부여합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "빙결 효과를 받고있는 적에게 근접 피해를 입힐 때 방어력을 4만큼 무시합니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "빙결 효과로 받는 피해 -50%, 내가 입히는 빙결 효과 피해가 적을 처치할 수 있음."
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "근접 공격 시 15% 확률로 대상에게 3초 동안 빙결 I를 부여합니다."
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "빙결 효과를 받고있는 적에게 피해를 입힐 때 방어력을 4만큼 무시합니다."
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 523,
+      "time": "2026-12-13T19:24:59",
+      "action": "add",
+      "kind": "augment",
+      "id": "lethal_wound",
+      "name": "치명적인 상처",
+      "data": {
+        "id": "lethal_wound",
+        "name": "치명적인 상처",
+        "tier": "iron",
+        "description": "근접 공격이 15% 확률로 대상을 3초 동안 출혈 I 상태로 만듭니다.",
+        "synergies": [
+          "weak_point"
+        ],
+        "battleRoyale": false,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 524,
+      "time": "2026-12-13T19:25:18",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "weak_point",
+      "name": "약점 타격",
+      "changes": {
+        "note": {
+          "before": "치명타 피해가 증가되면 대미지가 표시될 때 배율 반영이 잘 되어야함. +10% = 합연산, 약점 타격 5시너지가 켜지면 치명타 피해는 2배(150% + 10% + 10% + 10% + 20%)인것.",
+          "after": ""
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 525,
+      "time": "2026-12-13T19:26:08",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "thunder",
+      "name": "천둥",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "자신이 사용한 번개 효과에 면역됩니다."
+            }
+          ],
+          "after": [
+            {
+              "count": 1,
+              "battleRoyale": false,
+              "effect": "자신이 사용한 번개 효과에 면역됩니다."
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "천둥 증강의 피해량 +50%"
+            }
+          ]
+        }
+      },
+      "applied": true
     }
   ],
   "memo": {
-    "text": "",
-    "updated": "2026-12-13T06:03:27",
-    "checkedText": ""
+    "text": "1. 플레이어 정보 화면에 공격력 계산이 제대로 계산되고 있지 않아. 다른 스탯도 제대로 계산되고 있는지 확인해줘.\n1-1. 들고있는 무기의 공격 피해 (예시: 철 도끼 = +9 / 날선 칼날 증강(공+1, 검 공+1) + 철검(+7) = 9)도 계산에 포함해줘.\n1-2. 스탯 사이 사이 빈 공간이 너무 길어서 한 번에 보기 힘들어. 간격 좁혀줘\n1-3. 지금 7개라 방어 강도 아래쪽이 비어있잖아, 거기에 행운 수치를 넣자 (클로버 아이콘) +n | +n | +n 마우스 올리면 채광 행운 +n \\ 낚시 행운 +n \\ 전리품 행운 +n 이런식으로 자세히 볼 수 있게\n2. 플레이어 정보 화면에 증강 목록 - 마우스 올리면 뜨는 정보에, 증강 이름 옆에 시너지 태그도 적어줘. (예시: 날 선 칼날 [검사] [전사])\n3. 전리품 상자 첫 발견 - 첫 발견일 경우에만 증강 경험치 지급, 증강 경험치 획득량을 지금보다 두 배 정도로 증가시키고, 첫 발견 판정 시 효과음과 함께 채팅에 보물을 발견했습니다! - 증강 경험치 N 획득 이라고 적어줘.\n4. 시너지 증강 보정 - 증강 선택 시 처음 뜨는 선택지 중 하나에 보유하고 있는 시너지의 증강이 등장할 확률 소폭 보정\n5. 단검 추가 - 일반 검보다 공격 속도가 2배 정도 빠르지만 피해량도 절반, 엔티티 상호작용 거리 -1\n5-1. 조합법: 막대기 위에 각 티어 재료(나무, 조약돌, 철 주괴, 금 주괴, 다이아몬드, *강철. 네더라이트는 다른 장비들과 같이 대장장이 작업대에서 형판으로 업그레이드)\n5-2. 단검의 판정 - 검 공격력이 50%만 적용됨 (검 공격력 +1 = 단검 공격력 +0.5). 쌍검 같은 피해량의 n%처럼 %는 그대로 적용\n6. 추가 기능 - 시작 전 특수 효과 시스템 (전략적 팀 전투의 조우자 시스템 같이 시작 전에 특별한 효과를 얻고 시작). 게임 시작 전에 비활성화/무작위/선택중 하나를 골라 적용. 제외 필터에 추가해서 안나오게 하는것도 가능\n6-1. 게임이 시작되면 화면 중앙에 슬롯머신 돌아가듯이 효과음과 함께 글자가 막 바뀌다가 점점 천천히 바뀌고, 마지막에 확정되면 효과음, 화면 효과와 함께 확정된 시작 효과 이름을 크게 보여주고, 그 밑에 무슨 효과를 주는지 적어줘. 잠시 뒤 꺼지고 진짜 게임 시작.\n6-2. 우선 내가 생각한 몇가지 적어둘테니까 총합 10~15개 정도로 맞춰서 제작해줘. [다이아 축제 - 두 번째 증강까지 확정적으로 다이아몬드 증강입니다.], [금 축제 - 세 번째 증강까지 확정적으로 금 증강입니다.], [조각 조각 - 증강 조각을 얻을 때 하나를 더 획득할 확률 50%], [기본 템 - 돌 곡괭이 검 도끼, 조약돌 32개, 참나무 원목 16개, 석탄 8개 지급], [스팀 세일 - 상점 가격 50% 할인], [상품권 증정 이벤트 - 10분마다 모두에게 증강 선택권 지급. 총 3회]\n7. 관리자 메뉴에서 증강 경험치 획득 기본 배율을 조절할 수 있는 기능을 추가해줘. 0-1000% 사이(기본 100%)\n8. 상점에 선택받지 못한 증강을 하나 선택해서 획득할 수 있는 아이템 하나 추가해줘(조각 20개, 게임 당 한 번 구매 가능)\n9. 상점 증강 선택권 가격이 클라이언트 껐다 키니까 다시 6으로 돌아오던데, 이거 고쳐줘. 게임을 다시 시작했을때만 초기화되게",
+    "updated": "2026-12-13T19:28:16",
+    "checkedText": "1. 플레이어 정보 화면에 공격력 계산이 제대로 계산되고 있지 않아. 다른 스탯도 제대로 계산되고 있는지 확인해줘.\n1-1. 들고있는 무기의 공격 피해 (예시: 철 도끼 = +9 / 날선 칼날 증강(공+1, 검 공+1) + 철검(+7) = 9)도 계산에 포함해줘.\n1-2. 스탯 사이 사이 빈 공간이 너무 길어서 한 번에 보기 힘들어. 간격 좁혀줘\n1-3. 지금 7개라 방어 강도 아래쪽이 비어있잖아, 거기에 행운 수치를 넣자 (클로버 아이콘) +n | +n | +n 마우스 올리면 채광 행운 +n \\ 낚시 행운 +n \\ 전리품 행운 +n 이런식으로 자세히 볼 수 있게\n2. 플레이어 정보 화면에 증강 목록 - 마우스 올리면 뜨는 정보에, 증강 이름 옆에 시너지 태그도 적어줘. (예시: 날 선 칼날 [검사] [전사])\n3. 전리품 상자 첫 발견 - 첫 발견일 경우에만 증강 경험치 지급, 증강 경험치 획득량을 지금보다 두 배 정도로 증가시키고, 첫 발견 판정 시 효과음과 함께 채팅에 보물을 발견했습니다! - 증강 경험치 N 획득 이라고 적어줘.\n4. 시너지 증강 보정 - 증강 선택 시 처음 뜨는 선택지 중 하나에 보유하고 있는 시너지의 증강이 등장할 확률 소폭 보정\n5. 단검 추가 - 일반 검보다 공격 속도가 2배 정도 빠르지만 피해량도 절반, 엔티티 상호작용 거리 -1\n5-1. 조합법: 막대기 위에 각 티어 재료(나무, 조약돌, 철 주괴, 금 주괴, 다이아몬드, *강철. 네더라이트는 다른 장비들과 같이 대장장이 작업대에서 형판으로 업그레이드)\n5-2. 단검의 판정 - 검 공격력이 50%만 적용됨 (검 공격력 +1 = 단검 공격력 +0.5). 쌍검 같은 피해량의 n%처럼 %는 그대로 적용\n6. 추가 기능 - 시작 전 특수 효과 시스템 (전략적 팀 전투의 조우자 시스템 같이 시작 전에 특별한 효과를 얻고 시작). 게임 시작 전에 비활성화/무작위/선택중 하나를 골라 적용. 제외 필터에 추가해서 안나오게 하는것도 가능\n6-1. 게임이 시작되면 화면 중앙에 슬롯머신 돌아가듯이 효과음과 함께 글자가 막 바뀌다가 점점 천천히 바뀌고, 마지막에 확정되면 효과음, 화면 효과와 함께 확정된 시작 효과 이름을 크게 보여주고, 그 밑에 무슨 효과를 주는지 적어줘. 잠시 뒤 꺼지고 진짜 게임 시작.\n6-2. 우선 내가 생각한 몇가지 적어둘테니까 총합 10~15개 정도로 맞춰서 제작해줘. [다이아 축제 - 두 번째 증강까지 확정적으로 다이아몬드 증강입니다.], [금 축제 - 세 번째 증강까지 확정적으로 금 증강입니다.], [조각 조각 - 증강 조각을 얻을 때 하나를 더 획득할 확률 50%], [기본 템 - 돌 곡괭이 검 도끼, 조약돌 32개, 참나무 원목 16개, 석탄 8개 지급], [스팀 세일 - 상점 가격 50% 할인], [상품권 증정 이벤트 - 10분마다 모두에게 증강 선택권 지급. 총 3회]\n7. 관리자 메뉴에서 증강 경험치 획득 기본 배율을 조절할 수 있는 기능을 추가해줘. 0-1000% 사이(기본 100%)\n8. 상점에 선택받지 못한 증강을 하나 선택해서 획득할 수 있는 아이템 하나 추가해줘(조각 20개, 게임 당 한 번 구매 가능)\n9. 상점 증강 선택권 가격이 클라이언트 껐다 키니까 다시 6으로 돌아오던데, 이거 고쳐줘. 게임을 다시 시작했을때만 초기화되게"
   }
 }

@@ -9,6 +9,16 @@
           "amount": 1
         }
       ]
+    },
+    {
+      "count": 3,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:thunder_damage",
+          "amount": 0.5
+        }
+      ]
     }
   ]
 }

@@ -63,6 +63,7 @@ public class AdminScreen extends Screen {
 			new Field("fragment.gold", Tab.AUGMENT, 0, s -> str(s.fragmentRules().gold())),
 			new Field("fragment.diamond", Tab.AUGMENT, 0, s -> str(s.fragmentRules().diamond())),
 			new Field("xp.start_tokens", Tab.AUGMENT, 0, s -> str(s.xpRules().startTokens())),
+			new Field("xp.multiplier_percent", Tab.AUGMENT, 0, s -> str(s.xpRules().multiplierPercent())),
 			new Field("xp.hostile_kill", Tab.AUGMENT, 1, s -> str(s.xpRules().hostileKill())),
 			new Field("xp.passive_kill", Tab.AUGMENT, 1, s -> str(s.xpRules().passiveKill())),
 			new Field("xp.ore_mined", Tab.AUGMENT, 1, s -> str(s.xpRules().oreMined())),
@@ -240,7 +241,46 @@ public class AdminScreen extends Screen {
 		addRenderableWidget(endPeace);
 		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.debug.reset_cooldowns"),
 				b -> send(Action.RESET_COOLDOWNS, 0, "")).bounds(left() + 202, y + 100, 98, 20).build());
+
+		// 시작 효과(대기실에서만): [방식 끄기/무작위/선택][효과 둘러보기][선택 또는 무작위 제외 켜기·끄기]
+		var view = state.startEffects();
+		com.mayhem.game.StartEffects.Mode[] modes = com.mayhem.game.StartEffects.Mode.values();
+		com.mayhem.game.StartEffects.Mode current = modes[Math.floorMod(view.mode(), modes.length)];
+		com.mayhem.game.StartEffects.Effect[] effects = com.mayhem.game.StartEffects.Effect.values();
+		startEffectIndex = Math.floorMod(startEffectIndex, effects.length);
+		com.mayhem.game.StartEffects.Effect browsing = effects[startEffectIndex];
+		Button modeButton = MayhemButton.builder(Component.translatable("mayhem.admin.start_effect.mode",
+						Component.translatable("mayhem.admin.start_effect.mode." + current.name().toLowerCase(java.util.Locale.ROOT))),
+				b -> send(Action.START_EFFECT_MODE, (current.ordinal() + 1) % modes.length, "")).bounds(left(), y + 124, 98, 20).build();
+		modeButton.active = lobby;
+		addRenderableWidget(modeButton);
+		boolean excluded = view.excluded().contains(browsing.id());
+		boolean selected = browsing.id().equals(view.selected());
+		Component effectName = Component.translatable(com.mayhem.game.StartEffects.nameKey(browsing))
+				.withStyle(selected ? net.minecraft.ChatFormatting.GREEN
+						: excluded ? net.minecraft.ChatFormatting.DARK_GRAY : net.minecraft.ChatFormatting.WHITE);
+		Button browse = MayhemButton.builder(effectName, b -> {
+			startEffectIndex++;
+			rebuildWidgets();
+		}).bounds(left() + 101, y + 124, 98, 20).build();
+		browse.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+				Component.translatable(com.mayhem.game.StartEffects.descKey(browsing))));
+		addRenderableWidget(browse);
+		Button act;
+		if (current == com.mayhem.game.StartEffects.Mode.RANDOM) {
+			act = MayhemButton.builder(Component.translatable(excluded ? "mayhem.admin.start_effect.include"
+					: "mayhem.admin.start_effect.exclude"), b -> send(Action.START_EFFECT_EXCLUDE, 0, browsing.id()))
+					.bounds(left() + 202, y + 124, 98, 20).build();
+		} else {
+			act = MayhemButton.builder(Component.translatable("mayhem.admin.start_effect.select"),
+					b -> send(Action.START_EFFECT_SELECT, 0, browsing.id())).bounds(left() + 202, y + 124, 98, 20).build();
+			act.active = current == com.mayhem.game.StartEffects.Mode.SELECTED && !selected;
+		}
+		act.active &= lobby;
+		addRenderableWidget(act);
 	}
+
+	private int startEffectIndex;
 
 	private int columnX(int column) {
 		return width / 2 - 205 + column * 210;
@@ -512,7 +552,8 @@ public class AdminScreen extends Screen {
 					new TierWeights(num("tier.iron"), num("tier.gold"), num("tier.diamond")),
 					new XpRules(num("xp.hostile_kill"), num("xp.ore_mined"), num("xp.advancement"),
 							num("xp.level_base"), num("xp.level_step"), num("xp.chest_opened"),
-							num("xp.passive_kill"), num("xp.advancement_challenge"), num("xp.start_tokens")),
+							num("xp.passive_kill"), num("xp.advancement_challenge"), num("xp.start_tokens"),
+							num("xp.multiplier_percent")),
 					new MonsterRules(monsterEnabledDraft,
 							(int) Math.round(Double.parseDouble(drafts.get("monster.minutes_per_threat").trim()) * 1200),
 							num("monster.max_augments"), num("monster.chance_percent") / 100F,

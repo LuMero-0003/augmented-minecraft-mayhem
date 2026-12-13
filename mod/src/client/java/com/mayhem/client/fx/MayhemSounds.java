@@ -23,6 +23,17 @@ public final class MayhemSounds {
 		play(Holder.direct(sound), pitch, volume);
 	}
 
+	/** 시작 효과 슬롯이 한 칸 넘어갈 때: 느려질수록 음이 올라간다. */
+	public static void startEffectTick(float progress) {
+		play(SoundEvents.NOTE_BLOCK_HAT, 1.4F + 0.6F * progress, 0.6F);
+	}
+
+	/** 시작 효과 확정 */
+	public static void startEffectReveal() {
+		play(SoundEvents.PLAYER_LEVELUP, 1.2F, 0.8F);
+		play(SoundEvents.BEACON_ACTIVATE, 1.5F, 0.7F);
+	}
+
 	/** 증강 후보 등장: 등급이 높을수록 웅장하게. */
 	public static void reveal(AugmentTier tier) {
 		switch (tier) {

@@ -134,7 +134,7 @@ public final class Discoveries {
 		if (id == null || !data.biomes().add(id)) {
 			return false;
 		}
-		AugmentService.addXp(player, xp);
+		AugmentService.earnXp(player, xp);
 		player.sendSystemMessage(Component.translatable("mayhem.explore.biome",
 				Component.translatable("biome." + id.getNamespace() + "." + id.getPath()), xp), true);
 		return true;
@@ -148,7 +148,7 @@ public final class Discoveries {
 		boolean changed = false;
 		for (Identifier id : data.structures()) {
 			if (data.paidStructures().add(id)) {
-				AugmentService.addXp(player, xp);
+				AugmentService.earnXp(player, xp);
 				player.sendSystemMessage(Component.translatable("mayhem.explore.structure", id.getPath(), xp), true);
 				changed = true;
 			}
@@ -172,7 +172,7 @@ public final class Discoveries {
 		}
 		if (total > 0) {
 			int xp = (int) Math.round(total * scale);
-			AugmentService.addXp(player, xp);
+			AugmentService.earnXp(player, xp);
 			player.sendSystemMessage(Component.translatable("mayhem.collector.new", xp), true);
 			changed = true;
 		}

@@ -60,7 +60,7 @@ public final class ModAttributes {
 	public static final Holder<Attribute> WANDERER_UNLIMITED = server("wanderer_unlimited", 1);
 	// 2026-12-13: 치명타·증강 피해(combat/Crits·AugmentDamage)
 	/** 치명타 확률(기본 0.2) */
-	public static final Holder<Attribute> CRIT_CHANCE = syncedDefault("crit_chance", 0.2, 1);
+	public static final Holder<Attribute> CRIT_CHANCE = syncedDefault("crit_chance", 0.2, 5);
 	/** 치명타 피해 배율(기본 1.5) */
 	public static final Holder<Attribute> CRIT_DAMAGE = syncedDefault("crit_damage", 1.5, 10);
 	/** 증강 피해 증가(배율 +) */
@@ -169,6 +169,15 @@ public final class ModAttributes {
 	public static final Holder<Attribute> DAMAGE_TAKEN = server("damage_taken", 10);
 	public static final Holder<Attribute> SHIELD_GENERATOR = server("shield_generator", 40);
 	public static final Holder<Attribute> CLEAVE = server("cleave", 10);
+	/** 2026-12-13 편집기 반영: 냉기술사 2·천둥 3·사냥꾼 3·약점 타격 6·찌르기·톱날 화살 */
+	public static final Holder<Attribute> FREEZE_KILL = server("freeze_kill", 1);
+	public static final Holder<Attribute> THUNDER_DAMAGE = server("thunder_damage", 10);
+	public static final Holder<Attribute> MOB_XP_BONUS = server("mob_xp_bonus", 10);
+	public static final Holder<Attribute> CRIT_OVERFLOW = server("crit_overflow", 10);
+	public static final Holder<Attribute> BOW_CRIT_CHANCE = synced("bow_crit_chance", 5);
+	public static final Holder<Attribute> CRIT_ARMOR_PIERCE = server("crit_armor_pierce", 30);
+	public static final Holder<Attribute> CRIT_BLEED = server("crit_bleed", 60);
+	public static final Holder<Attribute> ARROW_CRIT_BLEED = server("arrow_crit_bleed", 60);
 	/** 클라이언트가 계산하는 이동 보정(동기화) */
 	public static final Holder<Attribute> ACROBAT = synced("acrobat", 1);
 	public static final Holder<Attribute> CLIMB_SPEED = synced("climb_speed", 5);
