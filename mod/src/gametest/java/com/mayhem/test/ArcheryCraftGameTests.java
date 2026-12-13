@@ -300,6 +300,23 @@ public class ArcheryCraftGameTests {
 		return total;
 	}
 
+	@GameTest
+	public void superheroLandingDives(GameTestHelper helper) {
+		ServerPlayer player = start(helper);
+		AugmentService.giveAugment(player, id("superhero_landing"), 1);
+		player.snapTo(helper.absoluteVec(new Vec3(1, 30, 1)));
+		player.setOnGround(false);
+		// 웅크리기를 미리 누른 채로 떨어져도 발동한다(관전 → 서바이벌 전환 재현)
+		player.setLastClientInput(new net.minecraft.world.entity.player.Input(false, false, false, false, false, true, false));
+		helper.runAfterDelay(2, () -> {
+			double attr = com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.SUPERHERO_LANDING);
+			check(helper, player.getDeltaMovement().y < -2, "dive started: attr=" + attr + " vy=" + player.getDeltaMovement().y
+					+ " onGround=" + player.onGround() + " playing=" + GameState.get(helper.getLevel().getServer()).isPlaying());
+			AugmentService.clear(player);
+			helper.succeed();
+		});
+	}
+
 	private static ServerPlayer start(GameTestHelper helper) {
 		GameState state = GameState.get(helper.getLevel().getServer());
 		state.reset();

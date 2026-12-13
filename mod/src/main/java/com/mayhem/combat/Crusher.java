@@ -52,7 +52,6 @@ public final class Crusher {
 	private static final Identifier HEAVY_ID = Mayhem.id("heavy_landing");
 
 	private static final Map<UUID, Double> PEAK_FALL = new HashMap<>();
-	private static final Map<UUID, Boolean> SHIFT_WAS = new HashMap<>();
 	private static final Map<UUID, Boolean> DIVING = new HashMap<>();
 	private record Titan(int end, float power) {
 	}
@@ -67,7 +66,6 @@ public final class Crusher {
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
 			UUID id = handler.player.getUUID();
 			PEAK_FALL.remove(id);
-			SHIFT_WAS.remove(id);
 			DIVING.remove(id);
 			TITAN.remove(id);
 		});
@@ -79,8 +77,8 @@ public final class Crusher {
 
 	private static void tick(MinecraftServer server, ServerPlayer player) {
 		UUID id = player.getUUID();
+		// 새로 누를 때만이 아니라 누르고 있는 동안에도 발동(2026-12-14: 관전에서 웅크린 채 서바이벌로 바꾸면 발동하지 않던 문제)
 		boolean shift = player.getLastClientInput().shift();
-		boolean shiftPressed = shift && !Boolean.TRUE.equals(SHIFT_WAS.put(id, shift));
 		if (!player.isAlive() || player.isSpectator()) {
 			PEAK_FALL.remove(id);
 			DIVING.remove(id);
@@ -94,7 +92,7 @@ public final class Crusher {
 			if (heavy && gravity.getModifier(HEAVY_ID) == null) {
 				gravity.addTransientModifier(new AttributeModifier(HEAVY_ID, 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 			}
-			if (shiftPressed && !DIVING.containsKey(id) && ModAttributes.value(player, ModAttributes.SUPERHERO_LANDING) > 0
+			if (shift && !DIVING.containsKey(id) && ModAttributes.value(player, ModAttributes.SUPERHERO_LANDING) > 0
 					&& heightAboveGround(player) >= HERO_HEIGHT && GameState.get(server).isPlaying()) {
 				DIVING.put(id, true);
 				FallGuard.protect(player);
