@@ -59,6 +59,7 @@
 - 클라이언트 설정(후처리 강도/끄기 등) 저장
 - 모드 메뉴(G·H·M·B·K)는 연 단축키를 한 번 더 누르면 닫힌다(`screen/ScreenToggle`, 입력 칸에 포커스가 있으면 입력으로 처리).
 - UI 스타일은 `client/ui/MayhemUi`(색·패널·막대·아이콘·이징)와 `MayhemButton`(바닐라 `Button.builder` 대체)만 쓴다. 새 화면도 여기서 색·테두리를 가져온다. 아이콘은 GUI 스프라이트 `assets/mayhem/textures/gui/sprites/icon/*.png`(16×16, id `mayhem:icon/<name>`).
+- 메인화면(2026-12-13 시안 A, `client/ui/TitleArt` + `TitleScreenMixin`·`AbstractButtonTitleMixin`): 파노라마 대신 배경 그림(천천히 흐름), 바닐라 로고·스플래시 대신 증강 카드 5장(호, 흔들림)·로고·부제(`mayhem.title.subtitle`)를 첫 버튼(height/4+48) 위 공간에 맞춰 그린다. 메인화면의 바닐라 버튼 배경은 어두운 패널 + 금색 테두리. 그림은 `textures/gui/title/`(Codex 생성, `.png.mcmeta` blur), 크기는 처음 그릴 때 파일에서 읽는다.
 - 효과음은 `client/fx/MayhemSounds`(UI)·`skill/ModSounds`(스킬, 서버에서 위치 재생)로만 재생한다. 모드 사운드 이벤트(`mayhem:skill.*`, `mayhem:ui.*`)는 `sounds.json`에서 **바닐라 이벤트를 가리킨다**(`"type": "event"`). 전용 효과음은 바닐라에 맞는 소리가 없을 때만 하나씩 집중해서 만든다(2026-12-10 결정): `mod/tools/gen_sounds_ai.py`(Stable Audio Open, 로컬 GPU, 후보는 `build/sfx_candidates`) 또는 `gen_sounds.py`(합성) → 고른 .ogg를 `assets/mayhem/sounds/`에 넣고 sounds.json 해당 항목만 바꾼다. 위치 소리는 모노. 아직 쓸 곳이 없는 마음에 든 후보는 `design/sfx_library/`(README에 용도, JAR 미포함)에 보관한다. 현재 전용 효과음: `skill.spin_hit` → `sounds/ai/skill/spin_hit.ogg`, `skill.crit` → `sounds/ai/skill/crit.ogg`·`crit_b.ogg` 중 무작위(2026-12-12, AI 후보 crit c3·crit_b c3), `skill.meteor`(meteor c3, 0.94초 폭발 = 착지 `MoreSkills.METEOR_FALL_TICKS` 19, 착지 지점에서 재생), `skill.blizzard`(blizzard c3, 시전) + `skill.blizzard_bed`(blizzard c2, 3초 바람), `skill.rewind`(rewind c2)(2026-12-13).
 
 ### 3.3 코드 배치 규칙

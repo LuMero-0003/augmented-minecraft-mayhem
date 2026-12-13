@@ -1318,5 +1318,6 @@
 	"mayhem.admin.start_effect.mode.selected": "선택",
 	"mayhem.admin.start_effect.select": "이 효과로 선택",
 	"mayhem.admin.start_effect.exclude": "무작위에서 제외",
-	"mayhem.admin.start_effect.include": "무작위에 포함"
+	"mayhem.admin.start_effect.include": "무작위에 포함",
+	"mayhem.title.subtitle": "마인크래프트: 아수라장"
 }

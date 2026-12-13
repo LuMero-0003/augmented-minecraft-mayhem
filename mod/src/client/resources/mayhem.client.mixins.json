@@ -11,7 +11,9 @@
 		"EnchantmentScreenMixin",
 		"LocalPlayerJumpMixin",
 		"InterpolationStepsAccessor",
-		"SoundEngineTimeWarpMixin"
+		"SoundEngineTimeWarpMixin",
+		"TitleScreenMixin",
+		"AbstractButtonTitleMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

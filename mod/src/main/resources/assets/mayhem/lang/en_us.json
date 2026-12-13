@@ -1318,5 +1318,6 @@
 	"mayhem.admin.start_effect.mode.selected": "Selected",
 	"mayhem.admin.start_effect.select": "Select this",
 	"mayhem.admin.start_effect.exclude": "Exclude from random",
-	"mayhem.admin.start_effect.include": "Include in random"
+	"mayhem.admin.start_effect.include": "Include in random",
+	"mayhem.title.subtitle": "Augment Chaos Survival"
 }
