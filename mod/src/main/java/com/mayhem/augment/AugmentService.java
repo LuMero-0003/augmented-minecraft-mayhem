@@ -157,14 +157,15 @@ public final class AugmentService {
 		RandomSource random = player.getRandom();
 		if (data.netheriteTokens() > 0) {
 			// A4: 네더라이트 선택권이 먼저 열린다. 네더라이트 후보가 다 떨어졌으면 다이아 → 금 → 철 순으로 대신 제시한다.
+			int netheriteSize = OFFER_SIZE + com.mayhem.game.StartEffects.extraCards(server);
 			for (AugmentTier tier : fallbackOrder(AugmentTier.NETHERITE)) {
-				List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), OFFER_SIZE, random);
+				List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), netheriteSize, random);
 				if (!picked.isEmpty()) {
 					List<AugmentOffer.Slot> slots = withPerCardRerolls(server, data,
 							mysticUpgrade(player, data, tier, slotsFor(player, picked)));
 					save(player, data.withNetheriteTokens(data.netheriteTokens() - 1).withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
 							.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data, slots.size())))));
-					noticeShortOffer(player, tier, picked.size(), OFFER_SIZE);
+					noticeShortOffer(player, tier, picked.size(), netheriteSize);
 					return Result.OK;
 				}
 			}
@@ -184,6 +185,8 @@ public final class AugmentService {
 			// 불운 보정: 금·다이아 가중치 비율로 다시 굴린다
 			rolled = new TierWeights(0, Math.max(1, weights.gold()), weights.diamond()).roll(random);
 		}
+		// 시작 효과 풍성한 선택지: 후보 +1장
+		size += com.mayhem.game.StartEffects.extraCards(server);
 		for (AugmentTier tier : fallbackOrder(rolled)) {
 			List<Identifier> picked = pickWithSynergyBias(server, data, candidates(server, data, tier, Set.of()), size, random);
 			if (!picked.isEmpty()) {

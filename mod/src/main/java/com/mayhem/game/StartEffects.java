@@ -46,7 +46,7 @@ public final class StartEffects {
 
 	public enum Effect {
 		DIAMOND_FESTIVAL, GOLD_FESTIVAL, FRAGMENT_BONUS, BASIC_KIT, STEAM_SALE, GIFT_VOUCHER,
-		XP_BOOM, REROLL_PARTY, HEAD_START, RICH_START, TREASURE_SEASON, MONSTER_HUNT;
+		XP_BOOM, REROLL_PARTY, HEAD_START, RICH_START, TREASURE_SEASON, MONSTER_HUNT, EXTRA_CARD;
 
 		public String id() {
 			return name().toLowerCase(Locale.ROOT);
@@ -192,17 +192,18 @@ public final class StartEffects {
 				list.add(effect);
 			}
 		}
-		return list.isEmpty() ? List.of(Effect.values()) : list;
+		return list;
 	}
 
 	private static @Nullable Effect choose(MinecraftServer server) {
 		Data data = data(server);
 		return switch (data.mode) {
 			case OFF -> null;
-			case SELECTED -> Effect.of(data.selected).orElse(null);
-			case RANDOM -> {
+			// 2026-12-13: 관리자 메뉴가 켜기/끄기 + 효과 목록 켜고 끄기로 바뀌어 예전 저장값 SELECTED도 무작위로 본다.
+			// 켠 효과가 하나도 없으면 효과 없이 시작한다.
+			case RANDOM, SELECTED -> {
 				List<Effect> list = candidates(server);
-				yield list.get(server.overworld().getRandom().nextInt(list.size()));
+				yield list.isEmpty() ? null : list.get(server.overworld().getRandom().nextInt(list.size()));
 			}
 		};
 	}
@@ -317,6 +318,11 @@ public final class StartEffects {
 	/** 보물 사냥 시즌: 전리품 상자 첫 발견 경험치 배율 */
 	public static double treasureScale(MinecraftServer server) {
 		return active(server) == Effect.TREASURE_SEASON ? 2 : 1;
+	}
+
+	/** 풍성한 선택지: 증강 후보 장 수 추가(일반·네더라이트·연금술 후보) */
+	public static int extraCards(MinecraftServer server) {
+		return active(server) == Effect.EXTRA_CARD ? 1 : 0;
 	}
 
 	/** 몬스터 사냥 대회: 몹 처치 경험치 배율 */

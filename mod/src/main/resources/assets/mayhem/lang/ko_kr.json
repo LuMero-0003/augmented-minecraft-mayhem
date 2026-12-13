@@ -1312,12 +1312,13 @@
 	"mayhem.start_effect.treasure_season.desc": "전리품 상자를 처음 발견할 때 증강 경험치가 2배입니다.",
 	"mayhem.start_effect.monster_hunt": "몬스터 사냥 대회",
 	"mayhem.start_effect.monster_hunt.desc": "몹을 처치할 때 얻는 증강 경험치가 2배입니다.",
+	"mayhem.start_effect.extra_card": "풍성한 선택지",
+	"mayhem.start_effect.extra_card.desc": "증강 후보가 항상 1장 더 나옵니다.",
 	"mayhem.admin.start_effect.mode": "시작 효과: %s",
-	"mayhem.admin.start_effect.mode.off": "끄기",
-	"mayhem.admin.start_effect.mode.random": "무작위",
-	"mayhem.admin.start_effect.mode.selected": "선택",
-	"mayhem.admin.start_effect.select": "이 효과로 선택",
-	"mayhem.admin.start_effect.exclude": "무작위에서 제외",
-	"mayhem.admin.start_effect.include": "무작위에 포함",
-	"mayhem.title.subtitle": "마인크래프트: 아수라장"
+	"mayhem.title.subtitle": "마인크래프트: 아수라장",
+	"mayhem.admin.tab.settings": "게임 설정",
+	"mayhem.admin.start_effect.list": "효과 목록 (%s/%s 켜짐)",
+	"mayhem.admin.start_effect.list_title": "시작 효과: 눌러서 켜고 끕니다. 켠 효과 중 하나가 무작위로 걸립니다.",
+	"mayhem.admin.settings.locked": "게임 진행 중에는 바꿀 수 없습니다 (대기실에서 변경).",
+	"mayhem.admin.settings.preset": "설정 프리셋"
 }

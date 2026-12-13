@@ -1312,12 +1312,13 @@
 	"mayhem.start_effect.treasure_season.desc": "Double augment XP for discovering loot chests.",
 	"mayhem.start_effect.monster_hunt": "Monster Hunt",
 	"mayhem.start_effect.monster_hunt.desc": "Double augment XP from mob kills.",
+	"mayhem.start_effect.extra_card": "Plenty of Choice",
+	"mayhem.start_effect.extra_card.desc": "Every augment offer has 1 extra card.",
 	"mayhem.admin.start_effect.mode": "Start effect: %s",
-	"mayhem.admin.start_effect.mode.off": "Off",
-	"mayhem.admin.start_effect.mode.random": "Random",
-	"mayhem.admin.start_effect.mode.selected": "Selected",
-	"mayhem.admin.start_effect.select": "Select this",
-	"mayhem.admin.start_effect.exclude": "Exclude from random",
-	"mayhem.admin.start_effect.include": "Include in random",
-	"mayhem.title.subtitle": "Augment Chaos Survival"
+	"mayhem.title.subtitle": "Augment Chaos Survival",
+	"mayhem.admin.tab.settings": "Settings",
+	"mayhem.admin.start_effect.list": "Effects (%s/%s on)",
+	"mayhem.admin.start_effect.list_title": "Start effects: click to turn on/off. One enabled effect is picked at random.",
+	"mayhem.admin.settings.locked": "Locked while a game is running (change in the lobby).",
+	"mayhem.admin.settings.preset": "Settings presets"
 }

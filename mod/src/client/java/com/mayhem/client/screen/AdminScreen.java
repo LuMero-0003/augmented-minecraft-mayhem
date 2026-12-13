@@ -37,6 +37,7 @@ import net.minecraft.resources.Identifier;
 public class AdminScreen extends Screen {
 	public enum Tab {
 		GAME,
+		SETTINGS,
 		CLEAR,
 		AUGMENT,
 		MONSTER,
@@ -152,6 +153,7 @@ public class AdminScreen extends Screen {
 		for (Tab t : Tab.values()) {
 			Button button = MayhemButton.builder(t.label(), b -> {
 				tab = t;
+				startEffectList = false;
 				message = Component.empty();
 				rebuildWidgets();
 			}).bounds(x, 24, tabWidth - 2, 20).style(MayhemButton.Style.TAB).selected(t == tab).build();
@@ -160,6 +162,7 @@ public class AdminScreen extends Screen {
 		}
 		switch (tab) {
 			case GAME -> initGame();
+			case SETTINGS -> initSettings();
 			case CLEAR -> initClear();
 			case AUGMENT, MONSTER, BATTLE_ROYALE -> initNumbers();
 			case PLAYERS -> initPlayers();
@@ -170,32 +173,73 @@ public class AdminScreen extends Screen {
 		return width / 2 - 150;
 	}
 
+	/** 진행 탭: 시작·대기실 복귀, 위협도, 디버그. 게임 규칙 설정은 게임 설정 탭({@link #initSettings}). */
 	private void initGame() {
 		int y = 84;
 		boolean lobby = state.phase() == GamePhase.LOBBY;
-		Button mode = MayhemButton.builder(Component.translatable("mayhem.admin.game.battle_royale",
-						Component.translatable(state.battleRoyale() ? "options.on" : "options.off")),
-				b -> send(Action.SET_BATTLE_ROYALE, state.battleRoyale() ? 0 : 1, "")).bounds(left(), y, 300, 20).build();
-		mode.active = lobby;
-		addRenderableWidget(mode);
 		Button start = MayhemButton.builder(Component.translatable("mayhem.admin.game.start"),
-				b -> send(Action.START, 0, "")).bounds(left(), y + 24, 148, 20).style(MayhemButton.Style.PRIMARY)
+				b -> send(Action.START, 0, "")).bounds(left(), y, 148, 20).style(MayhemButton.Style.PRIMARY)
 				.accent(MayhemUi.SUCCESS).build();
 		start.active = lobby;
 		addRenderableWidget(start);
 		Button reset = MayhemButton.builder(Component.translatable("mayhem.admin.game.reset"),
-				b -> send(Action.RESET, 0, "")).bounds(left() + 152, y + 24, 148, 20).style(MayhemButton.Style.DANGER).build();
+				b -> send(Action.RESET, 0, "")).bounds(left() + 152, y, 148, 20).style(MayhemButton.Style.DANGER).build();
 		reset.active = !lobby;
 		addRenderableWidget(reset);
 
-		threatBox = new EditBox(font, left() + 150, y + 52, 60, 20, Component.translatable("mayhem.admin.game.threat"));
+		threatBox = new EditBox(font, left() + 150, y + 28, 60, 20, Component.translatable("mayhem.admin.game.threat"));
 		threatBox.setMaxLength(4);
 		threatBox.setValue(Integer.toString(state.threat()));
 		addRenderableWidget(threatBox);
 		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.set"), b -> {
 			Optional<Integer> level = parseInt(threatBox.getValue(), 0, 1000);
 			level.ifPresentOrElse(v -> send(Action.SET_THREAT, v, ""), () -> error("mayhem.admin.error.number"));
-		}).bounds(left() + 214, y + 52, 86, 20).build());
+		}).bounds(left() + 214, y + 28, 86, 20).build());
+
+		// G4 디버그: 배틀로얄 진행 건너뛰기(진행 중 배틀로얄에서만), 전원 스킬 쿨다운 초기화
+		boolean brRunning = state.battleRoyale() && state.phase() == GamePhase.RUNNING;
+		Button nextShrink = MayhemButton.builder(Component.translatable("mayhem.admin.debug.next_shrink"),
+				b -> send(Action.BR_NEXT_SHRINK, 0, "")).bounds(left(), y + 56, 98, 20).build();
+		nextShrink.active = brRunning;
+		addRenderableWidget(nextShrink);
+		Button endPeace = MayhemButton.builder(Component.translatable("mayhem.admin.debug.end_peace"),
+				b -> send(Action.BR_END_PEACE, 0, "")).bounds(left() + 101, y + 56, 98, 20).build();
+		endPeace.active = brRunning;
+		addRenderableWidget(endPeace);
+		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.debug.reset_cooldowns"),
+				b -> send(Action.RESET_COOLDOWNS, 0, "")).bounds(left() + 202, y + 56, 98, 20).build());
+	}
+
+	/** 게임 설정 탭: 모드(배틀로얄 on/off), 프리셋, 시작 효과. 바꾸는 것은 대기실에서만. */
+	private void initSettings() {
+		boolean lobby = state.phase() == GamePhase.LOBBY;
+		if (startEffectList) {
+			initStartEffectList(lobby);
+			return;
+		}
+		int y = 70;
+		Button mode = MayhemButton.builder(Component.translatable("mayhem.admin.game.battle_royale",
+						Component.translatable(state.battleRoyale() ? "options.on" : "options.off")),
+				b -> send(Action.SET_BATTLE_ROYALE, state.battleRoyale() ? 0 : 1, "")).bounds(left(), y, 300, 20).build();
+		mode.active = lobby;
+		addRenderableWidget(mode);
+
+		// 시작 효과: [켜기/끄기][효과 목록(켜진 수)]. 켜져 있으면 목록에서 켠 효과 중 하나가 무작위로 걸린다
+		var view = state.startEffects();
+		boolean on = view.mode() != com.mayhem.game.StartEffects.Mode.OFF.ordinal();
+		Button effectMode = MayhemButton.builder(Component.translatable("mayhem.admin.start_effect.mode",
+						Component.translatable(on ? "options.on" : "options.off")),
+				b -> send(Action.START_EFFECT_MODE, on ? com.mayhem.game.StartEffects.Mode.OFF.ordinal()
+						: com.mayhem.game.StartEffects.Mode.RANDOM.ordinal(), "")).bounds(left(), y + 24, 148, 20).build();
+		effectMode.active = lobby;
+		addRenderableWidget(effectMode);
+		int total = com.mayhem.game.StartEffects.Effect.values().length;
+		long enabled = java.util.Arrays.stream(com.mayhem.game.StartEffects.Effect.values())
+				.filter(e -> !view.excluded().contains(e.id())).count();
+		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.start_effect.list", enabled, total), b -> {
+			startEffectList = true;
+			rebuildWidgets();
+		}).bounds(left() + 152, y + 24, 148, 20).build());
 
 		// G3 프리셋: [저장된 프리셋 순환][불러오기] [새 이름][저장]. 불러오기는 대기실에서만
 		List<String> presets = state.presets();
@@ -205,16 +249,16 @@ public class AdminScreen extends Screen {
 		Button cycle = MayhemButton.builder(Component.translatable("mayhem.admin.preset.selected", selectedPreset), b -> {
 			presetIndex++;
 			rebuildWidgets();
-		}).bounds(left(), y + 76, 108, 20).build();
+		}).bounds(left(), y + 60, 108, 20).build();
 		cycle.active = presets.size() > 1;
 		cycle.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
 				Component.translatable("mayhem.admin.preset.tooltip")));
 		addRenderableWidget(cycle);
 		Button load = MayhemButton.builder(Component.translatable("mayhem.admin.preset.load"),
-				b -> send(Action.LOAD_PRESET, 0, presets.get(presetIndex))).bounds(left() + 112, y + 76, 54, 20).build();
+				b -> send(Action.LOAD_PRESET, 0, presets.get(presetIndex))).bounds(left() + 112, y + 60, 54, 20).build();
 		load.active = lobby && !presets.isEmpty();
 		addRenderableWidget(load);
-		presetBox = new EditBox(font, left() + 170, y + 76, 74, 20, Component.translatable("mayhem.admin.preset.name"));
+		presetBox = new EditBox(font, left() + 170, y + 60, 74, 20, Component.translatable("mayhem.admin.preset.name"));
 		presetBox.setMaxLength(32);
 		// 26.4 EditBox에는 입력 필터가 없다. 이름 규칙은 서버(Presets.validName)가 검사하고 실패 메시지를 보낸다.
 		presetBox.setHint(Component.translatable("mayhem.admin.preset.name"));
@@ -227,60 +271,35 @@ public class AdminScreen extends Screen {
 			} else {
 				send(Action.SAVE_PRESET, 0, presetName);
 			}
-		}).bounds(left() + 248, y + 76, 52, 20).build());
-
-		// G4 디버그: 배틀로얄 진행 건너뛰기(진행 중 배틀로얄에서만), 전원 스킬 쿨다운 초기화
-		boolean brRunning = state.battleRoyale() && state.phase() == GamePhase.RUNNING;
-		Button nextShrink = MayhemButton.builder(Component.translatable("mayhem.admin.debug.next_shrink"),
-				b -> send(Action.BR_NEXT_SHRINK, 0, "")).bounds(left(), y + 100, 98, 20).build();
-		nextShrink.active = brRunning;
-		addRenderableWidget(nextShrink);
-		Button endPeace = MayhemButton.builder(Component.translatable("mayhem.admin.debug.end_peace"),
-				b -> send(Action.BR_END_PEACE, 0, "")).bounds(left() + 101, y + 100, 98, 20).build();
-		endPeace.active = brRunning;
-		addRenderableWidget(endPeace);
-		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.debug.reset_cooldowns"),
-				b -> send(Action.RESET_COOLDOWNS, 0, "")).bounds(left() + 202, y + 100, 98, 20).build());
-
-		// 시작 효과(대기실에서만): [방식 끄기/무작위/선택][효과 둘러보기][선택 또는 무작위 제외 켜기·끄기]
-		var view = state.startEffects();
-		com.mayhem.game.StartEffects.Mode[] modes = com.mayhem.game.StartEffects.Mode.values();
-		com.mayhem.game.StartEffects.Mode current = modes[Math.floorMod(view.mode(), modes.length)];
-		com.mayhem.game.StartEffects.Effect[] effects = com.mayhem.game.StartEffects.Effect.values();
-		startEffectIndex = Math.floorMod(startEffectIndex, effects.length);
-		com.mayhem.game.StartEffects.Effect browsing = effects[startEffectIndex];
-		Button modeButton = MayhemButton.builder(Component.translatable("mayhem.admin.start_effect.mode",
-						Component.translatable("mayhem.admin.start_effect.mode." + current.name().toLowerCase(java.util.Locale.ROOT))),
-				b -> send(Action.START_EFFECT_MODE, (current.ordinal() + 1) % modes.length, "")).bounds(left(), y + 124, 98, 20).build();
-		modeButton.active = lobby;
-		addRenderableWidget(modeButton);
-		boolean excluded = view.excluded().contains(browsing.id());
-		boolean selected = browsing.id().equals(view.selected());
-		Component effectName = Component.translatable(com.mayhem.game.StartEffects.nameKey(browsing))
-				.withStyle(selected ? net.minecraft.ChatFormatting.GREEN
-						: excluded ? net.minecraft.ChatFormatting.DARK_GRAY : net.minecraft.ChatFormatting.WHITE);
-		Button browse = MayhemButton.builder(effectName, b -> {
-			startEffectIndex++;
-			rebuildWidgets();
-		}).bounds(left() + 101, y + 124, 98, 20).build();
-		browse.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
-				Component.translatable(com.mayhem.game.StartEffects.descKey(browsing))));
-		addRenderableWidget(browse);
-		Button act;
-		if (current == com.mayhem.game.StartEffects.Mode.RANDOM) {
-			act = MayhemButton.builder(Component.translatable(excluded ? "mayhem.admin.start_effect.include"
-					: "mayhem.admin.start_effect.exclude"), b -> send(Action.START_EFFECT_EXCLUDE, 0, browsing.id()))
-					.bounds(left() + 202, y + 124, 98, 20).build();
-		} else {
-			act = MayhemButton.builder(Component.translatable("mayhem.admin.start_effect.select"),
-					b -> send(Action.START_EFFECT_SELECT, 0, browsing.id())).bounds(left() + 202, y + 124, 98, 20).build();
-			act.active = current == com.mayhem.game.StartEffects.Mode.SELECTED && !selected;
-		}
-		act.active &= lobby;
-		addRenderableWidget(act);
+		}).bounds(left() + 248, y + 60, 52, 20).build());
 	}
 
-	private int startEffectIndex;
+	/** 시작 효과 목록: 효과마다 버튼 하나, 누르면 켜기/끄기(무작위 후보에 넣고 빼기). 2열. */
+	private void initStartEffectList(boolean lobby) {
+		var view = state.startEffects();
+		com.mayhem.game.StartEffects.Effect[] effects = com.mayhem.game.StartEffects.Effect.values();
+		int rows = (effects.length + 1) / 2;
+		for (int i = 0; i < effects.length; i++) {
+			com.mayhem.game.StartEffects.Effect effect = effects[i];
+			boolean enabled = !view.excluded().contains(effect.id());
+			Component label = Component.literal(enabled ? "✔ " : "✘ ")
+					.append(Component.translatable(com.mayhem.game.StartEffects.nameKey(effect)))
+					.withStyle(enabled ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.DARK_GRAY);
+			Button button = MayhemButton.builder(label, b -> send(Action.START_EFFECT_EXCLUDE, 0, effect.id()))
+					.bounds(left() + (i / rows) * 152, 70 + (i % rows) * 22, 148, 20).build();
+			button.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+					Component.translatable(com.mayhem.game.StartEffects.descKey(effect))));
+			button.active = lobby;
+			addRenderableWidget(button);
+		}
+		addRenderableWidget(MayhemButton.builder(Component.translatable("gui.back"), b -> {
+			startEffectList = false;
+			rebuildWidgets();
+		}).bounds(effects.length % 2 == 1 ? left() + 152 : left() + 76, 70 + (effects.length % 2 == 1 ? rows - 1 : rows) * 22,
+				148, 20).build());
+	}
+
+	private boolean startEffectList;
 
 	private int columnX(int column) {
 		return width / 2 - 205 + column * 210;
@@ -618,7 +637,17 @@ public class AdminScreen extends Screen {
 						Component.translatable(state.phase().translationKey())), left(), 56, 0xFFFFFFFF);
 				graphics.text(font, Component.translatable("mayhem.admin.game.elapsed", state.elapsedTicks() / 1200,
 						state.threat()), left(), 70, 0xFFBFC3CC);
-				graphics.text(font, Component.translatable("mayhem.admin.game.threat"), left(), 142, 0xFFFFFFFF);
+				graphics.text(font, Component.translatable("mayhem.admin.game.threat"), left(), 118, 0xFFFFFFFF);
+			}
+			case SETTINGS -> {
+				if (startEffectList) {
+					graphics.text(font, Component.translatable("mayhem.admin.start_effect.list_title"), left(), 56, 0xFFFFCC33);
+				} else {
+					if (state.phase() != GamePhase.LOBBY) {
+						graphics.text(font, Component.translatable("mayhem.admin.settings.locked"), left(), 56, 0xFFFFCC33);
+					}
+					graphics.text(font, Component.translatable("mayhem.admin.settings.preset"), left(), 120, 0xFFBFC3CC);
+				}
 			}
 			case AUGMENT, MONSTER, BATTLE_ROYALE -> {
 				if (tab == Tab.BATTLE_ROYALE && state.phase() != GamePhase.LOBBY) {
