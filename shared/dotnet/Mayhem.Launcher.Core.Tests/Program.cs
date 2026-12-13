@@ -15,6 +15,7 @@ var tests = new List<(string Name, Func<Task> Body)>
 	("sync keeps old files when any download fails", Tests.SyncAtomicOnFailure),
 	("redirect to http is rejected", Tests.RedirectToHttpRejected),
 	("profile upsert keeps other profiles", Tests.ProfileUpsert),
+	("default language only for a new game folder", Tests.DefaultLanguage),
 	("EULA written only on request", Tests.Eula),
 	("java release file is read", Tests.JavaInspect),
 	("launcher manifest example valid, bad entries rejected", Tests.LauncherManifestRules),
@@ -177,6 +178,17 @@ static class Tests
 		Require(root["settings"]!["keep"]!.GetValue<bool>(), "settings kept");
 		Require(root["profiles"]!["mayhem"]!["lastVersionId"]!.GetValue<string>() == "fabric-loader-0.20.2-26.4", "updated");
 		Require(File.Exists(path + ".mayhem-backup"), "backup written");
+		return Task.CompletedTask;
+	}
+
+	public static Task DefaultLanguage()
+	{
+		string dir = Path.Combine(TempDir(), "game");
+		Require(OfficialLauncher.EnsureDefaultLanguage(dir, "ko_kr"), "created for a new game folder");
+		Require(File.ReadAllText(Path.Combine(dir, "options.txt")) == "lang:ko_kr\n", "lang line");
+		File.WriteAllText(Path.Combine(dir, "options.txt"), "lang:en_us\nfov:0.5\n");
+		Require(!OfficialLauncher.EnsureDefaultLanguage(dir, "ko_kr"), "existing options kept");
+		Require(File.ReadAllText(Path.Combine(dir, "options.txt")) == "lang:en_us\nfov:0.5\n", "user language untouched");
 		return Task.CompletedTask;
 	}
 

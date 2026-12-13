@@ -141,6 +141,10 @@ public partial class MainWindow : Window
 			OfficialLauncher.UpsertProfile(OfficialLauncher.ProfilesPath(minecraftDir), "Mayhem", versionId, gameDir,
 					$"-Xmx{memory}M -XX:+UseG1GC", DateTime.Now);
 			Log("공식 런처에 'Mayhem' 프로필을 넣었습니다.");
+			if (OfficialLauncher.EnsureDefaultLanguage(gameDir, "ko_kr"))
+			{
+				Log("게임 언어 기본값을 한국어로 정했습니다(게임 설정에서 바꿀 수 있습니다).");
+			}
 
 			settings.InstalledVersion = manifest.Version;
 			LauncherSettings.Save(SettingsName, settings);

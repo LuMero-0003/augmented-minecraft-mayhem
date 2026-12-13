@@ -57,6 +57,23 @@ public static class OfficialLauncher
 		AtomicFile.WriteAllText(profilesPath, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
 	}
 
+	/// <summary>
+	/// 새 게임 폴더의 기본 게임 언어를 정한다: <c>options.txt</c>가 아직 없을 때만 <c>lang:&lt;language&gt;</c> 한 줄로 만든다
+	/// (나머지 설정은 마인크래프트가 첫 실행 때 기본값으로 채운다). 이미 있으면 사용자 설정이므로 건드리지 않는다.
+	/// @return 새로 만들었으면 true
+	/// </summary>
+	public static bool EnsureDefaultLanguage(string gameDir, string language)
+	{
+		string options = Path.Combine(gameDir, "options.txt");
+		if (File.Exists(options))
+		{
+			return false;
+		}
+		Directory.CreateDirectory(gameDir);
+		AtomicFile.WriteAllText(options, "lang:" + language + "\n");
+		return true;
+	}
+
 	/// <summary>Store판이 설치돼 있으면 그것을, 없으면 예전 설치판을 연다. @return 열었으면 true</summary>
 	public static bool Open()
 	{
