@@ -3509,7 +3509,7 @@
     {
       "id": "tidal_wave",
       "name": "해일",
-      "tier": "diamond",
+      "tier": "gold",
       "synergies": [
         "sailor"
       ],
@@ -18735,6 +18735,21 @@
         "description": {
           "before": "철퇴를 얻습니다. 철퇴 피해 +20%",
           "after": "철퇴 피해 +20%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 673,
+      "time": "2026-12-14T02:24:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "tidal_wave",
+      "name": "해일",
+      "changes": {
+        "tier": {
+          "before": "diamond",
+          "after": "gold"
         }
       },
       "applied": true

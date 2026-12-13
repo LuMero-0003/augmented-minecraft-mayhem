@@ -130,6 +130,10 @@ public final class Minions {
 			if (wolf != null) {
 				wolf.tame(player);
 				wolf.setOrderedToSit(false);
+				// 색 변종 무작위(2026-12-14): 소환(MOB_SUMMONED)은 생물군계 변종 선택을 거치지 않아 늘 기본 늑대였다
+				level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.WOLF_VARIANT)
+						.getRandom(level.getRandom())
+						.ifPresent(variant -> wolf.setComponent(net.minecraft.core.component.DataComponents.WOLF_VARIANT, variant));
 				spawn(player, wolf, killed);
 			}
 		}

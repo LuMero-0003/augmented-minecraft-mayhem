@@ -4,6 +4,9 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"CamouflageNameMixin",
+		"CompanionPolarBearStateMixin",
+		"CompanionPolarBearTextureMixin",
+		"CompanionWolfTextureMixin",
 		"MinecraftAttackMixin",
 		"EntityTeamColorMixin",
 		"LavaFogMixin",
