@@ -3,7 +3,7 @@
   "tags": [
     "weak_point"
   ],
-  "icon": "minecraft:redstone",
+  "icon": "mayhem:augment_icon/lethal_wound",
   "effects": [
     {
       "type": "trigger",

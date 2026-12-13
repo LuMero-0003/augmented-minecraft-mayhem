@@ -3,7 +3,7 @@
   "tags": [
     "weak_point"
   ],
-  "icon": "minecraft:flint",
+  "icon": "mayhem:augment_icon/incision_2",
   "effects": [
     {
       "type": "attribute",

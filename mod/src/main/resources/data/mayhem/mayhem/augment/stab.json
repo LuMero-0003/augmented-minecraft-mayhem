@@ -3,7 +3,7 @@
   "tags": [
     "weak_point"
   ],
-  "icon": "minecraft:iron_sword",
+  "icon": "mayhem:augment_icon/stab",
   "effects": [
     {
       "type": "attribute",

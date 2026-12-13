@@ -4,7 +4,7 @@
     "weak_point",
     "archer"
   ],
-  "icon": "minecraft:spectral_arrow",
+  "icon": "mayhem:augment_icon/serrated_arrow",
   "effects": [
     {
       "type": "attribute",
