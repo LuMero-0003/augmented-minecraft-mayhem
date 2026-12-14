@@ -1,0 +1,8 @@
+{
+	"tier": "iron",
+	"group": "mayhem:all",
+	"weight": 10,
+	"effects": [
+		{"type": "attribute", "attribute": "minecraft:follow_range", "amount": 16}
+	]
+}

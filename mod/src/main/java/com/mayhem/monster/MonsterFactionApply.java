@@ -45,12 +45,20 @@ public final class MonsterFactionApply {
 	}
 
 	public static void register() {
+		// /reload로 증강·그룹 정의가 바뀌면 로드된 몹을 새 정의로 다시 맞춘다
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
+			if (success) {
+				syncLoaded(server);
+			}
+		});
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
 			if (entity instanceof Mob mob && (eligible(mob) || isMember(mob) || mob.hasAttached(MonsterAugments.APPLIED))) {
 				MonsterFaction faction = MonsterDraft.active(level.getServer()) ? MonsterFaction.get(level.getServer()) : null;
 				Mark mark = mob.getAttached(MARK);
-				if (mob.hasAttached(MonsterAugments.APPLIED) || mark == null || faction == null
-						|| mark.version() != faction.version()) {
+				boolean legacy = mob.hasAttached(MonsterAugments.APPLIED);
+				// 진영이 꺼진 상황에서 표식 없는 몹은 이미 깨끗하다
+				boolean stale = faction == null ? mark != null : mark == null || mark.version() != faction.version();
+				if (legacy || stale) {
 					sync(mob);
 				}
 			}
@@ -166,25 +174,23 @@ public final class MonsterFactionApply {
 		}
 	}
 
-	/** 정의된 모든 몬스터 증강의 모디파이어 id와 단련 id를 뗀다(예전 영구 강화 포함). */
+	/**
+	 * 진영 모디파이어(mayhem:monster/...)와 단련 id를 모든 속성에서 뗀다. 지금 정의에 없는 id(데이터팩에서 지워지거나
+	 * 효과 순서가 바뀐 증강, 0.18 이하의 영구 강화)도 함께 지운다.
+	 */
 	private static void removeModifiers(MinecraftServer server, Mob mob) {
-		MonsterAugments.lookup(server).listElements().forEach(h -> {
-			List<AugmentEffect> effects = h.value().effects();
-			for (int i = 0; i < effects.size(); i++) {
-				if (effects.get(i) instanceof AttributeEffect attribute) {
-					AttributeInstance instance = mob.getAttribute(attribute.attribute());
-					if (instance != null) {
-						instance.removeModifier(modifierId(h.key().identifier(), i));
-					}
+		net.minecraft.core.registries.BuiltInRegistries.ATTRIBUTE.listElements().forEach(attribute -> {
+			AttributeInstance instance = mob.getAttribute(attribute);
+			if (instance == null) {
+				return;
+			}
+			for (AttributeModifier modifier : List.copyOf(instance.getModifiers())) {
+				Identifier id = modifier.id();
+				if (id.equals(FORGE_MODIFIER) || id.getNamespace().equals(Mayhem.MOD_ID) && id.getPath().startsWith("monster/")) {
+					instance.removeModifier(id);
 				}
 			}
 		});
-		for (Holder<Attribute> attribute : List.of(Attributes.MAX_HEALTH, Attributes.ATTACK_DAMAGE)) {
-			AttributeInstance instance = mob.getAttribute(attribute);
-			if (instance != null) {
-				instance.removeModifier(FORGE_MODIFIER);
-			}
-		}
 		Elites.removeStats(mob);
 	}
 

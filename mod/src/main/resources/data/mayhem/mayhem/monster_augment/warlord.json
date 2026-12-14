@@ -1,0 +1,10 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [
+		{"type": "attribute", "attribute": "minecraft:max_health", "amount": 16},
+		{"type": "attribute", "attribute": "minecraft:attack_damage", "amount": 3},
+		{"type": "attribute", "attribute": "minecraft:armor", "amount": 4}
+	]
+}

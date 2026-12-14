@@ -19,7 +19,7 @@ import net.minecraft.server.MinecraftServer;
 
 /**
  * S2C: 몬스터 진영 현황(H 메뉴 몬스터 탭). 현황 요청(ROSTER)마다 같이 보낸다.
- * visible = 진영 뽑기가 의미 있는 상황(야생·몬스터 강화 켜짐·평화로움 아님). ticksToFloor = 시간 바닥값까지 남은 진행 tick.
+ * visible = 진영 뽑기가 의미 있는 상황(야생·몬스터 강화 켜짐·평화로움 아님). ticksToFloor = 다음 라운드까지 남은 진행 tick(기준을 넘었으면 최소 간격, 아니면 바닥값).
  */
 public record MonsterFactionPayload(boolean visible, int rounds, double average, int nextThreshold, long ticksToFloor,
 		List<Group> groups) implements CustomPacketPayload {
@@ -64,9 +64,10 @@ public record MonsterFactionPayload(boolean visible, int rounds, double average,
 					.map(h -> h.value().tier()).orElse(AugmentTier.IRON)).toList();
 			groups.add(new Group(id, owned, tiers, faction.forge(id), faction.sealed(id).stream().sorted().toList()));
 		}
-		long toFloor = Math.max(0, faction.lastRoundTick() + state.monsterRules().floorTicks() - state.elapsedTicks());
-		return new MonsterFactionPayload(true, faction.rounds(), MonsterAugments.averageOwned(server),
-				faction.nextThreshold(), toFloor, groups);
+		double average = MonsterAugments.averageOwned(server);
+		long toNext = MonsterDraft.ticksToNext(state.monsterRules(), average, faction.nextThreshold(), state.elapsedTicks(),
+				faction.lastRoundTick());
+		return new MonsterFactionPayload(true, faction.rounds(), average, faction.nextThreshold(), toNext, groups);
 	}
 
 	@Override

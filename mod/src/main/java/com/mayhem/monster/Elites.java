@@ -102,15 +102,18 @@ public final class Elites {
 			}
 		});
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-			if (entity instanceof Mob mob && isElite(mob)
-					&& mob.getAttached(ELITE).gameId() != GameState.get(level.getServer()).gameId()) {
-				mob.discard();
+			if (entity instanceof Mob mob && isElite(mob)) {
+				onLoad(mob);
 			}
 		});
-		ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> dropBar(entity.getUUID()));
+		ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> {
+			TRACKED.remove(entity);
+			dropBar(entity.getUUID());
+		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
 			BARS.values().forEach(ServerBossEvent::removeAllPlayers);
 			BARS.clear();
+			TRACKED.clear();
 		});
 	}
 
@@ -155,7 +158,12 @@ public final class Elites {
 		mob.setCustomNameVisible(true);
 		MonsterFactionApply.sync(mob);
 		mob.setHealth(mob.getMaxHealth());
-		level.addFreshEntity(mob);
+		spawning = true;
+		try {
+			level.addFreshEntity(mob);
+		} finally {
+			spawning = false;
+		}
 		broadcast(server, Component.translatable("mayhem.elite.spawned", type.getDescription()).withStyle(ChatFormatting.RED));
 		Mayhem.LOGGER.info("Elite {} ({}) spawned at {} with {}", type.builtInRegistryHolder().key().identifier(),
 				group, pos, mob.getAttached(ELITE).extra());
@@ -231,16 +239,31 @@ public final class Elites {
 		}
 	}
 
-	private static List<Mob> loaded(MinecraftServer server) {
-		List<Mob> out = new ArrayList<>();
-		for (ServerLevel level : server.getAllLevels()) {
-			for (Entity entity : level.getAllEntities()) {
-				if (entity instanceof Mob mob && mob.isAlive() && isElite(mob)) {
-					out.add(mob);
-				}
-			}
+	/** 로드된 정예(서버 스레드에서만). 매초 모든 엔티티를 훑지 않도록 로드·언로드 이벤트로 관리한다. */
+	private static final Set<Mob> TRACKED = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+	/** spawn() 안에서 새로 만든 정예는 상한 검사를 이미 거쳤다. */
+	private static boolean spawning;
+
+	/**
+	 * 정예가 월드에 들어올 때: 지난 게임이거나, 언로드된 동안 수명이 지났거나(뒤늦은 공지 없이),
+	 * 디스크에서 다시 불려와 동시 상한을 넘으면 조용히 지운다.
+	 */
+	public static void onLoad(Mob mob) {
+		MinecraftServer server = mob.level().getServer();
+		GameState state = GameState.get(server);
+		Elite elite = mob.getAttached(ELITE);
+		TRACKED.removeIf(m -> m.isRemoved() || !m.isAlive());
+		if (elite.gameId() != state.gameId() || state.elapsedTicks() >= elite.expireTick()
+				|| !spawning && TRACKED.size() >= state.monsterRules().eliteMax()) {
+			mob.discard();
+			return;
 		}
-		return out;
+		TRACKED.add(mob);
+	}
+
+	private static List<Mob> loaded(MinecraftServer server) {
+		TRACKED.removeIf(m -> m.isRemoved() || !m.isAlive() || !isElite(m));
+		return new ArrayList<>(TRACKED);
 	}
 
 	private static void effects(Mob mob) {

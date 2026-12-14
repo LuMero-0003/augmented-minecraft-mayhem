@@ -1,0 +1,8 @@
+{
+	"tier": "gold",
+	"group": "mayhem:all",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "hit", "skill": "bleed", "chance": 0.4}
+	]
+}

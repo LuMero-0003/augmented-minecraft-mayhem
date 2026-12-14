@@ -1,0 +1,8 @@
+{
+	"tier": "iron",
+	"group": "mayhem:creature",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "hit", "skill": "nausea", "chance": 0.4}
+	]
+}

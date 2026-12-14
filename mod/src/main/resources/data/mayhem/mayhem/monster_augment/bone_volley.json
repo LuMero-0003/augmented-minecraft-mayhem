@@ -1,0 +1,8 @@
+{
+	"tier": "gold",
+	"group": "mayhem:undead",
+	"weight": 10,
+	"effects": [
+		{"type": "active", "skill": "bone_volley", "cooldown": 100}
+	]
+}

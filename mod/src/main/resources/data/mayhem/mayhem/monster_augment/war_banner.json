@@ -1,0 +1,9 @@
+{
+	"tier": "iron",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [
+		{"type": "attribute", "attribute": "minecraft:attack_damage", "amount": 1},
+		{"type": "attribute", "attribute": "minecraft:armor", "amount": 2}
+	]
+}

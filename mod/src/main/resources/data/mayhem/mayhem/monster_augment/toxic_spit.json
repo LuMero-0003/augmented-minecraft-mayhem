@@ -1,0 +1,8 @@
+{
+	"tier": "gold",
+	"group": "mayhem:creature",
+	"weight": 10,
+	"effects": [
+		{"type": "active", "skill": "toxic_cloud", "cooldown": 160}
+	]
+}

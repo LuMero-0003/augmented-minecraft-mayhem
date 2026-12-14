@@ -1,0 +1,8 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:nether",
+	"weight": 10,
+	"effects": [
+		{"type": "active", "skill": "flame_burst", "cooldown": 60}
+	]
+}

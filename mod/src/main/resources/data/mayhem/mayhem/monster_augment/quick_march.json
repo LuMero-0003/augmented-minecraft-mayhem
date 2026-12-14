@@ -1,0 +1,8 @@
+{
+	"tier": "iron",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [
+		{"type": "attribute", "attribute": "minecraft:movement_speed", "amount": 0.15, "operation": "add_multiplied_base"}
+	]
+}

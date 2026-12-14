@@ -1,0 +1,8 @@
+{
+	"tier": "iron",
+	"group": "mayhem:creature",
+	"weight": 10,
+	"effects": [
+		{"type": "active", "skill": "web", "cooldown": 160}
+	]
+}

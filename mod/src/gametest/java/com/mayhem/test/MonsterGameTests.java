@@ -367,6 +367,82 @@ public class MonsterGameTests {
 		helper.succeed();
 	}
 
+	@GameTest
+	public void orphanModifiersRemoved(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		running(server);
+		freshFaction(server);
+		Zombie zombie = spawn(helper, EntityTypes.ZOMBIE, 1);
+		// 데이터팩에서 사라진 증강이 남긴 영구 모디파이어
+		zombie.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).addOrReplacePermanentModifier(
+				new net.minecraft.world.entity.ai.attributes.AttributeModifier(Mayhem.id("monster/mayhem/removed_augment/0"), 5,
+						net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+		MonsterFactionApply.sync(zombie);
+		check(helper, zombie.getMaxHealth() == 20, "orphan faction modifier removed, max " + zombie.getMaxHealth());
+		helper.succeed();
+	}
+
+	@GameTest
+	public void ticksToNextDraw(GameTestHelper helper) {
+		MonsterRules rules = MonsterRules.DEFAULT;
+		check(helper, MonsterDraft.ticksToNext(rules, 5, 3, 2000, 0) == 10000, "threshold met: waits for min interval");
+		check(helper, MonsterDraft.ticksToNext(rules, 1, 3, 2000, 0) == 34000, "below threshold: waits for floor");
+		check(helper, MonsterDraft.ticksToNext(rules, 1, 3, 40000, 0) == 0, "overdue: 0");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void staleEliteDiscardedOnLoad(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		Mob elite = spawnElite(helper);
+		Elites.Elite data = elite.getAttached(Elites.ELITE);
+		elite.setAttached(Elites.ELITE, new Elites.Elite(data.group(), data.extra(), data.forgeExtra(), data.gameId(),
+				state.elapsedTicks() - 1));
+		Elites.onLoad(elite);
+		check(helper, elite.isRemoved(), "expired elite reloaded from disk is removed silently");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void monsterAugmentContentValid(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		java.util.Map<Identifier, Integer> perGroup = new java.util.HashMap<>();
+		MonsterAugments.lookup(server).listElements().forEach(h -> {
+			if (!h.key().identifier().getNamespace().equals(Mayhem.MOD_ID)) {
+				return;
+			}
+			perGroup.merge(h.value().group(), 1, Integer::sum);
+			for (var effect : h.value().effects()) {
+				String skill = effect instanceof com.mayhem.augment.effect.TriggerEffect trigger ? trigger.skill()
+						: effect instanceof com.mayhem.augment.effect.ActiveEffect active ? active.skill() : null;
+				check(helper, skill == null || com.mayhem.monster.MonsterSkills.get(skill) != null,
+						h.key().identifier() + " uses unknown skill " + skill);
+			}
+		});
+		for (Identifier group : MonsterGroup.ordered(server)) {
+			check(helper, perGroup.getOrDefault(group, 0) >= 20, group + " has 20 augments, got " + perGroup.get(group));
+		}
+		helper.succeed();
+	}
+
+	@GameTest
+	public void undyingSurvivesOnce(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		running(server);
+		MonsterFaction faction = freshFaction(server);
+		faction.addOwned(MonsterGroup.ALL, Mayhem.id("undying"));
+		Zombie zombie = spawn(helper, EntityTypes.ZOMBIE, 1);
+		var damage = helper.getLevel().damageSources().generic();
+		zombie.hurtServer(helper.getLevel(), damage, 1000);
+		check(helper, zombie.isAlive() && Math.abs(zombie.getHealth() - zombie.getMaxHealth() * 0.4F) < 0.01,
+				"first death prevented at 40%, health " + zombie.getHealth());
+		// 바닐라 무적 시간에는 직전보다 큰 피해만 들어간다
+		zombie.hurtServer(helper.getLevel(), damage, 5000);
+		check(helper, !zombie.isAlive(), "second death goes through");
+		helper.succeed();
+	}
+
 	private static GameState running(MinecraftServer server) {
 		GameState state = GameState.get(server);
 		state.reset();

@@ -1,0 +1,8 @@
+{
+	"tier": "iron",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "hit", "skill": "bleed", "chance": 0.3}
+	]
+}

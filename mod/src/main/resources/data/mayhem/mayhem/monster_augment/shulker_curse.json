@@ -1,0 +1,8 @@
+{
+	"tier": "gold",
+	"group": "mayhem:creature",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "hit", "skill": "levitate", "chance": 0.3, "cooldown": 100}
+	]
+}

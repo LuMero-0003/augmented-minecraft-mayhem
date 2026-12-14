@@ -1,0 +1,9 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:undead",
+	"weight": 10,
+	"effects": [
+		{"type": "mob_effect", "effect": "minecraft:resistance"},
+		{"type": "active", "skill": "darkness_pulse", "cooldown": 300}
+	]
+}

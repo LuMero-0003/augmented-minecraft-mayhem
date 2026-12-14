@@ -59,6 +59,13 @@ public final class MonsterDraft {
 		}
 	}
 
+	/** 다음 라운드까지 남은 진행 tick: 기준을 넘었으면 최소 간격, 아니면 바닥값(최소 간격 이상)까지. */
+	public static long ticksToNext(MonsterRules rules, double averageOwned, int nextThreshold, long elapsed, long lastRoundTick) {
+		long wait = averageOwned >= nextThreshold ? rules.minIntervalTicks()
+				: Math.max(rules.minIntervalTicks(), rules.floorTicks());
+		return Math.max(0, lastRoundTick + wait - elapsed);
+	}
+
 	public static boolean due(MonsterRules rules, double averageOwned, int nextThreshold, long elapsed, long lastRoundTick) {
 		long since = elapsed - lastRoundTick;
 		return since >= rules.minIntervalTicks() && (averageOwned >= nextThreshold || since >= rules.floorTicks());

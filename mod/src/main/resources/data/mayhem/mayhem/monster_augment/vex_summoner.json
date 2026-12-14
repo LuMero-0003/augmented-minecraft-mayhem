@@ -1,0 +1,8 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [
+		{"type": "active", "skill": "summon_vex", "cooldown": 400}
+	]
+}

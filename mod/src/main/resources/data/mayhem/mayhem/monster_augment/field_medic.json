@@ -1,0 +1,8 @@
+{
+	"tier": "gold",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [
+		{"type": "active", "skill": "heal_allies", "cooldown": 200}
+	]
+}

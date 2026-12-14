@@ -1,0 +1,9 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:all",
+	"weight": 10,
+	"effects": [
+		{"type": "mob_effect", "effect": "minecraft:strength"},
+		{"type": "mob_effect", "effect": "minecraft:speed"}
+	]
+}

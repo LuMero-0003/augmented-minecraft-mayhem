@@ -1,0 +1,8 @@
+{
+	"tier": "gold",
+	"group": "mayhem:all",
+	"weight": 10,
+	"effects": [
+		{"type": "mob_effect", "effect": "minecraft:regeneration"}
+	]
+}

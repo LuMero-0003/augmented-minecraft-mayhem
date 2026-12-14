@@ -1,0 +1,9 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [
+		{"type": "active", "skill": "charge", "cooldown": 100, "power": 1.6},
+		{"type": "attribute", "attribute": "minecraft:knockback_resistance", "amount": 0.5}
+	]
+}

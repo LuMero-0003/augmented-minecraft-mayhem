@@ -1,0 +1,8 @@
+{
+	"tier": "gold",
+	"group": "mayhem:creature",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "hurt", "skill": "reinforce", "chance": 0.2, "cooldown": 600}
+	]
+}

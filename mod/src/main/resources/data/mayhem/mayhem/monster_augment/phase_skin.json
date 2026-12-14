@@ -1,0 +1,8 @@
+{
+	"tier": "iron",
+	"group": "mayhem:creature",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "hurt", "skill": "blink", "chance": 0.25, "cooldown": 160}
+	]
+}

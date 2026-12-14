@@ -53,7 +53,9 @@ public record TriggerEffect(Event event, String skill, float chance, int cooldow
 		/** 피해를 받은 뒤 체력 비율이 threshold 이하 */
 		LOW_HEALTH,
 		/** 플레이어가 블록을 캠(blocks로 거름) */
-		MINE;
+		MINE,
+		/** 몬스터 전용: 진영 몹이 죽을 때(undying은 죽음 직전, 나머지는 죽은 뒤) */
+		DEATH;
 
 		public static final Codec<Event> CODEC = StringRepresentable.fromEnum(Event::values);
 

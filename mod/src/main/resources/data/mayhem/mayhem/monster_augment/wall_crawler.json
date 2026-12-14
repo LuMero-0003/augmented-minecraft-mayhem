@@ -1,0 +1,9 @@
+{
+	"tier": "iron",
+	"group": "mayhem:creature",
+	"weight": 10,
+	"effects": [
+		{"type": "attribute", "attribute": "minecraft:step_height", "amount": 1},
+		{"type": "attribute", "attribute": "minecraft:safe_fall_distance", "amount": 6}
+	]
+}

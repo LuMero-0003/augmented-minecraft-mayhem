@@ -1,0 +1,8 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:nether",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "death", "skill": "death_blast"}
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"tier": "iron",
+	"group": "mayhem:undead",
+	"weight": 10,
+	"effects": [
+		{"type": "attribute", "attribute": "minecraft:spawn_reinforcements", "amount": 0.15}
+	]
+}

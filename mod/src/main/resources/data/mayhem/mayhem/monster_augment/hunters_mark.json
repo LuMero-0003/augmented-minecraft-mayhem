@@ -1,0 +1,8 @@
+{
+	"tier": "gold",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "hit", "skill": "mark", "chance": 0.5}
+	]
+}

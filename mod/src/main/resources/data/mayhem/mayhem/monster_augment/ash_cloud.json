@@ -1,0 +1,8 @@
+{
+	"tier": "iron",
+	"group": "mayhem:nether",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "hurt", "skill": "smoke", "chance": 0.3, "cooldown": 200}
+	]
+}

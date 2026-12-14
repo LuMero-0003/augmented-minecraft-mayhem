@@ -1,0 +1,8 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:creature",
+	"weight": 10,
+	"effects": [
+		{"type": "active", "skill": "sonic", "cooldown": 200}
+	]
+}

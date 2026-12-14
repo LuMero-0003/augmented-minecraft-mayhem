@@ -1,0 +1,9 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:nether",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "hit", "skill": "drain", "power": 2},
+		{"type": "trigger", "event": "hit", "skill": "wither"}
+	]
+}

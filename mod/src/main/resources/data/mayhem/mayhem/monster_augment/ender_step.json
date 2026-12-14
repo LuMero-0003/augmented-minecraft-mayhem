@@ -1,0 +1,8 @@
+{
+	"tier": "gold",
+	"group": "mayhem:creature",
+	"weight": 10,
+	"effects": [
+		{"type": "active", "skill": "shadow_step", "cooldown": 200}
+	]
+}

@@ -1,0 +1,9 @@
+{
+	"tier": "iron",
+	"group": "mayhem:nether",
+	"weight": 10,
+	"effects": [
+		{"type": "attribute", "attribute": "minecraft:attack_damage", "amount": 1},
+		{"type": "attribute", "attribute": "minecraft:movement_speed", "amount": 0.05, "operation": "add_multiplied_base"}
+	]
+}

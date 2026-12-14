@@ -1,0 +1,9 @@
+{
+	"tier": "iron",
+	"group": "mayhem:nether",
+	"weight": 10,
+	"effects": [
+		{"type": "attribute", "attribute": "minecraft:armor", "amount": 4},
+		{"type": "attribute", "attribute": "minecraft:armor_toughness", "amount": 2}
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"tier": "iron",
+	"group": "mayhem:undead",
+	"weight": 10,
+	"effects": [
+		{"type": "mob_effect", "effect": "minecraft:fire_resistance"}
+	]
+}

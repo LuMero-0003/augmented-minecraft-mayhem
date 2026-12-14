@@ -1,0 +1,9 @@
+{
+	"tier": "iron",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [
+		{"type": "attribute", "attribute": "minecraft:max_health", "amount": 4},
+		{"type": "attribute", "attribute": "minecraft:knockback_resistance", "amount": 0.3}
+	]
+}

@@ -1,0 +1,8 @@
+{
+	"tier": "diamond",
+	"group": "mayhem:undead",
+	"weight": 10,
+	"effects": [
+		{"type": "trigger", "event": "death", "skill": "undying"}
+	]
+}
