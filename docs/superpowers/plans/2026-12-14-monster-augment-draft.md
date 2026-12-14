@@ -87,11 +87,11 @@
 - Produces: `record MonsterRules(boolean enabled, int firstThreshold, int thresholdGrowth, int minIntervalTicks, int floorTicks, int xpPerRound, float forgeHealth, float forgeDamage, int eliteGraceTicks, float eliteChance, int eliteMax, int eliteLifetimeTicks, float eliteHealthMultiplier, int eliteFragments)`
   - `DEFAULT = (true, 3, 1, 12000, 36000, 1, 0.10F, 0.05F, 24000, 0.05F, 2, 12000, 2.0F, 3)`
   - 저장 키(snake_case) 모두 `optionalFieldOf(키, DEFAULT값)`. 예전 키(`ticks_per_threat` 등)는 무시.
-  - `int thresholdAfter(int threshold, int rounds)` — 다음 기준 = threshold + (3 + rounds × thresholdGrowth). 기준열: 3, 6, 10, 15, 21.
+  - `int thresholdAfter(int threshold, int rounds)` — 다음 기준 = threshold + (2 + rounds × thresholdGrowth), rounds = 지금까지 뽑은 라운드 수(0부터). 기준열: 3, 5, 8, 12, 17 (2026-12-14 사용자 결정: 초반을 촘촘하게).
   - `AugmentTier roundTier(int round, RandomSource random)` — 가중치 표(임시): round 1~2 → iron 100; 3~5 → iron 60/gold 40; 6~8 → iron 20/gold 50/diamond 30; 9+ → gold 40/diamond 60.
 - Admin 몬스터 탭 필드: 사용, 첫 기준, 기준 증가, 최소 간격(분), 바닥값(분), 라운드당 경험치, 정예 확률(%), 정예 최대 수. (단련·정예 체력 등은 저장 Codec·프리셋으로만)
 
-- [ ] **Step 1: 실패 테스트** — `RulesGameTests.monsterRulesThresholds`: `thresholdAfter` 연쇄가 3→6→10→15→21; 빈 JSON 파싱 = DEFAULT; `{"ticks_per_threat":1200}`만 있는 JSON도 DEFAULT로 파싱. `AdminGameTests`의 MonsterRules 생성자 호출을 새 형태로 바꾸고 `eliteChance` 1.5·NaN 거부 확인.
+- [ ] **Step 1: 실패 테스트** — `RulesGameTests.monsterRulesThresholds`: `thresholdAfter` 연쇄가 3→5→8→12→17; 빈 JSON 파싱 = DEFAULT; `{"ticks_per_threat":1200}`만 있는 JSON도 DEFAULT로 파싱. `AdminGameTests`의 MonsterRules 생성자 호출을 새 형태로 바꾸고 `eliteChance` 1.5·NaN 거부 확인.
 - [ ] **Step 2: 실패 확인**.
 - [ ] **Step 3: 구현** — 기존 `ticksPerThreat`·`maxAugments`·`chancePerRoll`·`xpPerAugment`·`fragmentChancePerAugment`·`threatPerAugment`와 `fragmentChance()` 제거, 쓰던 곳(`AugmentXpSources`, `MayhemCommand`, `AdminNetworking`)은 Task 4·5·6에서 대체할 때까지 컴파일되게 임시 수정(이 작업 안에서 해당 줄을 새 값으로 바꾼다: 처치 경험치는 Task 5 전까지 `MobXp.xp`만).
 - [ ] **Step 4: 통과 확인**.
@@ -198,7 +198,7 @@
 
 - [ ] **Step 1: 실패 테스트** — 클라이언트 테스트에서 서버가 `/mayhem monster draft` 실행 → `waitFor(MonsterDraftOverlay::active)`, 이어서 160 tick 안에 `!active()`.
 - [ ] **Step 2: 실패 확인** — `runClientGameTest`.
-- [ ] **Step 3: 구현**. 시각 확인용으로 임시 스크린샷 단계를 넣고, 확인 뒤 뺀다(CLAUDE.md 규칙).
+- [ ] **Step 3: 구현** — 사용자가 승인한 시안(`mod/build/mockups/monster_draft.html`)대로. 시각 확인용으로 임시 스크린샷 단계를 넣고, 확인 뒤 뺀다(CLAUDE.md 규칙).
 - [ ] **Step 4: 통과 확인**.
 - [ ] **Step 5: 커밋** — `Monster draft overlay animation`
 
