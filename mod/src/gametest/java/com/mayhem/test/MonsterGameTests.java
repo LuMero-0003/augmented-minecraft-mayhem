@@ -3,7 +3,9 @@ package com.mayhem.test;
 import com.mayhem.Mayhem;
 import com.mayhem.game.GameState;
 import com.mayhem.monster.MonsterAugments;
+import com.mayhem.monster.MonsterDraft;
 import com.mayhem.monster.MonsterFaction;
+import com.mayhem.monster.MonsterRules;
 import com.mayhem.monster.MonsterGroup;
 import java.util.List;
 import java.util.Map;
@@ -82,6 +84,80 @@ public class MonsterGameTests {
 				&& fresh.rounds() == 0 && fresh.nextThreshold() == state.monsterRules().firstThreshold(), "new game clears faction");
 		state.reset();
 		helper.succeed();
+	}
+
+	@GameTest
+	public void draftDueRules(GameTestHelper helper) {
+		MonsterRules rules = MonsterRules.DEFAULT;
+		check(helper, MonsterDraft.due(rules, 3, 3, 12000, 0), "threshold reached after min interval");
+		check(helper, !MonsterDraft.due(rules, 3, 3, 11999, 0), "min interval blocks");
+		check(helper, MonsterDraft.due(rules, 0, 3, 36000, 0), "floor time draws anyway");
+		check(helper, !MonsterDraft.due(rules, 0, 3, 35999, 0), "below floor and threshold");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void draftRoundOnePerGroup(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		MonsterFaction faction = freshFaction(server);
+		List<MonsterDraft.Result> results = MonsterDraft.drawRound(server);
+		List<Identifier> groups = MonsterGroup.ordered(server);
+		check(helper, results.size() == groups.size(), "one result per group, got " + results.size());
+		for (MonsterDraft.Result r : results) {
+			check(helper, !r.forge() && r.cards().size() <= 3 && r.cards().size() >= 1
+					&& faction.owned(r.group()).equals(List.of(r.cards().get(r.chosen()))), "group " + r.group() + " drew " + r);
+		}
+		check(helper, faction.rounds() == 1 && faction.nextThreshold() == 5, "round recorded, next threshold 5");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void exhaustedGroupForges(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		MonsterFaction faction = freshFaction(server);
+		Identifier creeper = Mayhem.id("creeper");
+		augmentsOf(server, creeper).forEach(id -> faction.addOwned(creeper, id));
+		MonsterDraft.Result result = MonsterDraft.drawRound(server).stream().filter(r -> r.group().equals(creeper))
+				.findFirst().orElseThrow();
+		check(helper, result.forge() && result.cards().isEmpty() && faction.forge(creeper) == 1, "creeper forges, got " + result);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void sealedNeverDrawn(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		MonsterFaction faction = freshFaction(server);
+		Identifier zombie = Mayhem.id("zombie");
+		List<Identifier> all = augmentsOf(server, zombie);
+		all.subList(1, all.size()).forEach(id -> faction.seal(zombie, id));
+		MonsterDraft.drawRound(server);
+		check(helper, faction.owned(zombie).equals(List.of(all.get(0))), "only unsealed drawn, got " + faction.owned(zombie));
+		helper.succeed();
+	}
+
+	@GameTest
+	public void noDraftOutsidePlay(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = GameState.get(server);
+		state.reset();
+		helper.makeMockServerPlayerInLevel();
+		MonsterFaction faction = MonsterFaction.get(server);
+		int rounds = faction.rounds();
+		state.setElapsedTicks(state.monsterRules().floorTicks() * 2L);
+		MonsterDraft.tryDraw(server);
+		check(helper, MonsterFaction.get(server).rounds() == rounds, "lobby never drafts");
+		helper.succeed();
+	}
+
+	private static MonsterFaction freshFaction(MinecraftServer server) {
+		MonsterFaction faction = MonsterFaction.get(server);
+		faction.resetFor(faction.gameId(), GameState.get(server).monsterRules().firstThreshold());
+		return faction;
+	}
+
+	private static List<Identifier> augmentsOf(MinecraftServer server, Identifier group) {
+		return MonsterAugments.lookup(server).listElements().filter(h -> h.value().group().equals(group))
+				.map(h -> h.key().identifier()).sorted(java.util.Comparator.comparing(Identifier::toString)).toList();
 	}
 
 	@GameTest

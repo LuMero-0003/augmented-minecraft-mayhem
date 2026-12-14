@@ -50,6 +50,7 @@ public final class MonsterAugments {
 	public static void register() {
 		DynamicRegistries.registerReloadable(KEY, MonsterAugmentDefinition.CODEC);
 		DynamicRegistries.registerReloadable(MonsterGroup.KEY, MonsterGroup.CODEC);
+		MonsterDraft.register();
 		ServerTickEvents.END_SERVER_TICK.register(server -> GameState.get(server).tickRunning());
 	}
 
