@@ -1,0 +1,6 @@
+{
+	"tier": "gold",
+	"group": "mayhem:nether",
+	"weight": 10,
+	"effects": [ { "type": "attribute", "attribute": "minecraft:attack_damage", "amount": 3 } ]
+}

@@ -1,9 +1,6 @@
 {
-	"targets": [ "minecraft:creeper" ],
-	"min_threat": 2,
+	"tier": "gold",
+	"group": "mayhem:creeper",
 	"weight": 10,
-	"effects": [
-		{ "type": "attribute", "attribute": "minecraft:scale", "amount": 0.5 },
-		{ "type": "attribute", "attribute": "minecraft:max_health", "amount": 10 }
-	]
+	"effects": [ { "type": "attribute", "attribute": "minecraft:scale", "amount": 0.5 }, { "type": "attribute", "attribute": "minecraft:max_health", "amount": 10 } ]
 }

@@ -49,6 +49,7 @@ public final class MonsterAugments {
 
 	public static void register() {
 		DynamicRegistries.registerReloadable(KEY, MonsterAugmentDefinition.CODEC);
+		DynamicRegistries.registerReloadable(MonsterGroup.KEY, MonsterGroup.CODEC);
 		ServerTickEvents.END_SERVER_TICK.register(server -> GameState.get(server).tickRunning());
 	}
 
@@ -128,7 +129,8 @@ public final class MonsterAugments {
 	public static List<Identifier> roll(MinecraftServer server, EntityType<?> type, int threat, MonsterRules rules,
 			RandomSource random) {
 		List<Holder.Reference<MonsterAugmentDefinition>> pool = new ArrayList<>(lookup(server).listElements()
-				.filter(h -> h.value().appliesTo(type, threat)).toList());
+				.filter(h -> h.value().group().equals(MonsterGroup.ALL)
+						|| MonsterGroup.groupOf(server, type).filter(h.value().group()::equals).isPresent()).toList());
 		List<Identifier> picked = new ArrayList<>();
 		int rolls = Math.min(threat, rules.maxAugments());
 		for (int i = 0; i < rolls && !pool.isEmpty(); i++) {

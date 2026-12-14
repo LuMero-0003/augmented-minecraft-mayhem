@@ -1,0 +1,6 @@
+{
+	"tier": "gold",
+	"group": "mayhem:illager",
+	"weight": 10,
+	"effects": [ { "type": "attribute", "attribute": "minecraft:armor", "amount": 6 } ]
+}

@@ -1,6 +1,6 @@
 {
-	"targets": [ "minecraft:skeleton", "minecraft:stray" ],
-	"min_threat": 2,
-	"weight": 10,
+	"tier": "iron",
+	"group": "mayhem:skeleton",
+	"weight": 15,
 	"effects": [ { "type": "attribute", "attribute": "minecraft:armor", "amount": 8 } ]
 }

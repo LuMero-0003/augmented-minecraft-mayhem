@@ -1,5 +1,6 @@
 {
-	"min_threat": 1,
+	"tier": "iron",
+	"group": "mayhem:all",
 	"weight": 20,
 	"effects": [ { "type": "attribute", "attribute": "minecraft:max_health", "amount": 6 } ]
 }

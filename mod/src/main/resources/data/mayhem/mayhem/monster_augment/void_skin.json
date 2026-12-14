@@ -1,0 +1,6 @@
+{
+	"tier": "iron",
+	"group": "mayhem:enderman",
+	"weight": 15,
+	"effects": [ { "type": "attribute", "attribute": "minecraft:armor", "amount": 6 } ]
+}

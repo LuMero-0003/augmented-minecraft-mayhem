@@ -1,6 +1,6 @@
 {
-	"targets": [ "minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:spider", "minecraft:cave_spider" ],
-	"min_threat": 1,
+	"tier": "gold",
+	"group": "mayhem:spider",
 	"weight": 10,
 	"effects": [ { "type": "active", "skill": "pounce", "cooldown": 100 } ]
 }

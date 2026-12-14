@@ -1,0 +1,6 @@
+{
+	"tier": "gold",
+	"group": "mayhem:zombie",
+	"weight": 10,
+	"effects": [ { "type": "attribute", "attribute": "minecraft:knockback_resistance", "amount": 0.5 } ]
+}
