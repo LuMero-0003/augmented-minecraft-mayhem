@@ -15,9 +15,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  */
 public record BattleRoyaleSettings(int lives, int borderStart, int borderEnd, int phases, int waitSeconds,
 		int shrinkSeconds, int peaceSeconds, float damagePerBlock, int killXp, int phaseXp, int respawnInvulnSeconds,
-		boolean blockDimensions, RosterVisibility rosterVisibility) {
+		boolean blockDimensions, RosterVisibility rosterVisibility, BrOptions options, BrFragments fragments) {
 	public static final BattleRoyaleSettings DEFAULT = new BattleRoyaleSettings(2, 1000, 50, 4, 180, 120, 600, 0.2F, 50,
-			25, 5, true, RosterVisibility.NAMES);
+			25, 5, true, RosterVisibility.NAMES, BrOptions.DEFAULT, BrFragments.DEFAULT);
 
 	public static final Codec<BattleRoyaleSettings> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Codec.intRange(1, 10).optionalFieldOf("lives", DEFAULT.lives).forGetter(BattleRoyaleSettings::lives),
@@ -41,7 +41,9 @@ public record BattleRoyaleSettings(int lives, int borderStart, int borderEnd, in
 					.forGetter(BattleRoyaleSettings::blockDimensions),
 			// 이후 추가된 필드: 이전 저장 데이터에는 없으므로 기본값으로 읽는다
 			RosterVisibility.CODEC.optionalFieldOf("roster_visibility", DEFAULT.rosterVisibility)
-					.forGetter(BattleRoyaleSettings::rosterVisibility)
+					.forGetter(BattleRoyaleSettings::rosterVisibility),
+			BrOptions.CODEC.optionalFieldOf("options", BrOptions.DEFAULT).forGetter(BattleRoyaleSettings::options),
+			BrFragments.CODEC.optionalFieldOf("fragments", BrFragments.DEFAULT).forGetter(BattleRoyaleSettings::fragments)
 	).apply(instance, BattleRoyaleSettings::new));
 
 	/** 공개 범위를 기본값으로 둔 생성자. */
@@ -49,7 +51,19 @@ public record BattleRoyaleSettings(int lives, int borderStart, int borderEnd, in
 			int shrinkSeconds, int peaceSeconds, float damagePerBlock, int killXp, int phaseXp,
 			int respawnInvulnSeconds, boolean blockDimensions) {
 		this(lives, borderStart, borderEnd, phases, waitSeconds, shrinkSeconds, peaceSeconds, damagePerBlock, killXp,
-				phaseXp, respawnInvulnSeconds, blockDimensions, RosterVisibility.NAMES);
+				phaseXp, respawnInvulnSeconds, blockDimensions, RosterVisibility.NAMES, BrOptions.DEFAULT, BrFragments.DEFAULT);
+	}
+
+	public BattleRoyaleSettings(int lives, int borderStart, int borderEnd, int phases, int waitSeconds,
+			int shrinkSeconds, int peaceSeconds, float damagePerBlock, int killXp, int phaseXp,
+			int respawnInvulnSeconds, boolean blockDimensions, RosterVisibility rosterVisibility) {
+		this(lives, borderStart, borderEnd, phases, waitSeconds, shrinkSeconds, peaceSeconds, damagePerBlock, killXp,
+				phaseXp, respawnInvulnSeconds, blockDimensions, rosterVisibility, BrOptions.DEFAULT, BrFragments.DEFAULT);
+	}
+
+	public BattleRoyaleSettings withOptions(BrOptions newOptions) {
+		return new BattleRoyaleSettings(lives, borderStart, borderEnd, phases, waitSeconds, shrinkSeconds, peaceSeconds,
+				damagePerBlock, killXp, phaseXp, respawnInvulnSeconds, blockDimensions, rosterVisibility, newOptions, fragments);
 	}
 
 	/** 범위 + 최종 크기가 시작 크기보다 작아야 한다. */
@@ -78,6 +92,6 @@ public record BattleRoyaleSettings(int lives, int borderStart, int borderEnd, in
 
 	public BattleRoyaleSettings withRosterVisibility(RosterVisibility visibility) {
 		return new BattleRoyaleSettings(lives, borderStart, borderEnd, phases, waitSeconds, shrinkSeconds, peaceSeconds,
-				damagePerBlock, killXp, phaseXp, respawnInvulnSeconds, blockDimensions, visibility);
+				damagePerBlock, killXp, phaseXp, respawnInvulnSeconds, blockDimensions, visibility, options, fragments);
 	}
 }

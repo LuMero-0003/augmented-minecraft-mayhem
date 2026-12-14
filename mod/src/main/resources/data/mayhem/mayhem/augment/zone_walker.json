@@ -1,0 +1,22 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "wanderer"
+  ],
+  "icon": "minecraft:recovery_compass",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:br_border_resist",
+      "amount": 0.5
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": 0.1,
+      "operation": "add_multiplied_base",
+      "source": "outside_border"
+    }
+  ]
+}

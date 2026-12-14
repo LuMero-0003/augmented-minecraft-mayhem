@@ -82,14 +82,23 @@ public record AdminSettings(TierWeights tierWeights, XpRules xpRules, MonsterRul
 			com.mayhem.game.RosterVisibility.STREAM_CODEC, BrRules::rosterVisibility,
 			BrRules::new);
 
+	private record BrExtra(com.mayhem.game.BrOptions options, com.mayhem.game.BrFragments fragments) {
+	}
+
+	private static final StreamCodec<ByteBuf, BrExtra> BR_EXTRA = StreamCodec.composite(
+			ByteBufCodecs.fromCodecTrusted(com.mayhem.game.BrOptions.CODEC), BrExtra::options,
+			ByteBufCodecs.fromCodecTrusted(com.mayhem.game.BrFragments.CODEC), BrExtra::fragments,
+			BrExtra::new);
+
 	private static final StreamCodec<ByteBuf, BattleRoyaleSettings> BATTLE_ROYALE = StreamCodec.composite(
 			BR_BORDER, s -> new BrBorder(s.lives(), s.borderStart(), s.borderEnd(), s.phases(), s.waitSeconds(),
 					s.shrinkSeconds()),
 			BR_RULES, s -> new BrRules(s.peaceSeconds(), s.damagePerBlock(), s.killXp(), s.phaseXp(),
 					s.respawnInvulnSeconds(), s.blockDimensions(), s.rosterVisibility()),
-			(b, r) -> new BattleRoyaleSettings(b.lives(), b.borderStart(), b.borderEnd(), b.phases(), b.waitSeconds(),
+			BR_EXTRA, s -> new BrExtra(s.options(), s.fragments()),
+			(b, r, e) -> new BattleRoyaleSettings(b.lives(), b.borderStart(), b.borderEnd(), b.phases(), b.waitSeconds(),
 					b.shrinkSeconds(), r.peaceSeconds(), r.damagePerBlock(), r.killXp(), r.phaseXp(),
-					r.respawnInvulnSeconds(), r.blockDimensions(), r.rosterVisibility()));
+					r.respawnInvulnSeconds(), r.blockDimensions(), r.rosterVisibility(), e.options(), e.fragments()));
 
 	public static final StreamCodec<ByteBuf, AdminSettings> STREAM_CODEC = StreamCodec.composite(
 			TIER_WEIGHTS, AdminSettings::tierWeights,

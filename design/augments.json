@@ -142,7 +142,7 @@
         {
           "count": 9,
           "battleRoyale": false,
-          "effect": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
+          "effect": "[야생 전용] 처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
         },
         {
           "count": 9,
@@ -252,17 +252,32 @@
         {
           "count": 1,
           "battleRoyale": false,
-          "effect": "주변의 묘목과 농작물이 100% 빠르게 성장합니다."
+          "effect": "[야생 전용] 주변의 묘목과 농작물이 100% 빠르게 성장합니다."
         },
         {
           "count": 2,
           "battleRoyale": false,
-          "effect": "주변의 묘목과 농작물이 추가로 200% 빠르게 성장합니다!"
+          "effect": "[야생 전용] 주변의 묘목과 농작물이 추가로 200% 빠르게 성장합니다!"
         },
         {
           "count": 3,
           "battleRoyale": false,
-          "effect": "주변의 묘목과 농작물이 다시 한 번 추가로 300% 빠르게 성장합니다!!!"
+          "effect": "[야생 전용] 주변의 묘목과 농작물이 다시 한 번 추가로 300% 빠르게 성장합니다!!!"
+        },
+        {
+          "count": 1,
+          "battleRoyale": true,
+          "effect": "모든 음식 포만감 +50%"
+        },
+        {
+          "count": 2,
+          "battleRoyale": true,
+          "effect": "허기 소모 -30%"
+        },
+        {
+          "count": 3,
+          "battleRoyale": true,
+          "effect": "최대 체력 +4"
         }
       ],
       "note": ""
@@ -627,7 +642,12 @@
         {
           "count": 4,
           "battleRoyale": false,
-          "effect": "정예 몹 처치 시 증강 조각 확률 2배"
+          "effect": "[야생 전용] 정예 몹 처치 시 증강 조각 확률 2배"
+        },
+        {
+          "count": 4,
+          "battleRoyale": true,
+          "effect": "플레이어 처치 시 증강 조각 +2"
         }
       ],
       "note": ""
@@ -1464,7 +1484,8 @@
         "farmer"
       ],
       "battleRoyale": false,
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "grand_farmer",
@@ -1476,7 +1497,8 @@
         "merchant"
       ],
       "battleRoyale": false,
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "mounted_archer",
@@ -1697,7 +1719,8 @@
         "enchanter"
       ],
       "battleRoyale": false,
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "steel",
@@ -2011,7 +2034,8 @@
         "sailor"
       ],
       "battleRoyale": false,
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "axe_throw",
@@ -2265,7 +2289,8 @@
       ],
       "battleRoyale": false,
       "description": "사망 시 단축바의 아이템을 잃지 않습니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "time_rewind",
@@ -2288,7 +2313,8 @@
       ],
       "battleRoyale": false,
       "description": "나무를 베면 자동으로 묘목을 심습니다. 원목을 캘 때 가끔 사과를 얻습니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "forest_spirit",
@@ -2321,7 +2347,8 @@
       ],
       "battleRoyale": false,
       "description": "처음 가 본 생물 군계마다 증강 경험치를 얻습니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "camp_master",
@@ -2435,7 +2462,8 @@
       ],
       "battleRoyale": false,
       "description": "농작물 수확 시 30% 확률로 수확물이 2배가 됩니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "scarecrow",
@@ -2446,7 +2474,8 @@
       ],
       "battleRoyale": false,
       "description": "주변 농작물이 밟혀도 망가지지 않고, 동물이 농작물을 먹지 않습니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "regular_customer",
@@ -2842,7 +2871,8 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "주변의 화로, 용광로, 훈연기 속도 2배.\n화로, 용광로, 훈연기에서 얻는 경험치 2배",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "roly_poly",
@@ -2908,7 +2938,8 @@
       ],
       "battleRoyale": false,
       "description": "스폰 지점 방향을 액션바에 화살표로 표시합니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "sixth_sense",
@@ -2940,7 +2971,8 @@
       ],
       "battleRoyale": false,
       "description": "다 자란 작물을 우클릭하면 수확하고 다시 심습니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "wood_splitter",
@@ -3084,7 +3116,8 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "침대에서 자고 일어나면 60초 동안 재생 I",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "magnet_hand",
@@ -3266,7 +3299,8 @@
         "survivor"
       ],
       "battleRoyale": false,
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "sandevistan",
@@ -3505,7 +3539,8 @@
       "battleRoyale": false,
       "description": "보트 이동 속도 +50%, 난파선·묻힌 보물 상자 첫 발견 경험치 2배",
       "battleRoyaleExtra": "",
-      "note": "Claude 추천 초안(2026-12-13), 수치 임시"
+      "note": "Claude 추천 초안(2026-12-13), 수치 임시",
+      "survivalOnly": true
     },
     {
       "id": "tidal_wave",
@@ -3832,7 +3867,8 @@
       "battleRoyale": false,
       "description": "침대 없이 맨손으로 웅크리고 우클릭해 어디서나 잠잘 수 있습니다.",
       "battleRoyaleExtra": "",
-      "note": "Claude 추천 초안(2026-12-13), 수치 임시"
+      "note": "Claude 추천 초안(2026-12-13), 수치 임시",
+      "survivalOnly": true
     },
     {
       "id": "lone_wolf",
@@ -3972,6 +4008,79 @@
       "battleRoyaleExtra": "",
       "unlock": "익사",
       "note": "WOODZ의 Drowning이란 노래의 가사를 가져온거야. 다른 언어에서도 증강 이름하고 저 가사 부분은 영어로 표시해줘"
+    },
+    {
+      "id": "battle_rations",
+      "name": "전투 식량",
+      "tier": "iron",
+      "synergies": [
+        "farmer",
+        "gourmet"
+      ],
+      "battleRoyale": true,
+      "description": "자기장이 줄어들 때마다 황금 당근 4개를 얻습니다.",
+      "battleRoyaleExtra": "",
+      "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+    },
+    {
+      "id": "fertile_ground",
+      "name": "비옥한 대지",
+      "tier": "gold",
+      "synergies": [
+        "farmer"
+      ],
+      "battleRoyale": true,
+      "description": "풀·흙·경작지 위에 서 있으면 재생 I, 방어력 +3.",
+      "battleRoyaleExtra": "",
+      "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+    },
+    {
+      "id": "vine_snare",
+      "name": "덩굴 올가미",
+      "tier": "diamond",
+      "synergies": [
+        "farmer"
+      ],
+      "battleRoyale": true,
+      "description": "[액티브, 조준] 지정한 곳 반경 4칸의 적을 3초 동안 구속 IV로 묶습니다. 쿨다운 20초.",
+      "battleRoyaleExtra": "",
+      "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+    },
+    {
+      "id": "zone_walker",
+      "name": "자기장 산책자",
+      "tier": "gold",
+      "synergies": [
+        "wanderer"
+      ],
+      "battleRoyale": true,
+      "description": "자기장 밖에서 받는 피해 -50%, 자기장 밖에서 이동 속도 +10%.",
+      "battleRoyaleExtra": "",
+      "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+    },
+    {
+      "id": "wanderers_hunch",
+      "name": "떠돌이의 감",
+      "tier": "iron",
+      "synergies": [
+        "wanderer"
+      ],
+      "battleRoyale": true,
+      "description": "혼자일 때(32칸 안에 다른 플레이어 없음) 다음 보급 위치를 떨어지기 30초 전에 나만 알 수 있습니다. 공용 보급을 처음 열면 증강 조각 +2.",
+      "battleRoyaleExtra": "",
+      "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+    },
+    {
+      "id": "black_market",
+      "name": "암시장 상인",
+      "tier": "gold",
+      "synergies": [
+        "merchant"
+      ],
+      "battleRoyale": true,
+      "description": "플레이어를 처치하면 상대 조각을 15%p 더 빼앗습니다. 증강 조각 상점 10% 할인.",
+      "battleRoyaleExtra": "",
+      "note": "배틀로얄 정리(2026-12-14), 수치 임시"
     }
   ],
   "log": [
@@ -18829,6 +18938,508 @@
         "note": {
           "before": "쌍검 공격 피해 계산 = 보조 손에 장착한 무기 기준 공격력(검 공격력 같은거 적용)과 치명타 확률 적용(예시: 주 손에 검, 보조 손에 단검이면 주 손 피해는 치명타 확률 20%, 보조 손 피해는 치명타 확률 30%인 것). 보조 손의 공격 사거리는 주 손을 따라감",
           "after": "쌍검 공격 피해 계산 = 보조 손에 장착한 무기 기준 공격력(검 공격력 같은거 적용)과 치명타 확률 적용(예시: 주 손에 검, 보조 손에 단검이면 주 손 피해는 치명타 확률 20%, 보조 손 피해는 치명타 확률 30%인 것)."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 679,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "arbor_day",
+      "name": "식목일",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 680,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "growth_exercise",
+      "name": "쑥쑥체조",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 681,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "harvest_hand",
+      "name": "수확의 손",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 682,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "scarecrow",
+      "name": "허수아비",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 683,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "bumper_harvest",
+      "name": "풍년",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 684,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "seeds_of_experience",
+      "name": "경험의 씨앗",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 685,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "grand_farmer",
+      "name": "대농장주",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 686,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "master_angler",
+      "name": "강태공",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 687,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "cartographer",
+      "name": "지도 제작자",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 688,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "pirate_flag",
+      "name": "해적 깃발",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 689,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "homing_instinct",
+      "name": "귀소 본능",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 690,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "deep_sleep",
+      "name": "숙면",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 691,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "vagabond",
+      "name": "노숙",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 692,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "furnace_master",
+      "name": "화로 장인",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 693,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "insurance_2",
+      "name": "사망 보험 II",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 694,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "dimension_pouch",
+      "name": "차원 주머니",
+      "changes": {
+        "survivalOnly": {
+          "before": false,
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 695,
+      "time": "2026-12-15T00:05:44",
+      "action": "add",
+      "kind": "augment",
+      "id": "battle_rations",
+      "name": "전투 식량",
+      "data": {
+        "id": "battle_rations",
+        "name": "전투 식량",
+        "tier": "iron",
+        "synergies": [
+          "farmer",
+          "gourmet"
+        ],
+        "battleRoyale": true,
+        "description": "자기장이 줄어들 때마다 황금 당근 4개를 얻습니다.",
+        "battleRoyaleExtra": "",
+        "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+      },
+      "applied": true
+    },
+    {
+      "seq": 696,
+      "time": "2026-12-15T00:05:44",
+      "action": "add",
+      "kind": "augment",
+      "id": "fertile_ground",
+      "name": "비옥한 대지",
+      "data": {
+        "id": "fertile_ground",
+        "name": "비옥한 대지",
+        "tier": "gold",
+        "synergies": [
+          "farmer"
+        ],
+        "battleRoyale": true,
+        "description": "풀·흙·경작지 위에 서 있으면 재생 I, 방어력 +3.",
+        "battleRoyaleExtra": "",
+        "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+      },
+      "applied": true
+    },
+    {
+      "seq": 697,
+      "time": "2026-12-15T00:05:44",
+      "action": "add",
+      "kind": "augment",
+      "id": "vine_snare",
+      "name": "덩굴 올가미",
+      "data": {
+        "id": "vine_snare",
+        "name": "덩굴 올가미",
+        "tier": "diamond",
+        "synergies": [
+          "farmer"
+        ],
+        "battleRoyale": true,
+        "description": "[액티브, 조준] 지정한 곳 반경 4칸의 적을 3초 동안 구속 IV로 묶습니다. 쿨다운 20초.",
+        "battleRoyaleExtra": "",
+        "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+      },
+      "applied": true
+    },
+    {
+      "seq": 698,
+      "time": "2026-12-15T00:05:44",
+      "action": "add",
+      "kind": "augment",
+      "id": "zone_walker",
+      "name": "자기장 산책자",
+      "data": {
+        "id": "zone_walker",
+        "name": "자기장 산책자",
+        "tier": "gold",
+        "synergies": [
+          "wanderer"
+        ],
+        "battleRoyale": true,
+        "description": "자기장 밖에서 받는 피해 -50%, 자기장 밖에서 이동 속도 +10%.",
+        "battleRoyaleExtra": "",
+        "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+      },
+      "applied": true
+    },
+    {
+      "seq": 699,
+      "time": "2026-12-15T00:05:44",
+      "action": "add",
+      "kind": "augment",
+      "id": "wanderers_hunch",
+      "name": "떠돌이의 감",
+      "data": {
+        "id": "wanderers_hunch",
+        "name": "떠돌이의 감",
+        "tier": "iron",
+        "synergies": [
+          "wanderer"
+        ],
+        "battleRoyale": true,
+        "description": "혼자일 때(32칸 안에 다른 플레이어 없음) 다음 보급 위치를 떨어지기 30초 전에 나만 알 수 있습니다. 공용 보급을 처음 열면 증강 조각 +2.",
+        "battleRoyaleExtra": "",
+        "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+      },
+      "applied": true
+    },
+    {
+      "seq": 700,
+      "time": "2026-12-15T00:05:44",
+      "action": "add",
+      "kind": "augment",
+      "id": "black_market",
+      "name": "암시장 상인",
+      "data": {
+        "id": "black_market",
+        "name": "암시장 상인",
+        "tier": "gold",
+        "synergies": [
+          "merchant"
+        ],
+        "battleRoyale": true,
+        "description": "플레이어를 처치하면 상대 조각을 15%p 더 빼앗습니다. 증강 조각 상점 10% 할인.",
+        "battleRoyaleExtra": "",
+        "note": "배틀로얄 정리(2026-12-14), 수치 임시"
+      },
+      "applied": true
+    },
+    {
+      "seq": 701,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "farmer",
+      "name": "농부",
+      "changes": {
+        "levels[0].effect": {
+          "before": "주변의 묘목과 농작물이 100% 빠르게 성장합니다.",
+          "after": "[야생 전용] 주변의 묘목과 농작물이 100% 빠르게 성장합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 702,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "farmer",
+      "name": "농부",
+      "changes": {
+        "levels[1].effect": {
+          "before": "주변의 묘목과 농작물이 추가로 200% 빠르게 성장합니다!",
+          "after": "[야생 전용] 주변의 묘목과 농작물이 추가로 200% 빠르게 성장합니다!"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 703,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "farmer",
+      "name": "농부",
+      "changes": {
+        "levels[2].effect": {
+          "before": "주변의 묘목과 농작물이 다시 한 번 추가로 300% 빠르게 성장합니다!!!",
+          "after": "[야생 전용] 주변의 묘목과 농작물이 다시 한 번 추가로 300% 빠르게 성장합니다!!!"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 704,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "explorer",
+      "name": "탐험가",
+      "changes": {
+        "levels[3].effect": {
+          "before": "처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다.",
+          "after": "[야생 전용] 처음 발견하는 종류의 구조물(마을, 피라미드, 폐광 등)마다 증강 경험치를 얻습니다. 기존에 발견했던 구조물들은 즉시 반영됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 705,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "hunter",
+      "name": "사냥꾼",
+      "changes": {
+        "levels[2].effect": {
+          "before": "정예 몹 처치 시 증강 조각 확률 2배",
+          "after": "[야생 전용] 정예 몹 처치 시 증강 조각 확률 2배"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 706,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "farmer",
+      "name": "농부",
+      "changes": {
+        "levels": {
+          "before": null,
+          "after": "+ 1 (배틀로얄) 모든 음식 포만감 +50%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 707,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "farmer",
+      "name": "농부",
+      "changes": {
+        "levels": {
+          "before": null,
+          "after": "+ 2 (배틀로얄) 허기 소모 -30%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 708,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "farmer",
+      "name": "농부",
+      "changes": {
+        "levels": {
+          "before": null,
+          "after": "+ 3 (배틀로얄) 최대 체력 +4"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 709,
+      "time": "2026-12-15T00:05:44",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "hunter",
+      "name": "사냥꾼",
+      "changes": {
+        "levels": {
+          "before": null,
+          "after": "+ 4 (배틀로얄) 플레이어 처치 시 증강 조각 +2"
         }
       },
       "applied": true

@@ -60,7 +60,7 @@ public class AdminGameTests {
 			check(helper, com.mayhem.game.Presets.save(server, "br_test") == com.mayhem.game.Presets.Result.OK, "saved");
 			check(helper, com.mayhem.game.Presets.save(server, "../evil") == com.mayhem.game.Presets.Result.INVALID_NAME,
 					"path characters rejected");
-			check(helper, com.mayhem.game.Presets.list().equals(java.util.List.of("br_test")), "listed");
+			check(helper, com.mayhem.game.Presets.list().stream().filter(n -> !com.mayhem.game.Presets.builtIn(n)).toList().equals(java.util.List.of("br_test")), "listed");
 
 			state.setBattleRoyale(false);
 			state.setTierWeights(TierWeights.DEFAULT);

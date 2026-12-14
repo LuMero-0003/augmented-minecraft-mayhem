@@ -72,7 +72,7 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 		/** 2026-12-14: 순간이동한 뒤(BuffTimers "teleport"), 부활한 뒤("respawn"), 최후의 저항이 발동한 뒤("last_stand") seconds초 동안 1 */
 		TELEPORTED, RESPAWNED, LAST_STAND,
 		ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING, LOW_HEALTH,
-		SOLO;
+		SOLO, ON_SOIL, OUTSIDE_BORDER;
 
 		/** 조건형 source면 해당 조건, 아니면 null */
 		public com.mayhem.augment.Conditions.@org.jspecify.annotations.Nullable When condition() {
@@ -91,6 +91,8 @@ public record ScaledAttributeEffect(Holder<Attribute> attribute, double amount, 
 				case MORNING -> com.mayhem.augment.Conditions.When.MORNING;
 				case LOW_HEALTH -> com.mayhem.augment.Conditions.When.LOW_HEALTH;
 				case SOLO -> com.mayhem.augment.Conditions.When.SOLO;
+				case ON_SOIL -> com.mayhem.augment.Conditions.When.ON_SOIL;
+				case OUTSIDE_BORDER -> com.mayhem.augment.Conditions.When.OUTSIDE_BORDER;
 				default -> null;
 			};
 		}

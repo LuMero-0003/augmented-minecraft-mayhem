@@ -30,7 +30,8 @@ public final class Conditions {
 	}
 
 	public enum When implements StringRepresentable {
-		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING, LOW_HEALTH, SOLO;
+		ALWAYS, IN_COMBAT, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING, LOW_HEALTH, SOLO, ON_SOIL,
+		OUTSIDE_BORDER;
 
 		public static final Codec<When> CODEC = StringRepresentable.fromEnum(When::values);
 
@@ -56,6 +57,8 @@ public final class Conditions {
 				case MORNING -> morning(player);
 				case LOW_HEALTH -> player.getHealth() <= player.getMaxHealth() * LOW_HEALTH_RATIO;
 				case SOLO -> solo(player);
+				case ON_SOIL -> onSoil(player);
+				case OUTSIDE_BORDER -> outsideBorder(player);
 			};
 		}
 	}
@@ -87,6 +90,22 @@ public final class Conditions {
 	public static boolean dark(ServerPlayer player) {
 		return player.level().getMaxLocalRawBrightness(net.minecraft.core.BlockPos.containing(player.getEyePosition()))
 				<= DARK_LIGHT;
+	}
+
+	/** 흙·풀·경작지 위(2026-12-14, 비옥한 대지): 발밑 블록이 #minecraft:dirt 또는 경작지 */
+	public static boolean onSoil(ServerPlayer player) {
+		if (!player.onGround()) {
+			return false;
+		}
+		var below = player.level().getBlockState(player.getBlockPosBelowThatAffectsMyMovement());
+		return below.is(net.minecraft.tags.BlockTags.DIRT) || below.is(net.minecraft.world.level.block.Blocks.FARMLAND);
+	}
+
+	/** 배틀로얄 자기장 밖(2026-12-14, 자기장 산책자) */
+	public static boolean outsideBorder(ServerPlayer player) {
+		var state = com.mayhem.game.GameState.get(player.level().getServer());
+		return state.battleRoyale() && player.level() == player.level().getServer().overworld()
+				&& player.level().getWorldBorder().getDistanceToBorder(player) < 0;
 	}
 
 	public static boolean solo(ServerPlayer player) {

@@ -200,7 +200,7 @@ public final class ScaledEffects {
 			case TELEPORTED -> BuffTimers.ticksSince(player, "teleport") <= effect.seconds() * 20 ? 1 : 0;
 			case RESPAWNED -> BuffTimers.ticksSince(player, "respawn") <= effect.seconds() * 20 ? 1 : 0;
 			case LAST_STAND -> BuffTimers.ticksSince(player, "last_stand") <= effect.seconds() * 20 ? 1 : 0;
-			case ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING, LOW_HEALTH, SOLO -> 0;
+			case ALWAYS, OUT_OF_COMBAT, NIGHT, DAY, DARK, NIGHT_OR_DARK, ALONE, DRAWBACK, IN_WATER, OUT_OF_WATER, NEAR_LEAVES, MORNING, LOW_HEALTH, SOLO, ON_SOIL, OUTSIDE_BORDER -> 0;
 			case SPRINT -> {
 				rampSeen.add(modifierId);
 				Map<Identifier, Float> ramp = RAMP.computeIfAbsent(player.getUUID(), id -> new HashMap<>());

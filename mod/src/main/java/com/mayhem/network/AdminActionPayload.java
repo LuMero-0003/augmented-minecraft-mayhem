@@ -66,7 +66,15 @@ public record AdminActionPayload(Action action, int value, String target, Option
 		/** 시작 효과 무작위 제외 켜기/끄기(target = 효과 id) */
 		START_EFFECT_EXCLUDE,
 		MONSTER_DRAFT,
-		MONSTER_RESET
+		MONSTER_RESET,
+		/** 시작 효과 동시 개수(value 1~3), 대기실에서만 */
+		START_EFFECT_COUNT,
+		/** 미니맵 켜기/끄기(value 0/1) */
+		SET_MINIMAP,
+		/** 배틀로얄 첫 자기장 중앙 = 관리자 현재 위치(대기실에서만) */
+		BR_SET_CENTER,
+		/** 배틀로얄 기본템 = 관리자 인벤토리(value 1) / 비우기(value 0), 대기실에서만 */
+		BR_KIT
 	}
 
 	public static AdminActionPayload of(Action action) {

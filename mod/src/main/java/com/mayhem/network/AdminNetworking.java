@@ -46,12 +46,14 @@ public final class AdminNetworking {
 								-> h.value().tier()).thenComparing(h -> h.key().identifier().toString()))
 						.map(h -> new AdminStatePayload.AugmentEntry(h.key().identifier(), h.value().tier(), h.value().tags()))
 						.toList(),
-				startEffectView(server)));
+				startEffectView(server),
+				new AdminStatePayload.MatchView(com.mayhem.game.MatchSettings.get(server).kit().size(),
+						com.mayhem.game.MatchSettings.get(server).minimap())));
 	}
 
 	private static AdminStatePayload.StartEffectView startEffectView(MinecraftServer server) {
 		com.mayhem.game.StartEffects.Data data = com.mayhem.game.StartEffects.data(server);
-		return new AdminStatePayload.StartEffectView(data.mode().ordinal(), data.selected(), data.excluded());
+		return new AdminStatePayload.StartEffectView(data.mode().ordinal(), data.selected(), data.excluded(), data.count());
 	}
 
 	static void handle(ServerPlayer admin, AdminActionPayload payload) {
@@ -127,6 +129,41 @@ public final class AdminNetworking {
 				Mayhem.LOGGER.info("[debug] {} forced a monster draft round: {}", who, ok);
 				if (!ok) {
 					admin.sendSystemMessage(Component.translatable("mayhem.monster.inactive"), true);
+				}
+			}
+			case START_EFFECT_COUNT -> {
+				if (state.isConfigurable()) {
+					com.mayhem.game.StartEffects.setCount(server, payload.value());
+					Mayhem.LOGGER.info("{} set start effect count {}", who, payload.value());
+				}
+			}
+			case SET_MINIMAP -> {
+				com.mayhem.game.MatchSettings.get(server).setMinimap(payload.value() != 0);
+				Mayhem.LOGGER.info("{} set minimap {}", who, payload.value() != 0);
+				com.mayhem.game.Minimap.syncAll(server);
+			}
+			case BR_SET_CENTER -> {
+				if (state.isConfigurable()) {
+					var settings = state.battleRoyaleSettings();
+					state.setBattleRoyaleSettings(settings.withOptions(settings.options().withCenter(admin.getBlockX(),
+							admin.getBlockZ())));
+					Mayhem.LOGGER.info("{} set battle royale center {} {}", who, admin.getBlockX(), admin.getBlockZ());
+					admin.sendSystemMessage(Component.translatable("mayhem.admin.br.center_set", admin.getBlockX(),
+							admin.getBlockZ()), true);
+				}
+			}
+			case BR_KIT -> {
+				if (state.isConfigurable()) {
+					java.util.List<net.minecraft.world.item.ItemStack> items = new java.util.ArrayList<>();
+					if (payload.value() == 1) {
+						for (int i = 0; i < admin.getInventory().getContainerSize(); i++) {
+							items.add(admin.getInventory().getItem(i));
+						}
+					}
+					com.mayhem.game.MatchSettings.get(server).setKit(items);
+					int size = com.mayhem.game.MatchSettings.get(server).kit().size();
+					Mayhem.LOGGER.info("{} set battle royale kit ({} stacks)", who, size);
+					admin.sendSystemMessage(Component.translatable("mayhem.admin.br.kit_saved", size), true);
 				}
 			}
 			case MONSTER_RESET -> {

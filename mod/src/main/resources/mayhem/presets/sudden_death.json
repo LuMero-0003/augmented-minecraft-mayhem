@@ -1,0 +1,17 @@
+{
+  "battle_royale": true,
+  "xp_rules": { "start_tokens": 3 },
+  "battle_royale_settings": {
+    "lives": 1, "border_start": 300, "border_end": 10, "phases": 3,
+    "wait_seconds": 45, "shrink_seconds": 60, "peace_seconds": 60,
+    "options": { "final_glow": true },
+    "fragments": { "kill": 4 }
+  },
+  "kit": [
+    { "id": "minecraft:iron_sword" }, { "id": "minecraft:bow" }, { "id": "minecraft:arrow", "count": 32 },
+    { "id": "minecraft:leather_chestplate" }, { "id": "minecraft:cooked_beef", "count": 16 },
+    { "id": "minecraft:oak_planks", "count": 64 }
+  ],
+  "minimap": true,
+  "start_effect_count": 1
+}

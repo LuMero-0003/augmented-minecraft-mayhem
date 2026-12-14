@@ -1,0 +1,10 @@
+{
+  "battle_royale": false,
+  "xp_rules": { "start_tokens": 3, "multiplier_percent": 150 },
+  "clear": {
+    "mode": "coop",
+    "conditions": [ { "type": "kill_entity", "target": "minecraft:ender_dragon", "count": 1 } ]
+  },
+  "minimap": true,
+  "start_effect_count": 2
+}

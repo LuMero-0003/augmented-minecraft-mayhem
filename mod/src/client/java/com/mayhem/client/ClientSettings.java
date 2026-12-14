@@ -38,6 +38,8 @@ public final class ClientSettings {
 	}
 
 	public PostEffectLevel postEffectLevel = PostEffectLevel.MEDIUM;
+	/** 미니맵을 오른쪽 위에 둔다(기본 오른쪽 아래, 2026-12-14) */
+	public boolean minimapTopRight = false;
 
 	public static ClientSettings get() {
 		return instance;

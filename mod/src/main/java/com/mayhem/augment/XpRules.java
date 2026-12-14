@@ -26,7 +26,10 @@ public record XpRules(int hostileKill, int oreMined, int advancement, int levelB
 			Codec.intRange(0, 10_000).optionalFieldOf("passive_kill", DEFAULT.passiveKill).forGetter(XpRules::passiveKill),
 			Codec.intRange(0, 10_000).optionalFieldOf("advancement_challenge", DEFAULT.advancementChallenge)
 					.forGetter(XpRules::advancementChallenge),
-			Codec.intRange(0, 3).optionalFieldOf("start_tokens", DEFAULT.startTokens).forGetter(XpRules::startTokens)
+			Codec.intRange(0, 10).optionalFieldOf("start_tokens", DEFAULT.startTokens).forGetter(XpRules::startTokens),
+			// 2026-12-14: 획득 배율이 저장되지 않아 서버를 다시 켜면 100%로 돌아가던 문제
+			Codec.intRange(0, 1000).optionalFieldOf("multiplier_percent", DEFAULT.multiplierPercent)
+					.forGetter(XpRules::multiplierPercent)
 	).apply(instance, XpRules::new));
 
 	public XpRules(int hostileKill, int oreMined, int advancement, int levelBase, int levelStep, int chestOpened,

@@ -1,0 +1,14 @@
+{
+  "battle_royale": true,
+  "xp_rules": { "start_tokens": 1 },
+  "battle_royale_settings": {
+    "lives": 2, "border_start": 1500, "border_end": 50, "phases": 4,
+    "wait_seconds": 180, "shrink_seconds": 240, "peace_seconds": 600
+  },
+  "kit": [
+    { "id": "minecraft:stone_sword" }, { "id": "minecraft:stone_pickaxe" },
+    { "id": "minecraft:stone_axe" }, { "id": "minecraft:bread", "count": 16 }
+  ],
+  "minimap": true,
+  "start_effect_count": 1
+}

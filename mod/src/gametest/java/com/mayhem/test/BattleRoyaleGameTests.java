@@ -123,10 +123,11 @@ public class BattleRoyaleGameTests {
 		BattleRoyaleTestAccess.tickBorder(server);
 		check(helper, state.battleRoyaleRun().shrinksStarted() == 1, "first shrink started");
 		check(helper, border.getLerpTarget() == 9_500, "shrinks to stage size " + border.getLerpTarget());
-		check(helper, border.getDamagePerBlock() == 0.5, "stage 1 damage");
+		// 2026-12-14: 바닐라 경계 피해는 끄고 BrBorder가 (밖 거리 / 5) × 피해 × 단계로 준다
+		check(helper, border.getDamagePerBlock() == 0, "vanilla border damage off");
 		state.setElapsedTicks(70 * 20 + 10 * 20);
 		BattleRoyaleTestAccess.tickBorder(server);
-		check(helper, border.getLerpTarget() == 9_000 && border.getDamagePerBlock() == 1.0, "second stage");
+		check(helper, border.getLerpTarget() == 9_000, "second stage");
 		BattleRoyaleTestAccess.tickBorder(server);
 		check(helper, state.battleRoyaleRun().shrinksStarted() == 2, "no stage beyond phases");
 

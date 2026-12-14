@@ -254,6 +254,17 @@ public final class ModAttributes {
 	public static final Holder<Attribute> CAMOUFLAGE = server("camouflage", 1);
 	public static final Holder<Attribute> SUPPLY_DROP = server("supply_drop", 1);
 	public static final Holder<Attribute> BOUNTY_HUNTER = server("bounty_hunter", 1);
+	// 2026-12-14 배틀로얄 전용 증강·시너지
+	/** 자기장 축소마다 황금 당근 이 수만큼(전투 식량) */
+	public static final Holder<Attribute> BR_SHRINK_FOOD = server("br_shrink_food", 64);
+	/** 자기장 밖 피해 감소율(자기장 산책자) */
+	public static final Holder<Attribute> BR_BORDER_RESIST = server("br_border_resist", 0.9);
+	/** 다음 보급 위치를 30초 전에 미리 알림 + 보급 첫 개봉 조각 이 수만큼 추가(떠돌이의 감) */
+	public static final Holder<Attribute> BR_SUPPLY_HINT = server("br_supply_hint", 64);
+	/** 처치 시 빼앗는 조각 비율 추가(암시장 상인) */
+	public static final Holder<Attribute> BR_STEAL_BONUS = server("br_steal_bonus", 1);
+	/** 플레이어 처치 시 조각 추가(사냥꾼 4단계 배틀로얄) */
+	public static final Holder<Attribute> BR_KILL_FRAGMENTS = server("br_kill_fragments", 64);
 
 	private ModAttributes() {
 	}

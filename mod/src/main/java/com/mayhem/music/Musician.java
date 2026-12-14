@@ -198,7 +198,8 @@ public final class Musician {
 				if (other.isSpectator() || other.distanceToSqr(musician) > RANGE * RANGE) {
 					continue;
 				}
-				boolean ally = other == musician || !battleRoyale;
+				// 2026-12-14: 배틀로얄 팀전에서는 팀원도 아군
+				boolean ally = other == musician || !battleRoyale || com.mayhem.game.BrTeams.teammates(musician, other);
 				if (ally) {
 					if (speedValue > 0) {
 						speed.merge(other, speedValue, Math::max);

@@ -189,8 +189,18 @@ public class CombatSystemsGameTests {
 		ItemStack boombox = new ItemStack(ModItems.BOOMBOX);
 		Musician.toggle(player, boombox);
 		check(helper, Musician.isPlaying(player), "playing");
+		// 25 tick 동안 게임 진행 상태가 필요하다: 같이 도는 다른 테스트가 공용 GameState를 초기화해도 다시 시작한다
+		GameState state = GameState.get(helper.getLevel().getServer());
+		boolean[] done = {false};
+		helper.onEachTick(() -> {
+			if (!done[0] && !state.isPlaying()) {
+				state.setBattleRoyale(false);
+				state.start();
+			}
+		});
 		helper.runAfterDelay(25, () -> {
 			check(helper, player.getAttributeValue(Attributes.MOVEMENT_SPEED) > base, "speed up while playing");
+			done[0] = true;
 			Musician.stop(player, false);
 			player.getAttribute(ModAttributes.MUSICIAN_SPEED).setBaseValue(0);
 			helper.runAfterDelay(25, () -> {

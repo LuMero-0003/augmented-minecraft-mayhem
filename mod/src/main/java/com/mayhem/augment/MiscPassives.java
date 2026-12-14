@@ -132,7 +132,9 @@ public final class MiscPassives {
 	/** PlayerDeathBoundMixin: 장비를 떨어뜨리기 전 */
 	public static void stashOnDeath(ServerPlayer player) {
 		// 사망 보험 II {@code mayhem:keep_inventory}: 횟수 제한 없이 전부 유지(사망 보험 I 횟수는 쓰지 않는다)
-		boolean always = ModAttributes.value(player, ModAttributes.KEEP_INVENTORY) > 0;
+		// 배틀로얄 참가자도 항상 유지(2026-12-14)
+		boolean always = ModAttributes.value(player, ModAttributes.KEEP_INVENTORY) > 0
+				|| com.mayhem.game.BrRespawn.keepsInventory(player);
 		boolean insured = always || AugmentMarks.get(player, "insurance", 0) > 0;
 		boolean hotbar = ModAttributes.value(player, ModAttributes.KEEP_HOTBAR) > 0;
 		if (!insured && !hotbar) {

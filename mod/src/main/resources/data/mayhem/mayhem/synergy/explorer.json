@@ -50,6 +50,7 @@
     },
     {
       "count": 9,
+      "mode": "survival",
       "effects": [
         {
           "type": "attribute",

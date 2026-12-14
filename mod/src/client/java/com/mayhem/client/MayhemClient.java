@@ -58,6 +58,8 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> VisualCueManager.play(payload.cue(), payload.ticks()));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.GameResultPayload.TYPE,
 				(payload, context) -> ClientGameResult.receive(context.client(), payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.MinimapPayload.TYPE,
+				(payload, context) -> MinimapHud.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(BattleRoyaleStatePayload.TYPE,
 				(payload, context) -> BattleRoyaleHud.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.LootSensePayload.TYPE,
@@ -92,6 +94,7 @@ public class MayhemClient implements ClientModInitializer {
 			com.mayhem.client.screen.ClientGraveyard.reset();
 			ClearHud.reset();
 			BattleRoyaleHud.reset();
+			MinimapHud.reset();
 			MonsterDraftOverlay.reset();
 			ClientSkillState.reset();
 			VisualCueManager.stop();
@@ -105,6 +108,7 @@ public class MayhemClient implements ClientModInitializer {
 			SkillAimClient.reset();
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			MinimapHud.tick(client);
 			AugmentKeys.tick(client);
 			VisualCueManager.tick();
 			ClientSkillState.tick();
@@ -122,6 +126,7 @@ public class MayhemClient implements ClientModInitializer {
 		HudElementRegistry.addLast(Mayhem.id("augment_hint"), new AugmentHud());
 		HudElementRegistry.addLast(Mayhem.id("clear_objectives"), new ClearHud());
 		HudElementRegistry.addLast(Mayhem.id("battle_royale"), new BattleRoyaleHud());
+		HudElementRegistry.addLast(Mayhem.id("minimap"), new MinimapHud());
 		HudElementRegistry.addLast(Mayhem.id("active_bar"), new ActiveBarHud());
 		HudElementRegistry.addLast(Mayhem.id("start_effect"), new StartEffectOverlay());
 		HudElementRegistry.addLast(Mayhem.id("monster_draft"), new MonsterDraftOverlay());

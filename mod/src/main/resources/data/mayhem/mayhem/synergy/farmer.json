@@ -2,6 +2,7 @@
   "levels": [
     {
       "count": 1,
+      "mode": "survival",
       "effects": [
         {
           "type": "attribute",
@@ -12,6 +13,7 @@
     },
     {
       "count": 2,
+      "mode": "survival",
       "effects": [
         {
           "type": "attribute",
@@ -22,11 +24,45 @@
     },
     {
       "count": 3,
+      "mode": "survival",
       "effects": [
         {
           "type": "attribute",
           "attribute": "mayhem:crop_growth",
           "amount": 3
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "mode": "battle_royale",
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:food_saturation",
+          "amount": 0.5
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "mode": "battle_royale",
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:hunger_rate",
+          "amount": -0.3
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "mode": "battle_royale",
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "minecraft:max_health",
+          "amount": 4
         }
       ]
     }

@@ -42,7 +42,9 @@ public class AdminScreen extends Screen {
 		AUGMENT,
 		MONSTER,
 		PLAYERS,
-		BATTLE_ROYALE;
+		BATTLE_ROYALE,
+		/** 배틀로얄 진행·조각 규칙(2026-12-14) */
+		BR_RULES;
 
 		Component label() {
 			return Component.translatable("mayhem.admin.tab." + name().toLowerCase(Locale.ROOT));
@@ -92,7 +94,19 @@ public class AdminScreen extends Screen {
 			new Field("br.kill_xp", Tab.BATTLE_ROYALE, 1, s -> str(s.battleRoyale().killXp())),
 			new Field("br.phase_xp", Tab.BATTLE_ROYALE, 1, s -> str(s.battleRoyale().phaseXp())),
 			new Field("br.respawn_invuln_seconds", Tab.BATTLE_ROYALE, 1,
-					s -> str(s.battleRoyale().respawnInvulnSeconds())));
+					s -> str(s.battleRoyale().respawnInvulnSeconds())),
+		new Field("br.respawn_delay_seconds", Tab.BR_RULES, 0, s -> str(s.battleRoyale().options().respawnDelaySeconds())),
+		new Field("br.team_size", Tab.BR_RULES, 0, s -> str(s.battleRoyale().options().teamSize())),
+		new Field("br.disconnect_seconds", Tab.BR_RULES, 0, s -> str(s.battleRoyale().options().disconnectSeconds())),
+		new Field("br.frag.kill", Tab.BR_RULES, 0, s -> str(s.battleRoyale().fragments().kill())),
+		new Field("br.frag.steal_percent", Tab.BR_RULES, 0, s -> str(s.battleRoyale().fragments().stealPercent())),
+		new Field("br.frag.assist", Tab.BR_RULES, 0, s -> str(s.battleRoyale().fragments().assist())),
+		new Field("br.frag.interval_seconds", Tab.BR_RULES, 1, s -> str(s.battleRoyale().fragments().intervalSeconds())),
+		new Field("br.frag.interval_amount", Tab.BR_RULES, 1, s -> str(s.battleRoyale().fragments().intervalAmount())),
+		new Field("br.frag.supply", Tab.BR_RULES, 1, s -> str(s.battleRoyale().fragments().supply())),
+		new Field("br.frag.phase", Tab.BR_RULES, 1, s -> str(s.battleRoyale().fragments().phase())),
+		new Field("br.frag.chest_percent", Tab.BR_RULES, 1, s -> str(s.battleRoyale().fragments().chestPercent())),
+		new Field("br.frag.mob_percent", Tab.BR_RULES, 1, s -> str(s.battleRoyale().fragments().mobPercent())));
 
 	private AdminStatePayload state;
 	private Tab tab = Tab.GAME;
@@ -101,6 +115,10 @@ public class AdminScreen extends Screen {
 	private boolean monsterEnabledDraft;
 	private boolean blockDimensionsDraft;
 	private com.mayhem.game.RosterVisibility rosterVisibilityDraft = com.mayhem.game.RosterVisibility.NAMES;
+	private boolean randomSpawnDraft;
+	private boolean useCenterDraft;
+	private boolean finalGlowDraft;
+	private boolean killTokenDraft;
 	private Component message = Component.empty();
 	private int messageColor = 0xFFFFFFFF;
 	private EditBox presetBox;
@@ -130,6 +148,10 @@ public class AdminScreen extends Screen {
 		monsterEnabledDraft = state.settings().monsterRules().enabled();
 		blockDimensionsDraft = state.settings().battleRoyale().blockDimensions();
 		rosterVisibilityDraft = state.settings().battleRoyale().rosterVisibility();
+		randomSpawnDraft = state.settings().battleRoyale().options().randomSpawn();
+		useCenterDraft = state.settings().battleRoyale().options().useCenter();
+		finalGlowDraft = state.settings().battleRoyale().options().finalGlow();
+		killTokenDraft = state.settings().battleRoyale().fragments().killToken();
 	}
 
 	/** 서버가 새 상태를 보냈을 때. 적용 직후라면 입력값도 서버 값으로 맞춘다. */
@@ -160,7 +182,7 @@ public class AdminScreen extends Screen {
 			case GAME -> initGame();
 			case SETTINGS -> initSettings();
 			case CLEAR -> initClear();
-			case AUGMENT, MONSTER, BATTLE_ROYALE -> initNumbers();
+			case AUGMENT, MONSTER, BATTLE_ROYALE, BR_RULES -> initNumbers();
 			case PLAYERS -> initPlayers();
 		}
 	}
@@ -239,12 +261,23 @@ public class AdminScreen extends Screen {
 			startEffectList = true;
 			rebuildWidgets();
 		}).bounds(left() + 152, y + 24, 148, 20).build());
+		// 시작 효과 동시 개수(1 → 2 → 3 → 1)
+		int count = view.count();
+		Button countButton = MayhemButton.builder(Component.translatable("mayhem.admin.start_effect.count", count),
+				b -> send(Action.START_EFFECT_COUNT, count % com.mayhem.game.StartEffects.MAX_COUNT + 1, ""))
+				.bounds(left(), y + 48, 148, 20).build();
+		countButton.active = lobby;
+		addRenderableWidget(countButton);
+		boolean minimap = state.match().minimap();
+		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.minimap", onOff(minimap)),
+				b -> send(Action.SET_MINIMAP, minimap ? 0 : 1, "")).bounds(left() + 152, y + 48, 148, 20).build());
+		y += 24;
 
 		// G3 프리셋: [저장된 프리셋 순환][불러오기] [새 이름][저장]. 불러오기는 대기실에서만
 		List<String> presets = state.presets();
 		presetIndex = presets.isEmpty() ? 0 : Math.floorMod(presetIndex, presets.size());
 		Component selectedPreset = presets.isEmpty() ? Component.translatable("mayhem.admin.preset.none")
-				: Component.literal(presets.get(presetIndex));
+				: presetLabel(presets.get(presetIndex));
 		Button cycle = MayhemButton.builder(Component.translatable("mayhem.admin.preset.selected", selectedPreset), b -> {
 			presetIndex++;
 			rebuildWidgets();
@@ -333,6 +366,10 @@ public class AdminScreen extends Screen {
 			}).bounds(left(), y + 4, 300, 20).build());
 			y += 28;
 		}
+		if (tab == Tab.BR_RULES) {
+			initBrRules(y);
+			return;
+		}
 		if (tab == Tab.BATTLE_ROYALE) {
 			// 화면 높이가 낮아 토글·적용·되돌리기를 한 줄에 둔다
 			Button toggle = MayhemButton.builder(Component.translatable("mayhem.admin.field.br.block_dimensions",
@@ -364,6 +401,51 @@ public class AdminScreen extends Screen {
 			resetDrafts(state);
 			rebuildWidgets();
 		}).bounds(left() + 152, y + 8, 148, 20).build());
+	}
+
+	/** 배틀로얄 규칙 탭 아래쪽: 켜기/끄기 4개, 중앙·기본템 버튼, 적용·되돌리기. */
+	private void initBrRules(int y) {
+		boolean lobby = state.phase() == GamePhase.LOBBY;
+		String[] keys = {"random_spawn", "use_center", "final_glow", "kill_token"};
+		boolean[] values = {randomSpawnDraft, useCenterDraft, finalGlowDraft, killTokenDraft};
+		for (int i = 0; i < keys.length; i++) {
+			int index = i;
+			addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.field.br." + keys[i], onOff(values[i])), b -> {
+				switch (index) {
+					case 0 -> randomSpawnDraft = !randomSpawnDraft;
+					case 1 -> useCenterDraft = !useCenterDraft;
+					case 2 -> finalGlowDraft = !finalGlowDraft;
+					default -> killTokenDraft = !killTokenDraft;
+				}
+				rebuildWidgets();
+			}).bounds(left() + i * 76, y + 4, 72, 20).build());
+		}
+		Button center = MayhemButton.builder(Component.translatable("mayhem.admin.br.set_center"),
+				b -> send(Action.BR_SET_CENTER, 0, "")).bounds(left(), y + 28, 98, 20).build();
+		center.active = lobby;
+		addRenderableWidget(center);
+		Button saveKit = MayhemButton.builder(Component.translatable("mayhem.admin.br.kit_save"),
+				b -> send(Action.BR_KIT, 1, "")).bounds(left() + 101, y + 28, 98, 20).build();
+		saveKit.active = lobby;
+		saveKit.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+				Component.translatable("mayhem.admin.br.kit_save.tooltip")));
+		addRenderableWidget(saveKit);
+		Button clearKit = MayhemButton.builder(Component.translatable("mayhem.admin.br.kit_clear"),
+				b -> send(Action.BR_KIT, 0, "")).bounds(left() + 202, y + 28, 98, 20).style(MayhemButton.Style.DANGER).build();
+		clearKit.active = lobby;
+		addRenderableWidget(clearKit);
+		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.apply"), b -> apply())
+				.style(MayhemButton.Style.PRIMARY).bounds(left(), y + 52, 148, 20).build());
+		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.revert"), b -> {
+			resetDrafts(state);
+			rebuildWidgets();
+		}).bounds(left() + 152, y + 52, 148, 20).build());
+	}
+
+	/** 내장 프리셋(@이름)은 번역된 이름으로 보인다. */
+	private static Component presetLabel(String name) {
+		return com.mayhem.game.Presets.builtIn(name)
+				? Component.translatable("mayhem.preset.builtin." + name.substring(1)) : Component.literal(name);
 	}
 
 	private void initClear() {
@@ -604,7 +686,7 @@ public class AdminScreen extends Screen {
 							num("br.phases"), num("br.wait_seconds"), num("br.shrink_seconds"), num("br.peace_seconds"),
 							Float.parseFloat(drafts.get("br.damage_per_block").trim()), num("br.kill_xp"),
 							num("br.phase_xp"), num("br.respawn_invuln_seconds"), blockDimensionsDraft,
-							rosterVisibilityDraft),
+							rosterVisibilityDraft, brOptions(), brFragments()),
 					new FragmentRules(num("fragment.iron"), num("fragment.gold"), num("fragment.diamond")));
 			if (settings.battleRoyale().borderEnd() >= settings.battleRoyale().borderStart()) {
 				error("mayhem.admin.error.br_border");
@@ -621,6 +703,19 @@ public class AdminScreen extends Screen {
 		} catch (NumberFormatException e) {
 			error("mayhem.admin.error.number");
 		}
+	}
+
+	private com.mayhem.game.BrOptions brOptions() {
+		com.mayhem.game.BrOptions base = state.settings().battleRoyale().options();
+		return new com.mayhem.game.BrOptions(num("br.respawn_delay_seconds"), randomSpawnDraft, useCenterDraft,
+				base.centerSet(), base.centerX(), base.centerZ(), num("br.team_size"), num("br.disconnect_seconds"),
+				finalGlowDraft);
+	}
+
+	private com.mayhem.game.BrFragments brFragments() {
+		return new com.mayhem.game.BrFragments(num("br.frag.kill"), num("br.frag.steal_percent"), killTokenDraft,
+				num("br.frag.assist"), num("br.frag.interval_seconds"), num("br.frag.interval_amount"), num("br.frag.supply"),
+				num("br.frag.phase"), num("br.frag.chest_percent"), num("br.frag.mob_percent"));
 	}
 
 	private int num(String key) {
@@ -669,11 +764,19 @@ public class AdminScreen extends Screen {
 					if (state.phase() != GamePhase.LOBBY) {
 						graphics.text(font, Component.translatable("mayhem.admin.settings.locked"), left(), 56, 0xFFFFCC33);
 					}
-					graphics.text(font, Component.translatable("mayhem.admin.settings.preset"), left(), 120, 0xFFBFC3CC);
+					graphics.text(font, Component.translatable("mayhem.admin.settings.preset"), left(), 144, 0xFFBFC3CC);
 				}
 			}
-			case AUGMENT, MONSTER, BATTLE_ROYALE -> {
-				if (tab == Tab.BATTLE_ROYALE && state.phase() != GamePhase.LOBBY) {
+			case AUGMENT, MONSTER, BATTLE_ROYALE, BR_RULES -> {
+				if (tab == Tab.BR_RULES) {
+					var options = state.settings().battleRoyale().options();
+					Component center = options.centerSet()
+							? Component.translatable("mayhem.admin.br.center", options.centerX(), options.centerZ())
+							: Component.translatable("mayhem.admin.br.center_none");
+					graphics.text(font, Component.translatable("mayhem.admin.br.status", center, state.match().kitSize()),
+							left(), height - 46, 0xFFBFC3CC);
+				}
+				if ((tab == Tab.BATTLE_ROYALE || tab == Tab.BR_RULES) && state.phase() != GamePhase.LOBBY) {
 					graphics.centeredText(font, Component.translatable("mayhem.admin.br.locked"), width / 2, 46, 0xFFFFCC33);
 				}
 				int[] rows = new int[2];

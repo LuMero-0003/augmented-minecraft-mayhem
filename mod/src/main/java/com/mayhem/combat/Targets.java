@@ -27,10 +27,11 @@ public final class Targets {
 		}
 		boolean pvp = ClearService.pvpNow(attacker.level().getServer());
 		if (e instanceof Player other) {
-			return !other.isCreative() && pvp;
+			return !other.isCreative() && pvp && !com.mayhem.game.BrTeams.teammates(attacker, other);
 		}
 		UUID owner = TamerBonus.owner(e);
-		if (owner != null && (owner.equals(attacker.getUUID()) || !pvp)) {
+		if (owner != null && (owner.equals(attacker.getUUID()) || !pvp
+				|| com.mayhem.game.BrTeams.teammates(attacker.getUUID(), owner, attacker.level().getServer()))) {
 			return false;
 		}
 		return true;

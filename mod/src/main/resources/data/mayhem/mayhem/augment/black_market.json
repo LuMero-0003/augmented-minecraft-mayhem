@@ -1,0 +1,20 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "merchant"
+  ],
+  "icon": "minecraft:emerald",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:br_steal_bonus",
+      "amount": 0.15
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:shop_discount",
+      "amount": 0.1
+    }
+  ]
+}

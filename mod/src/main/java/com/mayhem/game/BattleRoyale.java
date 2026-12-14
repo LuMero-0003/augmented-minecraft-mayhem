@@ -55,12 +55,21 @@ public final class BattleRoyale {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			LAST_SENT.remove(handler.player.getUUID());
 			onJoin(handler.player);
+			BrRespawn.onJoin(handler.player);
 		});
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> LAST_SENT.remove(handler.player.getUUID()));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			LAST_SENT.remove(handler.player.getUUID());
+			BrRespawn.onDisconnect(handler.player);
+		});
+		BrRewards.register();
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			BrBorder.tickOpen(server);
 			if (server.getTickCount() % 20 == 0) {
 				announcePeaceEnd(server);
 				tickBorder(server);
+				BrBorder.tickSecond(server);
+				BrRespawn.tickSecond(server);
+				BrRewards.tickSecond(server);
 				syncAll(server);
 			}
 		});
@@ -129,13 +138,19 @@ public final class BattleRoyale {
 						border.getDamagePerBlock()));
 
 		RandomSource random = level.getRandom();
-		BlockPos spawn = level.getRespawnData().pos();
-		double offset = (settings.borderStart() - settings.borderEnd()) / 4.0;
-		double centerX = spawn.getX() + 0.5 + (random.nextDouble() * 2 - 1) * offset;
-		double centerZ = spawn.getZ() + 0.5 + (random.nextDouble() * 2 - 1) * offset;
+		BrRespawn.reset();
+		BrRewards.reset();
+		BrBorder.reset();
+		// 첫 자기장 중앙: 지정 중앙 또는 지난 판과 겹치지 않는 무작위(2026-12-14). 테스트(scatter=false)는 스폰 그대로
+		double[] center = scatter ? BrArena.pickCenter(server, settings, random)
+				: new double[] {level.getRespawnData().pos().getX() + 0.5, level.getRespawnData().pos().getZ() + 0.5};
+		double centerX = center[0];
+		double centerZ = center[1];
 		border.setCenter(centerX, centerZ);
 		border.setSize(settings.borderStart());
-		border.setDamagePerBlock(settings.damagePerBlock());
+		// 경계 피해는 BrBorder가 1초마다 직접 준다(바닐라 피해·완충 거리 없음)
+		border.setDamagePerBlock(0);
+		OpenBorder.setOpen(border, true);
 
 		Map<String, Integer> lives = new HashMap<>();
 		Map<String, String> names = new HashMap<>();
@@ -143,20 +158,20 @@ public final class BattleRoyale {
 			lives.put(player.getStringUUID(), settings.lives());
 			names.put(player.getStringUUID(), player.getPlainTextName());
 		}
-		state.setBattleRoyaleRun(new BattleRoyaleRun(lives, names, 0, centerX, centerZ, Optional.of(backup)));
+		BattleRoyaleRun run = new BattleRoyaleRun(lives, names, 0, centerX, centerZ, Optional.of(backup),
+				BrTeams.assign(players, settings.options().teamSize(), random));
+		state.setBattleRoyaleRun(run);
+		BrTeams.apply(server, run);
 
-		double minDistance = Math.min(64, settings.borderStart() / (2.0 * Math.sqrt(Math.max(1, players.size()))));
-		List<BlockPos> used = new ArrayList<>();
 		for (ServerPlayer player : players) {
 			player.setGameMode(GameType.SURVIVAL);
 			player.setHealth(player.getMaxHealth());
-			if (!scatter) {
-				continue;
-			}
-			BlockPos pos = randomSurface(level, centerX, centerZ, settings.borderStart() / 2.0 - 16, used, minDistance);
-			used.add(pos);
-			teleport(player, level, pos);
 		}
+		if (scatter) {
+			BrArena.place(level, settings, run, players, centerX, centerZ);
+			BrArena.remember(server, centerX, centerZ, settings.borderStart());
+		}
+		BrArena.giveKit(server, players);
 		Mayhem.LOGGER.info("Battle royale started: {} players, border {} -> {} at ({}, {})", players.size(),
 				settings.borderStart(), settings.borderEnd(), Math.round(centerX), Math.round(centerZ));
 		syncAll(server);
@@ -178,6 +193,11 @@ public final class BattleRoyale {
 			}
 		}
 		state.setBattleRoyaleRun(BattleRoyaleRun.EMPTY);
+		BrTeams.clear(server);
+		BrRespawn.reset();
+		BrRewards.reset();
+		BrBorder.reset();
+		OpenBorder.setOpen(server.overworld().getWorldBorder(), false);
 		syncAll(server);
 	}
 
@@ -226,8 +246,8 @@ public final class BattleRoyale {
 		WorldBorder border = level.getWorldBorder();
 		double from = next == 0 ? settings.borderStart() : settings.sizeAfter(next - 1);
 		border.lerpSizeBetween(from, settings.sizeAfter(next), settings.shrinkSeconds() * 20L, level.getGameTime());
-		border.setDamagePerBlock(settings.damagePerBlock() * (next + 1));
 		state.setBattleRoyaleRun(run.withShrinksStarted(next + 1));
+		BrRewards.onShrink(server, next, settings.sizeAfter(next));
 		Mayhem.LOGGER.info("Battle royale border shrink {}/{}: {} -> {}", next + 1, settings.phases(), from,
 				settings.sizeAfter(next));
 		server.getPlayerList().broadcastSystemMessage(Component.translatable("mayhem.br.shrink", next + 1,
@@ -256,13 +276,25 @@ public final class BattleRoyale {
 		if (!isRunning(state) || run.livesOf(uuid) <= 0) {
 			return;
 		}
-		if (com.mayhem.pet.TamerBonus.creditedPlayer(victim.level().getServer(), source.getEntity()) instanceof ServerPlayer killer
-				&& killer != victim) {
+		BrRespawn.onDeath(victim);
+		ServerPlayer killer = com.mayhem.pet.TamerBonus.creditedPlayer(server, source.getEntity()) instanceof ServerPlayer p
+				&& p != victim ? p : null;
+		if (killer == null && victim.getKillCredit() instanceof ServerPlayer credited && credited != victim) {
+			killer = credited;
+		}
+		if (killer != null) {
 			AugmentService.earnXp(killer, state.battleRoyaleSettings().killXp());
 		}
-		int left = run.livesOf(uuid) - 1;
+		// 평화 시간 사망(몬스터·실수)은 목숨이 줄지 않는다(부활 대기만, 2026-12-14)
+		boolean peace = !pvpAllowed(state);
+		int left = peace ? run.livesOf(uuid) : run.livesOf(uuid) - 1;
 		run = run.withLives(uuid, left);
 		state.setBattleRoyaleRun(run);
+		BrRewards.onPlayerKilled(server, victim, killer, left);
+		if (peace) {
+			victim.sendSystemMessage(Component.translatable("mayhem.br.peace_death"));
+			return;
+		}
 		if (left > 0) {
 			victim.sendSystemMessage(Component.translatable("mayhem.br.lives_left", left));
 			return;
@@ -277,14 +309,25 @@ public final class BattleRoyale {
 	static void checkWinner(MinecraftServer server) {
 		GameState state = GameState.get(server);
 		BattleRoyaleRun run = state.battleRoyaleRun();
-		if (!isRunning(state) || run.aliveCount() > 1) {
+		if (!isRunning(state) || run.aliveTeams() > 1) {
 			return;
 		}
-		Optional<String> winner = run.lives().entrySet().stream().filter(e -> e.getValue() > 0)
-				.map(e -> run.names().getOrDefault(e.getKey(), e.getKey())).findFirst();
-		winner.ifPresent(state::addWinner);
-		ClearService.finish(server, winner.map(name -> Component.translatable("mayhem.br.winner", name))
-				.orElse(Component.translatable("mayhem.br.no_winner")));
+		List<String> alive = run.lives().entrySet().stream().filter(e -> e.getValue() > 0).map(Map.Entry::getKey).toList();
+		if (alive.isEmpty()) {
+			ClearService.finish(server, Component.translatable("mayhem.br.no_winner"));
+			return;
+		}
+		// 팀전: 우승 팀 전원(탈락한 팀원 포함)
+		List<String> winners = run.teamGame()
+				? run.teams().entrySet().stream().filter(e -> e.getValue().equals(run.teams().get(alive.getFirst())))
+						.map(Map.Entry::getKey).toList()
+				: alive;
+		List<String> names = winners.stream().map(id -> run.names().getOrDefault(id, id)).toList();
+		names.forEach(state::addWinner);
+		ClearService.finish(server, run.teamGame()
+				? Component.translatable("mayhem.br.team_winner", BrTeams.teamName(run.teams().get(alive.getFirst())),
+						String.join(", ", names))
+				: Component.translatable("mayhem.br.winner", names.getFirst()));
 	}
 
 	private static void afterRespawn(ServerPlayer player) {
@@ -298,7 +341,7 @@ public final class BattleRoyale {
 			return;
 		}
 		if (state.phase() == GamePhase.RUNNING) {
-			respawnInsideBorder(player, state.battleRoyaleSettings());
+			BrRespawn.onRespawn(player, state.battleRoyaleSettings());
 		}
 	}
 
@@ -357,7 +400,7 @@ public final class BattleRoyale {
 		return fallback;
 	}
 
-	private static void teleport(ServerPlayer player, ServerLevel level, BlockPos pos) {
+	static void teleport(ServerPlayer player, ServerLevel level, BlockPos pos) {
 		player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, Set.of(), player.getYRot(),
 				player.getXRot(), true);
 		player.fallDistance = 0;

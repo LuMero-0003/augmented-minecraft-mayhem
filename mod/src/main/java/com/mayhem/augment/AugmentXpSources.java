@@ -67,6 +67,7 @@ public final class AugmentXpSources {
 			double bonus = (1 + ModAttributes.value(player, ModAttributes.MOB_XP_BONUS))
 					* com.mayhem.game.StartEffects.monsterScale(player.level().getServer());
 			AugmentService.earnXp(player, (int) Math.round(com.mayhem.combat.Hunter.bossMultiplier(player, mob) * xp * bonus));
+			com.mayhem.game.BrRewards.onMobKilled(player, mob);
 			}
 		});
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {

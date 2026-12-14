@@ -28,7 +28,8 @@ public final class Targeting {
 	/** 스킬 id → (반경, 최대 거리) */
 	private static final Map<String, float[]> TARGETED = Map.of(
 			"blizzard", new float[] {(float) com.mayhem.combat.Frost.BLIZZARD_RADIUS, (float) com.mayhem.combat.Frost.BLIZZARD_RANGE},
-			"gravity_well", new float[] {(float) ExtraSkills.GRAVITY_RADIUS, (float) ExtraSkills.GRAVITY_RANGE});
+			"gravity_well", new float[] {(float) ExtraSkills.GRAVITY_RADIUS, (float) ExtraSkills.GRAVITY_RANGE},
+			"vine_snare", new float[] {(float) VineSnare.RADIUS, (float) VineSnare.RANGE});
 
 	private record Aim(Identifier augment, ActiveEffect effect, float scale, int expires) {
 	}

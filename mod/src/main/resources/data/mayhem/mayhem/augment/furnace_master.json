@@ -1,4 +1,5 @@
 {
+  "mode": "survival",
   "tier": "iron",
   "icon": "mayhem:augment_icon/furnace_master",
   "effects": [

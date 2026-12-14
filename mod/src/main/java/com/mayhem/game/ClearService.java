@@ -80,7 +80,8 @@ public final class ClearService {
 		if (state.phase() != GamePhase.RUNNING) {
 			return true;
 		}
-		return state.battleRoyale() ? BattleRoyale.pvpAllowed(state) : state.clearSettings().pvp();
+		return state.battleRoyale() ? BattleRoyale.pvpAllowed(state) && !BrTeams.teammates(attacker, victim)
+				: state.clearSettings().pvp();
 	}
 
 	static void onKill(ServerPlayer player, LivingEntity killed) {

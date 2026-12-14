@@ -76,6 +76,7 @@ public final class Skills {
 			Map.entry("thrill", ExtraSkills::thrill),
 			Map.entry("kill_heal", ExtraSkills::killHeal),
 			Map.entry("gravity_well", ExtraSkills::gravityWell),
+			Map.entry("vine_snare", VineSnare::cast),
 			Map.entry("time_slow", com.mayhem.combat.TimeWarp::timeSlow),
 			Map.entry("sandevistan", com.mayhem.combat.TimeWarp::sandevistan),
 			// 2026-12-14 편집기 반영

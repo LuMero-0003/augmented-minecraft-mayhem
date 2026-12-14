@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "wanderer"
+  ],
+  "icon": "minecraft:spyglass",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:br_supply_hint",
+      "amount": 2
+    }
+  ]
+}

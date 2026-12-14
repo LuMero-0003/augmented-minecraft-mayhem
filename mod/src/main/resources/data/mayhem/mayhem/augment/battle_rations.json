@@ -1,0 +1,16 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "farmer",
+    "gourmet"
+  ],
+  "icon": "minecraft:golden_carrot",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:br_shrink_food",
+      "amount": 4
+    }
+  ]
+}

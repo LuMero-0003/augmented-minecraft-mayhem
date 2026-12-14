@@ -1,0 +1,22 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "farmer"
+  ],
+  "icon": "minecraft:grass_block",
+  "effects": [
+    {
+      "type": "mob_effect",
+      "effect": "minecraft:regeneration",
+      "when": "on_soil"
+    },
+    {
+      "type": "scaled_attribute",
+      "attribute": "minecraft:armor",
+      "amount": 3,
+      "operation": "add_value",
+      "source": "on_soil"
+    }
+  ]
+}

@@ -32,6 +32,7 @@ public abstract class LootTableFillMixin {
 		if (params.contextMap().get(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY)
 				instanceof net.minecraft.server.level.ServerPlayer player) {
 			com.mayhem.augment.AugmentXpSources.onLootContainerOpened(player, randomSequence.orElse(null));
+			com.mayhem.game.BrRewards.onLootOpened(player, container);
 		}
 	}
 }

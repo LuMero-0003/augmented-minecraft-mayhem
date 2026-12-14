@@ -1,0 +1,8 @@
+{
+  "battle_royale": false,
+  "xp_rules": { "start_tokens": 10, "multiplier_percent": 150 },
+  "monster_rules": { "first_threshold": 3, "min_interval_ticks": 6000, "floor_ticks": 18000 },
+  "clear": { "mode": "solo", "end_on_first_winner": false, "pvp": true, "conditions": [] },
+  "minimap": true,
+  "start_effect_count": 3
+}

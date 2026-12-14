@@ -33,7 +33,8 @@ public final class Presets {
 	public static final Pattern NAME = Pattern.compile("[a-z0-9_-]{1,32}");
 
 	public record Preset(boolean battleRoyale, TierWeights tierWeights, XpRules xpRules, MonsterRules monsterRules,
-			BattleRoyaleSettings battleRoyaleSettings, FragmentRules fragmentRules, ClearSettings clear) {
+			BattleRoyaleSettings battleRoyaleSettings, FragmentRules fragmentRules, ClearSettings clear,
+			List<net.minecraft.world.item.ItemStack> kit, Optional<Boolean> minimap, Optional<Integer> startEffectCount) {
 		public static final Codec<Preset> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 				Codec.BOOL.optionalFieldOf("battle_royale", false).forGetter(Preset::battleRoyale),
 				TierWeights.CODEC.optionalFieldOf("tier_weights", TierWeights.DEFAULT).forGetter(Preset::tierWeights),
@@ -42,12 +43,19 @@ public final class Presets {
 				BattleRoyaleSettings.CODEC.optionalFieldOf("battle_royale_settings", BattleRoyaleSettings.DEFAULT)
 						.forGetter(Preset::battleRoyaleSettings),
 				FragmentRules.CODEC.optionalFieldOf("fragment_rules", FragmentRules.DEFAULT).forGetter(Preset::fragmentRules),
-				ClearSettings.CODEC.optionalFieldOf("clear", ClearSettings.DEFAULT).forGetter(Preset::clear)
+				ClearSettings.CODEC.optionalFieldOf("clear", ClearSettings.DEFAULT).forGetter(Preset::clear),
+				// 2026-12-14: 배틀로얄 기본템·미니맵·시작 효과 동시 개수(없으면 그대로 둔다: 기본템은 비움)
+				net.minecraft.world.item.ItemStack.CODEC.listOf().optionalFieldOf("kit", List.of()).forGetter(Preset::kit),
+				Codec.BOOL.optionalFieldOf("minimap").forGetter(Preset::minimap),
+				Codec.intRange(StartEffects.MIN_COUNT, StartEffects.MAX_COUNT).optionalFieldOf("start_effect_count")
+						.forGetter(Preset::startEffectCount)
 		).apply(instance, Preset::new));
 
-		public static Preset of(GameState state) {
+		public static Preset of(MinecraftServer server) {
+			GameState state = GameState.get(server);
 			return new Preset(state.battleRoyale(), state.tierWeights(), state.xpRules(), state.monsterRules(),
-					state.battleRoyaleSettings(), state.fragmentRules(), state.clearSettings());
+					state.battleRoyaleSettings(), state.fragmentRules(), state.clearSettings(), MatchSettings.get(server).kit(),
+					Optional.of(MatchSettings.get(server).minimap()), Optional.of(StartEffects.data(server).count()));
 		}
 
 		public AdminSettings settings() {
@@ -79,24 +87,38 @@ public final class Presets {
 		return name != null && NAME.matcher(name).matches();
 	}
 
+	/** 모드에 들어 있는 읽기 전용 프리셋(2026-12-14). 이름 앞에 {@link #BUILT_IN_PREFIX}를 붙여 부른다. */
+	public static final List<String> BUILT_IN = List.of("arena", "classic", "sudden_death", "chaos", "speedrun");
+	public static final String BUILT_IN_PREFIX = "@";
+
+	public static boolean builtIn(String name) {
+		return name != null && name.startsWith(BUILT_IN_PREFIX) && BUILT_IN.contains(name.substring(1));
+	}
+
+	/** 내장 프리셋(@이름) 다음에 저장된 프리셋. */
 	public static List<String> list() {
+		List<String> result = new java.util.ArrayList<>(BUILT_IN.stream().map(n -> BUILT_IN_PREFIX + n).toList());
 		if (!Files.isDirectory(dir)) {
-			return List.of();
+			return result;
 		}
 		try (Stream<Path> files = Files.list(dir)) {
-			return files.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".json"))
-					.map(n -> n.substring(0, n.length() - 5)).filter(Presets::validName).sorted().toList();
+			result.addAll(files.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".json"))
+					.map(n -> n.substring(0, n.length() - 5)).filter(Presets::validName).sorted().toList());
 		} catch (IOException e) {
 			Mayhem.LOGGER.warn("Could not list presets in {}", dir, e);
-			return List.of();
 		}
+		return result;
+	}
+
+	private static com.mojang.serialization.DynamicOps<com.google.gson.JsonElement> ops(MinecraftServer server) {
+		return server.registryAccess().createSerializationContext(JsonOps.INSTANCE);
 	}
 
 	public static Result save(MinecraftServer server, String name) {
 		if (!validName(name)) {
 			return Result.INVALID_NAME;
 		}
-		var json = Preset.CODEC.encodeStart(JsonOps.INSTANCE, Preset.of(GameState.get(server))).getOrThrow();
+		var json = Preset.CODEC.encodeStart(ops(server), Preset.of(server)).getOrThrow();
 		try {
 			Files.createDirectories(dir);
 			Files.writeString(dir.resolve(name + ".json"), new GsonBuilder().setPrettyPrinting().create().toJson(json),
@@ -108,13 +130,24 @@ public final class Presets {
 		}
 	}
 
-	public static Optional<Preset> read(String name) {
-		Path file = dir.resolve(name + ".json");
-		if (!validName(name) || !Files.isRegularFile(file)) {
-			return Optional.empty();
-		}
+	public static Optional<Preset> read(MinecraftServer server, String name) {
 		try {
-			return Preset.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)))
+			String text;
+			if (builtIn(name)) {
+				try (var in = Presets.class.getResourceAsStream("/mayhem/presets/" + name.substring(1) + ".json")) {
+					if (in == null) {
+						return Optional.empty();
+					}
+					text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+				}
+			} else {
+				Path file = dir.resolve(name + ".json");
+				if (!validName(name) || !Files.isRegularFile(file)) {
+					return Optional.empty();
+				}
+				text = Files.readString(file, StandardCharsets.UTF_8);
+			}
+			return Preset.CODEC.parse(ops(server), JsonParser.parseString(text))
 					.resultOrPartial(error -> Mayhem.LOGGER.warn("Invalid preset {}: {}", name, error));
 		} catch (IOException | RuntimeException e) {
 			Mayhem.LOGGER.warn("Could not read preset {}", name, e);
@@ -146,16 +179,16 @@ public final class Presets {
 
 	/** 대기실에서만 전체를 바꾼다. 하나라도 범위를 벗어나면 아무것도 바꾸지 않는다. */
 	public static Result load(MinecraftServer server, String name) {
-		if (!validName(name)) {
+		if (!validName(name) && !builtIn(name)) {
 			return Result.INVALID_NAME;
 		}
 		GameState state = GameState.get(server);
 		if (!state.isConfigurable()) {
 			return Result.LOCKED;
 		}
-		Optional<Preset> preset = read(name);
+		Optional<Preset> preset = read(server, name);
 		if (preset.isEmpty()) {
-			return Files.isRegularFile(dir.resolve(name + ".json")) ? Result.INVALID : Result.NOT_FOUND;
+			return builtIn(name) || Files.isRegularFile(dir.resolve(name + ".json")) ? Result.INVALID : Result.NOT_FOUND;
 		}
 		Preset p = preset.get();
 		if (!p.settings().isValid() || !p.clear().isValid(server)) {
@@ -168,7 +201,11 @@ public final class Presets {
 		state.setBattleRoyaleSettings(p.battleRoyaleSettings());
 		state.setFragmentRules(p.fragmentRules());
 		state.setClearSettings(p.clear());
+		MatchSettings.get(server).setKit(p.kit());
+		p.minimap().ifPresent(on -> MatchSettings.get(server).setMinimap(on));
+		p.startEffectCount().ifPresent(count -> StartEffects.setCount(server, count));
 		com.mayhem.augment.AugmentService.reapplyAll(server);
+		Minimap.syncAll(server);
 		return Result.OK;
 	}
 }

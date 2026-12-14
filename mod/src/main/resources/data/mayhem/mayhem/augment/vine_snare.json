@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "farmer"
+  ],
+  "icon": "minecraft:vine",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "vine_snare",
+      "cooldown": 400
+    }
+  ]
+}

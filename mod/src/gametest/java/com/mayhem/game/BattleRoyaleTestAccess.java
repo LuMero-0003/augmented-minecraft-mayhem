@@ -23,4 +23,7 @@ public final class BattleRoyaleTestAccess {
 	public static void tickBorder(MinecraftServer server) {
 		BattleRoyale.tickBorder(server);
 	}
+	public static List<StartEffects.Effect> chooseStartEffects(MinecraftServer server) {
+		return StartEffects.choose(server);
+	}
 }

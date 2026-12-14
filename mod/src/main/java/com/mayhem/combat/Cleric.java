@@ -68,8 +68,9 @@ public final class Cleric {
 			return true;
 		}
 		boolean battleRoyale = GameState.get(player.level().getServer()).battleRoyale();
+		// 2026-12-14: 배틀로얄 팀전에서는 팀원과 팀원의 동물도 아군
 		if (entity instanceof Player other) {
-			return !battleRoyale && !other.isSpectator();
+			return !other.isSpectator() && (!battleRoyale || com.mayhem.game.BrTeams.teammates(player, other));
 		}
 		UUID owner = TamerBonus.owner(entity);
 		if (owner == null) {
@@ -78,7 +79,8 @@ public final class Cleric {
 		if (owner.equals(player.getUUID())) {
 			return true;
 		}
-		return !battleRoyale && player.level().getServer().getPlayerList().getPlayer(owner) != null;
+		return player.level().getServer().getPlayerList().getPlayer(owner) != null
+				&& (!battleRoyale || com.mayhem.game.BrTeams.teammates(player.getUUID(), owner, player.level().getServer()));
 	}
 
 	public static List<LivingEntity> allies(ServerPlayer player, double radius) {

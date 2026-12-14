@@ -31,7 +31,8 @@
 			"com.mayhem.test.XpSourceGameTests",
 			"com.mayhem.test.PlaytestFixGameTests",
 			"com.mayhem.test.CombatSystemsGameTests",
-			"com.mayhem.test.EditorFixGameTests"
+			"com.mayhem.test.EditorFixGameTests",
+			"com.mayhem.test.BrOverhaulGameTests"
 		]
 	},
 	"depends": {
