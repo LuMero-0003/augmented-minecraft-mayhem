@@ -1,6 +1,6 @@
 {
 	"tier": "iron",
-	"group": "mayhem:zombie",
+	"group": "mayhem:undead",
 	"weight": 15,
 	"effects": [ { "type": "attribute", "attribute": "minecraft:attack_damage", "amount": 2 } ]
 }

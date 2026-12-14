@@ -1,6 +1,6 @@
 {
 	"tier": "iron",
-	"group": "mayhem:creeper",
+	"group": "mayhem:creature",
 	"weight": 15,
 	"effects": [ { "type": "attribute", "attribute": "minecraft:movement_speed", "amount": 0.25, "operation": "add_multiplied_base" } ]
 }

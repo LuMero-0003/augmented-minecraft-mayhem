@@ -1,6 +1,6 @@
 {
 	"tier": "iron",
-	"group": "mayhem:spider",
+	"group": "mayhem:creature",
 	"weight": 15,
 	"effects": [ { "type": "attribute", "attribute": "minecraft:movement_speed", "amount": 0.2, "operation": "add_multiplied_base" } ]
 }

@@ -1,6 +1,6 @@
 {
 	"tier": "diamond",
-	"group": "mayhem:creeper",
+	"group": "mayhem:creature",
 	"weight": 10,
 	"effects": [ { "type": "attribute", "attribute": "minecraft:armor", "amount": 10 } ]
 }

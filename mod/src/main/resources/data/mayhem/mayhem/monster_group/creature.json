@@ -1,0 +1,4 @@
+{
+  "entities": ["minecraft:spider", "minecraft:cave_spider", "minecraft:creeper", "minecraft:enderman", "minecraft:endermite", "minecraft:shulker", "minecraft:silverfish", "minecraft:slime"],
+  "order": 12
+}

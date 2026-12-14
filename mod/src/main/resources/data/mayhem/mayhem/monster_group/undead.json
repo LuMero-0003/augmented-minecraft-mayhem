@@ -1,0 +1,4 @@
+{
+  "entities": ["#minecraft:zombies", "#minecraft:skeletons"],
+  "order": 10
+}

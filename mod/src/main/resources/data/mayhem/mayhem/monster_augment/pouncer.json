@@ -1,6 +1,6 @@
 {
 	"tier": "gold",
-	"group": "mayhem:spider",
+	"group": "mayhem:creature",
 	"weight": 10,
 	"effects": [ { "type": "active", "skill": "pounce", "cooldown": 100 } ]
 }

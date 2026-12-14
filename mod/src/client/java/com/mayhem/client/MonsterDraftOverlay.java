@@ -8,7 +8,6 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
-import java.util.Map;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -16,9 +15,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 /**
  * 몬스터 진영 뽑기 연출(S2C monster_draft). 왼쪽 가운데 패널에 카드가 놓이고 강조가 카드 사이를 오가다 멈추면,
@@ -36,12 +32,6 @@ public final class MonsterDraftOverlay implements HudElement {
 	static final float PANEL_HEIGHT = 0.33F;
 	static final float PANEL_WIDTH = 0.23F;
 	private static final long TICK_MS = 50;
-
-	/** 그룹 머리 아이콘(표시용). 없으면 썩은 살점. */
-	private static final Map<String, Item> GROUP_ICONS = Map.of(
-			"all", Items.ROTTEN_FLESH, "zombie", Items.ZOMBIE_HEAD, "skeleton", Items.SKELETON_SKULL,
-			"spider", Items.SPIDER_EYE, "creeper", Items.CREEPER_HEAD, "enderman", Items.ENDER_PEARL,
-			"nether", Items.WITHER_SKELETON_SKULL, "illager", Items.CROSSBOW);
 
 	private static final Deque<MonsterDraftPayload> QUEUE = new ArrayDeque<>();
 	private static MonsterDraftPayload current;
@@ -114,10 +104,8 @@ public final class MonsterDraftOverlay implements HudElement {
 				MayhemUi.withAlpha(MayhemUi.EDGE_DARK, (int) (0x80 * alpha)));
 		int pad = Math.max(4, pw / 40);
 		int headH = Math.max(18, ph * 18 / 100);
-		if (alpha > 0.4F) {
-			graphics.fakeItem(new ItemStack(GROUP_ICONS.getOrDefault(draft.group().getPath(), Items.ROTTEN_FLESH)),
-					px + pad, py + pad + (headH - 16) / 2);
-		}
+		com.mayhem.client.ui.MonsterFaces.draw(graphics, draft.group(), px + pad, py + pad + (headH - 16) / 2, 16,
+				MayhemUi.withAlpha(0xFFFFFFFF, (int) (255 * alpha)));
 		int textX = px + pad + 20;
 		graphics.text(font, Component.translatable("mayhem.monster.draft.title", groupName(draft.group())),
 				textX, py + pad + 1, color(MayhemUi.DANGER, alpha));

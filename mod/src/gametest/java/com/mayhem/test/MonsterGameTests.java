@@ -33,12 +33,13 @@ public class MonsterGameTests {
 	@GameTest
 	public void groupsResolve(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
-		check(helper, MonsterGroup.groupOf(server, EntityTypes.HUSK).equals(Optional.of(Mayhem.id("zombie"))), "husk -> zombie");
-		check(helper, MonsterGroup.groupOf(server, EntityTypes.STRAY).equals(Optional.of(Mayhem.id("skeleton"))), "stray -> skeleton");
-		check(helper, MonsterGroup.groupOf(server, EntityTypes.CAVE_SPIDER).equals(Optional.of(Mayhem.id("spider"))),
-				"cave spider -> spider");
+		check(helper, MonsterGroup.groupOf(server, EntityTypes.HUSK).equals(Optional.of(Mayhem.id("undead"))), "husk -> undead");
+		check(helper, MonsterGroup.groupOf(server, EntityTypes.STRAY).equals(Optional.of(Mayhem.id("undead"))), "stray -> undead");
+		check(helper, MonsterGroup.groupOf(server, EntityTypes.CAVE_SPIDER).equals(Optional.of(Mayhem.id("creature"))),
+				"cave spider -> creature");
+		check(helper, MonsterGroup.groupOf(server, EntityTypes.CREEPER).equals(Optional.of(Mayhem.id("creature"))), "creeper -> creature");
 		check(helper, MonsterGroup.groupOf(server, EntityTypes.ZOMBIFIED_PIGLIN).equals(Optional.of(Mayhem.id("nether"))),
-				"zombified piglin -> nether (order wins over zombie)");
+				"zombified piglin -> nether (order wins over undead)");
 		check(helper, MonsterGroup.groupOf(server, EntityTypes.PIG).isEmpty(), "pig has no group");
 		var groups = MonsterGroup.lookup(server);
 		Map<Identifier, Long> perGroup = MonsterAugments.lookup(server).listElements()
@@ -58,7 +59,7 @@ public class MonsterGameTests {
 		MinecraftServer server = helper.getLevel().getServer();
 		MonsterFaction faction = MonsterFaction.get(server);
 		int before = faction.version();
-		Identifier zombie = Mayhem.id("zombie");
+		Identifier zombie = Mayhem.id("undead");
 		faction.addOwned(zombie, Mayhem.id("grave_strength"));
 		faction.addForge(zombie);
 		faction.seal(zombie, Mayhem.id("relentless"));
@@ -78,13 +79,13 @@ public class MonsterGameTests {
 		MinecraftServer server = helper.getLevel().getServer();
 		GameState state = GameState.get(server);
 		MonsterFaction faction = MonsterFaction.get(server);
-		faction.addOwned(Mayhem.id("zombie"), Mayhem.id("grave_strength"));
-		faction.seal(Mayhem.id("zombie"), Mayhem.id("relentless"));
+		faction.addOwned(Mayhem.id("undead"), Mayhem.id("grave_strength"));
+		faction.seal(Mayhem.id("undead"), Mayhem.id("relentless"));
 		faction.recordRound(100, 5);
 		state.reset();
 		state.start();
 		MonsterFaction fresh = MonsterFaction.get(server);
-		check(helper, fresh.owned(Mayhem.id("zombie")).isEmpty() && fresh.sealed(Mayhem.id("zombie")).isEmpty()
+		check(helper, fresh.owned(Mayhem.id("undead")).isEmpty() && fresh.sealed(Mayhem.id("undead")).isEmpty()
 				&& fresh.rounds() == 0 && fresh.nextThreshold() == state.monsterRules().firstThreshold(), "new game clears faction");
 		state.reset();
 		helper.succeed();
@@ -119,7 +120,7 @@ public class MonsterGameTests {
 	public void exhaustedGroupForges(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
 		MonsterFaction faction = freshFaction(server);
-		Identifier creeper = Mayhem.id("creeper");
+		Identifier creeper = Mayhem.id("creature");
 		augmentsOf(server, creeper).forEach(id -> faction.addOwned(creeper, id));
 		MonsterDraft.Result result = MonsterDraft.drawRound(server).stream().filter(r -> r.group().equals(creeper))
 				.findFirst().orElseThrow();
@@ -131,7 +132,7 @@ public class MonsterGameTests {
 	public void sealedNeverDrawn(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
 		MonsterFaction faction = freshFaction(server);
-		Identifier zombie = Mayhem.id("zombie");
+		Identifier zombie = Mayhem.id("undead");
 		List<Identifier> all = augmentsOf(server, zombie);
 		all.subList(1, all.size()).forEach(id -> faction.seal(zombie, id));
 		MonsterDraft.drawRound(server);
@@ -168,7 +169,7 @@ public class MonsterGameTests {
 				&& spawned.getMaxHealth() == 26 && spawned.getHealth() == 26, "spawned mob gets faction augments, max " + spawned.getMaxHealth());
 
 		// 이미 있던 몹도 뽑기 뒤 바로 반영
-		faction.addOwned(Mayhem.id("zombie"), Mayhem.id("grave_strength"));
+		faction.addOwned(Mayhem.id("undead"), Mayhem.id("grave_strength"));
 		MonsterFactionApply.syncLoaded(server);
 		check(helper, spawned.getAttributeValue(attack) == 5, "live mob updates, attack " + spawned.getAttributeValue(attack));
 
@@ -228,16 +229,15 @@ public class MonsterGameTests {
 		MinecraftServer server = helper.getLevel().getServer();
 		GameState state = running(server);
 		MonsterFaction faction = freshFaction(server);
-		Identifier zombie = Mayhem.id("zombie");
+		Identifier zombie = Mayhem.id("undead");
 		List<Identifier> pool = augmentsOf(server, zombie);
-		check(helper, pool.size() == 3, "zombie group has 3 augments, got " + pool);
+		check(helper, pool.size() >= 3, "undead group has 3+ augments, got " + pool);
 		Elites.Elite elite = Elites.compose(server, zombie, helper.getLevel().getRandom());
 		check(helper, elite.extra().size() == 2 && pool.containsAll(elite.extra()) && elite.forgeExtra() == 0,
 				"two unowned extras " + elite);
-		faction.addOwned(zombie, pool.get(0));
-		faction.addOwned(zombie, pool.get(1));
+		pool.subList(0, pool.size() - 1).forEach(id -> faction.addOwned(zombie, id));
 		Elites.Elite short1 = Elites.compose(server, zombie, helper.getLevel().getRandom());
-		check(helper, short1.extra().equals(List.of(pool.get(2))) && short1.forgeExtra() == 2, "one extra + forge 2, got " + short1);
+		check(helper, short1.extra().equals(List.of(pool.getLast())) && short1.forgeExtra() == 2, "one extra + forge 2, got " + short1);
 		freshFaction(server);
 		state.reset();
 		helper.succeed();
@@ -257,8 +257,8 @@ public class MonsterGameTests {
 		List<Identifier> extra = elite.getAttached(Elites.ELITE).extra();
 		check(helper, elite.getMaxHealth() >= 40, "elite health doubled, got " + elite.getMaxHealth());
 		elite.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 10000F);
-		check(helper, faction.sealed(Mayhem.id("zombie")).containsAll(extra) && !extra.isEmpty(), "extras sealed in zombie group");
-		check(helper, faction.sealed(Mayhem.id("skeleton")).isEmpty() && faction.sealed(MonsterGroup.ALL).isEmpty(), "other groups untouched");
+		check(helper, faction.sealed(Mayhem.id("undead")).containsAll(extra) && !extra.isEmpty(), "extras sealed in undead group");
+		check(helper, faction.sealed(Mayhem.id("creature")).isEmpty() && faction.sealed(MonsterGroup.ALL).isEmpty(), "other groups untouched");
 		// 처치로 바닐라 발전과제 경험치가 들어와 레벨이 오를 수 있다(레벨업 선택권은 따로 센다)
 		int levelUps = AugmentService.data(player).level() - level;
 		check(helper, AugmentService.data(player).tokens() == tokens + 1 + levelUps, "killer gets a token: " + tokens + " -> " + AugmentService.data(player).tokens());
@@ -276,9 +276,9 @@ public class MonsterGameTests {
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		Mob elite = spawnElite(helper);
 		List<Identifier> extra = elite.getAttached(Elites.ELITE).extra();
-		faction.addOwned(Mayhem.id("zombie"), extra.get(0));
+		faction.addOwned(Mayhem.id("undead"), extra.get(0));
 		elite.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 10000F);
-		check(helper, faction.sealed(Mayhem.id("zombie")).equals(java.util.Set.of(extra.get(1))), "only unowned extra sealed");
+		check(helper, faction.sealed(Mayhem.id("undead")).equals(java.util.Set.of(extra.get(1))), "only unowned extra sealed");
 		freshFaction(server);
 		state.reset();
 		helper.succeed();
@@ -291,7 +291,7 @@ public class MonsterGameTests {
 		MonsterFaction faction = freshFaction(server);
 		Mob elite = spawnElite(helper);
 		elite.hurtServer(helper.getLevel(), helper.getLevel().damageSources().genericKill(), 10000F);
-		check(helper, elite.isDeadOrDying() && faction.sealed(Mayhem.id("zombie")).isEmpty(), "no seal without a player");
+		check(helper, elite.isDeadOrDying() && faction.sealed(Mayhem.id("undead")).isEmpty(), "no seal without a player");
 		freshFaction(server);
 		state.reset();
 		helper.succeed();
@@ -315,7 +315,7 @@ public class MonsterGameTests {
 	private static Mob spawnElite(GameTestHelper helper) {
 		MonsterFaction faction = MonsterFaction.get(helper.getLevel().getServer());
 		faction.recordRound(0, 5);
-		Mob elite = Elites.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1, 1, 1)), Mayhem.id("zombie"), EntityTypes.ZOMBIE);
+		Mob elite = Elites.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1, 1, 1)), Mayhem.id("undead"), EntityTypes.ZOMBIE);
 		if (elite == null) {
 			throw helper.assertionException("elite not spawned");
 		}

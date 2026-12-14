@@ -1,6 +1,6 @@
 {
 	"tier": "gold",
-	"group": "mayhem:skeleton",
+	"group": "mayhem:undead",
 	"weight": 10,
 	"effects": [ { "type": "attribute", "attribute": "minecraft:movement_speed", "amount": 0.15, "operation": "add_multiplied_base" } ]
 }
