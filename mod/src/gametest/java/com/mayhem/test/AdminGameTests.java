@@ -25,9 +25,9 @@ public class AdminGameTests {
 		check(helper, !new AdminSettings(TierWeights.DEFAULT, new XpRules(10, 3, 25, 0, 25), MonsterRules.DEFAULT, BattleRoyaleSettings.DEFAULT, FragmentRules.DEFAULT)
 				.isValid(), "level base 0 rejected");
 		check(helper, !new AdminSettings(TierWeights.DEFAULT, XpRules.DEFAULT,
-				new MonsterRules(true, 6000, 3, 1.5F, 5), BattleRoyaleSettings.DEFAULT, FragmentRules.DEFAULT).isValid(), "chance above 100% rejected");
+				new MonsterRules(true, 3, 1, 12000, 36000, 1, 0.1F, 0.05F, 24000, 1.5F, 2, 12000, 2F, 3), BattleRoyaleSettings.DEFAULT, FragmentRules.DEFAULT).isValid(), "chance above 100% rejected");
 		check(helper, !new AdminSettings(TierWeights.DEFAULT, XpRules.DEFAULT,
-				new MonsterRules(true, 6000, 3, Float.NaN, 5), BattleRoyaleSettings.DEFAULT, FragmentRules.DEFAULT).isValid(), "NaN chance rejected");
+				new MonsterRules(true, 3, 1, 12000, 36000, 1, 0.1F, 0.05F, 24000, Float.NaN, 2, 12000, 2F, 3), BattleRoyaleSettings.DEFAULT, FragmentRules.DEFAULT).isValid(), "NaN chance rejected");
 		check(helper, !new AdminSettings(TierWeights.DEFAULT, XpRules.DEFAULT, MonsterRules.DEFAULT,
 				new BattleRoyaleSettings(2, 100, 200, 4, 180, 120, 600, 0.2F, 50, 25, 5, true), FragmentRules.DEFAULT).isValid(),
 				"final border larger than start rejected");

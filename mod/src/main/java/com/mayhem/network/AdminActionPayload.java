@@ -12,7 +12,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 /**
  * C2S: 관리자 메뉴 요청. 서버가 권한(게임마스터)·단계·범위를 검증하고, 실패하면 무시하고 로그만 남긴다.
  *
- * @param value    SET_BATTLE_ROYALE(0/1), SET_THREAT(위협도), GIVE_TOKENS/GIVE_XP(양)
+ * @param value    SET_BATTLE_ROYALE(0/1), GIVE_TOKENS/GIVE_XP(양)
  * @param target   플레이어 대상 동작의 플레이어 이름, SAVE_PRESET/LOAD_PRESET의 프리셋 이름
  * @param settings APPLY_SETTINGS일 때만
  * @param clear    SET_CLEAR일 때만(대기실에서만 적용)
@@ -42,7 +42,6 @@ public record AdminActionPayload(Action action, int value, String target, Option
 		SET_BATTLE_ROYALE,
 		START,
 		RESET,
-		SET_THREAT,
 		GIVE_TOKENS,
 		GIVE_XP,
 		CLEAR_PLAYER,

@@ -45,12 +45,6 @@ public final class MayhemCommand {
 							AdminNetworking.sendState(ctx.getSource().getPlayerOrException(), true);
 							return 1;
 						}))
-				.then(Commands.literal("monster")
-						.then(Commands.literal("threat")
-								.executes(MayhemCommand::showThreat)
-								.then(Commands.argument("level", IntegerArgument.integer(0, 1000))
-										.requires(GAME_MASTER)
-										.executes(ctx -> setThreat(ctx, IntegerArgument.getInteger(ctx, "level"))))))
 				.then(Commands.literal("reset")
 						.requires(GAME_MASTER)
 						.executes(MayhemCommand::reset))
@@ -119,25 +113,6 @@ public final class MayhemCommand {
 		Mayhem.LOGGER.info("{} {} preset {}", ctx.getSource().getTextName(), verb, name);
 		ctx.getSource().sendSuccess(() -> Component.translatable("mayhem.preset." + verb, name), true);
 		return 1;
-	}
-
-	private static int showThreat(CommandContext<CommandSourceStack> ctx) {
-		MinecraftServer server = ctx.getSource().getServer();
-		GameState state = GameState.get(server);
-		long minutes = state.elapsedTicks() / 1200;
-		ctx.getSource().sendSuccess(() -> Component.translatable("mayhem.monster.threat",
-				MonsterAugments.threat(server), MonsterAugments.timeThreat(server), MonsterAugments.augmentThreat(server),
-				minutes), false);
-		return MonsterAugments.threat(server);
-	}
-
-	/** 테스트·조정용: 경과 시간을 해당 위협도의 시작 지점으로 맞춘다. */
-	private static int setThreat(CommandContext<CommandSourceStack> ctx, int level) {
-		MinecraftServer server = ctx.getSource().getServer();
-		GameState state = GameState.get(server);
-		state.setElapsedTicks((long) level * state.monsterRules().ticksPerThreat());
-		ctx.getSource().sendSuccess(() -> Component.translatable("mayhem.monster.threat_set", level), true);
-		return level;
 	}
 
 	private static int status(CommandContext<CommandSourceStack> ctx) {

@@ -1,7 +1,9 @@
 package com.mayhem.test;
 
 import com.mayhem.Mayhem;
+import com.mayhem.game.GameState;
 import com.mayhem.monster.MonsterAugments;
+import com.mayhem.monster.MonsterFaction;
 import com.mayhem.monster.MonsterGroup;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +44,43 @@ public class MonsterGameTests {
 			long count = perGroup.getOrDefault(id, 0L);
 			check(helper, id.equals(MonsterGroup.ALL) ? count >= 4 : count >= 2, id + " has " + count + " augments");
 		});
+		helper.succeed();
+	}
+
+	@GameTest
+	public void factionStateRoundTrips(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		MonsterFaction faction = MonsterFaction.get(server);
+		int before = faction.version();
+		Identifier zombie = Mayhem.id("zombie");
+		faction.addOwned(zombie, Mayhem.id("grave_strength"));
+		faction.addForge(zombie);
+		faction.seal(zombie, Mayhem.id("relentless"));
+		faction.recordRound(1200, 5);
+		check(helper, faction.version() > before, "version grows on change");
+		var tag = MonsterFaction.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, faction).getOrThrow();
+		MonsterFaction copy = MonsterFaction.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, tag).getOrThrow();
+		check(helper, copy.owned(zombie).equals(faction.owned(zombie)) && copy.forge(zombie) == faction.forge(zombie)
+				&& copy.sealed(zombie).equals(faction.sealed(zombie)) && copy.rounds() == faction.rounds()
+				&& copy.nextThreshold() == 5 && copy.lastRoundTick() == 1200 && copy.version() == faction.version(),
+				"codec round trip");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void factionResetsOnNewGame(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = GameState.get(server);
+		MonsterFaction faction = MonsterFaction.get(server);
+		faction.addOwned(Mayhem.id("zombie"), Mayhem.id("grave_strength"));
+		faction.seal(Mayhem.id("zombie"), Mayhem.id("relentless"));
+		faction.recordRound(100, 5);
+		state.reset();
+		state.start();
+		MonsterFaction fresh = MonsterFaction.get(server);
+		check(helper, fresh.owned(Mayhem.id("zombie")).isEmpty() && fresh.sealed(Mayhem.id("zombie")).isEmpty()
+				&& fresh.rounds() == 0 && fresh.nextThreshold() == state.monsterRules().firstThreshold(), "new game clears faction");
+		state.reset();
 		helper.succeed();
 	}
 

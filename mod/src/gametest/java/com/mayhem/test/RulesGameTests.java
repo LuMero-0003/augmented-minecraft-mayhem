@@ -135,17 +135,29 @@ public class RulesGameTests {
 	}
 
 	@GameTest
-	public void threatGrowsWithAverageAugments(GameTestHelper helper) {
+	public void monsterRulesThresholds(GameTestHelper helper) {
 		PlayerAugmentData four = new PlayerAugmentData(Map.of(Identifier.withDefaultNamespace("a"), 3,
 				Identifier.withDefaultNamespace("b"), 1), Set.of(), 0, Optional.empty()).withXp(0, 0);
 		PlayerAugmentData none = PlayerAugmentData.fresh(0);
 		PlayerAugmentData otherGame = PlayerAugmentData.fresh(7).withAddedStack(Identifier.withDefaultNamespace("c"));
-		// 평균 (4 + 0) / 2 = 2, × 0.5 = 1. 다른 게임 데이터는 빠진다.
-		check(helper, MonsterAugments.augmentThreat(List.of(four, none, otherGame), 0, 0.5F) == 1, "average x factor");
-		check(helper, MonsterAugments.augmentThreat(List.of(four), 0, 0.25F) == 1, "4 augments x 0.25");
-		check(helper, MonsterAugments.augmentThreat(List.of(), 0, 1F) == 0, "nobody online");
+		// 평균 (4 + 0) / 2 = 2. 다른 게임 데이터는 빠진다.
+		check(helper, MonsterAugments.averageOwned(List.of(four, none, otherGame), 0) == 2, "average owned");
+		check(helper, MonsterAugments.averageOwned(List.of(), 0) == 0, "nobody online");
+		MonsterRules rules = MonsterRules.DEFAULT;
+		int threshold = rules.firstThreshold();
+		List<Integer> seq = new java.util.ArrayList<>();
+		for (int round = 0; round < 5; round++) {
+			seq.add(threshold);
+			threshold = rules.thresholdAfter(threshold, round);
+		}
+		check(helper, seq.equals(List.of(3, 5, 8, 12, 17)), "threshold sequence, got " + seq);
 		check(helper, MonsterRules.CODEC.parse(JsonOps.INSTANCE, new com.google.gson.JsonObject()).getOrThrow()
-				.threatPerAugment() == MonsterRules.DEFAULT.threatPerAugment(), "old saves read the default factor");
+				.equals(MonsterRules.DEFAULT), "empty json reads defaults");
+		var old = new com.google.gson.JsonObject();
+		old.addProperty("ticks_per_threat", 1200);
+		old.addProperty("max_augments", 3);
+		check(helper, MonsterRules.CODEC.parse(JsonOps.INSTANCE, old).getOrThrow().equals(MonsterRules.DEFAULT),
+				"old threat keys are ignored");
 		helper.succeed();
 	}
 
@@ -161,7 +173,7 @@ public class RulesGameTests {
 		Presets.setDirectory(dir);
 		try {
 			MonsterRules original = state.monsterRules();
-			state.setMonsterRules(new MonsterRules(true, 1200, 2, 0.4F, 7, 0.1F, 1.5F));
+			state.setMonsterRules(new MonsterRules(true, 7, 1, 12000, 36000, 1, 0.1F, 0.05F, 24000, 0.05F, 2, 12000, 2F, 3));
 			check(helper, Presets.save(server, Presets.SERVER_DEFAULT) == Presets.Result.OK, "save default");
 			state.setMonsterRules(original);
 
@@ -171,7 +183,7 @@ public class RulesGameTests {
 
 			state.setDefaultsApplied(false);
 			Presets.applyServerDefault(server);
-			check(helper, state.monsterRules().threatPerAugment() == 1.5F && state.defaultsApplied(), "applied once");
+			check(helper, state.monsterRules().firstThreshold() == 7 && state.defaultsApplied(), "applied once");
 			state.setMonsterRules(original);
 			Presets.applyServerDefault(server);
 			check(helper, state.monsterRules().equals(original), "not applied again");

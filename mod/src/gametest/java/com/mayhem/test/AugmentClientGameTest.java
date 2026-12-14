@@ -124,18 +124,6 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 				world.getServer().runCommand("mayhem augment remove @a mayhem:" + id);
 			}
 
-			// 7) 위협도 3에서 소환한 몹은 강화 + ★ 이름 표시(조준 시 보임). 확률 판정(기본 50%)이 실패하지 않게 100%로 고정
-			world.getServer().runOnServer(s -> GameState.get(s).setMonsterRules(
-					new com.mayhem.monster.MonsterRules(true, 6000, 3, 1F, 5)));
-			world.getServer().runCommand("mayhem monster threat 3");
-			world.getServer().runCommand("execute as @p at @s rotated ~ 0 run summon minecraft:husk ^ ^ ^3");
-			context.waitTicks(3);
-			require(world.getServer().computeOnServer(s -> s.overworld().getEntities(
-					net.minecraft.world.entity.EntityTypes.HUSK, e -> true).stream()
-					.anyMatch(h -> !com.mayhem.monster.MonsterAugments.applied(h).isEmpty())), "summoned husk is elite");
-			world.getServer().runOnServer(s -> GameState.get(s).setMonsterRules(com.mayhem.monster.MonsterRules.DEFAULT));
-			context.takeScreenshot(TestScreenshotOptions.of("elite_mob"));
-
 			// 7b) 효과 엔진 2차: 미개봉 전리품 상자 강조(벽 너머 테두리) + 탐험가의 나침반 1회 지급
 			world.getServer().runCommand("kill @e[type=minecraft:husk]");
 			world.getServer().runOnServer(s -> {

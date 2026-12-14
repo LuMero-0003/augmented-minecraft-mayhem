@@ -73,16 +73,13 @@ public class AdminScreen extends Screen {
 			new Field("xp.chest_opened", Tab.AUGMENT, 1, s -> str(s.xpRules().chestOpened())),
 			new Field("xp.level_base", Tab.AUGMENT, 1, s -> str(s.xpRules().levelBase())),
 			new Field("xp.level_step", Tab.AUGMENT, 1, s -> str(s.xpRules().levelStep())),
-			new Field("monster.minutes_per_threat", Tab.MONSTER, 0,
-					s -> String.format(Locale.ROOT, "%.1f", s.monsterRules().ticksPerThreat() / 1200.0)),
-			new Field("monster.max_augments", Tab.MONSTER, 0, s -> str(s.monsterRules().maxAugments())),
-			new Field("monster.fragment_chance_percent", Tab.MONSTER, 0,
-					s -> str(Math.round(s.monsterRules().fragmentChancePerAugment() * 100))),
-			new Field("monster.chance_percent", Tab.MONSTER, 1,
-					s -> str(Math.round(s.monsterRules().chancePerRoll() * 100))),
-			new Field("monster.xp_per_augment", Tab.MONSTER, 1, s -> str(s.monsterRules().xpPerAugment())),
-			new Field("monster.threat_per_augment", Tab.MONSTER, 1,
-					s -> String.format(Locale.ROOT, "%.2f", s.monsterRules().threatPerAugment())),
+			new Field("monster.first_threshold", Tab.MONSTER, 0, s -> str(s.monsterRules().firstThreshold())),
+			new Field("monster.threshold_growth", Tab.MONSTER, 0, s -> str(s.monsterRules().thresholdGrowth())),
+			new Field("monster.min_interval_minutes", Tab.MONSTER, 0, s -> str(s.monsterRules().minIntervalTicks() / 1200)),
+			new Field("monster.floor_minutes", Tab.MONSTER, 0, s -> str(s.monsterRules().floorTicks() / 1200)),
+			new Field("monster.xp_per_round", Tab.MONSTER, 1, s -> str(s.monsterRules().xpPerRound())),
+			new Field("monster.elite_chance_percent", Tab.MONSTER, 1, s -> str(Math.round(s.monsterRules().eliteChance() * 100))),
+			new Field("monster.elite_max", Tab.MONSTER, 1, s -> str(s.monsterRules().eliteMax())),
 			new Field("br.lives", Tab.BATTLE_ROYALE, 0, s -> str(s.battleRoyale().lives())),
 			new Field("br.border_start", Tab.BATTLE_ROYALE, 0, s -> str(s.battleRoyale().borderStart())),
 			new Field("br.border_end", Tab.BATTLE_ROYALE, 0, s -> str(s.battleRoyale().borderEnd())),
@@ -106,7 +103,6 @@ public class AdminScreen extends Screen {
 	private com.mayhem.game.RosterVisibility rosterVisibilityDraft = com.mayhem.game.RosterVisibility.NAMES;
 	private Component message = Component.empty();
 	private int messageColor = 0xFFFFFFFF;
-	private EditBox threatBox;
 	private EditBox presetBox;
 	/** G4: 플레이어 탭에서 고른 증강·후보 등급(화면 재구성 사이 유지) */
 	private net.minecraft.resources.@org.jspecify.annotations.Nullable Identifier selectedAugment;
@@ -186,15 +182,6 @@ public class AdminScreen extends Screen {
 				b -> send(Action.RESET, 0, "")).bounds(left() + 152, y, 148, 20).style(MayhemButton.Style.DANGER).build();
 		reset.active = !lobby;
 		addRenderableWidget(reset);
-
-		threatBox = new EditBox(font, left() + 150, y + 28, 60, 20, Component.translatable("mayhem.admin.game.threat"));
-		threatBox.setMaxLength(4);
-		threatBox.setValue(Integer.toString(state.threat()));
-		addRenderableWidget(threatBox);
-		addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.set"), b -> {
-			Optional<Integer> level = parseInt(threatBox.getValue(), 0, 1000);
-			level.ifPresentOrElse(v -> send(Action.SET_THREAT, v, ""), () -> error("mayhem.admin.error.number"));
-		}).bounds(left() + 214, y + 28, 86, 20).build());
 
 		// G4 디버그: 배틀로얄 진행 건너뛰기(진행 중 배틀로얄에서만), 전원 스킬 쿨다운 초기화
 		boolean brRunning = state.battleRoyale() && state.phase() == GamePhase.RUNNING;
@@ -565,6 +552,15 @@ public class AdminScreen extends Screen {
 				() -> error("mayhem.admin.error.number"));
 	}
 
+	/** 화면에 없는 정예·단련 수치는 서버 값을 그대로 둔다. */
+	private MonsterRules monsterRules() {
+		MonsterRules base = state.settings().monsterRules();
+		return new MonsterRules(monsterEnabledDraft, num("monster.first_threshold"), num("monster.threshold_growth"),
+				num("monster.min_interval_minutes") * 1200, num("monster.floor_minutes") * 1200, num("monster.xp_per_round"),
+				base.forgeHealth(), base.forgeDamage(), base.eliteGraceTicks(), num("monster.elite_chance_percent") / 100F,
+				num("monster.elite_max"), base.eliteLifetimeTicks(), base.eliteHealthMultiplier(), base.eliteFragments());
+	}
+
 	private void apply() {
 		try {
 			AdminSettings settings = new AdminSettings(
@@ -573,11 +569,7 @@ public class AdminScreen extends Screen {
 							num("xp.level_base"), num("xp.level_step"), num("xp.chest_opened"),
 							num("xp.passive_kill"), num("xp.advancement_challenge"), num("xp.start_tokens"),
 							num("xp.multiplier_percent")),
-					new MonsterRules(monsterEnabledDraft,
-							(int) Math.round(Double.parseDouble(drafts.get("monster.minutes_per_threat").trim()) * 1200),
-							num("monster.max_augments"), num("monster.chance_percent") / 100F,
-							num("monster.xp_per_augment"), num("monster.fragment_chance_percent") / 100F,
-							Float.parseFloat(drafts.get("monster.threat_per_augment").trim())),
+					monsterRules(),
 					new BattleRoyaleSettings(num("br.lives"), num("br.border_start"), num("br.border_end"),
 							num("br.phases"), num("br.wait_seconds"), num("br.shrink_seconds"), num("br.peace_seconds"),
 							Float.parseFloat(drafts.get("br.damage_per_block").trim()), num("br.kill_xp"),
@@ -636,8 +628,7 @@ public class AdminScreen extends Screen {
 				graphics.text(font, Component.translatable("mayhem.admin.game.phase",
 						Component.translatable(state.phase().translationKey())), left(), 56, 0xFFFFFFFF);
 				graphics.text(font, Component.translatable("mayhem.admin.game.elapsed", state.elapsedTicks() / 1200,
-						state.threat()), left(), 70, 0xFFBFC3CC);
-				graphics.text(font, Component.translatable("mayhem.admin.game.threat"), left(), 118, 0xFFFFFFFF);
+						state.rounds()), left(), 70, 0xFFBFC3CC);
 			}
 			case SETTINGS -> {
 				if (startEffectList) {

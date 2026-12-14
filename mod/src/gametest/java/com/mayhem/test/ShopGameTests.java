@@ -120,28 +120,6 @@ public class ShopGameTests {
 	}
 
 	@GameTest
-	public void eliteKillDropsFragmentsByStrength(GameTestHelper helper) {
-		MinecraftServer server = helper.getLevel().getServer();
-		GameState state = running(server);
-		MonsterRules rules = new MonsterRules(true, 6000, 3, 1F, 5, 0.2F);
-		check(helper, rules.fragmentChance(0) == 0 && Math.abs(rules.fragmentChance(1) - 0.2) < 1e-6
-				&& Math.abs(rules.fragmentChance(3) - 0.488) < 1e-6, "chance grows with augment count");
-		state.setMonsterRules(new MonsterRules(true, 6000, 3, 1F, 5, 1F));
-		state.setElapsedTicks(2L * 6000);
-		ServerPlayer player = helper.makeMockServerPlayerInLevel();
-		Zombie plain = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(1, 2, 1), EntitySpawnReason.COMMAND);
-		plain.setAttached(MonsterAugments.APPLIED, List.of()); // 강화 기록을 비워 일반 몹으로 취급
-		plain.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 1000F);
-		check(helper, AugmentService.data(player).fragments() == 0, "plain mob drops nothing");
-		Zombie elite = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 2, 2), EntitySpawnReason.COMMAND);
-		check(helper, !MonsterAugments.applied(elite).isEmpty(), "elite spawned");
-		elite.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 1000F);
-		check(helper, AugmentService.data(player).fragments() == 1, "elite drops a fragment at 100%");
-		state.setMonsterRules(MonsterRules.DEFAULT);
-		helper.succeed();
-	}
-
-	@GameTest
 	public void newGameResetsEverything(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
 		GameState state = running(server);

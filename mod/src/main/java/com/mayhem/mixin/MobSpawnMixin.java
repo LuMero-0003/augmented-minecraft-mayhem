@@ -17,7 +17,6 @@ public abstract class MobSpawnMixin {
 	@Inject(method = "finalizeSpawn", at = @At("RETURN"))
 	private void mayhem$rollMonsterAugments(ServerLevelAccessor level, DifficultyInstance difficulty,
 			EntitySpawnReason reason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
-		MonsterAugments.onSpawn((Mob) (Object) this);
 		com.mayhem.augment.MobXp.onSpawn((Mob) (Object) this, reason);
 	}
 }

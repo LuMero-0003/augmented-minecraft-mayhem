@@ -57,32 +57,18 @@ public final class MonsterAugments {
 		return server.reloadableRegistries().lookup().lookupOrThrow(KEY);
 	}
 
-	/** 위협도 = 시간 위협도 + 증강 보정(M1). */
-	public static int threat(MinecraftServer server) {
-		return timeThreat(server) + augmentThreat(server);
-	}
-
-	/** 진행 시간만으로 정한 위협도(관리자 메뉴·명령어로 직접 지정하는 값). */
-	public static int timeThreat(MinecraftServer server) {
-		GameState state = GameState.get(server);
-		return (int) (state.elapsedTicks() / state.monsterRules().ticksPerThreat());
-	}
-
-	/** 이번 게임 접속자(관전 제외)의 평균 보유 증강 수(중첩 포함) × threat_per_augment, 내림. */
-	public static int augmentThreat(MinecraftServer server) {
-		GameState state = GameState.get(server);
-		return augmentThreat(server.getPlayerList().getPlayers().stream().filter(p -> !p.isSpectator())
-				.map(com.mayhem.augment.AugmentService::data).toList(), state.gameId(), state.monsterRules().threatPerAugment());
+	/** 이번 게임 접속자(관전 제외)의 평균 보유 증강 수(중첩 포함). */
+	public static double averageOwned(MinecraftServer server) {
+		return averageOwned(server.getPlayerList().getPlayers().stream().filter(p -> !p.isSpectator())
+				.map(com.mayhem.augment.AugmentService::data).toList(), GameState.get(server).gameId());
 	}
 
 	/** 다른 게임 데이터(game_id 불일치)는 빼고 평균을 낸다. */
-	public static int augmentThreat(List<com.mayhem.augment.PlayerAugmentData> players, int gameId, float threatPerAugment) {
-		double average = players.stream().filter(data -> data.gameId() == gameId)
+	public static double averageOwned(List<com.mayhem.augment.PlayerAugmentData> players, int gameId) {
+		return players.stream().filter(data -> data.gameId() == gameId)
 				.mapToInt(data -> data.owned().values().stream().mapToInt(Integer::intValue).sum())
 				.average().orElse(0);
-		return (int) Math.floor(average * threatPerAugment);
 	}
-
 	public static List<Identifier> applied(Mob mob) {
 		return mob.getAttachedOrElse(APPLIED, List.of());
 	}
@@ -103,51 +89,6 @@ public final class MonsterAugments {
 			}
 		}
 		return (int) Math.floor(best);
-	}
-
-	/** Mob.finalizeSpawn 직후 호출(믹스인). 조건이 맞으면 강화를 굴려 적용한다. */
-	public static void onSpawn(Mob mob) {
-		MinecraftServer server = mob.level().getServer();
-		if (server == null || !(mob instanceof Enemy) || mob.hasAttached(APPLIED)
-				|| mob.getType().builtInRegistryHolder().is(EXCLUDED)) {
-			return;
-		}
-		GameState state = GameState.get(server);
-		MonsterRules rules = state.monsterRules();
-		// M7: 평화로움에서는 강화하지 않는다(다른 난이도는 같은 규칙, 수치는 관리자 메뉴로 조정)
-		if (!state.isPlaying() || state.battleRoyale() || !rules.enabled()
-				|| mob.level().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
-			return;
-		}
-		List<Identifier> rolled = roll(server, mob.getType(), threat(server) + nearbyThreatBonus(mob), rules, mob.getRandom());
-		if (!rolled.isEmpty()) {
-			apply(mob, rolled);
-		}
-	}
-
-	/** 서로 다른 강화를 가중치 추첨으로 최대 min(위협도, 상한)개 고른다. */
-	public static List<Identifier> roll(MinecraftServer server, EntityType<?> type, int threat, MonsterRules rules,
-			RandomSource random) {
-		List<Holder.Reference<MonsterAugmentDefinition>> pool = new ArrayList<>(lookup(server).listElements()
-				.filter(h -> h.value().group().equals(MonsterGroup.ALL)
-						|| MonsterGroup.groupOf(server, type).filter(h.value().group()::equals).isPresent()).toList());
-		List<Identifier> picked = new ArrayList<>();
-		int rolls = Math.min(threat, rules.maxAugments());
-		for (int i = 0; i < rolls && !pool.isEmpty(); i++) {
-			if (random.nextFloat() >= rules.chancePerRoll()) {
-				continue;
-			}
-			int total = pool.stream().mapToInt(h -> h.value().weight()).sum();
-			int r = random.nextInt(total);
-			for (int j = 0; j < pool.size(); j++) {
-				r -= pool.get(j).value().weight();
-				if (r < 0) {
-					picked.add(pool.remove(j).key().identifier());
-					break;
-				}
-			}
-		}
-		return picked;
 	}
 
 	/** 강화 효과를 영구 모디파이어로 붙이고 표시 이름을 단다. */
@@ -172,14 +113,5 @@ public final class MonsterAugments {
 		}
 		mob.setAttached(APPLIED, List.copyOf(augments));
 		mob.setHealth(mob.getMaxHealth());
-		if (!mob.hasCustomName()) {
-			mob.setCustomName(eliteName(mob.getType(), augments.size()));
-		}
-	}
-
-	/** 임시 표시: 강화 수만큼 ★ + 몹 이름, 강화 수에 따라 색. */
-	public static Component eliteName(EntityType<?> type, int count) {
-		ChatFormatting color = count >= 3 ? ChatFormatting.RED : count == 2 ? ChatFormatting.GOLD : ChatFormatting.YELLOW;
-		return Component.literal("★".repeat(count) + " ").append(type.getDescription()).withStyle(color);
 	}
 }

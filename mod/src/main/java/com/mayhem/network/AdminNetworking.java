@@ -38,7 +38,7 @@ public final class AdminNetworking {
 		MinecraftServer server = player.level().getServer();
 		GameState state = GameState.get(server);
 		ServerPlayNetworking.send(player, new AdminStatePayload(open, state.phase(), state.battleRoyale(),
-				state.elapsedTicks(), MonsterAugments.timeThreat(server), AdminSettings.of(state), state.clearSettings(),
+				state.elapsedTicks(), com.mayhem.monster.MonsterFaction.get(server).rounds(), AdminSettings.of(state), state.clearSettings(),
 				server.getPlayerList().getPlayers().stream().map(ServerPlayer::getPlainTextName).toList(),
 				com.mayhem.game.Presets.list(),
 				com.mayhem.augment.AugmentRegistry.lookup(server).listElements()
@@ -99,12 +99,6 @@ public final class AdminNetworking {
 			case RESET -> {
 				MayhemCommand.resetGame(server);
 				Mayhem.LOGGER.info("{} reset the game to lobby", who);
-			}
-			case SET_THREAT -> {
-				if (payload.value() >= 0 && payload.value() <= 1000) {
-					state.setElapsedTicks((long) payload.value() * state.monsterRules().ticksPerThreat());
-					Mayhem.LOGGER.info("{} set monster threat {}", who, payload.value());
-				}
 			}
 			case GIVE_TOKENS, GIVE_XP, GIVE_FRAGMENTS, CLEAR_PLAYER, GIVE_AUGMENT, REMOVE_AUGMENT, FORCE_OFFER ->
 					playerAction(server, admin, payload);
