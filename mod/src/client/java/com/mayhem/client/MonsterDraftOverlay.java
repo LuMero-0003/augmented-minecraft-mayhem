@@ -19,14 +19,14 @@ import net.minecraft.util.FormattedCharSequence;
 /**
  * 몬스터 진영 뽑기 연출(S2C monster_draft). 왼쪽 가운데 패널에 카드가 놓이고 강조가 카드 사이를 오가다 멈추면,
  * 고른 카드가 화면 가운데로 커지며 "획득!"을 보이고 사라진다. 그룹마다 대기열 순서대로 재생한다. 입력은 막지 않는다.
- * 시간(tick): 등장 6 → 고르는 중 40 → 가운데로 10 → 머묾 20 → 사라짐 6 (시안 mod/build/mockups/monster_draft.html).
+ * 시간(tick): 등장 3 → 고르는 중 20 → 가운데로 5 → 머묾 10 → 사라짐 3 (시안의 2배속, 2026-12-14 사용자 요청).
  */
 public final class MonsterDraftOverlay implements HudElement {
-	static final int APPEAR = 6;
-	static final int PICK = 40;
-	static final int MOVE = 10;
-	static final int HOLD = 20;
-	static final int FADE = 6;
+	static final int APPEAR = 3;
+	static final int PICK = 20;
+	static final int MOVE = 5;
+	static final int HOLD = 10;
+	static final int FADE = 3;
 	static final int TOTAL = APPEAR + PICK + MOVE + HOLD + FADE;
 	/** 패널 크기(화면 비율, 2026-12-14 사용자 피드백으로 시안보다 작게). */
 	static final float PANEL_HEIGHT = 0.33F;
@@ -36,7 +36,7 @@ public final class MonsterDraftOverlay implements HudElement {
 	private static final Deque<MonsterDraftPayload> QUEUE = new ArrayDeque<>();
 	private static MonsterDraftPayload current;
 	private static long startedAt;
-	private static int[] stepEnds = new int[0];
+	private static float[] stepEnds = new float[0];
 	private static int startIndex;
 	private static int lastHighlight = -1;
 	private static boolean picked;
@@ -59,16 +59,19 @@ public final class MonsterDraftOverlay implements HudElement {
 		startedAt = MayhemUi.now();
 		lastHighlight = -1;
 		picked = false;
-		// 강조 이동 간격: 3 tick에서 점점 느려져 최대 8 tick, 고르는 중 시간 안에서 끝난다
-		List<Integer> ends = new ArrayList<>();
+		// 강조 이동 간격: 1.5 tick에서 점점 느려져 최대 4 tick, 고르는 중 시간 안에서 끝난다
+		List<Float> ends = new ArrayList<>();
 		float t = 0;
-		float gap = 3;
-		while (t + gap <= PICK - 6) {
+		float gap = 1.5F;
+		while (t + gap <= PICK - 3) {
 			t += gap;
-			ends.add(Math.round(t));
-			gap = Math.min(8, gap + 0.6F);
+			ends.add(t);
+			gap = Math.min(4, gap + 0.3F);
 		}
-		stepEnds = ends.stream().mapToInt(Integer::intValue).toArray();
+		stepEnds = new float[ends.size()];
+		for (int i = 0; i < stepEnds.length; i++) {
+			stepEnds[i] = ends.get(i);
+		}
 		int n = Math.max(1, payload.cards().size());
 		startIndex = Math.floorMod(payload.chosen() - (stepEnds.length - 1), n);
 	}
