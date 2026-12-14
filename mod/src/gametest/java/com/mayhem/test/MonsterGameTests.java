@@ -335,6 +335,38 @@ public class MonsterGameTests {
 		helper.succeed();
 	}
 
+	@GameTest
+	public void stateChangeClearsLoadedMobs(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		MonsterFaction faction = freshFaction(server);
+		faction.addOwned(MonsterGroup.ALL, Mayhem.id("toughened"));
+		Zombie zombie = spawn(helper, EntityTypes.ZOMBIE, 1);
+		MonsterDraft.checkChanges(server);
+		check(helper, zombie.getMaxHealth() == 26, "faction applied while playing, max " + zombie.getMaxHealth());
+		// 대기실로 돌아가면(진영 꺼짐) 1초 확인에서 이미 있던 몹의 진영 효과를 뗀다
+		state.reset();
+		MonsterDraft.checkChanges(server);
+		check(helper, zombie.getMaxHealth() == 20, "lobby clears loaded mob, max " + zombie.getMaxHealth());
+		helper.succeed();
+	}
+
+	@GameTest
+	public void eliteSpotFitsBody(GameTestHelper helper) {
+		BlockPos floor = helper.absolutePos(new BlockPos(1, 1, 1));
+		var level = helper.getLevel();
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				level.setBlockAndUpdate(floor.offset(dx, 0, dz), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+				level.setBlockAndUpdate(floor.offset(dx, 3, dz), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+			}
+		}
+		BlockPos spot = floor.above();
+		check(helper, com.mayhem.monster.Elites.fits(level, spot, EntityTypes.ZOMBIE), "zombie fits a 2-high gap");
+		check(helper, !com.mayhem.monster.Elites.fits(level, spot, EntityTypes.ENDERMAN), "enderman does not fit a 2-high gap");
+		helper.succeed();
+	}
+
 	private static GameState running(MinecraftServer server) {
 		GameState state = GameState.get(server);
 		state.reset();

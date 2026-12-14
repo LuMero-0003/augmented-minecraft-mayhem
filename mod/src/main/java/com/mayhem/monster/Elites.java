@@ -316,7 +316,7 @@ public final class Elites {
 			if (pos == null) {
 				continue;
 			}
-			List<EntityType<?>> types = monsterTypes(level, pos);
+			List<EntityType<?>> types = monsterTypes(level, pos).stream().filter(t -> fits(level, pos, t)).toList();
 			if (types.isEmpty()) {
 				continue;
 			}
@@ -362,6 +362,15 @@ public final class Elites {
 			}
 		}
 		return null;
+	}
+
+	/** 몸 크기만큼 비어 있고, 햇빛에 타는 몹이면 낮에 하늘이 보이는 자리가 아니다. */
+	public static boolean fits(ServerLevel level, BlockPos pos, EntityType<?> type) {
+		if (!level.noCollision(type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) {
+			return false;
+		}
+		return !(type.builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.BURN_IN_DAYLIGHT)
+				&& level.isBrightOutside() && level.canSeeSky(pos));
 	}
 
 	private static BlockPos standable(ServerLevel level, int x, int z, int fromY, int toY) {

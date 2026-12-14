@@ -110,7 +110,8 @@ public final class MonsterFactionApply {
 	/** 진영 상태에 맞게 표식·모디파이어를 다시 붙인다. 진영이 꺼진 상황이면 모두 뗀다. */
 	public static void sync(Mob mob) {
 		MinecraftServer server = mob.level().getServer();
-		if (server == null) {
+		// 구조물 몹은 월드 생성 스레드에서 finalizeSpawn될 수 있다: 그때는 엔티티 로드(서버 스레드)에서 맞춘다
+		if (server == null || !server.isSameThread()) {
 			return;
 		}
 		float before = mob.getMaxHealth();

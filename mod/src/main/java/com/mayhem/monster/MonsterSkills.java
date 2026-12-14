@@ -127,7 +127,7 @@ public final class MonsterSkills {
 
 	private static void forEachEffect(Mob mob, java.util.function.BiConsumer<String, AugmentEffect> action) {
 		MinecraftServer server = mob.level().getServer();
-		if (server == null) {
+		if (server == null || !MonsterDraft.active(server)) {
 			return;
 		}
 		for (Identifier id : MonsterFactionApply.augments(mob)) {

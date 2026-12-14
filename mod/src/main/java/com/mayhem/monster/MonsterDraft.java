@@ -36,9 +36,27 @@ public final class MonsterDraft {
 		PayloadTypeRegistry.clientboundPlay().register(MonsterDraftPayload.TYPE, MonsterDraftPayload.CODEC);
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 20 == 0) {
+				checkChanges(server);
 				tryDraw(server);
 			}
 		});
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server -> lastSignature = Long.MIN_VALUE);
+	}
+
+	private static long lastSignature = Long.MIN_VALUE;
+
+	/**
+	 * 진영이 켜지고 꺼지거나(새 게임·대기실·배틀로얄·규칙·난이도) 진영 상태·규칙이 바뀌면 로드된 몹을 다시 맞춘다.
+	 * 모디파이어는 영구라 그냥 두면 청크를 다시 불러올 때까지 지난 상태가 남는다.
+	 */
+	public static void checkChanges(MinecraftServer server) {
+		boolean active = active(server);
+		long signature = java.util.Objects.hash(active, GameState.get(server).monsterRules(),
+				active ? MonsterFaction.get(server).version() : 0);
+		if (signature != lastSignature) {
+			lastSignature = signature;
+			MonsterFactionApply.syncLoaded(server);
+		}
 	}
 
 	public static boolean due(MonsterRules rules, double averageOwned, int nextThreshold, long elapsed, long lastRoundTick) {
