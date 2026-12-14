@@ -87,6 +87,7 @@ public final class MonsterDraft {
 					cards.stream().map(h -> h.value().tier()).toList(), chosen, false, 0));
 		}
 		faction.recordRound(state.elapsedTicks(), state.monsterRules().thresholdAfter(faction.nextThreshold(), faction.rounds()));
+		MonsterFactionApply.syncLoaded(server);
 		announce(server, results);
 		return results;
 	}

@@ -51,6 +51,7 @@ public final class MonsterAugments {
 		DynamicRegistries.registerReloadable(KEY, MonsterAugmentDefinition.CODEC);
 		DynamicRegistries.registerReloadable(MonsterGroup.KEY, MonsterGroup.CODEC);
 		MonsterDraft.register();
+		MonsterFactionApply.register();
 		ServerTickEvents.END_SERVER_TICK.register(server -> GameState.get(server).tickRunning());
 	}
 
@@ -70,10 +71,6 @@ public final class MonsterAugments {
 				.mapToInt(data -> data.owned().values().stream().mapToInt(Integer::intValue).sum())
 				.average().orElse(0);
 	}
-	public static List<Identifier> applied(Mob mob) {
-		return mob.getAttachedOrElse(APPLIED, List.of());
-	}
-
 	/** 치트 3단계 등: 이 반경 안 플레이어의 mayhem:threat_bonus 중 가장 큰 값을 그 자리에서 생성되는 몹의 위협도에 더한다. */
 	public static final double THREAT_BONUS_RADIUS = 48;
 	public static final Holder<net.minecraft.world.entity.ai.attributes.Attribute> THREAT_BONUS =
@@ -92,27 +89,4 @@ public final class MonsterAugments {
 		return (int) Math.floor(best);
 	}
 
-	/** 강화 효과를 영구 모디파이어로 붙이고 표시 이름을 단다. */
-	public static void apply(Mob mob, List<Identifier> augments) {
-		MinecraftServer server = mob.level().getServer();
-		for (Identifier id : augments) {
-			Optional<MonsterAugmentDefinition> def = lookup(server).get(ResourceKey.create(KEY, id)).map(Holder::value);
-			if (def.isEmpty()) {
-				continue;
-			}
-			List<AugmentEffect> effects = def.get().effects();
-			for (int i = 0; i < effects.size(); i++) {
-				if (effects.get(i) instanceof AttributeEffect attribute) {
-					AttributeInstance instance = mob.getAttribute(attribute.attribute());
-					Identifier modifierId = Mayhem.id("monster/" + id.getNamespace() + "/" + id.getPath() + "/" + i);
-					if (instance != null && !instance.hasModifier(modifierId)) {
-						instance.addPermanentModifier(
-								new AttributeModifier(modifierId, attribute.amount(), attribute.operation()));
-					}
-				}
-			}
-		}
-		mob.setAttached(APPLIED, List.copyOf(augments));
-		mob.setHealth(mob.getMaxHealth());
-	}
 }

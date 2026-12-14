@@ -5,6 +5,9 @@ import com.mayhem.game.GameState;
 import com.mayhem.monster.MonsterAugments;
 import com.mayhem.monster.MonsterDraft;
 import com.mayhem.monster.MonsterFaction;
+import com.mayhem.monster.MonsterFactionApply;
+import com.mayhem.augment.AugmentService;
+import com.mayhem.augment.XpRules;
 import com.mayhem.monster.MonsterRules;
 import com.mayhem.monster.MonsterGroup;
 import java.util.List;
@@ -149,6 +152,84 @@ public class MonsterGameTests {
 		helper.succeed();
 	}
 
+	@GameTest(maxTicks = 40)
+	public void factionAugmentsApplyToMobs(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		MonsterFaction faction = freshFaction(server);
+		var maxHealth = net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH;
+		var attack = net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE;
+
+		// 새로 스폰한 몹: 공용 증강
+		faction.addOwned(MonsterGroup.ALL, Mayhem.id("toughened"));
+		Zombie spawned = spawn(helper, EntityTypes.ZOMBIE, 1);
+		check(helper, MonsterFactionApply.augments(spawned).contains(Mayhem.id("toughened"))
+				&& spawned.getMaxHealth() == 26 && spawned.getHealth() == 26, "spawned mob gets faction augments, max " + spawned.getMaxHealth());
+
+		// 이미 있던 몹도 뽑기 뒤 바로 반영
+		faction.addOwned(Mayhem.id("zombie"), Mayhem.id("grave_strength"));
+		MonsterFactionApply.syncLoaded(server);
+		check(helper, spawned.getAttributeValue(attack) == 5, "live mob updates, attack " + spawned.getAttributeValue(attack));
+
+		// 여러 번 맞춰도 모디파이어는 하나
+		MonsterFactionApply.sync(spawned);
+		MonsterFactionApply.sync(spawned);
+		long ours = spawned.getAttribute(maxHealth).getModifiers().stream()
+				.filter(m -> m.id().getPath().startsWith("monster")).count();
+		check(helper, ours == 1, "no duplicate modifiers, got " + ours);
+
+		// 단련 2중첩 = 최대 체력 ×1.2 (바닐라 ADD_MULTIPLIED_BASE는 더하기 모디파이어 뒤 값에 곱한다)
+		faction.addForge(MonsterGroup.ALL);
+		faction.addForge(MonsterGroup.ALL);
+		MonsterFactionApply.sync(spawned);
+		check(helper, Math.abs(spawned.getMaxHealth() - 26 * 1.2F) < 0.01, "forge stacks, max " + spawned.getMaxHealth());
+
+		// 보스는 대상 아님
+		Mob wither = spawn(helper, EntityTypes.WITHER, 3);
+		check(helper, !wither.hasAttached(MonsterFactionApply.MARK), "bosses untouched");
+		wither.discard();
+
+		// 처치 경험치 = 기본 + 라운드 수 × 1 (발전과제 경험치는 0으로)
+		faction.recordRound(0, 5);
+		faction.recordRound(0, 8);
+		faction.recordRound(0, 12);
+		state.setXpRules(new XpRules(10, 3, 0, 50, 25));
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		Zombie victim = spawn(helper, EntityTypes.ZOMBIE, 2);
+		victim.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 1000F);
+		check(helper, AugmentService.data(player).xp() == 10 + 3, "kill xp uses rounds, got " + AugmentService.data(player).xp());
+		state.setXpRules(XpRules.DEFAULT);
+		freshFaction(server);
+		state.reset();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void legacyEliteMobIsCleaned(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		freshFaction(server);
+		Zombie legacy = spawn(helper, EntityTypes.ZOMBIE, 1);
+		legacy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).addOrReplacePermanentModifier(
+				new net.minecraft.world.entity.ai.attributes.AttributeModifier(Mayhem.id("monster/mayhem/toughened/0"), 6,
+						net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+		legacy.setAttached(MonsterAugments.APPLIED, List.of(Mayhem.id("toughened")));
+		legacy.setCustomName(net.minecraft.network.chat.Component.literal("★ Zombie"));
+		MonsterFactionApply.sync(legacy);
+		check(helper, legacy.getMaxHealth() == 20 && !legacy.hasAttached(MonsterAugments.APPLIED) && !legacy.hasCustomName(),
+				"legacy modifiers, record and star name removed");
+		state.reset();
+		helper.succeed();
+	}
+
+	private static GameState running(MinecraftServer server) {
+		GameState state = GameState.get(server);
+		state.reset();
+		state.setBattleRoyale(false);
+		state.start();
+		return state;
+	}
+
 	private static MonsterFaction freshFaction(MinecraftServer server) {
 		MonsterFaction faction = MonsterFaction.get(server);
 		faction.resetFor(faction.gameId(), GameState.get(server).monsterRules().firstThreshold());
@@ -162,11 +243,15 @@ public class MonsterGameTests {
 
 	@GameTest
 	public void monsterSkillsTrigger(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		MonsterFaction faction = freshFaction(server);
+		faction.addOwned(MonsterGroup.ALL, Mayhem.id("venomous"));
+		faction.addOwned(MonsterGroup.ALL, Mayhem.id("enraged"));
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 
 		// 독: 강화 좀비가 때리면 중독
 		Zombie venomous = spawn(helper, EntityTypes.ZOMBIE, 1);
-		MonsterAugments.apply(venomous, List.of(Mayhem.id("venomous")));
 		// mock 플레이어는 무적이라 맞지 않으므로 돼지를 대상으로 쓴다(언데드는 독 면역)
 		var pig = helper.spawn(EntityTypes.PIG, new BlockPos(1, 2, 2), EntitySpawnReason.COMMAND);
 		pig.hurtServer(helper.getLevel(), venomous.damageSources().mobAttack(venomous), 1F);
@@ -175,7 +260,6 @@ public class MonsterGameTests {
 		// 광폭: 체력 40% 이하에서 맞으면 신속·힘, 쿨다운 동안 재발동 없음
 		// (같은 tick 연속 타격은 바닐라가 거부하므로 트리거를 직접 호출. 피해 이벤트 연결은 위 독 테스트가 검증)
 		Zombie enraged = spawn(helper, EntityTypes.ZOMBIE, 2);
-		MonsterAugments.apply(enraged, List.of(Mayhem.id("enraged")));
 		var low = com.mayhem.augment.effect.TriggerEffect.Event.LOW_HEALTH;
 		com.mayhem.monster.MonsterSkills.fire(enraged, low, player);
 		check(helper, !enraged.hasEffect(net.minecraft.world.effect.MobEffects.SPEED), "no enrage above threshold");
@@ -196,6 +280,8 @@ public class MonsterGameTests {
 				&& pouncer.getDeltaMovement().y > 0.3, "pounce leaps toward target");
 		player.teleportTo(pouncer.getX() + 2, pouncer.getY(), pouncer.getZ());
 		check(helper, !pounce.run(pouncer, 1F, player), "no pounce when too close");
+		freshFaction(server);
+		state.reset();
 		helper.succeed();
 	}
 

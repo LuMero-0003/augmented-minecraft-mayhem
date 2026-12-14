@@ -67,10 +67,10 @@ public final class MonsterSkills {
 			if (damageTaken <= 0 || running) {
 				return;
 			}
-			if (source.getEntity() instanceof Mob attacker && attacker != entity && attacker.hasAttached(MonsterAugments.APPLIED)) {
+			if (source.getEntity() instanceof Mob attacker && attacker != entity && MonsterFactionApply.isMember(attacker)) {
 				fire(attacker, TriggerEffect.Event.HIT, entity);
 			}
-			if (entity instanceof Mob victim && victim.isAlive() && victim.hasAttached(MonsterAugments.APPLIED)) {
+			if (entity instanceof Mob victim && victim.isAlive() && MonsterFactionApply.isMember(victim)) {
 				LivingEntity attacker = source.getEntity() instanceof LivingEntity living ? living : null;
 				fire(victim, TriggerEffect.Event.HURT, attacker);
 				fire(victim, TriggerEffect.Event.LOW_HEALTH, attacker);
@@ -90,23 +90,13 @@ public final class MonsterSkills {
 					continue;
 				}
 				for (Mob mob : level.getEntitiesOfClass(Mob.class, new AABB(player.blockPosition()).inflate(RANGE),
-						m -> m.isAlive() && m.hasAttached(MonsterAugments.APPLIED))) {
+						m -> m.isAlive() && MonsterFactionApply.isMember(m))) {
 					if (seen.add(mob)) {
-						aura(level, mob);
 						useActives(mob);
 					}
 				}
 			}
 		}
-	}
-
-	/** 정예 표시(M3): 강화 수에 맞춘 색(이름 ★ 색과 같음)의 먼지 입자를 몸 주변에 뿌린다. */
-	private static void aura(ServerLevel level, Mob mob) {
-		int count = MonsterAugments.applied(mob).size();
-		int color = count >= 3 ? 0xFF4040 : count == 2 ? 0xFFAA00 : 0xFFFF55;
-		level.sendParticles(new DustParticleOptions(color, 1.0F + 0.25F * Math.min(count, 4)), mob.getX(),
-				mob.getY() + mob.getBbHeight() * 0.5, mob.getZ(), 2 + count * 2, mob.getBbWidth() * 0.4,
-				mob.getBbHeight() * 0.35, mob.getBbWidth() * 0.4, 0);
 	}
 
 	private static void useActives(Mob mob) {
@@ -140,7 +130,7 @@ public final class MonsterSkills {
 		if (server == null) {
 			return;
 		}
-		for (Identifier id : MonsterAugments.applied(mob)) {
+		for (Identifier id : MonsterFactionApply.augments(mob)) {
 			Optional<MonsterAugmentDefinition> def = MonsterAugments.lookup(server)
 					.get(ResourceKey.create(MonsterAugments.KEY, id)).map(Holder::value);
 			if (def.isEmpty()) {
