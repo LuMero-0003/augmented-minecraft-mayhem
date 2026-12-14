@@ -7,7 +7,6 @@ import com.mayhem.cheat.BanWave;
 import com.mayhem.enchant.Enchanting;
 import com.mayhem.game.GameState;
 import com.mayhem.mining.VeinMine;
-import com.mayhem.monster.MonsterAugments;
 import com.mayhem.pet.Companions;
 import com.mayhem.pet.TamerBonus;
 import com.mayhem.shop.ShopService;
@@ -59,16 +58,13 @@ public class CheatTamerGameTests {
 	}
 
 	@GameTest
-	public void cheatThreeRaisesNearbyThreat(GameTestHelper helper) {
+	public void cheatAttractsElites(GameTestHelper helper) {
 		ServerPlayer player = start(helper);
-		Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 2));
-		// 테스트가 같은 월드에서 병렬로 돌아 다른 테스트의 치트 플레이어가 근처에 있을 수 있다
-		check(helper, player.getAttributeValue(MonsterAugments.THREAT_BONUS) == 0, "no bonus");
+		check(helper, player.getAttributeValue(com.mayhem.augment.ModAttributes.ELITE_ATTRACT) == 0, "no bonus");
 		AugmentService.giveAugment(player, id("diamond_detector"), 1);
 		AugmentService.giveAugment(player, id("esp"), 1);
 		AugmentService.giveAugment(player, id("enchant_hack"), 1);
-		check(helper, player.getAttributeValue(MonsterAugments.THREAT_BONUS) == 2, "threat attribute +2");
-		check(helper, MonsterAugments.nearbyThreatBonus(zombie) >= 2, "nearby spawn threat +2");
+		check(helper, player.getAttributeValue(com.mayhem.augment.ModAttributes.ELITE_ATTRACT) == 2, "elite attract +2");
 		AugmentService.clear(player);
 		helper.succeed();
 	}

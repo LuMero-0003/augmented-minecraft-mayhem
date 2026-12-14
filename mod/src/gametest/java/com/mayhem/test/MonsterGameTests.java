@@ -4,6 +4,7 @@ import com.mayhem.Mayhem;
 import com.mayhem.game.GameState;
 import com.mayhem.monster.MonsterAugments;
 import com.mayhem.monster.MonsterDraft;
+import com.mayhem.monster.Elites;
 import com.mayhem.monster.MonsterFaction;
 import com.mayhem.monster.MonsterFactionApply;
 import com.mayhem.augment.AugmentService;
@@ -220,6 +221,105 @@ public class MonsterGameTests {
 				"legacy modifiers, record and star name removed");
 		state.reset();
 		helper.succeed();
+	}
+
+	@GameTest
+	public void eliteComposition(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		MonsterFaction faction = freshFaction(server);
+		Identifier zombie = Mayhem.id("zombie");
+		List<Identifier> pool = augmentsOf(server, zombie);
+		check(helper, pool.size() == 3, "zombie group has 3 augments, got " + pool);
+		Elites.Elite elite = Elites.compose(server, zombie, helper.getLevel().getRandom());
+		check(helper, elite.extra().size() == 2 && pool.containsAll(elite.extra()) && elite.forgeExtra() == 0,
+				"two unowned extras " + elite);
+		faction.addOwned(zombie, pool.get(0));
+		faction.addOwned(zombie, pool.get(1));
+		Elites.Elite short1 = Elites.compose(server, zombie, helper.getLevel().getRandom());
+		check(helper, short1.extra().equals(List.of(pool.get(2))) && short1.forgeExtra() == 2, "one extra + forge 2, got " + short1);
+		freshFaction(server);
+		state.reset();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void eliteKillSealsGroupOnly(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		MonsterFaction faction = freshFaction(server);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		AugmentService.resetIfNewGame(player);
+		int tokens = AugmentService.data(player).tokens();
+		int fragments = AugmentService.data(player).fragments();
+		int level = AugmentService.data(player).level();
+		Mob elite = spawnElite(helper);
+		List<Identifier> extra = elite.getAttached(Elites.ELITE).extra();
+		check(helper, elite.getMaxHealth() >= 40, "elite health doubled, got " + elite.getMaxHealth());
+		elite.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 10000F);
+		check(helper, faction.sealed(Mayhem.id("zombie")).containsAll(extra) && !extra.isEmpty(), "extras sealed in zombie group");
+		check(helper, faction.sealed(Mayhem.id("skeleton")).isEmpty() && faction.sealed(MonsterGroup.ALL).isEmpty(), "other groups untouched");
+		// 처치로 바닐라 발전과제 경험치가 들어와 레벨이 오를 수 있다(레벨업 선택권은 따로 센다)
+		int levelUps = AugmentService.data(player).level() - level;
+		check(helper, AugmentService.data(player).tokens() == tokens + 1 + levelUps, "killer gets a token: " + tokens + " -> " + AugmentService.data(player).tokens());
+		check(helper, AugmentService.data(player).fragments() == fragments + 3, "killer gets 3 fragments");
+		freshFaction(server);
+		state.reset();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void eliteSealSkipsOwned(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		MonsterFaction faction = freshFaction(server);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		Mob elite = spawnElite(helper);
+		List<Identifier> extra = elite.getAttached(Elites.ELITE).extra();
+		faction.addOwned(Mayhem.id("zombie"), extra.get(0));
+		elite.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 10000F);
+		check(helper, faction.sealed(Mayhem.id("zombie")).equals(java.util.Set.of(extra.get(1))), "only unowned extra sealed");
+		freshFaction(server);
+		state.reset();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void eliteWithoutPlayerCreditDoesNotSeal(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		MonsterFaction faction = freshFaction(server);
+		Mob elite = spawnElite(helper);
+		elite.hurtServer(helper.getLevel(), helper.getLevel().damageSources().genericKill(), 10000F);
+		check(helper, elite.isDeadOrDying() && faction.sealed(Mayhem.id("zombie")).isEmpty(), "no seal without a player");
+		freshFaction(server);
+		state.reset();
+		helper.succeed();
+	}
+
+	@GameTest
+	public void elitesRemovedOnNewGame(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = running(server);
+		freshFaction(server);
+		Mob elite = spawnElite(helper);
+		check(helper, Elites.isElite(elite), "elite spawned");
+		state.reset();
+		state.start();
+		Elites.update(server);
+		check(helper, elite.isRemoved(), "elite of an old game removed");
+		state.reset();
+		helper.succeed();
+	}
+
+	private static Mob spawnElite(GameTestHelper helper) {
+		MonsterFaction faction = MonsterFaction.get(helper.getLevel().getServer());
+		faction.recordRound(0, 5);
+		Mob elite = Elites.spawn(helper.getLevel(), helper.absolutePos(new BlockPos(1, 1, 1)), Mayhem.id("zombie"), EntityTypes.ZOMBIE);
+		if (elite == null) {
+			throw helper.assertionException("elite not spawned");
+		}
+		return elite;
 	}
 
 	private static GameState running(MinecraftServer server) {

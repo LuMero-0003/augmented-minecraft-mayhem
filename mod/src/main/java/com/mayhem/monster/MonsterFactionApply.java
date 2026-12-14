@@ -78,6 +78,10 @@ public final class MonsterFactionApply {
 		if (!mark.group().equals(MonsterGroup.ALL)) {
 			out.addAll(faction.owned(mark.group()));
 		}
+		Elites.Elite elite = mob.getAttached(Elites.ELITE);
+		if (elite != null) {
+			elite.extra().stream().filter(id -> !out.contains(id)).forEach(out::add);
+		}
 		return out;
 	}
 
@@ -88,7 +92,9 @@ public final class MonsterFactionApply {
 			return 0;
 		}
 		MonsterFaction faction = MonsterFaction.get(server);
-		return faction.forge(MonsterGroup.ALL) + (mark.group().equals(MonsterGroup.ALL) ? 0 : faction.forge(mark.group()));
+		Elites.Elite elite = mob.getAttached(Elites.ELITE);
+		return faction.forge(MonsterGroup.ALL) + (mark.group().equals(MonsterGroup.ALL) ? 0 : faction.forge(mark.group()))
+				+ (elite == null ? 0 : elite.forgeExtra());
 	}
 
 	public static void syncLoaded(MinecraftServer server) {
@@ -115,7 +121,9 @@ public final class MonsterFactionApply {
 			mob.removeAttached(MARK);
 		} else {
 			MonsterFaction faction = MonsterFaction.get(server);
-			mob.setAttached(MARK, new Mark(MonsterGroup.groupOf(server, mob.getType()).orElse(MonsterGroup.ALL), faction.version()));
+			Elites.Elite elite = mob.getAttached(Elites.ELITE);
+			Identifier group = elite != null ? elite.group() : MonsterGroup.groupOf(server, mob.getType()).orElse(MonsterGroup.ALL);
+			mob.setAttached(MARK, new Mark(group, faction.version()));
 			for (Identifier id : augments(mob)) {
 				MonsterAugments.lookup(server).get(net.minecraft.resources.ResourceKey.create(MonsterAugments.KEY, id))
 						.map(Holder::value).ifPresent(def -> addModifiers(mob, id, def.effects()));
@@ -127,6 +135,9 @@ public final class MonsterFactionApply {
 						AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 				add(mob, Attributes.ATTACK_DAMAGE, new AttributeModifier(FORGE_MODIFIER, rules.forgeDamage() * forge,
 						AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+			}
+			if (elite != null) {
+				Elites.applyStats(mob, com.mayhem.game.GameState.get(server).monsterRules());
 			}
 		}
 		if (mob.getMaxHealth() != before) {
@@ -173,6 +184,7 @@ public final class MonsterFactionApply {
 				instance.removeModifier(FORGE_MODIFIER);
 			}
 		}
+		Elites.removeStats(mob);
 	}
 
 	/** 0.18 이하의 몹별 강화 기록·★ 이름을 지운다(모디파이어는 removeModifiers가 같은 id로 뗀다). */

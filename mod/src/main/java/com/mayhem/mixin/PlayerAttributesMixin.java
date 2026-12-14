@@ -19,7 +19,7 @@ public abstract class PlayerAttributesMixin {
 				.add(com.mayhem.augment.AugmentXpSources.CHEST_XP_BONUS)
 				.add(com.mayhem.mining.OreSense.ATTRIBUTE).add(com.mayhem.mining.InstantMine.ATTRIBUTE)
 				.add(com.mayhem.mobility.LavaSwim.ATTRIBUTE)
-				.add(com.mayhem.shop.ShopService.DISCOUNT).add(com.mayhem.monster.MonsterAugments.THREAT_BONUS)
+				.add(com.mayhem.shop.ShopService.DISCOUNT)
 				.add(com.mayhem.augment.AugmentService.HIDDEN_CARDS)
 				.add(com.mayhem.mining.VeinMine.ATTRIBUTE).add(com.mayhem.skill.KillAura.ATTRIBUTE)
 				.add(com.mayhem.skill.KillAura.PLAYERS).add(com.mayhem.stealth.Esp.ATTRIBUTE).add(com.mayhem.stealth.Esp.PLAYERS)

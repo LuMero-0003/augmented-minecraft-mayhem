@@ -17,6 +17,8 @@ import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 public final class ModAttributes {
 	private static final List<Holder<Attribute>> ALL = new ArrayList<>();
 
+	// 몬스터: 치트 3단계, 근처 정예 생성 확률 ×(1 + 값), 보호 시간 무시(monster/Elites)
+	public static final Holder<Attribute> ELITE_ATTRACT = server("elite_attract", 10);
 	// 채굴·나무
 	public static final Holder<Attribute> AREA_MINE = server("area_mine", 1);
 	public static final Holder<Attribute> TREE_FELL = server("tree_fell", 512);
