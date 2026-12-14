@@ -42,6 +42,8 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> ClientAugmentState.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.GraveyardPayloads.State.TYPE,
 				(payload, context) -> com.mayhem.client.screen.ClientGraveyard.accept(payload));
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.MonsterFactionPayload.TYPE,
+				(payload, context) -> ClientAugmentState.applyFaction(payload));
 		ClientPlayNetworking.registerGlobalReceiver(AugmentRosterPayload.TYPE,
 				(payload, context) -> ClientAugmentState.applyRoster(payload));
 		ClientPlayNetworking.registerGlobalReceiver(AdminStatePayload.TYPE,

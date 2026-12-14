@@ -157,6 +157,17 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.waitFor(mc -> com.mayhem.client.MonsterDraftOverlay.active());
 			context.waitFor(mc -> !com.mayhem.client.MonsterDraftOverlay.active(), 1000);
 
+			// 7d) H 메뉴 [몬스터] 탭: 그룹별 획득 증강
+			context.getInput().pressKey(AugmentKeys.STATUS);
+			context.waitFor(mc -> mc.gui.screen() instanceof AugmentStatusScreen s && s.hasFactionTabs());
+			context.clickScreenButton("Monsters");
+			context.waitFor(mc -> mc.gui.screen() instanceof AugmentStatusScreen s && s.showingMonsters());
+			// 화면을 열 때 보낸 요청의 응답(뽑기 뒤 상태)을 기다린다
+			context.waitFor(mc -> !ClientAugmentState.faction().groups().isEmpty()
+					&& ClientAugmentState.faction().groups().stream().allMatch(g -> !g.owned().isEmpty()));
+			context.getInput().pressKey(AugmentKeys.STATUS);
+			context.waitFor(mc -> mc.gui.screen() == null);
+
 			// 7b) 스킬 후처리 연출이 적용된다(셰이더 로드 오류는 runClientGameTest 로그)
 			context.runOnClient(mc -> ClientSettings.get().postEffectLevel = ClientSettings.PostEffectLevel.HIGH);
 			for (String cue : java.util.List.of("crit", "thorns", "lightning", "breath", "teleport", "shadow_step", "sandevistan",

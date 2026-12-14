@@ -28,6 +28,7 @@ public final class AugmentNetworking {
 	public static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(AugmentStatePayload.TYPE, AugmentStatePayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(AugmentRosterPayload.TYPE, AugmentRosterPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(MonsterFactionPayload.TYPE, MonsterFactionPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(AugmentActionPayload.TYPE, AugmentActionPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(AugmentActionPayload.TYPE,
 				(payload, context) -> handleAction(context.player(), payload));
@@ -36,6 +37,7 @@ public final class AugmentNetworking {
 	private static void handleAction(ServerPlayer player, AugmentActionPayload payload) {
 		if (payload.action() == AugmentActionPayload.Action.ROSTER) {
 			ServerPlayNetworking.send(player, roster(player.level().getServer(), player));
+			ServerPlayNetworking.send(player, MonsterFactionPayload.of(player.level().getServer()));
 			return;
 		}
 		AugmentService.Result result = switch (payload.action()) {

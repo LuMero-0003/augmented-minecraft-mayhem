@@ -36,6 +36,11 @@ public class AugmentStatusScreen extends Screen {
 	private int synergyScroll;
 	private int augmentRows;
 	private int synergyRows;
+	/** [몬스터] 탭(몬스터 진영 현황)을 보는 중. 탭은 진영 뽑기가 의미 있는 상황에서만 보인다. */
+	private boolean monsters;
+	private boolean knownFactionVisible;
+	private int monsterScroll;
+	private int monsterRows;
 
 	public AugmentStatusScreen() {
 		super(Component.translatable("mayhem.screen.status.title"));
@@ -48,8 +53,21 @@ public class AugmentStatusScreen extends Screen {
 		if (selected == null && minecraft.player != null) {
 			selected = minecraft.player.getPlainTextName();
 		}
+		knownFactionVisible = ClientAugmentState.faction().visible();
+		if (!knownFactionVisible) {
+			monsters = false;
+		} else {
+			addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.screen.status.tab.players"), b -> {
+				monsters = false;
+				rebuildWidgets();
+			}).bounds(8, 4, 56, 16).style(MayhemButton.Style.TAB).selected(!monsters).build());
+			addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.screen.status.tab.monsters"), b -> {
+				monsters = true;
+				rebuildWidgets();
+			}).bounds(66, 4, 56, 16).style(MayhemButton.Style.TAB).selected(monsters).build());
+		}
 		int y = 30;
-		for (AugmentRosterPayload.Entry entry : players) {
+		for (AugmentRosterPayload.Entry entry : monsters ? List.<AugmentRosterPayload.Entry>of() : players) {
 			Button button = MayhemButton.builder(Component.literal("    " + entry.name()), b -> {
 				if (!entry.name().equals(selected)) {
 					augmentScroll = 0;
@@ -75,13 +93,21 @@ public class AugmentStatusScreen extends Screen {
 		if (++ticks % REFRESH_TICKS == 0) {
 			requestRoster();
 		}
-		if (ClientAugmentState.roster().players().size() != knownPlayers) {
+		if (ClientAugmentState.roster().players().size() != knownPlayers
+				|| ClientAugmentState.faction().visible() != knownFactionVisible) {
 			rebuildWidgets();
 		}
 	}
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		if (monsters) {
+			MayhemUi.panel(graphics, 8, 26, width - 16, height - 32, MayhemUi.PANEL_SOFT);
+			graphics.centeredText(font, title, width / 2, 10, MayhemUi.ACCENT);
+			drawMonsters(graphics);
+			super.extractRenderState(graphics);
+			return;
+		}
 		MayhemUi.panel(graphics, LIST_WIDTH + 14, 26, width - LIST_WIDTH - 20, height - 32, MayhemUi.PANEL_SOFT);
 		graphics.centeredText(font, title, width / 2, 10, MayhemUi.ACCENT);
 		ClientAugmentState.roster().players().stream()
@@ -315,6 +341,10 @@ public class AugmentStatusScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+		if (monsters) {
+			monsterScroll = Math.max(0, Math.min(monsterScroll + (scrollY > 0 ? -1 : 1), monsterRows - 1));
+			return true;
+		}
 		int left = LIST_WIDTH + 20;
 		int columnWidth = (width - left - 10) / 2;
 		int step = scrollY > 0 ? -1 : 1;
@@ -342,6 +372,101 @@ public class AugmentStatusScreen extends Screen {
 			}
 			graphics.setTooltipForNextFrame(split, mx, my);
 		}
+	}
+
+	/** 테스트용: 진영 탭이 있는지, 몬스터 탭을 보는 중인지. */
+	public boolean hasFactionTabs() {
+		return knownFactionVisible;
+	}
+
+	public boolean showingMonsters() {
+		return monsters;
+	}
+
+	/** 몬스터 탭: 요약 줄 + 그룹별(얼굴·이름·단련) 획득 증강(등급색), 봉인 증강(회색 취소선). 마우스를 올리면 설명. */
+	private void drawMonsters(GuiGraphicsExtractor graphics) {
+		var faction = ClientAugmentState.faction();
+		int left = 16;
+		int right = width - 16;
+		long minutes = (faction.ticksToFloor() + 1199) / 1200;
+		graphics.text(font, Component.translatable("mayhem.screen.status.monster.summary", faction.rounds(),
+				number(faction.average()), faction.nextThreshold(), minutes), left, 32, MayhemUi.TEXT_DIM);
+		int top = 46;
+		int bottom = height - 10;
+		graphics.enableScissor(8, top, width - 8, bottom);
+		int y = top - monsterScroll * LINE;
+		int rows = 0;
+		List<Component> tooltip = null;
+		int mx = graphics.mouseX();
+		int my = graphics.mouseY();
+		for (var group : faction.groups()) {
+			com.mayhem.client.ui.MonsterFaces.draw(graphics, group.id(), left, y, 16, 0xFFFFFFFF);
+			MutableComponent head = Component.translatable("monster_group." + group.id().getNamespace() + "." + group.id().getPath())
+					.withStyle(net.minecraft.ChatFormatting.RED);
+			if (group.forge() > 0) {
+				head.append(Component.literal("  ")).append(Component.translatable("mayhem.screen.status.monster.forge", group.forge())
+						.withStyle(net.minecraft.ChatFormatting.GOLD));
+			}
+			graphics.text(font, head, left + 22, y + 4, MayhemUi.TEXT);
+			y += 20;
+			rows += 2;
+			int x = left + 22;
+			List<Component> chips = new java.util.ArrayList<>();
+			List<Identifier> ids = new java.util.ArrayList<>();
+			for (int i = 0; i < group.owned().size(); i++) {
+				var tier = i < group.tiers().size() ? group.tiers().get(i) : com.mayhem.augment.AugmentTier.IRON;
+				chips.add(monsterAugmentName(group.owned().get(i)).withColor(MayhemUi.tierColor(tier)));
+				ids.add(group.owned().get(i));
+			}
+			for (Identifier sealed : group.sealed()) {
+				chips.add(monsterAugmentName(sealed).withStyle(net.minecraft.ChatFormatting.GRAY, net.minecraft.ChatFormatting.STRIKETHROUGH));
+				ids.add(sealed);
+			}
+			if (chips.isEmpty()) {
+				graphics.text(font, Component.translatable("mayhem.screen.status.monster.none"), x, y, MayhemUi.TEXT_MUTED);
+			}
+			for (int i = 0; i < chips.size(); i++) {
+				int w = font.width(chips.get(i));
+				if (x + w > right && x > left + 22) {
+					x = left + 22;
+					y += LINE;
+					rows++;
+				}
+				graphics.text(font, chips.get(i), x, y, MayhemUi.TEXT);
+				if (mx >= x && mx < x + w && my >= y - 1 && my < y + LINE - 1 && my >= top && my < bottom) {
+					tooltip = monsterAugmentTooltip(ids.get(i), i >= group.owned().size());
+				}
+				x += w + 10;
+			}
+			y += LINE + 6;
+			rows++;
+		}
+		graphics.disableScissor();
+		monsterRows = rows;
+		if (tooltip != null) {
+			List<net.minecraft.util.FormattedCharSequence> split = new java.util.ArrayList<>();
+			for (Component line : tooltip) {
+				split.addAll(font.split(line, 220));
+			}
+			graphics.setTooltipForNextFrame(split, mx, my);
+		}
+	}
+
+	private static MutableComponent monsterAugmentName(Identifier id) {
+		return Component.translatable("monster_augment." + id.getNamespace() + "." + id.getPath());
+	}
+
+	private static List<Component> monsterAugmentTooltip(Identifier id, boolean sealed) {
+		List<Component> lines = new java.util.ArrayList<>();
+		lines.add(monsterAugmentName(id).withStyle(net.minecraft.ChatFormatting.WHITE));
+		for (String line : Component.translatable("monster_augment." + id.getNamespace() + "." + id.getPath() + ".desc")
+				.getString().split("\n")) {
+			lines.add(Component.literal(line).withStyle(net.minecraft.ChatFormatting.GRAY));
+		}
+		if (sealed) {
+			lines.add(Component.translatable("mayhem.screen.status.monster.sealed").withStyle(net.minecraft.ChatFormatting.GOLD));
+		}
+		return lines;
 	}
 
 	@Override

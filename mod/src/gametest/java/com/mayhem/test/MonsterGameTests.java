@@ -322,6 +322,19 @@ public class MonsterGameTests {
 		return elite;
 	}
 
+	@GameTest
+	public void factionTabVisibility(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = GameState.get(server);
+		state.reset();
+		state.setBattleRoyale(false);
+		check(helper, com.mayhem.network.MonsterFactionPayload.of(server).visible(), "wild lobby shows the monster tab");
+		state.setBattleRoyale(true);
+		check(helper, !com.mayhem.network.MonsterFactionPayload.of(server).visible(), "battle royale hides it");
+		state.setBattleRoyale(false);
+		helper.succeed();
+	}
+
 	private static GameState running(MinecraftServer server) {
 		GameState state = GameState.get(server);
 		state.reset();

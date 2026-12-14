@@ -48,8 +48,13 @@ public final class MonsterDraft {
 
 	/** 진영 뽑기가 켜지는 상황: 야생 진행 중·규칙 켜짐·평화로움 아님. */
 	public static boolean active(MinecraftServer server) {
+		return GameState.get(server).isPlaying() && visible(server);
+	}
+
+	/** 진영 현황을 보여 줄 상황: 야생 모드·몬스터 강화 켜짐·평화로움 아님(대기실 포함). */
+	public static boolean visible(MinecraftServer server) {
 		GameState state = GameState.get(server);
-		return state.isPlaying() && !state.battleRoyale() && state.monsterRules().enabled()
+		return !state.battleRoyale() && state.monsterRules().enabled()
 				&& server.overworld().getDifficulty() != Difficulty.PEACEFUL;
 	}
 

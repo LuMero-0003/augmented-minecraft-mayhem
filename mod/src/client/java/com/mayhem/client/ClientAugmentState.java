@@ -72,6 +72,17 @@ public final class ClientAugmentState {
 		return roster;
 	}
 
+	private static com.mayhem.network.MonsterFactionPayload faction = com.mayhem.network.MonsterFactionPayload.EMPTY;
+
+	/** 몬스터 진영 현황(H 메뉴 몬스터 탭). */
+	public static com.mayhem.network.MonsterFactionPayload faction() {
+		return faction;
+	}
+
+	public static void applyFaction(com.mayhem.network.MonsterFactionPayload payload) {
+		faction = payload;
+	}
+
 	public static void applyRoster(AugmentRosterPayload payload) {
 		roster = payload;
 		battleRoyale = payload.battleRoyale();
@@ -131,6 +142,7 @@ public final class ClientAugmentState {
 		synced = false;
 		xp = NO_XP;
 		roster = new AugmentRosterPayload(java.util.List.of());
+		faction = com.mayhem.network.MonsterFactionPayload.EMPTY;
 		offer = Optional.empty();
 		openRequested = false;
 		VisualCueManager.stop();
