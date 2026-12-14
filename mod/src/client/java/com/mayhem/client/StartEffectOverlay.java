@@ -25,6 +25,11 @@ public final class StartEffectOverlay implements HudElement {
 	private static final long FADE_MS = 1000;
 
 	private static long startedAt = -1;
+
+	/** 연출 중인지: 반투명 띠 뒤로 오른쪽 목표 칸이 비쳐 글자와 겹치므로 그동안 목표 칸을 숨긴다. */
+	public static boolean playing() {
+		return startedAt >= 0;
+	}
 	/** 줄마다 슬롯에 보일 효과 순서(마지막이 결과) */
 	private static List<List<String>> sequences = List.of();
 	private static long[] stepTimes = new long[0];

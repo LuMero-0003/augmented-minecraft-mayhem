@@ -28,7 +28,7 @@ public final class ClearHud implements HudElement {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (AugmentHud.hiddenByScreen(minecraft) || BattleRoyaleHud.state().active()) {
+		if (AugmentHud.hiddenByScreen(minecraft) || BattleRoyaleHud.state().active() || StartEffectOverlay.playing()) {
 			return;
 		}
 		Font font = minecraft.font;
