@@ -152,6 +152,11 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.waitFor(mc -> com.mayhem.client.LootSenseClient.positions().isEmpty());
 			world.getServer().runCommand("clear @a mayhem:explorer_compass");
 
+			// 7c) 몬스터 진영 뽑기 연출: 그룹마다 왼쪽 패널에서 재생되고, 모두 끝나면 사라진다
+			world.getServer().runCommand("mayhem monster draft");
+			context.waitFor(mc -> com.mayhem.client.MonsterDraftOverlay.active());
+			context.waitFor(mc -> !com.mayhem.client.MonsterDraftOverlay.active(), 1000);
+
 			// 7b) 스킬 후처리 연출이 적용된다(셰이더 로드 오류는 runClientGameTest 로그)
 			context.runOnClient(mc -> ClientSettings.get().postEffectLevel = ClientSettings.PostEffectLevel.HIGH);
 			for (String cue : java.util.List.of("crit", "thorns", "lightning", "breath", "teleport", "shadow_step", "sandevistan",

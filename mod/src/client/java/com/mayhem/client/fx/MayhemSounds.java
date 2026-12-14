@@ -29,6 +29,12 @@ public final class MayhemSounds {
 	}
 
 	/** 시작 효과 확정 */
+	/** 몬스터 진영 뽑기 확정: 낮은 울림 */
+	public static void monsterDraft() {
+		play(SoundEvents.NOTE_BLOCK_BASS, 0.5F, 0.9F);
+		play(SoundEvents.AMETHYST_BLOCK_CHIME, 0.6F, 0.8F);
+	}
+
 	public static void startEffectReveal() {
 		play(SoundEvents.PLAYER_LEVELUP, 1.2F, 0.8F);
 		play(SoundEvents.BEACON_ACTIVATE, 1.5F, 0.7F);
