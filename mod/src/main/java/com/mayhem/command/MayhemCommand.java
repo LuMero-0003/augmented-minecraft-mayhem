@@ -45,6 +45,10 @@ public final class MayhemCommand {
 							AdminNetworking.sendState(ctx.getSource().getPlayerOrException(), true);
 							return 1;
 						}))
+				.then(Commands.literal("monster")
+						.then(Commands.literal("round").executes(MayhemCommand::monsterRound))
+						.then(Commands.literal("draft").requires(GAME_MASTER).executes(MayhemCommand::monsterDraft))
+						.then(Commands.literal("reset").requires(GAME_MASTER).executes(MayhemCommand::monsterReset)))
 				.then(Commands.literal("reset")
 						.requires(GAME_MASTER)
 						.executes(MayhemCommand::reset))
@@ -112,6 +116,33 @@ public final class MayhemCommand {
 		}
 		Mayhem.LOGGER.info("{} {} preset {}", ctx.getSource().getTextName(), verb, name);
 		ctx.getSource().sendSuccess(() -> Component.translatable("mayhem.preset." + verb, name), true);
+		return 1;
+	}
+
+	private static int monsterRound(CommandContext<CommandSourceStack> ctx) {
+		MinecraftServer server = ctx.getSource().getServer();
+		GameState state = GameState.get(server);
+		com.mayhem.monster.MonsterFaction faction = com.mayhem.monster.MonsterFaction.get(server);
+		long waitMinutes = Math.max(0, faction.lastRoundTick() + state.monsterRules().floorTicks() - state.elapsedTicks()) / 1200;
+		ctx.getSource().sendSuccess(() -> Component.translatable("mayhem.monster.round", faction.rounds(),
+				String.format(java.util.Locale.ROOT, "%.1f", com.mayhem.monster.MonsterAugments.averageOwned(server)),
+				faction.nextThreshold(), waitMinutes), false);
+		return faction.rounds();
+	}
+
+	private static int monsterDraft(CommandContext<CommandSourceStack> ctx) {
+		if (!com.mayhem.monster.MonsterDraft.forceRound(ctx.getSource().getServer())) {
+			ctx.getSource().sendFailure(Component.translatable("mayhem.monster.inactive"));
+			return 0;
+		}
+		Mayhem.LOGGER.info("{} forced a monster draft round", ctx.getSource().getTextName());
+		return 1;
+	}
+
+	private static int monsterReset(CommandContext<CommandSourceStack> ctx) {
+		com.mayhem.monster.MonsterDraft.resetFaction(ctx.getSource().getServer());
+		Mayhem.LOGGER.info("{} reset the monster faction", ctx.getSource().getTextName());
+		ctx.getSource().sendSuccess(() -> Component.translatable("mayhem.monster.reset_done"), true);
 		return 1;
 	}
 

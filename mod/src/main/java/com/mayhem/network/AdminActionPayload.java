@@ -64,7 +64,9 @@ public record AdminActionPayload(Action action, int value, String target, Option
 		/** 시작 효과 선택(target = 효과 id) */
 		START_EFFECT_SELECT,
 		/** 시작 효과 무작위 제외 켜기/끄기(target = 효과 id) */
-		START_EFFECT_EXCLUDE
+		START_EFFECT_EXCLUDE,
+		MONSTER_DRAFT,
+		MONSTER_RESET
 	}
 
 	public static AdminActionPayload of(Action action) {

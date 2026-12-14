@@ -66,6 +66,22 @@ public final class MonsterDraft {
 		}
 	}
 
+	/** 관리자: 기준과 상관없이 지금 1라운드. 진영 뽑기가 꺼진 상황이면 false. */
+	public static boolean forceRound(MinecraftServer server) {
+		if (!active(server)) {
+			return false;
+		}
+		drawRound(server);
+		return true;
+	}
+
+	/** 관리자: 이번 게임의 진영 상태를 비우고 몹에서도 뗀다. */
+	public static void resetFaction(MinecraftServer server) {
+		GameState state = GameState.get(server);
+		MonsterFaction.get(server).resetFor(state.gameId(), state.monsterRules().firstThreshold());
+		MonsterFactionApply.syncLoaded(server);
+	}
+
 	/** 그룹마다 1장(또는 단련)을 정하고 라운드를 기록·공지한다. */
 	public static List<Result> drawRound(MinecraftServer server) {
 		GameState state = GameState.get(server);

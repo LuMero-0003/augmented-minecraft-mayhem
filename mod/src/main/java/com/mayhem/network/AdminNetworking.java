@@ -122,6 +122,17 @@ public final class AdminNetworking {
 					}, () -> Mayhem.LOGGER.warn("Ignored unknown start effect {} from {}", payload.target(), who));
 				}
 			}
+			case MONSTER_DRAFT -> {
+				boolean ok = com.mayhem.monster.MonsterDraft.forceRound(server);
+				Mayhem.LOGGER.info("[debug] {} forced a monster draft round: {}", who, ok);
+				if (!ok) {
+					admin.sendSystemMessage(Component.translatable("mayhem.monster.inactive"), true);
+				}
+			}
+			case MONSTER_RESET -> {
+				com.mayhem.monster.MonsterDraft.resetFaction(server);
+				Mayhem.LOGGER.info("[debug] {} reset the monster faction", who);
+			}
 			case RESET_COOLDOWNS -> {
 				server.getPlayerList().getPlayers().forEach(com.mayhem.skill.SkillService::resetCooldowns);
 				Mayhem.LOGGER.info("[debug] {} reset all skill cooldowns", who);

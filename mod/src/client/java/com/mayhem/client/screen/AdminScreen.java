@@ -183,6 +183,18 @@ public class AdminScreen extends Screen {
 		reset.active = !lobby;
 		addRenderableWidget(reset);
 
+		// 몬스터 진영: 즉시 1라운드 뽑기 / 초기화(진행 중 야생에서만 의미 있음)
+		boolean wildRunning = !state.battleRoyale() && state.phase() != GamePhase.LOBBY;
+		Button monsterDraft = MayhemButton.builder(Component.translatable("mayhem.admin.monster.draft"),
+				b -> send(Action.MONSTER_DRAFT, 0, "")).bounds(left(), y + 28, 148, 20).build();
+		monsterDraft.active = wildRunning;
+		addRenderableWidget(monsterDraft);
+		Button monsterReset = MayhemButton.builder(Component.translatable("mayhem.admin.monster.reset"),
+				b -> send(Action.MONSTER_RESET, 0, "")).bounds(left() + 152, y + 28, 148, 20)
+				.style(MayhemButton.Style.DANGER).build();
+		monsterReset.active = wildRunning;
+		addRenderableWidget(monsterReset);
+
 		// G4 디버그: 배틀로얄 진행 건너뛰기(진행 중 배틀로얄에서만), 전원 스킬 쿨다운 초기화
 		boolean brRunning = state.battleRoyale() && state.phase() == GamePhase.RUNNING;
 		Button nextShrink = MayhemButton.builder(Component.translatable("mayhem.admin.debug.next_shrink"),

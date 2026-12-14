@@ -149,6 +149,30 @@ public class AdminGameTests {
 		helper.succeed();
 	}
 
+	@GameTest
+	public void monsterCommands(GameTestHelper helper) {
+		var server = helper.getLevel().getServer();
+		GameState state = GameState.get(server);
+		state.reset();
+		state.setBattleRoyale(false);
+		state.start();
+		var source = server.createCommandSourceStack();
+		server.getCommands().performPrefixedCommand(source, "mayhem monster reset");
+		check(helper, com.mayhem.monster.MonsterFaction.get(server).rounds() == 0, "reset to 0 rounds");
+		server.getCommands().performPrefixedCommand(source, "mayhem monster draft");
+		check(helper, com.mayhem.monster.MonsterFaction.get(server).rounds() == 1, "draft command adds a round");
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		AdminNetworkingTestAccess.handle(player, new AdminActionPayload(AdminActionPayload.Action.MONSTER_DRAFT, 0, "",
+				Optional.empty(), Optional.empty()));
+		check(helper, com.mayhem.monster.MonsterFaction.get(server).rounds() == 1, "non-admin draft ignored");
+		server.getCommands().performPrefixedCommand(source, "mayhem monster reset");
+		check(helper, com.mayhem.monster.MonsterFaction.get(server).rounds() == 0
+				&& com.mayhem.monster.MonsterFaction.get(server).owned(com.mayhem.monster.MonsterGroup.ALL).isEmpty(),
+				"reset clears faction");
+		state.reset();
+		helper.succeed();
+	}
+
 	private static void check(GameTestHelper helper, boolean condition, String message) {
 		if (!condition) {
 			helper.fail(message);
