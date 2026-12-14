@@ -516,7 +516,7 @@ public class AdminScreen extends Screen {
 		}).bounds(left() + 220, 78, 80, 18).build());
 
 		int y = 104;
-		for (String name : state.players()) {
+		for (String name : playerRows()) {
 			addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.players.tokens"),
 					b -> sendAmount(Action.GIVE_TOKENS, name)).bounds(left() + 70, y, 40, 18).build());
 			addRenderableWidget(MayhemButton.builder(Component.translatable("mayhem.admin.players.xp"),
@@ -543,6 +543,22 @@ public class AdminScreen extends Screen {
 		}
 	}
 
+	/** 플레이어 탭 맨 위 "전체" 줄: 누르면 목록의 모든 플레이어에게 같은 요청을 보낸다(2026-12-14). */
+	private static final String ALL_PLAYERS = "*"; // 플레이어 이름에 쓸 수 없는 문자
+
+	private List<String> playerRows() {
+		List<String> rows = new java.util.ArrayList<>();
+		if (!state.players().isEmpty()) {
+			rows.add(ALL_PLAYERS);
+		}
+		rows.addAll(state.players());
+		return rows;
+	}
+
+	private List<String> targets(String player) {
+		return player.equals(ALL_PLAYERS) ? state.players() : List.of(player);
+	}
+
 	private static Component augmentName(net.minecraft.resources.Identifier id) {
 		return Component.translatable("augment." + id.getNamespace() + "." + id.getPath());
 	}
@@ -554,8 +570,10 @@ public class AdminScreen extends Screen {
 		}
 		parseInt(amountBox.getValue(), 1, 99).ifPresentOrElse(v -> {
 			message = Component.empty();
-			ClientPlayNetworking.send(new AdminActionPayload(action, v, player, Optional.empty(), Optional.empty(),
-					Optional.of(augment)));
+			for (String name : targets(player)) {
+				ClientPlayNetworking.send(new AdminActionPayload(action, v, name, Optional.empty(), Optional.empty(),
+						Optional.of(augment)));
+			}
 		}, () -> error("mayhem.admin.error.number"));
 	}
 
@@ -625,7 +643,9 @@ public class AdminScreen extends Screen {
 
 	private void send(Action action, int value, String target) {
 		message = Component.empty();
-		ClientPlayNetworking.send(new AdminActionPayload(action, value, target, Optional.empty(), Optional.empty()));
+		for (String name : targets(target)) {
+			ClientPlayNetworking.send(new AdminActionPayload(action, value, name, Optional.empty(), Optional.empty()));
+		}
 	}
 
 	@Override
@@ -682,7 +702,12 @@ public class AdminScreen extends Screen {
 				graphics.text(font, Component.translatable("mayhem.admin.players.amount"), left(), 61, 0xFFFFFFFF);
 				graphics.text(font, Component.translatable("mayhem.admin.debug.augment"), left(), 83, 0xFFFFFFFF);
 				int y = 109;
-				for (String name : state.players()) {
+				for (String name : playerRows()) {
+					if (name.equals(ALL_PLAYERS)) {
+						graphics.text(font, Component.translatable("mayhem.admin.players.all"), left() + 16, y, 0xFFFFD86B);
+						y += 22;
+						continue;
+					}
 					MayhemUi.face(graphics, name, left(), y - 2, 12);
 					graphics.text(font, font.plainSubstrByWidth(name, 52), left() + 16, y, 0xFFFFFFFF);
 					y += 22;

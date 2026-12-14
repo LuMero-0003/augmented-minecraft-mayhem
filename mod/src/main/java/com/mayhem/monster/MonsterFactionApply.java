@@ -74,6 +74,13 @@ public final class MonsterFactionApply {
 		return mob.hasAttached(MARK);
 	}
 
+	/** 같은 그룹의 진영 몹인지(아군 스킬 대상: 다른 그룹 몹은 돕지 않는다, 2026-12-14). */
+	public static boolean sameGroup(Mob a, Mob b) {
+		Mark x = a.getAttached(MARK);
+		Mark y = b.getAttached(MARK);
+		return x != null && y != null && x.group().equals(y.group());
+	}
+
 	/** 이 몹이 가진 진영 증강(공용 + 그룹, 정예 추가분 포함). */
 	public static List<Identifier> augments(Mob mob) {
 		Mark mark = mob.getAttached(MARK);

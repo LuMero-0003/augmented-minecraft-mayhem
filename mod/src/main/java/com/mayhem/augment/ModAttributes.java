@@ -62,7 +62,7 @@ public final class ModAttributes {
 	public static final Holder<Attribute> WANDERER_UNLIMITED = server("wanderer_unlimited", 1);
 	// 2026-12-13: 치명타·증강 피해(combat/Crits·AugmentDamage)
 	/** 치명타 확률(기본 0.2) */
-	public static final Holder<Attribute> CRIT_CHANCE = syncedDefault("crit_chance", 0.2, 5);
+	public static final Holder<Attribute> CRIT_CHANCE = syncedDefault("crit_chance", 0.1, 5);
 	/** 치명타 피해 배율(기본 1.5) */
 	public static final Holder<Attribute> CRIT_DAMAGE = syncedDefault("crit_damage", 1.5, 10);
 	/** 증강 피해 증가(배율 +) */

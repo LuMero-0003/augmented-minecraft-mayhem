@@ -59,7 +59,7 @@ public class CombatSystemsGameTests {
 		crit.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 4);
 		check(helper, Math.abs(crit.getMaxHealth() - crit.getHealth() - 6) < 0.01,
 				"crit x1.5: " + (crit.getMaxHealth() - crit.getHealth()));
-		player.getAttribute(ModAttributes.CRIT_CHANCE).setBaseValue(0.2);
+		player.getAttribute(ModAttributes.CRIT_CHANCE).setBaseValue(com.mayhem.combat.Crits.BASE_CHANCE);
 		AugmentService.clear(player);
 		helper.succeed();
 	}
@@ -87,7 +87,7 @@ public class CombatSystemsGameTests {
 		check(helper, hits.size() == 1 && hits.getFirst().attacker() == player, "melee credited: " + hits);
 		check(helper, Math.abs(hits.getFirst().amount() - 6) < 0.01 && Math.abs(hits.getFirst().critMultiplier() - 1.5F) < 0.01,
 				"crit amount and multiplier: " + hits.getFirst());
-		player.getAttribute(ModAttributes.CRIT_CHANCE).setBaseValue(0.2);
+		player.getAttribute(ModAttributes.CRIT_CHANCE).setBaseValue(com.mayhem.combat.Crits.BASE_CHANCE);
 		// 불: 공격자 없는 화염 피해는 마지막으로 때린 플레이어 몫
 		cow.damageCooldownTime = 0;
 		cow.hurtServer(helper.getLevel(), helper.getLevel().damageSources().onFire(), 1);

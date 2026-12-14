@@ -29,40 +29,67 @@ public final class StatusWindowClient {
 	private static final float SCALE = 0.3F;
 	/** 배틀로얄 전투 중 고정한 대상(엔티티 id). 전투가 끝나면 비운다. */
 	private static final Set<Integer> PINNED = new LinkedHashSet<>();
+	private static final int ATTACK_COLOR = 0xFFFFAA55;
+	/** 서버가 보낸 공격력(엔티티 id → 값, combat/StatusAttack). */
+	private static java.util.Map<Integer, Float> attack = java.util.Map.of();
+	/** 주인에게만 보이는 상태창 대상(자기 소환수·길들인 동물). */
+	private static Set<Integer> pets = Set.of();
+
+	public static void apply(com.mayhem.network.StatusAttackPayload payload) {
+		java.util.Map<Integer, Float> map = new java.util.HashMap<>();
+		for (int i = 0; i < payload.ids().size() && i < payload.attack().size(); i++) {
+			map.put(payload.ids().get(i), payload.attack().get(i));
+		}
+		attack = map;
+		pets = Set.copyOf(payload.pets());
+	}
 
 	private StatusWindowClient() {
 	}
 
 	public static void tick(Minecraft minecraft) {
 		var player = minecraft.player;
-		if (player == null || minecraft.level == null || ModAttributes.value(player, ModAttributes.STATUS_WINDOW) <= 0) {
+		if (player == null || minecraft.level == null) {
 			PINNED.clear();
 			return;
 		}
-		LivingEntity target = aimed(minecraft);
+		boolean window = ModAttributes.value(player, ModAttributes.STATUS_WINDOW) > 0;
+		if (!window) {
+			PINNED.clear();
+		}
+		LivingEntity target = window ? aimed(minecraft) : null;
 		boolean pin = ClientAugmentState.battleRoyale() && ClientSkillState.inCombat();
 		if (!pin) {
 			PINNED.clear();
 		} else if (target != null) {
 			PINNED.add(target.getId());
 		}
-		if (target == null && PINNED.isEmpty()) {
+		if (target == null && PINNED.isEmpty() && pets.isEmpty()) {
 			return;
 		}
+		// 같은 대상을 두 번 그리지 않는다(상태창! 대상이 내 동물이어도 한 번)
+		Set<Integer> drawn = new java.util.HashSet<>();
 		try (var collection = minecraft.collectPerTickGizmos()) {
 			if (target != null) {
 				draw(target);
+				drawn.add(target.getId());
 			}
 			PINNED.removeIf(id -> {
 				Entity entity = minecraft.level.getEntity(id);
 				if (!(entity instanceof LivingEntity living) || !living.isAlive()) {
 					return true;
 				}
-				if (living != target) {
+				if (drawn.add(living.getId())) {
 					draw(living);
 				}
 				return false;
 			});
+			for (int id : pets) {
+				if (minecraft.level.getEntity(id) instanceof LivingEntity pet && pet.isAlive() && !pet.isInvisibleTo(player)
+						&& drawn.add(id)) {
+					draw(pet);
+				}
+			}
 		}
 	}
 
@@ -103,6 +130,11 @@ public final class StatusWindowClient {
 				number(entity.getMaxHealth()));
 		String armor = I18n.get("mayhem.status_window.armor", number(entity.getArmorValue()),
 				number(entity.getAttributeValue(Attributes.ARMOR_TOUGHNESS)));
+		Float damage = attack.get(entity.getId());
+		if (damage != null) {
+			Gizmos.billboardText(I18n.get("mayhem.status_window.attack", number(damage)), top.add(0, 0.5, 0),
+					TextGizmo.Style.forColorAndCentered(ATTACK_COLOR).withScale(SCALE)).setAlwaysOnTop();
+		}
 		Gizmos.billboardText(health, top.add(0, 0.25, 0), TextGizmo.Style.forColorAndCentered(HEALTH_COLOR).withScale(SCALE))
 				.setAlwaysOnTop();
 		Gizmos.billboardText(armor, top, TextGizmo.Style.forColorAndCentered(ARMOR_COLOR).withScale(SCALE)).setAlwaysOnTop();

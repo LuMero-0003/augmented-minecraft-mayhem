@@ -72,6 +72,9 @@ public class MayhemClient implements ClientModInitializer {
 				(payload, context) -> OreSenseClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.EspPayload.TYPE,
 				(payload, context) -> EspClient.apply(payload));
+		CritTooltip.register();
+		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.StatusAttackPayload.TYPE,
+				(payload, context) -> StatusWindowClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.ScoutPayload.TYPE,
 				(payload, context) -> ScoutClient.apply(payload));
 		ClientPlayNetworking.registerGlobalReceiver(com.mayhem.network.SkillAimPayload.TYPE,

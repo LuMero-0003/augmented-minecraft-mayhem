@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * 모드 치명타(2026-12-13 결정). 바닐라 낙하 치명타와 별개로 굴리므로 둘이 겹치면 1.5 × 1.5배가 된다.
  * <ul>
- * <li>확률 {@code mayhem:crit_chance}(기본 0.2), 배율 {@code mayhem:crit_damage}(기본 1.5). 플레이어 공격만.</li>
+ * <li>확률 {@code mayhem:crit_chance}(기본 0.1) + 무기별 보너스({@link #weaponBonus}), 배율 {@code mayhem:crit_damage}(기본 1.5). 플레이어 공격만.</li>
  * <li>대상: 근접 공격(직접 친 {@code player_attack}), 플레이어가 쏜 투사체(화살·삼지창·던진 도끼 등),
  * 일반 공격 판정 증강 피해({@link AugmentDamage}, 킬 오라·쌍검). 그 밖의 증강 피해(스킬)는 치명타가 없다.</li>
  * <li>암살자 3단계 {@code mayhem:backstab}: 등 뒤에서 근접 공격하면 확정 치명타. 처형: 체력 30% 이하 대상 확정 치명타.</li>
@@ -49,7 +49,7 @@ public final class Crits {
 				&& target.getHealth() <= target.getMaxHealth() * DamageMods.EXECUTE_RATIO) {
 			sure = true;
 		}
-		double chance = ModAttributes.value(attacker, ModAttributes.CRIT_CHANCE)
+		double chance = ModAttributes.value(attacker, ModAttributes.CRIT_CHANCE) + weaponBonus(weaponOf(attacker, source))
 				+ (arrow ? ModAttributes.value(attacker, ModAttributes.BOW_CRIT_CHANCE) : 0);
 		// 약점 타격 6: 100%를 넘은 치명타 확률 10%마다 피해 +값
 		double overflow = ModAttributes.value(attacker, ModAttributes.CRIT_OVERFLOW);
@@ -64,6 +64,64 @@ public final class Crits {
 		float multiplier = (float) ModAttributes.value(attacker, ModAttributes.CRIT_DAMAGE);
 		DamageCredit.noteCrit(target, multiplier);
 		return amount * multiplier;
+	}
+
+	/** 기본 치명타 확률(맨손·무기가 아닌 것). 무기별 확률은 여기에 {@link #weaponBonus}를 더한다(2026-12-14). */
+	public static final double BASE_CHANCE = 0.1;
+	/** 쌍검 추가 타격 중: 보조 손 무기 기준으로 굴린다. */
+	private static net.minecraft.world.item.ItemStack weaponOverride;
+
+	public static void register() {
+		// 기본 확률을 0.2에서 0.1로 내렸다: 저장된 예전 기본값을 새 값으로 옮긴다
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			var instance = handler.player.getAttribute(ModAttributes.CRIT_CHANCE);
+			if (instance != null && Math.abs(instance.getBaseValue() - 0.2) < 1.0E-6) {
+				instance.setBaseValue(BASE_CHANCE);
+			}
+		});
+	}
+
+	/** 무기별 치명타 확률 보너스: 철퇴·도끼 +5%, 검·활·쇠뇌 +10%, 창·삼지창 +15%, 단검 +20%. */
+	public static double weaponBonus(net.minecraft.world.item.ItemStack stack) {
+		if (stack == null || stack.isEmpty()) {
+			return 0;
+		}
+		if (stack.is(com.mayhem.item.ModItems.DAGGERS)) {
+			return 0.20;
+		}
+		if (stack.is(net.minecraft.tags.ItemTags.SPEARS) || stack.is(net.minecraft.world.item.Items.TRIDENT)) {
+			return 0.15;
+		}
+		if (stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.is(net.minecraft.world.item.Items.BOW)
+				|| stack.is(net.minecraft.world.item.Items.CROSSBOW)) {
+			return 0.10;
+		}
+		if (stack.is(net.minecraft.world.item.Items.MACE) || stack.is(net.minecraft.tags.ItemTags.AXES)) {
+			return 0.05;
+		}
+		return 0;
+	}
+
+	/** 이번 피해를 낸 무기: 화살·삼지창은 쏜 무기, 근접은 주 손. */
+	static net.minecraft.world.item.ItemStack weaponOf(ServerPlayer attacker, DamageSource source) {
+		if (weaponOverride != null) {
+			return weaponOverride;
+		}
+		if (source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow projectile) {
+			return projectile.getWeaponItem() == null ? net.minecraft.world.item.ItemStack.EMPTY : projectile.getWeaponItem();
+		}
+		return attacker.getMainHandItem();
+	}
+
+	/** 쌍검: 보조 손 무기 기준으로 치명타를 굴리며 action을 실행한다. */
+	static <T> T withWeapon(net.minecraft.world.item.ItemStack weapon, java.util.function.Supplier<T> action) {
+		net.minecraft.world.item.ItemStack previous = weaponOverride;
+		weaponOverride = weapon;
+		try {
+			return action.get();
+		} finally {
+			weaponOverride = previous;
+		}
 	}
 
 	private record Pierce(ServerPlayer attacker, int tick) {

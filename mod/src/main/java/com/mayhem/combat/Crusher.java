@@ -56,6 +56,9 @@ public final class Crusher {
 	private record Titan(int end, float power) {
 	}
 	private static final Map<UUID, Titan> TITAN = new HashMap<>();
+	/** 슈퍼 히어로 랜딩 착지 뒤 다시 쓸 수 있는 tick(블록 모서리에 걸쳐 착지·발동이 반복되던 버그, 2026-12-14) */
+	private static final Map<UUID, Integer> HERO_READY = new HashMap<>();
+	public static final int HERO_COOLDOWN_TICKS = 20;
 
 	private Crusher() {
 	}
@@ -68,6 +71,7 @@ public final class Crusher {
 			PEAK_FALL.remove(id);
 			DIVING.remove(id);
 			TITAN.remove(id);
+			HERO_READY.remove(id);
 		});
 	}
 
@@ -93,7 +97,7 @@ public final class Crusher {
 				gravity.addTransientModifier(new AttributeModifier(HEAVY_ID, 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 			}
 			if (shift && !DIVING.containsKey(id) && ModAttributes.value(player, ModAttributes.SUPERHERO_LANDING) > 0
-					&& heightAboveGround(player) >= HERO_HEIGHT && GameState.get(server).isPlaying()) {
+					&& server.getTickCount() >= HERO_READY.getOrDefault(id, 0) && heroClear(player) && GameState.get(server).isPlaying()) {
 				DIVING.put(id, true);
 				FallGuard.protect(player);
 				player.setDeltaMovement(player.getDeltaMovement().multiply(0.2, 0, 0.2).add(0, -3, 0));
@@ -115,6 +119,7 @@ public final class Crusher {
 			return;
 		}
 		if (dove) {
+			HERO_READY.put(id, server.getTickCount() + HERO_COOLDOWN_TICKS);
 			heroLanding(player);
 			return;
 		}
@@ -131,6 +136,15 @@ public final class Crusher {
 			float damage = (float) Math.min(10, 2 + peak * 0.5);
 			slam(player, SHOCK_RADIUS, damage, 0.8);
 		}
+	}
+
+	/** 몸 전체 아래로 {@link #HERO_HEIGHT}칸이 비어 있는지(가운데 한 줄만 보면 모서리에 서 있을 때도 높다고 봤다). */
+	static boolean heroClear(ServerPlayer player) {
+		if (heightAboveGround(player) < HERO_HEIGHT) {
+			return false;
+		}
+		net.minecraft.world.phys.AABB box = player.getBoundingBox();
+		return player.level().noCollision(player, box.expandTowards(0, -HERO_HEIGHT, 0));
 	}
 
 	private static double heightAboveGround(ServerPlayer player) {

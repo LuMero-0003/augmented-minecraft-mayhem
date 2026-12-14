@@ -1,0 +1,5 @@
+{
+	"providers": [
+		{ "type": "bitmap", "file": "mayhem:font/crit_chance.png", "ascent": 7, "height": 8, "chars": ["\uE000"] }
+	]
+}

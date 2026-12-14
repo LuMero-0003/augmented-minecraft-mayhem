@@ -59,6 +59,14 @@ public record BattleRoyaleSettings(int lives, int borderStart, int borderEnd, in
 				.flatMap(json -> CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE, json)).isSuccess();
 	}
 
+	/**
+	 * n번째(0부터) 자기장 축소가 시작되는 진행 tick. 평화 시간 동안은 줄지 않는다(2026-12-14):
+	 * 첫 축소 = max(평화 시간, 대기 시간), 그 뒤로는 대기+축소 주기마다.
+	 */
+	public long shrinkStartTicks(int n) {
+		return Math.max(peaceSeconds, waitSeconds) * 20L + n * cycleTicks();
+	}
+
 	public long cycleTicks() {
 		return (waitSeconds + shrinkSeconds) * 20L;
 	}

@@ -110,7 +110,8 @@ public final class AugmentNetworking {
 				(float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR),
 				(float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS),
 				(float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED),
-				(float) com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.CRIT_CHANCE),
+				(float) (com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.CRIT_CHANCE)
+						+ com.mayhem.combat.Crits.weaponBonus(player.getMainHandItem())),
 				(float) com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.CRIT_DAMAGE),
 				(float) com.mayhem.augment.ModAttributes.value(player, com.mayhem.mining.MiningBonus.FORTUNE),
 				(float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.LUCK),

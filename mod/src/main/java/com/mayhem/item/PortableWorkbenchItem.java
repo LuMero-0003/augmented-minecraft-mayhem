@@ -5,7 +5,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
@@ -18,7 +17,7 @@ public class PortableWorkbenchItem extends Item {
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		if (!level.isClientSide()) {
-			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new CraftingMenu(id, inventory),
+			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new PortableCraftingMenu(id, inventory),
 					Component.translatable("container.crafting")));
 		}
 		return InteractionResult.SUCCESS;

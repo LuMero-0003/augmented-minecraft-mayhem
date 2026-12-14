@@ -49,6 +49,10 @@ public final class BrPerks {
 
 	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(BrPerks::tick);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			LAST_POS.remove(handler.player.getUUID());
+			IDLE.remove(handler.player.getUUID());
+		});
 		ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((level, killer, killed, source) -> {
 			if (killer instanceof ServerPlayer hunter && killed instanceof ServerPlayer victim
 					&& ModAttributes.value(hunter, ModAttributes.BOUNTY_HUNTER) > 0 && GameState.get(level.getServer()).battleRoyale()
@@ -74,14 +78,37 @@ public final class BrPerks {
 		return best;
 	}
 
+	private static final Map<java.util.UUID, net.minecraft.world.phys.Vec3> LAST_POS = new java.util.HashMap<>();
+	private static final Map<java.util.UUID, Integer> IDLE = new java.util.HashMap<>();
+
+	/**
+	 * 위장용 정지 tick: 자리를 지키고 이동 입력·공격·아이템 사용이 없으면 센다. 시선(마우스)은 움직여도 된다
+	 * (2026-12-14: 시선 0.5°만 흔들려도 초기화되어 실제 플레이에서 발동하지 않던 문제).
+	 */
+	static int idleTicks(ServerPlayer player) {
+		return IDLE.getOrDefault(player.getUUID(), 0);
+	}
+
+	private static void trackIdle(ServerPlayer player) {
+		net.minecraft.world.phys.Vec3 pos = player.position();
+		net.minecraft.world.phys.Vec3 last = LAST_POS.put(player.getUUID(), pos);
+		var input = player.getLastClientInput();
+		boolean idle = last != null && last.distanceToSqr(pos) < 1.0E-4 && !input.forward() && !input.backward() && !input.left()
+				&& !input.right() && !input.jump() && !player.isUsingItem() && !player.isSwinging();
+		IDLE.put(player.getUUID(), idle ? IDLE.getOrDefault(player.getUUID(), 0) + 1 : 0);
+	}
+
 	private static void tick(MinecraftServer server) {
 		boolean battleRoyale = GameState.get(server).battleRoyale() && GameState.get(server).isPlaying();
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			trackIdle(player);
 			boolean hide = battleRoyale && ModAttributes.value(player, ModAttributes.CAMOUFLAGE) > 0
-					&& Survivor.stillTicks(player) >= CAMOUFLAGE_TICKS;
+					&& idleTicks(player) >= CAMOUFLAGE_TICKS;
 			if (hide != Boolean.TRUE.equals(player.getAttached(CAMOUFLAGED))) {
 				if (hide) {
 					player.setAttached(CAMOUFLAGED, true);
+					// 자기 이름표는 보이지 않으므로 켜졌다는 것을 본인에게 알린다
+					player.sendSystemMessage(Component.translatable("mayhem.br.camouflaged"), true);
 				} else {
 					player.removeAttached(CAMOUFLAGED);
 				}

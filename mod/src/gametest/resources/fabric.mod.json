@@ -30,7 +30,8 @@
 			"com.mayhem.test.WildRaceGameTests",
 			"com.mayhem.test.XpSourceGameTests",
 			"com.mayhem.test.PlaytestFixGameTests",
-			"com.mayhem.test.CombatSystemsGameTests"
+			"com.mayhem.test.CombatSystemsGameTests",
+			"com.mayhem.test.EditorFixGameTests"
 		]
 	},
 	"depends": {

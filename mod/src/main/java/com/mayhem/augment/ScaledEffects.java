@@ -31,6 +31,11 @@ public final class ScaledEffects {
 	private static final Map<UUID, Map<Identifier, Holder<Attribute>>> APPLIED = new HashMap<>();
 	/** player → (모디파이어 id → sprint 진행도 0~1) */
 	private static final Map<UUID, Map<Identifier, Float>> RAMP = new HashMap<>();
+	/** 주 손 무기 조건 보너스(ADD_VALUE)의 손 비율을 뺀 값. 쌍검 보조 손 피해 계산용(2026-12-14). */
+	public record HeldBonus(Holder<Attribute> attribute, com.mayhem.augment.effect.RegistryFilter filter, double amount) {
+	}
+
+	private static final Map<UUID, java.util.List<HeldBonus>> HELD = new HashMap<>();
 
 	private ScaledEffects() {
 	}
@@ -52,6 +57,7 @@ public final class ScaledEffects {
 		Map<Identifier, Holder<Attribute>> previous = APPLIED.getOrDefault(player.getUUID(), Map.of());
 		Map<Identifier, Holder<Attribute>> now = new HashMap<>();
 		Set<Identifier> rampSeen = new HashSet<>();
+		HELD.remove(player.getUUID());
 		float healthBefore = player.getHealth();
 
 		for (Identifier id : data.owned().keySet()) {
@@ -113,12 +119,34 @@ public final class ScaledEffects {
 				continue;
 			}
 			double value = effect.amount() * factor * multiplier * scale;
+			if (effect.held().isPresent() && effect.hand() == ScaledAttributeEffect.Hand.MAIN_HAND
+					&& effect.operation() == AttributeModifier.Operation.ADD_VALUE) {
+				double full = effect.held().get().matches(player.getMainHandItem()) ? value : value / DAGGER_SWORD_SCALE;
+				HELD.computeIfAbsent(player.getUUID(), k -> new java.util.ArrayList<>())
+						.add(new HeldBonus(effect.attribute(), effect.held().get(), full));
+			}
 			AttributeModifier current = instance.getModifier(modifierId);
 			if (current == null || current.amount() != value) {
 				instance.addOrUpdateTransientModifier(new AttributeModifier(modifierId, value, effect.operation()));
 			}
 			now.put(modifierId, effect.attribute());
 		}
+	}
+
+	/** 무기 조건 보너스를 stack을 주 손에 든 것처럼 다시 계산한 값(주 손 보너스는 빼고 쓴다). */
+	public static double heldBonus(ServerPlayer player, Holder<Attribute> attribute, net.minecraft.world.item.ItemStack stack) {
+		double total = 0;
+		for (HeldBonus bonus : HELD.getOrDefault(player.getUUID(), java.util.List.of())) {
+			if (!bonus.attribute().equals(attribute) || stack.isEmpty()) {
+				continue;
+			}
+			if (bonus.filter().matches(stack)) {
+				total += bonus.amount();
+			} else if (stack.is(com.mayhem.item.ModItems.DAGGERS) && bonus.filter().matches(swordProbe())) {
+				total += bonus.amount() * DAGGER_SWORD_SCALE;
+			}
+		}
+		return total;
 	}
 
 	/** 검 전용 보너스를 단검에 줄 때의 비율(2026-12-13 메모: 검 공격력 +1 = 단검 +0.5) */
@@ -189,5 +217,6 @@ public final class ScaledEffects {
 	public static void forget(ServerPlayer player) {
 		APPLIED.remove(player.getUUID());
 		RAMP.remove(player.getUUID());
+		HELD.remove(player.getUUID());
 	}
 }

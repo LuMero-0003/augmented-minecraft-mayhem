@@ -303,7 +303,7 @@ public final class MonsterSkills {
 	/** 같은 진영의 몹(자신 포함). */
 	private static List<Mob> alliesAround(Mob mob, double radius) {
 		return mob.level().getEntitiesOfClass(Mob.class, mob.getBoundingBox().inflate(radius),
-				m -> m.isAlive() && MonsterFactionApply.isMember(m) && m.distanceToSqr(mob) <= radius * radius);
+				m -> m.isAlive() && MonsterFactionApply.sameGroup(mob, m) && m.distanceToSqr(mob) <= radius * radius);
 	}
 
 	private static boolean inRange(Mob mob, @Nullable LivingEntity target, double min, double max, boolean sight) {

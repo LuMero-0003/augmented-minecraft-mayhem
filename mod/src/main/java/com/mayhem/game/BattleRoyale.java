@@ -59,10 +59,36 @@ public final class BattleRoyale {
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> LAST_SENT.remove(handler.player.getUUID()));
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 20 == 0) {
+				announcePeaceEnd(server);
 				tickBorder(server);
 				syncAll(server);
 			}
 		});
+	}
+
+	/** 평화 시간 종료 공지를 보낸 게임 id(메모리). */
+	private static int peaceAnnouncedGame = -1;
+
+	/** 평화 시간이 끝나면 화면 가운데 제목으로 알린다(2026-12-14). 서버 재시작 등으로 한참 지난 뒤면 조용히 넘긴다. */
+	static void announcePeaceEnd(MinecraftServer server) {
+		GameState state = GameState.get(server);
+		long peaceTicks = state.battleRoyaleSettings().peaceSeconds() * 20L;
+		if (!isRunning(state) || peaceTicks <= 0 || !pvpAllowed(state) || peaceAnnouncedGame == state.gameId()) {
+			return;
+		}
+		peaceAnnouncedGame = state.gameId();
+		if (state.elapsedTicks() - peaceTicks > 100) {
+			return;
+		}
+		server.getPlayerList().broadcastSystemMessage(Component.translatable("mayhem.br.peace_over.chat"), false);
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 60, 20));
+			player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(
+					Component.translatable("mayhem.br.peace_over.subtitle")));
+			player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(
+					Component.translatable("mayhem.br.peace_over.title")));
+			player.level().playSound(null, player.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.MASTER, 0.8F, 1F);
+		}
 	}
 
 	public static boolean isRunning(GameState state) {
@@ -168,7 +194,7 @@ public final class BattleRoyale {
 		if (next >= settings.phases()) {
 			return SkipResult.NO_MORE;
 		}
-		long at = next * settings.cycleTicks() + settings.waitSeconds() * 20L;
+		long at = settings.shrinkStartTicks(next);
 		state.setElapsedTicks(Math.max(state.elapsedTicks(), at));
 		tickBorder(server);
 		return SkipResult.OK;
@@ -193,7 +219,7 @@ public final class BattleRoyale {
 		BattleRoyaleSettings settings = state.battleRoyaleSettings();
 		BattleRoyaleRun run = state.battleRoyaleRun();
 		int next = run.shrinksStarted();
-		if (next >= settings.phases() || state.elapsedTicks() < next * settings.cycleTicks() + settings.waitSeconds() * 20L) {
+		if (next >= settings.phases() || state.elapsedTicks() < settings.shrinkStartTicks(next)) {
 			return;
 		}
 		ServerLevel level = server.overworld();
@@ -346,16 +372,17 @@ public final class BattleRoyale {
 		BattleRoyaleRun run = state.battleRoyaleRun();
 		long elapsed = state.elapsedTicks();
 		int started = run.shrinksStarted();
-		long cycleStart = Math.max(0, started - 1) * settings.cycleTicks();
-		boolean shrinking = started > 0 && elapsed < cycleStart + settings.cycleTicks();
+		long shrinkTicks = settings.shrinkSeconds() * 20L;
+		long lastStart = started > 0 ? settings.shrinkStartTicks(started - 1) : 0;
+		boolean shrinking = started > 0 && elapsed < lastStart + shrinkTicks;
 		long nextEvent;
 		int stage;
 		if (shrinking) {
 			stage = started;
-			nextEvent = cycleStart + settings.cycleTicks();
+			nextEvent = lastStart + shrinkTicks;
 		} else {
 			stage = started + 1;
-			nextEvent = started < settings.phases() ? started * settings.cycleTicks() + settings.waitSeconds() * 20L : elapsed;
+			nextEvent = started < settings.phases() ? settings.shrinkStartTicks(started) : elapsed;
 		}
 		int seconds = (int) Math.max(0, (nextEvent - elapsed + 19) / 20);
 		int peace = (int) Math.max(0, (settings.peaceSeconds() * 20L - elapsed + 19) / 20);
