@@ -1025,7 +1025,7 @@
 	"mayhem.admin.field.xp.passive_kill": "평화·중립 몹(체력 20당)",
 	"mayhem.admin.field.xp.advancement_challenge": "도전 발전과제 경험치",
 	"mayhem.admin.field.xp.start_tokens": "시작 선택권",
-	"mayhem.admin.picker.search": "증강 검색",
+	"mayhem.admin.picker.search": "이름·내용 검색",
 	"mayhem.admin.picker.all": "전체",
 	"mayhem.admin.picker.hidden": "%s (히든)",
 	"mayhem.admin.picker.no_synergy": "시너지 없음",

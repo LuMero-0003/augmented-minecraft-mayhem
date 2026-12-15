@@ -2,7 +2,6 @@ package com.mayhem.client.screen;
 
 import com.mayhem.augment.AugmentTier;
 import com.mayhem.client.AugmentText;
-import com.mayhem.client.ClientAugmentState;
 import com.mayhem.client.ui.MayhemButton;
 import com.mayhem.client.ui.MayhemCheckbox;
 import com.mayhem.client.ui.MayhemUi;
@@ -27,7 +26,7 @@ import net.minecraft.util.FormattedCharSequence;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 관리자 메뉴(플레이어 탭) 증강 선택기. 위 검색 칸(이름·id), 그 아래 등급 체크박스(여러 개 가능, 전체 = 거르지 않음), 왼쪽 시너지 카테고리(전체·시너지 없음·시너지별, 개수 표시),
+ * 관리자 메뉴(플레이어 탭) 증강 선택기. 위 검색 칸(이름·내용·배틀로얄 추가 효과·id), 그 아래 등급 체크박스(여러 개 가능, 전체 = 거르지 않음), 왼쪽 시너지 카테고리(전체·시너지 없음·시너지별, 개수 표시),
  * 오른쪽 증강 목록(등급순 → 이름순, 등급 색). 증강을 클릭하면 고르고 관리자 메뉴로 돌아간다.
  */
 public class AugmentPickerScreen extends Screen {
@@ -111,6 +110,19 @@ public class AugmentPickerScreen extends Screen {
 		return Component.translatable("augment." + id.getNamespace() + "." + id.getPath()).getString();
 	}
 
+	/**
+	 * 검색 대상 문구(소문자): 이름·내용·배틀로얄 추가 효과(모드와 무관, 기획 편집기 검색과 같음)·id.
+	 * 칸 사이는 줄바꿈으로 나눠 이어서 맞지 않게 하고, 내용 안의 줄바꿈은 공백으로 본다.
+	 */
+	private static String searchText(Identifier id) {
+		StringBuilder text = new StringBuilder(augmentName(id));
+		for (Component line : List.of(Component.translatable(AugmentText.key(id) + ".desc"),
+				Component.translatableWithFallback(AugmentText.key(id) + ".desc.br", ""))) {
+			text.append('\n').append(line.getString().replace('\n', ' '));
+		}
+		return text.append('\n').append(id).toString().toLowerCase(Locale.ROOT);
+	}
+
 	private int left() {
 		return (width - PANEL_WIDTH) / 2;
 	}
@@ -182,8 +194,7 @@ public class AugmentPickerScreen extends Screen {
 			if (!inTiers(entry) || !inCategory(entry, category)) {
 				continue;
 			}
-			if (!q.isEmpty() && !augmentName(entry.id()).toLowerCase(Locale.ROOT).contains(q)
-					&& !entry.id().toString().contains(q)) {
+			if (!q.isEmpty() && !searchText(entry.id()).contains(q)) {
 				continue;
 			}
 			list.add(entry);
@@ -333,7 +344,8 @@ public class AugmentPickerScreen extends Screen {
 		if (hover != null) {
 			List<FormattedCharSequence> tooltip = new ArrayList<>();
 			tooltip.add(Component.literal(hover.id().toString()).withColor(MayhemUi.TEXT_MUTED).getVisualOrderText());
-			for (Component line : AugmentText.descriptionLines(hover.id(), ClientAugmentState.battleRoyale())) {
+			// 배틀로얄 추가 효과도 검색되므로 모드와 관계없이 보인다
+			for (Component line : AugmentText.descriptionLines(hover.id(), true)) {
 				tooltip.addAll(font.split(line, 220));
 			}
 			g.setTooltipForNextFrame(tooltip, g.mouseX(), g.mouseY());

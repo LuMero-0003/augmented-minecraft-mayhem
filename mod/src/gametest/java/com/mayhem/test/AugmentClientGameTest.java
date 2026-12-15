@@ -258,6 +258,14 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			requirePickerTiers(context, "All", com.mayhem.augment.AugmentTier.values());
 			context.runOnClient(mc -> mc.gui.screen().setFocused(mc.gui.screen().children().stream()
 					.filter(EditBox.class::isInstance).findFirst().orElseThrow()));
+			// 내용(줄바꿈을 넘는 문구 포함)과 배틀로얄 추가 효과로도 찾는다
+			for (String text : List.of("already smelted drops", "Pickaxe hits set the target")) {
+				context.getInput().typeChars(text);
+				context.waitFor(mc -> mc.gui.screen() instanceof com.mayhem.client.screen.AugmentPickerScreen picker
+						&& picker.visible().size() == 1 && picker.visible().getFirst().id().equals(Mayhem.id("burning_pick")));
+				context.takeScreenshot(TestScreenshotOptions.of("admin_picker_search_description"));
+				context.runOnClient(mc -> ((EditBox) mc.gui.screen().getFocused()).setValue(""));
+			}
 			context.getInput().typeChars("vampiric");
 			context.waitFor(mc -> mc.gui.screen() instanceof com.mayhem.client.screen.AugmentPickerScreen picker
 					&& picker.visible().size() == 1);

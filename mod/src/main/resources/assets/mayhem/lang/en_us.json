@@ -1025,7 +1025,7 @@
 	"mayhem.admin.field.xp.passive_kill": "Passive XP (per 20 HP)",
 	"mayhem.admin.field.xp.advancement_challenge": "Challenge advancement XP",
 	"mayhem.admin.field.xp.start_tokens": "Starting picks",
-	"mayhem.admin.picker.search": "Search augments",
+	"mayhem.admin.picker.search": "Search name or description",
 	"mayhem.admin.picker.all": "All",
 	"mayhem.admin.picker.hidden": "%s (Hidden)",
 	"mayhem.admin.picker.no_synergy": "No synergy",
