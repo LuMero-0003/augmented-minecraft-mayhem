@@ -185,12 +185,13 @@ public final class AugmentService {
 		// 시작 효과 풍성한 선택지: 후보 +1장
 		size += com.mayhem.game.StartEffects.extraCards(server);
 		for (AugmentTier tier : fallbackOrder(rolled)) {
-			List<Identifier> picked = pickWithSynergyBias(server, data, candidates(server, data, tier, Set.of()), size, random);
+			// 이 후보가 열린 뒤의 연속 철 횟수로 뽑는다(다음이 금 이상 확정이면 연금술 I 제외, drawable)
+			PlayerAugmentData after = data.withIronStreak(tier == AugmentTier.IRON ? data.ironStreak() + 1 : 0);
+			List<Identifier> picked = pickWithSynergyBias(server, after, candidates(server, after, tier, Set.of()), size, random);
 			if (!picked.isEmpty()) {
-				List<AugmentOffer.Slot> slots = withPerCardRerolls(server, data,
-						tarot(player, data, tier, mysticUpgrade(player, data, tier, slotsFor(player, picked))));
-				save(player, data.withTokens(data.tokens() - 1)
-						.withIronStreak(tier == AugmentTier.IRON ? data.ironStreak() + 1 : 0)
+				List<AugmentOffer.Slot> slots = withPerCardRerolls(server, after,
+						tarot(player, after, tier, mysticUpgrade(player, after, tier, slotsFor(player, picked))));
+				save(player, after.withTokens(data.tokens() - 1)
 						.withSeen(slots.stream().map(AugmentOffer.Slot::augment).collect(java.util.stream.Collectors.toSet()))
 						.withNextOffer(Optional.empty())
 						.withOffer(Optional.of(new AugmentOffer(tier, slots, freeRerollBonus(server, data, slots.size())))));
@@ -758,13 +759,18 @@ public final class AugmentService {
 				.toList();
 	}
 
-	/** 추첨·무작위 획득 공통 제외: "증강이 없습니다!!!", 보유 증강이 많을 때의 폴리모프. */
+	/** 추첨·무작위 획득 공통 제외: "증강이 없습니다!!!", 보유 증강이 많을 때의 폴리모프, 불운 보정이 확정됐을 때의 금 연금술. */
 	private static boolean drawable(PlayerAugmentData data, Holder.Reference<AugmentDefinition> holder) {
 		if (holder.key().identifier().equals(NO_AUGMENT)) {
 			return false;
 		}
 		// 연계 증강: requires의 증강을 모두 가지고 있어야 나온다
 		if (holder.value().requires().stream().anyMatch(id -> data.stacks(id) == 0)) {
+			return false;
+		}
+		// 불운 보정으로 다음 후보가 이미 금 이상이면 금을 정해 주는 연금술(연금술 I)은 손해뿐이다
+		if (data.ironStreak() >= PITY_STREAK && holder.value().effects().stream().anyMatch(
+				e -> e instanceof com.mayhem.augment.effect.AlchemyEffect alchemy && alchemy.tier().ordinal() <= AugmentTier.GOLD.ordinal())) {
 			return false;
 		}
 		return data.owned().values().stream().mapToInt(Integer::intValue).sum() < POLYMORPH_MAX_OWNED

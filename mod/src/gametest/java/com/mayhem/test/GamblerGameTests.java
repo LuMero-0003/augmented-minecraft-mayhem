@@ -84,6 +84,42 @@ public class GamblerGameTests {
 		helper.succeed();
 	}
 
+	/** 불운 보정으로 다음이 금 이상 확정이면 연금술 I은 후보·리롤에 나오지 않는다. 확정 전에는 나온다. */
+	@GameTest
+	public void alchemyOneHiddenWhenPityGuaranteed(GameTestHelper helper) {
+		ServerPlayer player = start(helper);
+		GameState state = GameState.get(helper.getLevel().getServer());
+		state.setTierWeights(new com.mayhem.augment.TierWeights(1, 0, 0));
+		java.util.Set<Identifier> others = java.util.Set.of(id("steady_pick"), id("sturdy_heart"), id("quick_step"));
+		java.util.Set<Identifier> seen = com.mayhem.augment.AugmentRegistry.lookup(helper.getLevel().getServer()).listElements()
+				.filter(h -> h.value().tier() == AugmentTier.IRON).map(h -> h.key().identifier())
+				.filter(a -> !a.equals(id("alchemy_1"))).collect(java.util.stream.Collectors.toSet());
+		var base = AugmentService.data(player).withTokens(1);
+
+		// 철 1번째(확정 전): 남은 철이 연금술 I뿐이면 그것이 나온다
+		player.setAttached(com.mayhem.augment.ModAttachments.PLAYER_AUGMENTS, base.withSeen(seen).withIronStreak(0));
+		check(helper, AugmentService.open(player) == Result.OK, "open before pity");
+		check(helper, offered(player).equals(java.util.Set.of(id("alchemy_1"))), "shown before pity: " + offered(player));
+
+		// 철 2번째(다음 금 이상 확정): 나머지 3장만 나오고 리롤로도 나오지 않는다
+		java.util.Set<Identifier> seenButThree = new java.util.HashSet<>(seen);
+		seenButThree.removeAll(others);
+		player.setAttached(com.mayhem.augment.ModAttachments.PLAYER_AUGMENTS,
+				base.withSeen(seenButThree).withIronStreak(AugmentService.PITY_STREAK - 1));
+		check(helper, AugmentService.open(player) == Result.OK, "open at pity");
+		check(helper, offered(player).equals(others), "hidden when pity is guaranteed: " + offered(player));
+		check(helper, AugmentService.data(player).ironStreak() == AugmentService.PITY_STREAK, "streak counted");
+		check(helper, AugmentService.reroll(player, 0) == Result.NO_CANDIDATES, "not from a reroll either");
+		state.setTierWeights(com.mayhem.augment.TierWeights.DEFAULT);
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	private static java.util.Set<Identifier> offered(ServerPlayer player) {
+		return AugmentService.data(player).offer().orElseThrow().slots().stream().map(AugmentOffer.Slot::augment)
+				.collect(java.util.stream.Collectors.toSet());
+	}
+
 	@GameTest
 	public void polymorphReplacesAllOthers(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
