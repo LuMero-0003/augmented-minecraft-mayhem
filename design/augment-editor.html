@@ -486,6 +486,8 @@ function describeValue(field, v) {
 	if (field === "synergies") return v && v.length ? v.map(synergyName).join(", ") : "없음";
 	if (field === "battleRoyale" || field === "survivalOnly") return v ? "예" : "아니오";
 	if (field === "tier") return TIER_NAME[v] || v;
+	// Claude가 남긴 기록은 바뀐 단계만 문자열로 적기도 한다
+	if (field === "levels" && typeof v === "string") return v;
 	if (field === "levels") return (v || []).map(l => `${l.count}/${l.battleRoyale ? " [배틀로얄]" : ""} ${l.effect}`).join("\n") || "없음";
 	return v === "" || v === undefined ? "(비어 있음)" : String(v);
 }
