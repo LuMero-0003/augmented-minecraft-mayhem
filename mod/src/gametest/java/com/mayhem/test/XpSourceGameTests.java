@@ -185,7 +185,7 @@ public class XpSourceGameTests {
 		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "a 4-stage synergy does not count");
 		AugmentService.clear(player);
 		giveTag(server, player, "guardian", 6);
-		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "guardian's 6th stage is battle royale only");
+		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "guardian's last stage needs 10");
 		AugmentService.clear(player);
 		giveTag(server, player, "weak_point", 5);
 		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "5 of 6 is not the last stage");

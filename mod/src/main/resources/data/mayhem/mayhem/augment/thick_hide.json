@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "wild"
+  ],
+  "icon": "mayhem:augment_icon/thick_hide",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:melee_resist",
+      "amount": 0.08
+    }
+  ]
+}

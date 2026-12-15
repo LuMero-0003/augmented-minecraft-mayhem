@@ -156,6 +156,30 @@ public final class Assassin {
 		return source.getEntity() instanceof ServerPlayer attacker ? attacker.getAttributeValue(ARMOR_PIERCE) : 0;
 	}
 
+	/** 완전 투명화(장비 포함)를 ticks 동안 */
+	public static void hide(ServerPlayer player, int ticks) {
+		player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, ticks, 0, false, false, true));
+		VANISHED.merge(player.getUUID(), player.level().getServer().getTickCount() + ticks, Math::max);
+		sendEquipment(player, true);
+	}
+
+	/** 분신으로 숨은 시각(공격하면 풀린다) */
+	private static final Map<UUID, Integer> DECOY_HIDDEN = ServerMemory.map();
+
+	public static void hideForDecoy(ServerPlayer player, int ticks) {
+		hide(player, ticks);
+		DECOY_HIDDEN.put(player.getUUID(), player.level().getServer().getTickCount() + ticks);
+	}
+
+	public static void revealDecoyOwner(ServerPlayer player) {
+		Integer until = DECOY_HIDDEN.remove(player.getUUID());
+		if (until != null && player.level().getServer().getTickCount() < until) {
+			player.removeEffect(MobEffects.INVISIBILITY);
+			VANISHED.remove(player.getUUID());
+			sendEquipment(player, false);
+		}
+	}
+
 	/** 스킬 vanish: 3초 × power 완전 투명화 */
 	public static boolean vanish(Skill.Context c) {
 		ServerPlayer player = c.player();

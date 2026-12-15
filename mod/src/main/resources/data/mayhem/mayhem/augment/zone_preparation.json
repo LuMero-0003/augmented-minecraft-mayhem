@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "wanderer"
+  ],
+  "icon": "mayhem:augment_icon/zone_preparation",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:zone_absorb",
+      "amount": 4
+    }
+  ]
+}

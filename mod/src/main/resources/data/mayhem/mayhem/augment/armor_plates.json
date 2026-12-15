@@ -1,0 +1,16 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "blacksmith",
+    "engineer"
+  ],
+  "icon": "mayhem:augment_icon/armor_plates",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:armor_plates",
+      "amount": 3
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "survivor"
+  ],
+  "icon": "mayhem:augment_icon/pain_split",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:pain_split",
+      "amount": 0.3
+    }
+  ]
+}

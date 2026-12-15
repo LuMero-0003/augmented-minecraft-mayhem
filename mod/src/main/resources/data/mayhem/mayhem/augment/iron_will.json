@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "survivor"
+  ],
+  "icon": "mayhem:augment_icon/iron_will",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "iron_will",
+      "cooldown": 600
+    }
+  ]
+}

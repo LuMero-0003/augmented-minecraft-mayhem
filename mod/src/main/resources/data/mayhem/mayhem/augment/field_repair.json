@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "blacksmith"
+  ],
+  "icon": "mayhem:augment_icon/field_repair",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:field_repair",
+      "amount": 0.25
+    }
+  ]
+}

@@ -38,6 +38,7 @@ public abstract class LivingEntityDamageMixin {
 	private void mayhem$blocked(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Optional<Float>> cir) {
 		cir.getReturnValue().ifPresent(blocked -> {
 			DamageHooks.onBlocked((LivingEntity) (Object) this, blocked);
+			com.mayhem.combat.Guards.onBlocked((LivingEntity) (Object) this, source, blocked);
 			com.mayhem.augment.SimplePassives.onShieldBlock((LivingEntity) (Object) this, source, blocked);
 		});
 	}

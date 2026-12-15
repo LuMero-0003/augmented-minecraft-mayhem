@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "voidwalker"
+  ],
+  "icon": "mayhem:augment_icon/phase_shift",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "phase_shift",
+      "cooldown": 800
+    }
+  ]
+}

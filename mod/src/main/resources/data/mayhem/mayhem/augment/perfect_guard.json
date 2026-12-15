@@ -1,0 +1,20 @@
+{
+  "tier": "emerald",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/perfect_guard",
+  "unlock": {
+    "type": "stat",
+    "target": "minecraft:damage_blocked_by_shield",
+    "count": 2000
+  },
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:perfect_guard",
+      "amount": 0.3
+    }
+  ]
+}

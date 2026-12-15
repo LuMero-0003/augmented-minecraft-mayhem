@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "builder",
+    "engineer"
+  ],
+  "icon": "mayhem:augment_icon/portable_cover",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "portable_cover",
+      "cooldown": 400
+    }
+  ]
+}

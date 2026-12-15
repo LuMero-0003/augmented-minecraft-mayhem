@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian",
+    "swordsman"
+  ],
+  "icon": "mayhem:augment_icon/shield_parry",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:shield_parry",
+      "amount": 1
+    }
+  ]
+}

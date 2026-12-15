@@ -93,6 +93,25 @@ public final class ModSounds {
 	public static final Holder<SoundEvent> SKILL_MIRACLE = register("skill.miracle");
 	public static final Holder<SoundEvent> SKILL_SUPPLY_DROP = register("skill.supply_drop");
 
+	// 2026-12-16 배틀로얄 전용 방어 증강(바닐라 소리를 가리킴)
+	public static final Holder<SoundEvent> SKILL_BARRIER = register("skill.barrier");
+	public static final Holder<SoundEvent> SKILL_IRON_WILL = register("skill.iron_will");
+	public static final Holder<SoundEvent> SKILL_BLADE_WARD = register("skill.blade_ward");
+	public static final Holder<SoundEvent> SKILL_DEFLECT = register("skill.deflect");
+	public static final Holder<SoundEvent> SKILL_PARRY = register("skill.parry");
+	public static final Holder<SoundEvent> SKILL_ORB_BLOCK = register("skill.orb_block");
+	public static final Holder<SoundEvent> SKILL_PLATE_BREAK = register("skill.plate_break");
+	public static final Holder<SoundEvent> SKILL_FIELD_REPAIR = register("skill.field_repair");
+	public static final Holder<SoundEvent> SKILL_COVER = register("skill.cover");
+	public static final Holder<SoundEvent> SKILL_DECOY = register("skill.decoy");
+	public static final Holder<SoundEvent> SKILL_BRAMBLE = register("skill.bramble");
+	public static final Holder<SoundEvent> SKILL_ICE_SHELL = register("skill.ice_shell");
+	public static final Holder<SoundEvent> SKILL_ICE_BREAK = register("skill.ice_break");
+	public static final Holder<SoundEvent> SKILL_PHASE = register("skill.phase");
+	public static final Holder<SoundEvent> SKILL_DOME = register("skill.dome");
+	public static final Holder<SoundEvent> SKILL_KARMA = register("skill.karma");
+	public static final Holder<SoundEvent> SKILL_KARMA_RELEASE = register("skill.karma_release");
+
 	private ModSounds() {
 	}
 

@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "cryomancer"
+  ],
+  "icon": "mayhem:augment_icon/ice_shell",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "ice_shell",
+      "cooldown": 1000
+    }
+  ]
+}

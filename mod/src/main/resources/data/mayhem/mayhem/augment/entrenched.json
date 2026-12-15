@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "builder"
+  ],
+  "icon": "mayhem:augment_icon/entrenched",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:entrenched",
+      "amount": 0.1
+    }
+  ]
+}

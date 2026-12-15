@@ -1,0 +1,13 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [],
+  "icon": "mayhem:augment_icon/eyes_behind",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:eyes_behind",
+      "amount": 0.25
+    }
+  ]
+}

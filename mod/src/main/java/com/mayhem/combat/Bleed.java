@@ -44,7 +44,14 @@ public final class Bleed {
 
 	private static final Map<LivingEntity, ServerPlayer> OWNER = new WeakHashMap<>();
 
+	/** 출혈 피해를 주는 중 */
+	private static boolean ticking;
+
 	private Bleed() {
+	}
+
+	static boolean ticking() {
+		return ticking;
 	}
 
 	public static void init() {
@@ -131,7 +138,12 @@ public final class Bleed {
 
 		@Override
 		public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
-			tick(level, entity, amplifier);
+			ticking = true;
+			try {
+				tick(level, entity, amplifier);
+			} finally {
+				ticking = false;
+			}
 			return true;
 		}
 	}

@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "mystic",
+    "enchanter"
+  ],
+  "icon": "mayhem:augment_icon/spell_ward",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:augment_resist",
+      "amount": 0.25
+    }
+  ]
+}

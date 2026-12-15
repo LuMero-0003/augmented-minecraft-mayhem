@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/emergency_barrier",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "emergency_barrier",
+      "cooldown": 600
+    }
+  ]
+}

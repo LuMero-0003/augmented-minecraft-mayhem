@@ -1,0 +1,20 @@
+{
+  "tier": "netherite",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/aegis",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:all_resist",
+      "amount": 0.15
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:damage_cap",
+      "amount": 0.4
+    }
+  ]
+}

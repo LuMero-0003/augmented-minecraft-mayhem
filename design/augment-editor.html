@@ -55,8 +55,7 @@ td.desc .br { color: var(--br); }
 .level .n { min-width: 28px; font-weight: bold; color: var(--accent); }
 .level.br .n { color: var(--br); }
 .level .e { white-space: pre-line; }
-.members { margin-top: 8px; font-size: 12px; }
-.members span { margin-right: 8px; white-space: nowrap; }
+.members { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 8px; font-size: 12px; }
 .log { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
 .log.pending { border-left: 4px solid var(--warn); }
 .log.applied { opacity: .7; }

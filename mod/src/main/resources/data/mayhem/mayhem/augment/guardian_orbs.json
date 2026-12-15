@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "mystic"
+  ],
+  "icon": "mayhem:augment_icon/guardian_orbs",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:guardian_orbs",
+      "amount": 3
+    }
+  ]
+}

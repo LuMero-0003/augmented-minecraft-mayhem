@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "assassin",
+    "mystic"
+  ],
+  "icon": "mayhem:augment_icon/decoy",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "decoy",
+      "cooldown": 700
+    }
+  ]
+}

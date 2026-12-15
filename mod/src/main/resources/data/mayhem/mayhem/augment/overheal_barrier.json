@@ -1,0 +1,21 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "cleric",
+    "blood"
+  ],
+  "icon": "mayhem:augment_icon/overheal_barrier",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:overheal",
+      "amount": 0.5
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_absorption",
+      "amount": 6
+    }
+  ]
+}

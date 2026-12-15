@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "farmer",
+    "wild"
+  ],
+  "icon": "mayhem:augment_icon/bramble_wall",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "bramble_wall",
+      "cooldown": 500
+    }
+  ]
+}

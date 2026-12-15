@@ -1,0 +1,20 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/shield_training",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:shield",
+      "count": 1
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:shield_training",
+      "amount": 1
+    }
+  ]
+}

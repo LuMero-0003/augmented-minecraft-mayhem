@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "chronomancer"
+  ],
+  "icon": "mayhem:augment_icon/wound_rewind",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "wound_rewind",
+      "cooldown": 900
+    }
+  ]
+}

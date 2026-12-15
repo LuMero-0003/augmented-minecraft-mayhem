@@ -14,6 +14,8 @@ out/
 # ---- Gradle / Java (mod) ----
 .gradle/
 build/
+# 건축가 코드 패키지(빌드 산출물이 아님)
+!mod/src/main/java/com/mayhem/build/
 !gradle/wrapper/gradle-wrapper.jar
 *.class
 *.log

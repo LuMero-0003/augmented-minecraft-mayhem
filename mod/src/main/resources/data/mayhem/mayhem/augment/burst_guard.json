@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/burst_guard",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:burst_guard",
+      "amount": 0.5
+    }
+  ]
+}

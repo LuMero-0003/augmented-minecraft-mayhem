@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/vital_guard",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:crit_resist",
+      "amount": 0.2
+    }
+  ]
+}

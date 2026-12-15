@@ -1,0 +1,26 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/fortress_body",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:armor",
+      "amount": 4
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 6
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": -0.05,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

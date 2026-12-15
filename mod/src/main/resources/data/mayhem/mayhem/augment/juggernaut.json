@@ -1,0 +1,32 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian",
+    "warrior"
+  ],
+  "icon": "mayhem:augment_icon/juggernaut",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 8
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:armor",
+      "amount": 4
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:knockback_resistance",
+      "amount": 0.4
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:movement_speed",
+      "amount": -0.1,
+      "operation": "add_multiplied_base"
+    }
+  ]
+}

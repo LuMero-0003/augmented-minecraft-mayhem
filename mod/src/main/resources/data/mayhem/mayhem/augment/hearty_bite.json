@@ -1,0 +1,15 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "gourmet"
+  ],
+  "icon": "mayhem:augment_icon/hearty_bite",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:use_guard",
+      "amount": 0.3
+    }
+  ]
+}

@@ -32,7 +32,7 @@ public final class NewDamageMods {
 		if (!(target instanceof ServerPlayer player)) {
 			return 1;
 		}
-		double scale = 1;
+		double scale = Guards.taken(player, source);
 		double guard = ModAttributes.value(player, ModAttributes.TELEPORT_GUARD);
 		if (guard > 0 && BuffTimers.ticksSince(player, "teleport") <= Voidwalker.GUARD_TICKS) {
 			scale *= 1 - guard;

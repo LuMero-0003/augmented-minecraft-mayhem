@@ -1,0 +1,50 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "alchemist"
+  ],
+  "icon": "mayhem:augment_icon/first_aid_kit",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:potion",
+      "count": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strong_healing"
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:potion",
+      "count": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strong_healing"
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:potion",
+      "count": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:regeneration"
+        }
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:potion",
+      "count": 1,
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:regeneration"
+        }
+      }
+    }
+  ]
+}

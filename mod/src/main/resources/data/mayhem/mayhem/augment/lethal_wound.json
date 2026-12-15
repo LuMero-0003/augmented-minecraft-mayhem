@@ -1,7 +1,8 @@
 {
   "tier": "iron",
   "tags": [
-    "weak_point"
+    "weak_point",
+    "blood"
   ],
   "icon": "mayhem:augment_icon/lethal_wound",
   "effects": [
@@ -9,7 +10,7 @@
       "type": "trigger",
       "event": "hit",
       "skill": "melee_bleed",
-      "chance": 0.15,
+      "chance": 0.3,
       "power": 3
     }
   ]

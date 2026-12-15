@@ -1,0 +1,15 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/karma",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "karma",
+      "cooldown": 900
+    }
+  ]
+}

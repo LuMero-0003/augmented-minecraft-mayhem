@@ -1,0 +1,20 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian"
+  ],
+  "icon": "mayhem:augment_icon/padded_armor",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:armor",
+      "amount": 2
+    },
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": 2
+    }
+  ]
+}

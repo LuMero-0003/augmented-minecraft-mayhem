@@ -63,6 +63,9 @@ public final class DamageHooks {
 
 	/** @return true면 피해를 받지 않는다 */
 	public static boolean immune(LivingEntity target, DamageSource source) {
+		if (Guards.settling()) {
+			return false;
+		}
 		if (ModAttributes.value(target, ModAttributes.NATURE_IMMUNE) > 0
 				&& (source.is(DamageTypes.CACTUS) || source.is(DamageTypes.SWEET_BERRY_BUSH))) {
 			return true;
@@ -73,7 +76,7 @@ public final class DamageHooks {
 		if (com.mayhem.engineer.Engineer.ownExplosion(target, source)) {
 			return true;
 		}
-		return dodged(target, source);
+		return Guards.immune(target, source) || dodged(target, source);
 	}
 
 	/** 신비 2단계 {@code mayhem:dodge}: 확률로 피해를 무시한다(공허·/kill 같은 무적 무시 피해는 제외). */
@@ -91,6 +94,9 @@ public final class DamageHooks {
 	}
 
 	public static float modify(LivingEntity target, DamageSource source, float amount) {
+		if (Guards.settling()) {
+			return amount;
+		}
 		DualBlades.onMelee(target, source, amount);
 		amount = Crits.apply(target, source, amount);
 		if (source.getEntity() instanceof ServerPlayer attacker && attacker != target && target.isOnFire()) {
@@ -192,6 +198,6 @@ public final class DamageHooks {
 	}
 
 	public static boolean shieldUnbreakable(LivingEntity entity) {
-		return ModAttributes.value(entity, ModAttributes.SHIELD_UNBREAKABLE) > 0;
+		return ModAttributes.value(entity, ModAttributes.SHIELD_UNBREAKABLE) > 0 || Guards.perfectGuard(entity);
 	}
 }

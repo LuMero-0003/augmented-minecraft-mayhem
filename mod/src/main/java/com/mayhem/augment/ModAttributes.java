@@ -279,6 +279,41 @@ public final class ModAttributes {
 	public static final Holder<Attribute> BR_STEAL_BONUS = server("br_steal_bonus", 1);
 	/** 플레이어 처치 시 조각 추가(사냥꾼 4단계 배틀로얄) */
 	public static final Holder<Attribute> BR_KILL_FRAGMENTS = server("br_kill_fragments", 64);
+	// 2026-12-16 배틀로얄 전용 방어 증강(combat/Guards)
+	public static final Holder<Attribute> MELEE_RESIST = server("melee_resist", 0.9);
+	public static final Holder<Attribute> CRIT_RESIST = server("crit_resist", 0.9);
+	public static final Holder<Attribute> DOT_RESIST = server("dot_resist", 0.9);
+	public static final Holder<Attribute> AUGMENT_RESIST = server("augment_resist", 0.9);
+	public static final Holder<Attribute> ALL_RESIST = server("all_resist", 0.9);
+	/** 한 번에 받는 피해 상한(최대 체력 비율, 0 = 없음) */
+	public static final Holder<Attribute> DAMAGE_CAP = server("damage_cap", 1);
+	/** 먹거나 마시는 동안 받는 피해 감소 */
+	public static final Holder<Attribute> USE_GUARD = server("use_guard", 0.9);
+	public static final Holder<Attribute> ENTRENCHED = server("entrenched", 0.9);
+	public static final Holder<Attribute> OUTNUMBERED = server("outnumbered", 1);
+	public static final Holder<Attribute> EYES_BEHIND = server("eyes_behind", 0.9);
+	public static final Holder<Attribute> BURST_GUARD = server("burst_guard", 1);
+	public static final Holder<Attribute> ADAPTIVE_ARMOR = server("adaptive_armor", 0.2);
+	public static final Holder<Attribute> PAIN_SPLIT = server("pain_split", 0.9);
+	public static final Holder<Attribute> OVERHEAL = server("overheal", 1);
+	/** 최대 구슬 수 */
+	public static final Holder<Attribute> GUARDIAN_ORBS = server("guardian_orbs", 8);
+	/** 최대 장갑판 수 */
+	public static final Holder<Attribute> ARMOR_PLATES = server("armor_plates", 8);
+	public static final Holder<Attribute> SHIELD_TRAINING = server("shield_training", 1);
+	public static final Holder<Attribute> SHIELD_PARRY = server("shield_parry", 1);
+	/** 막은 피해 반사 비율(0보다 크면 모든 방향 방어·방패 파괴와 무력화 없음) */
+	public static final Holder<Attribute> PERFECT_GUARD = server("perfect_guard", 1);
+	/** 팀원 피해 중 대신 받는 비율 */
+	public static final Holder<Attribute> GUARDIAN_CHAIN = server("guardian_chain", 0.9);
+	public static final Holder<Attribute> LAST_BASTION = server("last_bastion", 0.9);
+	public static final Holder<Attribute> POCKET_TOTEM = server("pocket_totem", 1);
+	/** 축소마다 착용 방어구 내구도 회복 비율 */
+	public static final Holder<Attribute> FIELD_REPAIR = server("field_repair", 1);
+	/** 축소마다 30초 흡수 체력 */
+	public static final Holder<Attribute> ZONE_ABSORB = server("zone_absorb", 40);
+	/** 와 샌즈!: 피해·상태 효과 99% 고정 회피 */
+	public static final Holder<Attribute> SANS = server("sans", 1);
 
 	private ModAttributes() {
 	}

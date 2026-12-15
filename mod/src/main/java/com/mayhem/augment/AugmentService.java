@@ -693,7 +693,7 @@ public final class AugmentService {
 		return data.seen().stream()
 				.filter(id -> data.stacks(id) == 0 && !id.equals(NO_AUGMENT))
 				.filter(id -> AugmentRegistry.get(server, id).map(def -> def.tier() != AugmentTier.EMERALD
-						&& def.mode().allows(battleRoyale)
+						&& def.mode().allows(battleRoyale) && (!def.teamOnly() || teamGame(server))
 						&& def.effects().stream().noneMatch(e -> e instanceof com.mayhem.augment.effect.GraveyardEffect))
 						.orElse(false))
 				.sorted(java.util.Comparator.<Identifier, Integer>comparing(id -> AugmentRegistry.get(server, id)
@@ -770,6 +770,9 @@ public final class AugmentService {
 				|| holder.value().beforeTicks() > 0 && GameState.get(server).elapsedTicks() >= holder.value().beforeTicks()) {
 			return false;
 		}
+		if (holder.value().teamOnly() && !teamGame(server)) {
+			return false;
+		}
 		// 연계 증강: requires의 증강을 모두 가지고 있어야 나온다
 		if (holder.value().requires().stream().anyMatch(id -> data.stacks(id) == 0)) {
 			return false;
@@ -781,6 +784,11 @@ public final class AugmentService {
 		}
 		return data.owned().values().stream().mapToInt(Integer::intValue).sum() < POLYMORPH_MAX_OWNED
 				|| holder.value().effects().stream().noneMatch(e -> e instanceof com.mayhem.augment.effect.PolymorphEffect);
+	}
+
+	private static boolean teamGame(MinecraftServer server) {
+		GameState state = GameState.get(server);
+		return state.battleRoyale() && state.battleRoyaleRun().teamGame();
 	}
 
 	/**

@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "blacksmith"
+  ],
+  "icon": "mayhem:augment_icon/adaptive_armor",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:adaptive_armor",
+      "amount": 0.05
+    }
+  ]
+}

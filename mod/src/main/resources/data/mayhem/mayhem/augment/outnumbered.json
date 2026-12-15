@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "warrior",
+    "wanderer"
+  ],
+  "icon": "mayhem:augment_icon/outnumbered",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:outnumbered",
+      "amount": 1
+    }
+  ]
+}

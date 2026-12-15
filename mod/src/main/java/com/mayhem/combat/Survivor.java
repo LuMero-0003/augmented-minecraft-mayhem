@@ -85,6 +85,10 @@ public final class Survivor {
 		INVULNERABLE_UNTIL.merge(entity.getUUID(), now(entity) + ticks, Math::max);
 	}
 
+	public static boolean invulnerableNow(LivingEntity entity) {
+		return now(entity) < INVULNERABLE_UNTIL.getOrDefault(entity.getUUID(), 0);
+	}
+
 	private static boolean isInvulnerable(LivingEntity entity, DamageSource source) {
 		Integer until = INVULNERABLE_UNTIL.get(entity.getUUID());
 		return until != null && now(entity) < until && !source.is(DamageTypes.FELL_OUT_OF_WORLD)

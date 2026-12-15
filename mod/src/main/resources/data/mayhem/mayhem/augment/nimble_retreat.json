@@ -1,0 +1,16 @@
+{
+  "tier": "iron",
+  "mode": "battle_royale",
+  "tags": [
+    "survivor"
+  ],
+  "icon": "mayhem:augment_icon/nimble_retreat",
+  "effects": [
+    {
+      "type": "trigger",
+      "event": "hurt",
+      "skill": "nimble_retreat",
+      "cooldown": 160
+    }
+  ]
+}

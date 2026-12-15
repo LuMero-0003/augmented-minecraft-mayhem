@@ -71,23 +71,23 @@
           "effect": "방어력 +2"
         },
         {
-          "count": 3,
+          "count": 4,
           "battleRoyale": false,
           "effect": "최대 체력 +6"
         },
         {
-          "count": 4,
+          "count": 6,
           "battleRoyale": false,
           "effect": "크기 +25%, 밀치기 저항 +50%"
         },
         {
-          "count": 5,
+          "count": 8,
           "battleRoyale": false,
           "effect": "보조 손에 방패가 있을 경우 방어력 +4, 방패가 도끼에 의해 무력화되지 않음"
         },
         {
-          "count": 6,
-          "battleRoyale": true,
+          "count": 10,
+          "battleRoyale": false,
           "effect": "체력 50% 미만에서 방어 강도 +6"
         }
       ],
@@ -3376,9 +3376,10 @@
       "id": "lethal_wound",
       "name": "치명적인 상처",
       "tier": "iron",
-      "description": "근접 공격이 15% 확률로 대상을 3초 동안 출혈 I 상태로 만듭니다.",
+      "description": "근접 공격이 30% 확률로 대상을 3초 동안 출혈 I 상태로 만듭니다.",
       "synergies": [
-        "weak_point"
+        "weak_point",
+        "blood"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -4059,6 +4060,479 @@
       "battleRoyale": false,
       "description": "적대 몹이나 플레이어를 처치하면 그 근접 무기의 내구도가 5 회복됩니다.\n같은 무기로 8번 처치할 때마다 그 무기의 공격력 +0.5 (최대 +3)",
       "battleRoyaleExtra": "플레이어 처치는 4번으로 계산합니다."
+    },
+    {
+      "id": "padded_armor",
+      "name": "누비 갑옷",
+      "tier": "iron",
+      "description": "방어력 +2, 최대 체력 +2",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "steadfast",
+      "name": "버티는 힘",
+      "tier": "iron",
+      "description": "방어 강도 +2, 넉백 저항 +15%",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "thick_hide",
+      "name": "두꺼운 가죽",
+      "tier": "iron",
+      "description": "받는 근접 피해 -8%",
+      "synergies": [
+        "wild"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "vital_guard",
+      "name": "급소 보호",
+      "tier": "iron",
+      "description": "상대의 치명타 피해를 20%만큼 방어합니다.",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "tourniquet",
+      "name": "응급 지혈",
+      "tier": "iron",
+      "description": "출혈, 독, 위더, 화염 같은 지속 피해 -40%",
+      "synergies": [
+        "survivor"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "fortress_body",
+      "name": "요새의 몸",
+      "tier": "gold",
+      "description": "방어력 +4, 최대 체력 +6, 이동 속도 -5%",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "spell_ward",
+      "name": "마력 방벽",
+      "tier": "gold",
+      "description": "상대의 증강이 직접 주는 피해 -25%",
+      "synergies": [
+        "mystic",
+        "enchanter"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "juggernaut",
+      "name": "저거너트",
+      "tier": "diamond",
+      "description": "최대 체력 +8, 방어력 +4, 넉백 저항 +40%, 이동 속도 -10%",
+      "synergies": [
+        "guardian",
+        "warrior"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "shield_training",
+      "name": "방패 수련",
+      "tier": "iron",
+      "description": "방패 1개를 획득합니다. 방패를 드는 즉시 공격을 막고, 방패가 도끼에 무력화되는 시간이 50% 줄어듭니다.",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "first_aid_kit",
+      "name": "구급상자",
+      "tier": "iron",
+      "description": "즉시 치유의 물약 II 2개와 재생의 물약 I 2개를 획득합니다.",
+      "synergies": [
+        "alchemist"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "field_repair",
+      "name": "야전 정비",
+      "tier": "iron",
+      "description": "자기장이 줄어들 때마다 착용한 방어구의 내구도가 25% 회복됩니다.",
+      "synergies": [
+        "blacksmith"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "issued_vest",
+      "name": "지급 방탄복",
+      "tier": "gold",
+      "description": "보호 II가 부여된 강철 흉갑 1개를 획득합니다.",
+      "synergies": [
+        "blacksmith"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "small_totem",
+      "name": "품속의 토템",
+      "tier": "diamond",
+      "description": "불사의 토템 1개를 획득합니다. 손에 들지 않고 인벤토리에만 있어도 발동합니다.",
+      "synergies": [
+        "survivor"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "hearty_bite",
+      "name": "든든한 한 끼",
+      "tier": "iron",
+      "description": "음식을 먹거나 물약을 마시는 동안 받는 피해 -30%",
+      "synergies": [
+        "gourmet"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "nimble_retreat",
+      "name": "잔발",
+      "tier": "iron",
+      "description": "피해를 받으면 2초 동안 이동 속도 +20% (쿨다운 8초)",
+      "synergies": [
+        "survivor"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "entrenched",
+      "name": "진지 구축",
+      "tier": "iron",
+      "description": "2초 이상 2칸 안에서 머무르면 받는 피해 -10%. 벗어나면 해제됩니다.",
+      "synergies": [
+        "builder"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "zone_preparation",
+      "name": "축소 대비",
+      "tier": "iron",
+      "description": "자기장 축소가 시작될 때마다 30초 동안 흡수 체력 4를 얻습니다.",
+      "synergies": [
+        "wanderer"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "burst_guard",
+      "name": "충격 흡수",
+      "tier": "gold",
+      "description": "한 번에 받는 피해가 8을 넘으면 넘는 만큼의 피해가 50% 줄어듭니다.",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "adaptive_armor",
+      "name": "적응형 장갑",
+      "tier": "gold",
+      "description": "같은 종류의 피해(근접, 투사체, 폭발, 증강)를 연속으로 받을 때마다 그 종류의 피해 -5% (최대 -25%)\n다른 종류의 피해를 받거나 6초 동안 맞지 않으면 초기화됩니다.",
+      "synergies": [
+        "blacksmith"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "outnumbered",
+      "name": "일당백",
+      "tier": "gold",
+      "description": "16칸 안에 적 플레이어가 2명 이상이면 받는 피해 -10%, 한 명 더 있을 때마다 -5% 추가 (최대 -20%)",
+      "synergies": [
+        "warrior",
+        "wanderer"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "eyes_behind",
+      "name": "등 뒤의 눈",
+      "tier": "gold",
+      "description": "등 뒤에서 받는 피해 -25%. 뒤에서 나를 공격한 대상은 3초 동안 나에게만 발광해 보입니다.",
+      "synergies": [],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "pain_split",
+      "name": "고통 분산",
+      "tier": "gold",
+      "description": "받는 피해의 30%를 바로 받지 않고 4초에 걸쳐 나누어 받습니다.\n그 사이 적을 처치하면 남은 피해가 사라집니다.",
+      "synergies": [
+        "survivor"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "overheal_barrier",
+      "name": "생명의 장막",
+      "tier": "gold",
+      "description": "최대 체력을 넘는 회복량의 50%가 흡수 체력으로 바뀝니다. (최대 6)",
+      "synergies": [
+        "cleric",
+        "blood"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "guardian_orbs",
+      "name": "수호 구슬",
+      "tier": "gold",
+      "description": "10초마다 주위를 도는 구슬이 하나 생깁니다. (최대 3개)\n구슬 하나가 날아오는 투사체 하나를 막고 사라집니다.",
+      "synergies": [
+        "mystic"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "shield_parry",
+      "name": "패링",
+      "tier": "gold",
+      "description": "방패를 든 직후 0.3초 안에 근접 공격을 막으면 공격자를 밀쳐내고 1.5초 동안 구속 III와 나약함 I을 부여합니다. (쿨다운 6초)",
+      "synergies": [
+        "guardian",
+        "swordsman"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": "",
+      "note": "이거 우클릭 했을 때가 방패를 들었다는 판정 맞지? 아니었다면 그렇게 해줘."
+    },
+    {
+      "id": "guardian_chain",
+      "name": "수호의 사슬",
+      "tier": "gold",
+      "description": "16칸 안의 팀원이 받는 피해의 20%를 절반으로 줄여 대신 받습니다. 내 체력이 30% 이하면 멈춥니다.\n주변에 팀원이 없으면 대신 방어력 +3",
+      "synergies": [
+        "guardian",
+        "cleric"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "last_bastion",
+      "name": "최후의 보루",
+      "tier": "gold",
+      "description": "남은 팀이 절반 이하가 되면 최대 체력 +4, 받는 피해 -10%",
+      "synergies": [
+        "survivor"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": "",
+      "note": "팀전이 아직 없잖아, 배틀로얄 팀전에서만 등장하게 해줘"
+    },
+    {
+      "id": "armor_plates",
+      "name": "교체식 장갑판",
+      "tier": "diamond",
+      "description": "장갑판 3개를 얻습니다. 4 이상의 피해를 받으면 장갑판 하나가 깨지면서 그 피해를 50% 줄입니다.\n장갑판은 12초마다 하나씩 회복됩니다.",
+      "synergies": [
+        "blacksmith",
+        "engineer"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "emergency_barrier",
+      "name": "비상 방벽",
+      "tier": "gold",
+      "description": "[액티브] 5초 동안 흡수 체력 8을 얻습니다. (쿨다운 30초)",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "iron_will",
+      "name": "강철 의지",
+      "tier": "gold",
+      "description": "[액티브] 해로운 효과를 모두 지우고, 3초 동안 해로운 효과와 밀치기에 면역이 됩니다. (쿨다운 30초)",
+      "synergies": [
+        "survivor"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "blade_ward",
+      "name": "칼날 방어",
+      "tier": "gold",
+      "description": "[액티브] 2초 동안 앞쪽에서 날아오는 투사체를 쳐내 쏜 방향으로 되돌려 보냅니다. *검이나 단검을 들고있어야합니다. (쿨다운 20초)",
+      "synergies": [
+        "swordsman"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "portable_cover",
+      "name": "휴대용 엄폐물",
+      "tier": "gold",
+      "description": "[액티브] 앞에 너비 3칸, 높이 2칸의 벽을 세웁니다. 벽은 6초 뒤 사라지며, 내 투사체는 벽을 통과합니다. (쿨다운 20초)",
+      "synergies": [
+        "builder",
+        "engineer"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "decoy",
+      "name": "분신",
+      "tier": "gold",
+      "description": "[액티브] 내 모습과 똑같은 분신을 앞으로 달려가게 하고 자신은 2초 동안 완전 투명화됩니다.\n분신은 체력이 10이며 6초 뒤 사라집니다. 공격하면 투명화가 풀립니다. (쿨다운 35초)",
+      "synergies": [
+        "assassin",
+        "mystic"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "bramble_wall",
+      "name": "가시덤불 방벽",
+      "tier": "gold",
+      "description": "[액티브] 5초 동안 주변 3칸에 가시덤불을 두릅니다. 안으로 들어온 적은 1초마다 2의 피해를 입고 구속 II에 걸립니다. (쿨다운 25초)",
+      "synergies": [
+        "farmer",
+        "wild"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "ice_shell",
+      "name": "얼음 껍질",
+      "tier": "diamond",
+      "description": "[액티브] 2.5초 동안 얼음 속에 들어가 무적이 되지만 움직이거나 공격할 수 없습니다.\n얼음이 깨지면서 주변 4칸의 적에게 3초 동안 빙결 II를 부여합니다. (쿨다운 50초)",
+      "synergies": [
+        "cryomancer"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "phase_shift",
+      "name": "위상 이동",
+      "tier": "diamond",
+      "description": "[액티브] 1.5초 동안 공허로 사라져 모든 피해를 받지 않고 이동할 수 있습니다. 그동안 공격하거나 아이템을 사용할 수 없습니다. (쿨다운 40초)",
+      "synergies": [
+        "voidwalker"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "guardian_dome",
+      "name": "수호 결계",
+      "tier": "diamond",
+      "description": "[액티브] 제자리에 5초 동안 반경 4칸의 결계를 만듭니다. 밖에서 날아오는 투사체를 막고, 안에 있는 자신과 팀원이 받는 피해 -25% (쿨다운 50초)",
+      "synergies": [
+        "guardian",
+        "cleric"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "karma",
+      "name": "인과응보",
+      "tier": "diamond",
+      "description": "[액티브] 4초 동안 받는 피해가 40% 줄어듭니다.\n끝나면 그동안 줄인 피해의 2배를 주변 5칸의 적에게 돌려줍니다. (최대 16, 쿨다운 45초)",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "wound_rewind",
+      "name": "상처 되감기",
+      "tier": "diamond",
+      "description": "[액티브] 최근 3초 동안 받은 피해의 60%를 회복합니다. (쿨다운 45초)",
+      "synergies": [
+        "chronomancer"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "aegis",
+      "name": "이지스",
+      "tier": "netherite",
+      "description": "받는 모든 피해 -15%\n한 번의 공격으로 최대 체력의 40%를 넘는 피해를 받지 않습니다.",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": ""
+    },
+    {
+      "id": "perfect_guard",
+      "name": "절대 방어",
+      "tier": "emerald",
+      "description": "방패가 모든 방향의 공격을 막고 부서지거나 무력화되지 않습니다.\n방패로 막은 피해의 30%를 공격자에게 되돌려줍니다.",
+      "synergies": [
+        "guardian"
+      ],
+      "battleRoyale": true,
+      "battleRoyaleExtra": "",
+      "unlock": "방패로 피해 200 막기"
+    },
+    {
+      "id": "sans",
+      "name": "와 샌즈!",
+      "tier": "diamond",
+      "description": "언더테일 아시는구나!\n\n최대 체력 1 고정, 모든 종류의 효과 및 피해에 대해서 99%의 고정 확률로 회피합니다.",
+      "synergies": [],
+      "battleRoyale": false,
+      "battleRoyaleExtra": "",
+      "note": "99% 고정 확률 = 다른 증강이나 시너지 등으로 증가하거나 감소하지 않음."
     }
   ],
   "log": [
@@ -20391,6 +20865,1015 @@
         "battleRoyale": false,
         "description": "적대 몹이나 플레이어를 처치하면 그 근접 무기의 내구도가 5 회복됩니다.\n같은 무기로 8번 처치할 때마다 그 무기의 공격력 +0.5 (최대 +3)",
         "battleRoyaleExtra": "플레이어 처치는 4번으로 계산합니다."
+      },
+      "applied": true
+    },
+    {
+      "seq": 763,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "padded_armor",
+      "name": "누비 갑옷",
+      "data": {
+        "id": "padded_armor",
+        "name": "누비 갑옷",
+        "tier": "iron",
+        "description": "방어력 +2, 최대 체력 +2",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 764,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "steadfast",
+      "name": "버티는 힘",
+      "data": {
+        "id": "steadfast",
+        "name": "버티는 힘",
+        "tier": "iron",
+        "description": "방어 강도 +2, 넉백 저항 +15%",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 765,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "thick_hide",
+      "name": "두꺼운 가죽",
+      "data": {
+        "id": "thick_hide",
+        "name": "두꺼운 가죽",
+        "tier": "iron",
+        "description": "받는 근접 피해 -8%",
+        "synergies": [
+          "wild"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 766,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "vital_guard",
+      "name": "급소 보호",
+      "data": {
+        "id": "vital_guard",
+        "name": "급소 보호",
+        "tier": "iron",
+        "description": "상대의 치명타로 늘어난 피해를 50% 덜 받습니다.",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 767,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "tourniquet",
+      "name": "응급 지혈",
+      "data": {
+        "id": "tourniquet",
+        "name": "응급 지혈",
+        "tier": "iron",
+        "description": "출혈, 독, 화염 같은 지속 피해 -40%",
+        "synergies": [
+          "survivor"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 768,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "fortress_body",
+      "name": "요새의 몸",
+      "data": {
+        "id": "fortress_body",
+        "name": "요새의 몸",
+        "tier": "gold",
+        "description": "방어력 +4, 최대 체력 +6, 이동 속도 -5%",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 769,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "spell_ward",
+      "name": "마력 방벽",
+      "data": {
+        "id": "spell_ward",
+        "name": "마력 방벽",
+        "tier": "gold",
+        "description": "상대의 증강이 직접 주는 피해 -25%",
+        "synergies": [
+          "mystic",
+          "enchanter"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 770,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "juggernaut",
+      "name": "저거너트",
+      "data": {
+        "id": "juggernaut",
+        "name": "저거너트",
+        "tier": "diamond",
+        "description": "최대 체력 +8, 방어력 +4, 넉백 저항 +40%, 이동 속도 -10%",
+        "synergies": [
+          "guardian",
+          "warrior"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 771,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "shield_training",
+      "name": "방패 수련",
+      "data": {
+        "id": "shield_training",
+        "name": "방패 수련",
+        "tier": "iron",
+        "description": "방패 1개를 획득합니다. 방패를 드는 즉시 공격을 막고, 방패가 도끼에 무력화되는 시간이 50% 줄어듭니다.",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 772,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "first_aid_kit",
+      "name": "구급상자",
+      "data": {
+        "id": "first_aid_kit",
+        "name": "구급상자",
+        "tier": "iron",
+        "description": "즉시 치유의 물약 II 2개와 재생의 물약 I 2개를 획득합니다.",
+        "synergies": [
+          "alchemist"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 773,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "field_repair",
+      "name": "야전 정비",
+      "data": {
+        "id": "field_repair",
+        "name": "야전 정비",
+        "tier": "iron",
+        "description": "자기장이 줄어들 때마다 착용한 방어구의 내구도가 25% 회복됩니다.",
+        "synergies": [
+          "blacksmith"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 774,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "issued_vest",
+      "name": "지급 방탄복",
+      "data": {
+        "id": "issued_vest",
+        "name": "지급 방탄복",
+        "tier": "gold",
+        "description": "보호 II가 부여된 강철 흉갑 1개를 획득합니다.",
+        "synergies": [
+          "blacksmith"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 775,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "small_totem",
+      "name": "품속의 토템",
+      "data": {
+        "id": "small_totem",
+        "name": "품속의 토템",
+        "tier": "diamond",
+        "description": "불사의 토템 1개를 획득합니다. 손에 들지 않고 인벤토리에만 있어도 발동합니다.",
+        "synergies": [
+          "survivor"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 776,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "hearty_bite",
+      "name": "든든한 한 끼",
+      "data": {
+        "id": "hearty_bite",
+        "name": "든든한 한 끼",
+        "tier": "iron",
+        "description": "음식을 먹거나 물약을 마시는 동안 받는 피해 -30%",
+        "synergies": [
+          "gourmet"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 777,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "nimble_retreat",
+      "name": "잔발",
+      "data": {
+        "id": "nimble_retreat",
+        "name": "잔발",
+        "tier": "iron",
+        "description": "피해를 받으면 2초 동안 이동 속도 +20% (쿨다운 8초)",
+        "synergies": [
+          "survivor"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 778,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "entrenched",
+      "name": "진지 구축",
+      "data": {
+        "id": "entrenched",
+        "name": "진지 구축",
+        "tier": "iron",
+        "description": "2초 이상 2칸 안에서 머무르면 받는 피해 -10%. 벗어나면 해제됩니다.",
+        "synergies": [
+          "builder"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 779,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "zone_preparation",
+      "name": "축소 대비",
+      "data": {
+        "id": "zone_preparation",
+        "name": "축소 대비",
+        "tier": "iron",
+        "description": "자기장 축소가 시작될 때마다 30초 동안 흡수 체력 4를 얻습니다.",
+        "synergies": [
+          "wanderer"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 780,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "burst_guard",
+      "name": "충격 흡수",
+      "data": {
+        "id": "burst_guard",
+        "name": "충격 흡수",
+        "tier": "gold",
+        "description": "한 번에 받는 피해가 8을 넘으면 넘는 만큼의 피해가 50% 줄어듭니다.",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 781,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "adaptive_armor",
+      "name": "적응형 장갑",
+      "data": {
+        "id": "adaptive_armor",
+        "name": "적응형 장갑",
+        "tier": "gold",
+        "description": "같은 종류의 피해(근접, 투사체, 폭발, 증강)를 연속으로 받을 때마다 그 종류의 피해 -5% (최대 -25%)\n다른 종류의 피해를 받거나 6초 동안 맞지 않으면 초기화됩니다.",
+        "synergies": [
+          "blacksmith"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 782,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "outnumbered",
+      "name": "일당백",
+      "data": {
+        "id": "outnumbered",
+        "name": "일당백",
+        "tier": "gold",
+        "description": "16칸 안에 적 플레이어가 2명 이상이면 받는 피해 -10%, 한 명 더 있을 때마다 -5% 추가 (최대 -20%)",
+        "synergies": [
+          "warrior",
+          "wanderer"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 783,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "eyes_behind",
+      "name": "등 뒤의 눈",
+      "data": {
+        "id": "eyes_behind",
+        "name": "등 뒤의 눈",
+        "tier": "gold",
+        "description": "등 뒤에서 받는 피해 -25%. 뒤에서 나를 공격한 대상은 3초 동안 나에게만 발광해 보입니다.",
+        "synergies": [],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 784,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "pain_split",
+      "name": "고통 분산",
+      "data": {
+        "id": "pain_split",
+        "name": "고통 분산",
+        "tier": "gold",
+        "description": "받는 피해의 30%를 바로 받지 않고 4초에 걸쳐 나누어 받습니다.\n그 사이 적을 처치하면 남은 피해가 사라집니다.",
+        "synergies": [
+          "survivor"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 785,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "overheal_barrier",
+      "name": "생명의 장막",
+      "data": {
+        "id": "overheal_barrier",
+        "name": "생명의 장막",
+        "tier": "gold",
+        "description": "최대 체력을 넘는 회복량의 50%가 흡수 체력으로 바뀝니다. (최대 6)",
+        "synergies": [
+          "cleric",
+          "blood"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 786,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "guardian_orbs",
+      "name": "수호 구슬",
+      "data": {
+        "id": "guardian_orbs",
+        "name": "수호 구슬",
+        "tier": "gold",
+        "description": "10초마다 주위를 도는 구슬이 하나 생깁니다. (최대 3개)\n구슬 하나가 날아오는 투사체 하나를 막고 사라집니다.",
+        "synergies": [
+          "mystic"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 787,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "shield_parry",
+      "name": "패링",
+      "data": {
+        "id": "shield_parry",
+        "name": "패링",
+        "tier": "gold",
+        "description": "방패를 든 직후 0.3초 안에 근접 공격을 막으면 공격자를 밀쳐내고 1.5초 동안 구속 III와 나약함 I을 부여합니다. (쿨다운 6초)",
+        "synergies": [
+          "guardian",
+          "swordsman"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 788,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "guardian_chain",
+      "name": "수호의 사슬",
+      "data": {
+        "id": "guardian_chain",
+        "name": "수호의 사슬",
+        "tier": "gold",
+        "description": "16칸 안의 팀원이 받는 피해의 20%를 절반으로 줄여 대신 받습니다. 내 체력이 30% 이하면 멈춥니다.\n주변에 팀원이 없으면 대신 방어력 +3",
+        "synergies": [
+          "guardian",
+          "cleric"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 789,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "last_bastion",
+      "name": "최후의 보루",
+      "data": {
+        "id": "last_bastion",
+        "name": "최후의 보루",
+        "tier": "gold",
+        "description": "남은 팀이 절반 이하가 되면 최대 체력 +4, 받는 피해 -10%",
+        "synergies": [
+          "survivor"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 790,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "armor_plates",
+      "name": "교체식 장갑판",
+      "data": {
+        "id": "armor_plates",
+        "name": "교체식 장갑판",
+        "tier": "diamond",
+        "description": "장갑판 3개를 얻습니다. 4 이상의 피해를 받으면 장갑판 하나가 깨지면서 그 피해를 50% 줄입니다.\n장갑판은 12초마다 하나씩 회복됩니다.",
+        "synergies": [
+          "blacksmith",
+          "engineer"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 791,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "emergency_barrier",
+      "name": "비상 방벽",
+      "data": {
+        "id": "emergency_barrier",
+        "name": "비상 방벽",
+        "tier": "gold",
+        "description": "[액티브] 5초 동안 흡수 체력 8을 얻습니다. (쿨다운 30초)",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 792,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "iron_will",
+      "name": "강철 의지",
+      "data": {
+        "id": "iron_will",
+        "name": "강철 의지",
+        "tier": "gold",
+        "description": "[액티브] 해로운 효과를 모두 지우고, 3초 동안 해로운 효과와 밀치기에 면역이 됩니다. (쿨다운 30초)",
+        "synergies": [
+          "survivor"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 793,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "blade_ward",
+      "name": "칼날 방어",
+      "data": {
+        "id": "blade_ward",
+        "name": "칼날 방어",
+        "tier": "gold",
+        "description": "[액티브] 2초 동안 앞쪽에서 날아오는 투사체를 쳐내 쏜 방향으로 되돌려 보냅니다. *검이나 단검을 들고있어야합니다. (쿨다운 20초)",
+        "synergies": [
+          "swordsman"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 794,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "portable_cover",
+      "name": "휴대용 엄폐물",
+      "data": {
+        "id": "portable_cover",
+        "name": "휴대용 엄폐물",
+        "tier": "gold",
+        "description": "[액티브] 앞에 너비 3칸, 높이 2칸의 벽을 세웁니다. 벽은 6초 뒤 사라지며, 내 투사체는 벽을 통과합니다. (쿨다운 20초)",
+        "synergies": [
+          "builder",
+          "engineer"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 795,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "decoy",
+      "name": "분신",
+      "data": {
+        "id": "decoy",
+        "name": "분신",
+        "tier": "gold",
+        "description": "[액티브] 내 모습과 똑같은 분신을 앞으로 달려가게 하고 자신은 2초 동안 완전 투명화됩니다.\n분신은 체력이 10이며 6초 뒤 사라집니다. 공격하면 투명화가 풀립니다. (쿨다운 35초)",
+        "synergies": [
+          "assassin",
+          "mystic"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 796,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "bramble_wall",
+      "name": "가시덤불 방벽",
+      "data": {
+        "id": "bramble_wall",
+        "name": "가시덤불 방벽",
+        "tier": "gold",
+        "description": "[액티브] 5초 동안 주변 3칸에 가시덤불을 두릅니다. 안으로 들어온 적은 1초마다 2의 피해를 입고 구속 II에 걸립니다. (쿨다운 25초)",
+        "synergies": [
+          "farmer",
+          "wild"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 797,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "ice_shell",
+      "name": "얼음 껍질",
+      "data": {
+        "id": "ice_shell",
+        "name": "얼음 껍질",
+        "tier": "diamond",
+        "description": "[액티브] 2.5초 동안 얼음 속에 들어가 무적이 되지만 움직이거나 공격할 수 없습니다.\n얼음이 깨지면서 주변 4칸의 적에게 3초 동안 빙결 II를 부여합니다. (쿨다운 50초)",
+        "synergies": [
+          "cryomancer"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 798,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "phase_shift",
+      "name": "위상 이동",
+      "data": {
+        "id": "phase_shift",
+        "name": "위상 이동",
+        "tier": "diamond",
+        "description": "[액티브] 1.5초 동안 공허로 사라져 모든 피해를 받지 않고 이동할 수 있습니다. 그동안 공격하거나 아이템을 사용할 수 없습니다. (쿨다운 40초)",
+        "synergies": [
+          "voidwalker"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 799,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "guardian_dome",
+      "name": "수호 결계",
+      "data": {
+        "id": "guardian_dome",
+        "name": "수호 결계",
+        "tier": "diamond",
+        "description": "[액티브] 제자리에 5초 동안 반경 4칸의 결계를 만듭니다. 밖에서 날아오는 투사체를 막고, 안에 있는 자신과 팀원이 받는 피해 -25% (쿨다운 50초)",
+        "synergies": [
+          "guardian",
+          "cleric"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 800,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "karma",
+      "name": "인과응보",
+      "data": {
+        "id": "karma",
+        "name": "인과응보",
+        "tier": "diamond",
+        "description": "[액티브] 4초 동안 받는 피해가 40% 줄어듭니다.\n끝나면 그동안 줄인 피해의 2배를 주변 5칸의 적에게 돌려줍니다. (최대 16, 쿨다운 45초)",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 801,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "wound_rewind",
+      "name": "상처 되감기",
+      "data": {
+        "id": "wound_rewind",
+        "name": "상처 되감기",
+        "tier": "diamond",
+        "description": "[액티브] 최근 3초 동안 받은 피해의 60%를 회복합니다. (쿨다운 45초)",
+        "synergies": [
+          "chronomancer"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 802,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "aegis",
+      "name": "이지스",
+      "data": {
+        "id": "aegis",
+        "name": "이지스",
+        "tier": "netherite",
+        "description": "받는 모든 피해 -15%\n한 번의 공격으로 최대 체력의 40%를 넘는 피해를 받지 않습니다.",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 803,
+      "time": "2026-12-16T03:00:53",
+      "action": "add",
+      "kind": "augment",
+      "id": "perfect_guard",
+      "name": "절대 방어",
+      "data": {
+        "id": "perfect_guard",
+        "name": "절대 방어",
+        "tier": "emerald",
+        "description": "방패가 모든 방향의 공격을 막고 부서지거나 무력화되지 않습니다.\n방패로 막은 피해의 30%를 공격자에게 되돌려줍니다.",
+        "synergies": [
+          "guardian"
+        ],
+        "battleRoyale": true,
+        "battleRoyaleExtra": "",
+        "unlock": "방패로 피해 200 막기"
+      },
+      "applied": true
+    },
+    {
+      "seq": 804,
+      "time": "2026-12-16T03:03:09",
+      "action": "edit",
+      "kind": "augment",
+      "id": "vital_guard",
+      "name": "급소 보호",
+      "changes": {
+        "description": {
+          "before": "상대의 치명타로 늘어난 피해를 50% 덜 받습니다.",
+          "after": "상대의 치명타 피해를 20%만큼 방어합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 805,
+      "time": "2026-12-16T03:03:44",
+      "action": "edit",
+      "kind": "augment",
+      "id": "tourniquet",
+      "name": "응급 지혈",
+      "changes": {
+        "description": {
+          "before": "출혈, 독, 화염 같은 지속 피해 -40%",
+          "after": "출혈, 독, 화염, 출혈 같은 지속 피해 -40%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 806,
+      "time": "2026-12-16T03:07:06",
+      "action": "edit",
+      "kind": "augment",
+      "id": "shield_parry",
+      "name": "패링",
+      "changes": {
+        "note": {
+          "after": "이거 우클릭 했을 때가 방패를 들었다는 판정 맞지? 아니었다면 그렇게 해줘."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 807,
+      "time": "2026-12-16T03:07:48",
+      "action": "edit",
+      "kind": "augment",
+      "id": "last_bastion",
+      "name": "최후의 보루",
+      "changes": {
+        "note": {
+          "after": "팀전이 아직 없잖아, 배틀로얄 팀전에서만 등장하게 해줘"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 808,
+      "time": "2026-12-16T03:10:09",
+      "action": "add",
+      "kind": "augment",
+      "id": "sans",
+      "name": "와 샌즈!",
+      "data": {
+        "id": "sans",
+        "name": "와 샌즈!",
+        "tier": "diamond",
+        "description": "언더테일 아시는구나!\n\n최대 체력 1 고정, 모든 종류의 효과 및 피해에 대해서 99%의 고정 확률로 회피합니다.",
+        "synergies": [],
+        "battleRoyale": false,
+        "battleRoyaleExtra": "",
+        "note": "99% 고정 확률 = 다른 증강이나 시너지 등으로 증가하거나 감소하지 않음."
+      },
+      "applied": true
+    },
+    {
+      "seq": 809,
+      "time": "2026-12-16T03:12:09",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "guardian",
+      "name": "수호자",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "방어력 +2"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "최대 체력 +6"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "크기 +25%, 밀치기 저항 +50%"
+            },
+            {
+              "count": 5,
+              "battleRoyale": false,
+              "effect": "보조 손에 방패가 있을 경우 방어력 +4, 방패가 도끼에 의해 무력화되지 않음"
+            },
+            {
+              "count": 6,
+              "battleRoyale": true,
+              "effect": "체력 50% 미만에서 방어 강도 +6"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "방어력 +2"
+            },
+            {
+              "count": 4,
+              "battleRoyale": false,
+              "effect": "최대 체력 +6"
+            },
+            {
+              "count": 6,
+              "battleRoyale": false,
+              "effect": "크기 +25%, 밀치기 저항 +50%"
+            },
+            {
+              "count": 8,
+              "battleRoyale": false,
+              "effect": "보조 손에 방패가 있을 경우 방어력 +4, 방패가 도끼에 의해 무력화되지 않음"
+            },
+            {
+              "count": 10,
+              "battleRoyale": false,
+              "effect": "체력 50% 미만에서 방어 강도 +6"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 810,
+      "time": "2026-12-16T03:13:02",
+      "action": "edit",
+      "kind": "augment",
+      "id": "lethal_wound",
+      "name": "치명적인 상처",
+      "changes": {
+        "synergies": {
+          "before": [
+            "weak_point"
+          ],
+          "after": [
+            "weak_point",
+            "blood"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 811,
+      "time": "2026-12-16T03:13:14",
+      "action": "edit",
+      "kind": "augment",
+      "id": "lethal_wound",
+      "name": "치명적인 상처",
+      "changes": {
+        "description": {
+          "before": "근접 공격이 15% 확률로 대상을 3초 동안 출혈 I 상태로 만듭니다.",
+          "after": "근접 공격이 30% 확률로 대상을 3초 동안 출혈 I 상태로 만듭니다."
+        }
       },
       "applied": true
     }

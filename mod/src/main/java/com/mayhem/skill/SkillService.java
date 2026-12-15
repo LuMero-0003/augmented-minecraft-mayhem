@@ -279,6 +279,10 @@ public final class SkillService {
 		if (cooldowns(player).getOrDefault(id.toString(), 0) > now(player)) {
 			return Result.COOLDOWN;
 		}
+		// 얼음 껍질·위상 이동 중에는 다른 스킬도 쓸 수 없다
+		if (DefenseSkills.locked(player)) {
+			return Result.NO_EFFECT;
+		}
 		float scale = AugmentRegistry.get(player.level().getServer(), id)
 				.map(def -> (float) com.mayhem.race.Races.boost(player, def)).orElse(1F);
 		if (Targeting.targeted(effect.skill())) {
@@ -356,6 +360,8 @@ public final class SkillService {
 		Voidwalker.clear(player.getUUID());
 		com.mayhem.combat.Phoenix.reset(player);
 		com.mayhem.combat.Survivor.resetCooldowns(player);
+		com.mayhem.combat.Guards.reset(player);
+		DefenseSkills.reset(player);
 		com.mayhem.combat.Crusher.resetCooldowns(player);
 		com.mayhem.pet.Companions.resetRespawn(player);
 		sync(player);

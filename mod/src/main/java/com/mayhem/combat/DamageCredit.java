@@ -152,6 +152,20 @@ public final class DamageCredit {
 		CRIT.put(target, new Note(multiplier, now(target)));
 	}
 
+	/** 지금 계산 중인 피해가 치명타(증강 또는 바닐라 낙하)인가 */
+	static boolean critical(LivingEntity target, DamageSource source) {
+		if (!(source.getEntity() instanceof ServerPlayer attacker)) {
+			return false;
+		}
+		Note crit = CRIT.get(target);
+		if (crit != null && crit.tick() == now(target)) {
+			return true;
+		}
+		VanillaCrit vanilla = vanillaCrit;
+		return vanilla != null && vanilla.attacker() == attacker && vanilla.target() == target && vanilla.tick() == now(target)
+				&& source.is(DamageTypes.PLAYER_ATTACK) && AugmentDamage.current() == null;
+	}
+
 	/** Player.canCriticalAttack이 참일 때(믹스인): 이번 공격은 바닐라 치명타(×1.5). */
 	public static void noteVanillaCrit(Player attacker, Entity target) {
 		if (attacker instanceof ServerPlayer && target instanceof LivingEntity living) {

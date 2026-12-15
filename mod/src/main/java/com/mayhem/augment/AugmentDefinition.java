@@ -15,7 +15,7 @@ import net.minecraft.util.StringRepresentable;
  */
 public record AugmentDefinition(AugmentTier tier, List<String> tags, int maxStacks, List<AugmentEffect> effects,
 		Mode mode, Optional<Identifier> icon, Optional<UnlockCondition> unlock, List<Identifier> requires,
-		Optional<Integer> maxLevel, int beforeTicks, double weight) {
+		Optional<Integer> maxLevel, int beforeTicks, double weight, boolean teamOnly) {
 	public static final Codec<AugmentDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			AugmentTier.CODEC.fieldOf("tier").forGetter(AugmentDefinition::tier),
 			Codec.STRING.listOf().optionalFieldOf("tags", List.of()).forGetter(AugmentDefinition::tags),
@@ -33,11 +33,13 @@ public record AugmentDefinition(AugmentTier tier, List<String> tags, int maxStac
 			// 게임 진행 시간이 이 tick 전일 때만 나온다, 0 = 제한 없음(초심자의 행운)
 			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("before_ticks", 0).forGetter(AugmentDefinition::beforeTicks),
 			// 후보 추첨 가중치(같은 등급 안에서 다른 증강 대비)
-			Codec.doubleRange(0.01, 100).optionalFieldOf("weight", 1.0).forGetter(AugmentDefinition::weight)
+			Codec.doubleRange(0.01, 100).optionalFieldOf("weight", 1.0).forGetter(AugmentDefinition::weight),
+			// 배틀로얄 팀전에서만 나온다(최후의 보루)
+			Codec.BOOL.optionalFieldOf("team_only", false).forGetter(AugmentDefinition::teamOnly)
 	).apply(instance, AugmentDefinition::new));
 
 	public AugmentDefinition(AugmentTier tier, List<String> tags, int maxStacks, List<AugmentEffect> effects) {
-		this(tier, tags, maxStacks, effects, Mode.ANY, Optional.empty(), Optional.empty(), List.of(), Optional.empty(), 0, 1.0);
+		this(tier, tags, maxStacks, effects, Mode.ANY, Optional.empty(), Optional.empty(), List.of(), Optional.empty(), 0, 1.0, false);
 	}
 
 	/** 등장하는 게임 모드. battle_royale이면 배틀로얄 전용 증강. */

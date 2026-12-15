@@ -195,6 +195,7 @@ public final class BrRewards {
 			if (rules.phase() > 0) {
 				AugmentService.addFragments(player, rules.phase());
 			}
+			com.mayhem.combat.Guards.onShrink(player);
 			// 전투 식량: 축소마다 황금 당근
 			int food = (int) com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.BR_SHRINK_FOOD);
 			if (food > 0) {

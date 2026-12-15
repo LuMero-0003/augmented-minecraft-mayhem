@@ -1,0 +1,18 @@
+{
+  "tier": "diamond",
+  "tags": [],
+  "icon": "mayhem:augment_icon/sans",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "minecraft:max_health",
+      "amount": -1,
+      "operation": "add_multiplied_total"
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:sans",
+      "amount": 1
+    }
+  ]
+}

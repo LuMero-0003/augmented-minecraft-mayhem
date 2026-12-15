@@ -1,0 +1,16 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "guardian",
+    "cleric"
+  ],
+  "icon": "mayhem:augment_icon/guardian_chain",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:guardian_chain",
+      "amount": 0.2
+    }
+  ]
+}

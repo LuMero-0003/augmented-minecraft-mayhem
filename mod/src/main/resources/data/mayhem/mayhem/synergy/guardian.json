@@ -11,7 +11,7 @@
       ]
     },
     {
-      "count": 3,
+      "count": 4,
       "effects": [
         {
           "type": "attribute",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "count": 4,
+      "count": 6,
       "effects": [
         {
           "type": "attribute",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "count": 5,
+      "count": 8,
       "effects": [
         {
           "type": "scaled_attribute",
@@ -55,8 +55,7 @@
       ]
     },
     {
-      "count": 6,
-      "mode": "battle_royale",
+      "count": 10,
       "effects": [
         {
           "type": "scaled_attribute",

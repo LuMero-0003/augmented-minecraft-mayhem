@@ -1,0 +1,20 @@
+{
+  "tier": "diamond",
+  "mode": "battle_royale",
+  "tags": [
+    "survivor"
+  ],
+  "icon": "mayhem:augment_icon/small_totem",
+  "effects": [
+    {
+      "type": "grant_item",
+      "item": "minecraft:totem_of_undying",
+      "count": 1
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:pocket_totem",
+      "amount": 1
+    }
+  ]
+}

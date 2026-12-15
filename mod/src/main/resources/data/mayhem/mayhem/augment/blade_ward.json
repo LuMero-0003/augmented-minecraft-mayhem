@@ -1,0 +1,15 @@
+{
+  "tier": "gold",
+  "mode": "battle_royale",
+  "tags": [
+    "swordsman"
+  ],
+  "icon": "mayhem:augment_icon/blade_ward",
+  "effects": [
+    {
+      "type": "active",
+      "skill": "blade_ward",
+      "cooldown": 400
+    }
+  ]
+}
