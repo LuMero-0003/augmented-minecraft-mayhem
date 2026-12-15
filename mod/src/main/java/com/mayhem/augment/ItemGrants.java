@@ -152,14 +152,12 @@ public final class ItemGrants {
 	}
 
 	/**
-	 * 게임마다 key 1회: 진행 중이고 이번 게임에 아직 쓰지 않은 key면 기록하고 true.
+	 * 게임마다 key 1회: 이번 게임에 아직 쓰지 않은 key면 기록하고 true. 대기실·게임 종료 뒤에 고른 증강도
+	 * 효과가 나도록 진행 단계는 보지 않는다(2026-12-15).
 	 * 획득 시 1회 효과(무작위 증강·연금술·폴리모프)가 쓴다.
 	 */
 	static boolean claim(ServerPlayer player, String key) {
 		GameState state = GameState.get(player.level().getServer());
-		if (!state.isPlaying()) {
-			return false;
-		}
 		Granted granted = player.getAttachedOrElse(ATTACHMENT, Granted.EMPTY);
 		Set<String> keys = granted.gameId() == state.gameId() ? new HashSet<>(granted.keys()) : new HashSet<>();
 		if (!keys.add(key)) {

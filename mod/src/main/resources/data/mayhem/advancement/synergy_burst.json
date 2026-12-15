@@ -1,0 +1,25 @@
+{
+  "parent": "mayhem:miner_synergy",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:firework_rocket"
+    },
+    "title": {
+      "translate": "advancements.mayhem.synergy_burst.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.synergy_burst.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -289,6 +289,10 @@ public final class BattleRoyale {
 		boolean peace = !pvpAllowed(state);
 		int left = peace ? run.livesOf(uuid) : run.livesOf(uuid) - 1;
 		run = run.withLives(uuid, left);
+		if (killer != null && !run.firstBlood()) {
+			run = run.withFirstBlood();
+			com.mayhem.augment.ModAdvancements.award(killer, com.mayhem.augment.ModAdvancements.FIRST_BLOOD);
+		}
 		state.setBattleRoyaleRun(run);
 		BrRewards.onPlayerKilled(server, victim, killer, left);
 		if (peace) {
@@ -324,6 +328,12 @@ public final class BattleRoyale {
 				: alive;
 		List<String> names = winners.stream().map(id -> run.names().getOrDefault(id, id)).toList();
 		names.forEach(state::addWinner);
+		// 게임이 끝나기 전(RUNNING)에 준다
+		for (String id : winners) {
+			if (server.getPlayerList().getPlayer(UUID.fromString(id)) instanceof ServerPlayer winner) {
+				com.mayhem.augment.ModAdvancements.award(winner, com.mayhem.augment.ModAdvancements.LAST_STANDING);
+			}
+		}
 		ClearService.finish(server, run.teamGame()
 				? Component.translatable("mayhem.br.team_winner", BrTeams.teamName(run.teams().get(alive.getFirst())),
 						String.join(", ", names))

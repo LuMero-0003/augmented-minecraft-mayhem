@@ -1,0 +1,26 @@
+{
+  "parent": "mayhem:cheat_penalty",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.mayhem.ban_wave.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.ban_wave.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

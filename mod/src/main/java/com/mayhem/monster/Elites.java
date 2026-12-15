@@ -433,6 +433,7 @@ public final class Elites {
 				sealed.add(id);
 			}
 		}
+		com.mayhem.augment.ModAdvancements.award(killer, com.mayhem.augment.ModAdvancements.ELITE_HUNTER);
 		AugmentService.grantTokens(killer, 1);
 		AugmentService.addFragments(killer, state.monsterRules().eliteFragments());
 		if (sealed.isEmpty()) {

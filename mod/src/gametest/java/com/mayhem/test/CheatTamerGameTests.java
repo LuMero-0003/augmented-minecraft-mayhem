@@ -85,6 +85,8 @@ public class CheatTamerGameTests {
 		check(helper, !admin.isAlive(), "admin dead");
 		check(helper, AugmentService.data(player).fragments() == before + BanWave.REWARD, "fragment reward");
 		check(helper, BanWave.admin(player) == null, "admin cleared");
+		check(helper, player.getAdvancements().getOrStartProgress(helper.getLevel().getServer().getAdvancements()
+				.get(com.mayhem.augment.ModAdvancements.BAN_WAVE)).isDone(), "ban wave advancement");
 		AugmentService.clear(player);
 		helper.succeed();
 	}

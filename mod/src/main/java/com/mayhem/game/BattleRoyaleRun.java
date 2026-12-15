@@ -12,9 +12,10 @@ import java.util.Optional;
  * @param lives          참가자 UUID → 남은 목숨(0이면 탈락)
  * @param shrinksStarted 시작된 자기장 축소 수
  * @param backup         시작 전 월드보더(대기실 복귀 시 복원)
+ * @param firstBlood     이번 판의 첫 플레이어 처치가 나왔는지(발전과제 퍼스트 블러드)
  */
 public record BattleRoyaleRun(Map<String, Integer> lives, Map<String, String> names, int shrinksStarted, double centerX,
-		double centerZ, Optional<BorderBackup> backup, Map<String, Integer> teams) {
+		double centerZ, Optional<BorderBackup> backup, Map<String, Integer> teams, boolean firstBlood) {
 	public static final BattleRoyaleRun EMPTY = new BattleRoyaleRun(Map.of(), Map.of(), 0, 0, 0, Optional.empty(), Map.of());
 
 	public static final Codec<BattleRoyaleRun> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -25,7 +26,8 @@ public record BattleRoyaleRun(Map<String, Integer> lives, Map<String, String> na
 			Codec.DOUBLE.optionalFieldOf("center_z", 0D).forGetter(BattleRoyaleRun::centerZ),
 			BorderBackup.CODEC.optionalFieldOf("backup").forGetter(BattleRoyaleRun::backup),
 			// 2026-12-14: 팀 배틀로얄(참가자 UUID → 팀 번호, 없으면 개인전)
-			Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("teams", Map.of()).forGetter(BattleRoyaleRun::teams)
+			Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("teams", Map.of()).forGetter(BattleRoyaleRun::teams),
+			Codec.BOOL.optionalFieldOf("first_blood", false).forGetter(BattleRoyaleRun::firstBlood)
 	).apply(instance, BattleRoyaleRun::new));
 
 	public BattleRoyaleRun {
@@ -35,8 +37,8 @@ public record BattleRoyaleRun(Map<String, Integer> lives, Map<String, String> na
 	}
 
 	public BattleRoyaleRun(Map<String, Integer> lives, Map<String, String> names, int shrinksStarted, double centerX,
-			double centerZ, Optional<BorderBackup> backup) {
-		this(lives, names, shrinksStarted, centerX, centerZ, backup, Map.of());
+			double centerZ, Optional<BorderBackup> backup, Map<String, Integer> teams) {
+		this(lives, names, shrinksStarted, centerX, centerZ, backup, teams, false);
 	}
 
 	/** 팀 번호(개인전이면 참가자마다 다른 음수). */
@@ -77,11 +79,15 @@ public record BattleRoyaleRun(Map<String, Integer> lives, Map<String, String> na
 	public BattleRoyaleRun withLives(String uuid, int value) {
 		Map<String, Integer> copy = new HashMap<>(lives);
 		copy.put(uuid, value);
-		return new BattleRoyaleRun(copy, names, shrinksStarted, centerX, centerZ, backup, teams);
+		return new BattleRoyaleRun(copy, names, shrinksStarted, centerX, centerZ, backup, teams, firstBlood);
 	}
 
 	public BattleRoyaleRun withShrinksStarted(int value) {
-		return new BattleRoyaleRun(lives, names, value, centerX, centerZ, backup, teams);
+		return new BattleRoyaleRun(lives, names, value, centerX, centerZ, backup, teams, firstBlood);
+	}
+
+	public BattleRoyaleRun withFirstBlood() {
+		return new BattleRoyaleRun(lives, names, shrinksStarted, centerX, centerZ, backup, teams, true);
 	}
 
 	public record BorderBackup(double size, double centerX, double centerZ, double damagePerBlock) {

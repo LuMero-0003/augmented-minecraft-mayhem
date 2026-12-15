@@ -138,12 +138,9 @@ public final class AugmentService {
 		return gained;
 	}
 
-	/** 열린 후보가 있으면 그대로 두고, 없으면 선택권 1개를 써서 새 후보를 만든다. */
+	/** 열린 후보가 있으면 그대로 두고, 없으면 선택권 1개를 써서 새 후보를 만든다. 대기실·게임 종료 뒤에도 할 수 있다(2026-12-15). */
 	public static Result open(ServerPlayer player) {
 		MinecraftServer server = player.level().getServer();
-		if (!GameState.get(server).isPlaying()) {
-			return Result.NOT_RUNNING;
-		}
 		PlayerAugmentData data = data(player);
 		if (data.offer().isPresent()) {
 			return Result.OK;
@@ -677,7 +674,11 @@ public final class AugmentService {
 		applyEffects(player);
 		player.sendSystemMessage(Component.translatable("mayhem.augment.polymorph", removed));
 		Mayhem.LOGGER.info("{} polymorphed {} augments {}", player.getPlainTextName(), removed, data.owned().keySet());
-		return removed > 0 ? grantRandom(player, Optional.of(tier), removed) : List.of();
+		if (removed <= 0) {
+			return List.of();
+		}
+		ModAdvancements.award(player, ModAdvancements.POLYMORPH);
+		return grantRandom(player, Optional.of(tier), removed);
 	}
 
 	/**

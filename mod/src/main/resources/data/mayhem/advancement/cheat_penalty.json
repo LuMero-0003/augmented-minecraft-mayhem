@@ -1,0 +1,25 @@
+{
+  "parent": "mayhem:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:barrier"
+    },
+    "title": {
+      "translate": "advancements.mayhem.cheat_penalty.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.cheat_penalty.description"
+    },
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

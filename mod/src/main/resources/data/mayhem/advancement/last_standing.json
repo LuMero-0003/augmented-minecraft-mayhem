@@ -1,0 +1,25 @@
+{
+  "parent": "mayhem:first_blood",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_golden_apple"
+    },
+    "title": {
+      "translate": "advancements.mayhem.last_standing.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.last_standing.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

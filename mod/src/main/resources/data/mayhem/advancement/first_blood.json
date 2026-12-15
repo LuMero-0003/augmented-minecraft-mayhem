@@ -1,0 +1,24 @@
+{
+  "parent": "mayhem:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:redstone"
+    },
+    "title": {
+      "translate": "advancements.mayhem.first_blood.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.first_blood.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

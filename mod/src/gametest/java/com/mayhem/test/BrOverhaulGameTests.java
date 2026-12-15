@@ -161,6 +161,41 @@ public class BrOverhaulGameTests {
 	}
 
 	@GameTest
+	public void brAdvancementsAwarded(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		ServerPlayer a = helper.makeMockServerPlayerInLevel();
+		ServerPlayer b = helper.makeMockServerPlayerInLevel();
+		GameState state = begin(server, settings(0), List.of(a, b));
+		ServerLivingEntityEvents.AFTER_DEATH.invoker().afterDeath(b, b.damageSources().fall());
+		check(helper, !state.battleRoyaleRun().firstBlood(), "a fall is not first blood");
+		finish(server);
+
+		begin(server, settings(0), List.of(a, b));
+		ServerLivingEntityEvents.AFTER_DEATH.invoker().afterDeath(b, a.damageSources().playerAttack(a));
+		check(helper, done(server, a, com.mayhem.augment.ModAdvancements.FIRST_BLOOD), "first blood");
+		ServerLivingEntityEvents.AFTER_DEATH.invoker().afterDeath(a, b.damageSources().playerAttack(b));
+		check(helper, !done(server, b, com.mayhem.augment.ModAdvancements.FIRST_BLOOD), "only the first kill counts");
+		check(helper, !done(server, a, com.mayhem.augment.ModAdvancements.LAST_STANDING), "not won yet");
+		ServerLivingEntityEvents.AFTER_DEATH.invoker().afterDeath(b, a.damageSources().playerAttack(a));
+		check(helper, done(server, a, com.mayhem.augment.ModAdvancements.LAST_STANDING), "winner advancement");
+		check(helper, !done(server, b, com.mayhem.augment.ModAdvancements.LAST_STANDING), "loser gets nothing");
+		finish(server);
+
+		begin(server, settings(0), List.of(a, b));
+		var barrel = BattleRoyaleTestAccess.placeSupply(helper.getLevel(), helper.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1)));
+		com.mayhem.game.BrRewards.onLootOpened(b, barrel);
+		check(helper, done(server, b, com.mayhem.augment.ModAdvancements.FIRST_SUPPLY), "first supply opener");
+		com.mayhem.game.BrRewards.onLootOpened(a, barrel);
+		check(helper, !done(server, a, com.mayhem.augment.ModAdvancements.FIRST_SUPPLY), "second opener gets nothing");
+		finish(server);
+		helper.succeed();
+	}
+
+	private static boolean done(MinecraftServer server, ServerPlayer player, net.minecraft.resources.Identifier id) {
+		return player.getAdvancements().getOrStartProgress(server.getAdvancements().get(id)).isDone();
+	}
+
+	@GameTest
 	public void teammatesAreClericAllies(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
 		List<ServerPlayer> players = List.of(helper.makeMockServerPlayerInLevel(), helper.makeMockServerPlayerInLevel(),

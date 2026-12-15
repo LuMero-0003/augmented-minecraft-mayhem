@@ -73,6 +73,9 @@ public final class BanWave {
 					AugmentService.addFragments(killer, REWARD);
 					killer.sendSystemMessage(Component.translatable("mayhem.ban_wave.killed", REWARD)
 							.withStyle(ChatFormatting.GOLD), false);
+					if (killer.getUUID().equals(Companion.of(entity).owner())) {
+						com.mayhem.augment.ModAdvancements.award(killer, com.mayhem.augment.ModAdvancements.BAN_WAVE);
+					}
 				}
 				ended(entity.level().getServer(), Companion.of(entity).owner());
 			}

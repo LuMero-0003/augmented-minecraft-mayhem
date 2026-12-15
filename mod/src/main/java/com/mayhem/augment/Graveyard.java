@@ -1,7 +1,6 @@
 package com.mayhem.augment;
 
 import com.mayhem.Mayhem;
-import com.mayhem.game.GameState;
 import com.mayhem.network.AugmentStatePayload;
 import com.mayhem.network.GraveyardPayloads;
 import com.mojang.serialization.Codec;
@@ -75,12 +74,8 @@ public final class Graveyard {
 		return true;
 	}
 
-	/** 목록에서 하나를 고른다(서버 검증: 남은 횟수·진행 중·전투 중 아님·지금 목록에 있음). */
+	/** 목록에서 하나를 고른다(서버 검증: 남은 횟수·전투 중 아님·지금 목록에 있음). 대기실·게임 종료 뒤에도 할 수 있다. */
 	public static AugmentService.Result pick(ServerPlayer player, Identifier augment) {
-		MinecraftServer server = player.level().getServer();
-		if (!GameState.get(server).isPlaying()) {
-			return AugmentService.Result.NOT_RUNNING;
-		}
 		if (picks(player) <= 0) {
 			return AugmentService.Result.NO_OFFER;
 		}

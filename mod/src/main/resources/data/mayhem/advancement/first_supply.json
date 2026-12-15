@@ -1,0 +1,24 @@
+{
+  "parent": "mayhem:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "advancements.mayhem.first_supply.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.first_supply.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

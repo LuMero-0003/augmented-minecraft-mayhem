@@ -211,14 +211,19 @@ public final class BrRewards {
 		if (level.getBlockEntity(pos) instanceof RandomizableContainer container) {
 			container.setLootTable(late ? SUPPLY_LOOT_LATE : SUPPLY_LOOT, level.getRandom().nextLong());
 		}
-		if (supplyGame != state.gameId()) {
-			supplyGame = state.gameId();
-			SUPPLIES.clear();
-		}
-		SUPPLIES.add(pos.immutable());
+		addSupply(server, pos);
 		level.playSound(null, pos, com.mayhem.skill.ModSounds.SKILL_SUPPLY_DROP, SoundSource.MASTER, 4F, 1F);
 		server.getPlayerList().broadcastSystemMessage(Component.translatable("mayhem.br.public_supply", pos.getX(),
 				pos.getY(), pos.getZ()).withStyle(ChatFormatting.AQUA), false);
+	}
+
+	static void addSupply(MinecraftServer server, BlockPos pos) {
+		int gameId = GameState.get(server).gameId();
+		if (supplyGame != gameId) {
+			supplyGame = gameId;
+			SUPPLIES.clear();
+		}
+		SUPPLIES.add(pos.immutable());
 	}
 
 	/** 지금 남은 공용 보급 위치(미니맵 표시용). */
@@ -240,6 +245,7 @@ public final class BrRewards {
 			if (supply > 0) {
 				AugmentService.addFragments(player, supply);
 			}
+			com.mayhem.augment.ModAdvancements.award(player, com.mayhem.augment.ModAdvancements.FIRST_SUPPLY);
 			server.getPlayerList().broadcastSystemMessage(Component.translatable("mayhem.br.supply_opened",
 					player.getDisplayName(), supply).withStyle(ChatFormatting.AQUA), false);
 			return;

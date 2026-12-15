@@ -81,7 +81,7 @@ public class BattleRoyaleGameTests {
 		ServerLivingEntityEvents.AFTER_DEATH.invoker().afterDeath(b, a.damageSources().playerAttack(a));
 		check(helper, state.battleRoyaleRun().livesOf(b.getStringUUID()) == 1, "death costs a life, lives "
 				+ state.battleRoyaleRun().livesOf(b.getStringUUID()));
-		check(helper, AugmentService.data(a).xp() == 40, "killer gets kill xp, xp " + AugmentService.data(a).xp());
+		check(helper, AugmentService.data(a).xp() == 40 + XpRules.DEFAULT.advancement(), "killer gets kill xp + first blood advancement, xp " + AugmentService.data(a).xp());
 		check(helper, state.phase() == GamePhase.RUNNING, "game continues while two are alive");
 
 		// 2번째 사망 → 탈락, 최후 1인 승리

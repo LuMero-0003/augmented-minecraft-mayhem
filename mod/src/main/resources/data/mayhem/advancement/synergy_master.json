@@ -1,0 +1,25 @@
+{
+  "parent": "mayhem:synergy_burst",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:beacon"
+    },
+    "title": {
+      "translate": "advancements.mayhem.synergy_master.title"
+    },
+    "description": {
+      "translate": "advancements.mayhem.synergy_master.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -59,6 +59,47 @@ public class AugmentGameTests {
 		helper.succeed();
 	}
 
+	/** 대기실·배틀로얄 종료 뒤에도 열기·리롤·선택이 되고 획득 시 1회 효과도 난다. 발전과제는 주지 않는다. */
+	@GameTest
+	public void pickOutsideRunningGame(GameTestHelper helper) {
+		MinecraftServer server = helper.getLevel().getServer();
+		GameState state = GameState.get(server);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		state.reset();
+		AugmentService.clear(player);
+		AugmentService.grantTokens(player, 2);
+		check(helper, AugmentService.open(player) == Result.OK, "open in lobby");
+		Identifier lobby = AugmentService.data(player).offer().orElseThrow().slots().getFirst().augment();
+		check(helper, AugmentService.pick(player, 0) == Result.OK, "pick in lobby");
+		check(helper, AugmentService.data(player).stacks(lobby) == 1, "lobby pick owned");
+
+		state.setBattleRoyale(true);
+		state.start();
+		AugmentService.resetIfNewGame(player);
+		check(helper, AugmentService.data(player).stacks(lobby) == 0, "a new game clears the lobby pick");
+		state.end();
+		check(helper, !state.isPlaying(), "battle royale ended");
+		AugmentService.grantTokens(player, 1);
+		check(helper, AugmentService.open(player) == Result.OK, "open after the battle royale ended");
+		check(helper, AugmentService.pick(player, 0) == Result.OK, "pick after the battle royale ended");
+
+		AugmentService.clear(player);
+		AugmentService.giveAugment(player, Mayhem.id("sturdy_heart"), 1);
+		Identifier polymorph = AugmentRegistry.lookup(server).listElements()
+				.filter(h -> h.value().effects().stream().anyMatch(e -> e instanceof com.mayhem.augment.effect.PolymorphEffect))
+				.findFirst().orElseThrow().key().identifier();
+		AugmentService.giveAugment(player, polymorph, 1);
+		check(helper, AugmentService.data(player).owned().size() == 2 && AugmentService.data(player).stacks(polymorph) == 1,
+				"one-time effect works outside a running game " + AugmentService.data(player).owned());
+		var holder = server.getAdvancements().get(com.mayhem.augment.ModAdvancements.POLYMORPH);
+		check(helper, !player.getAdvancements().getOrStartProgress(holder).isDone(), "no advancement outside a running game");
+
+		AugmentService.clear(player);
+		state.reset();
+		state.setBattleRoyale(false);
+		helper.succeed();
+	}
+
 	@GameTest(maxTicks = 40)
 	public void offerRerollPickFlow(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();
@@ -67,10 +108,8 @@ public class AugmentGameTests {
 		// 진행 중 접속한 mock 플레이어가 받은 시작 선택권은 빼고 시작
 		AugmentService.update(player, data -> data.withTokens(0));
 
-		// 대기실에서는 선택 불가
 		state.reset();
 		AugmentService.grantTokens(player, 1);
-		check(helper, AugmentService.open(player) == Result.NOT_RUNNING, "open must fail in lobby");
 
 		state.start();
 		check(helper, AugmentService.open(player) == Result.OK, "open should succeed while running");

@@ -263,6 +263,8 @@ public class MonsterGameTests {
 		int levelUps = AugmentService.data(player).level() - level;
 		check(helper, AugmentService.data(player).tokens() == tokens + 1 + levelUps, "killer gets a token: " + tokens + " -> " + AugmentService.data(player).tokens());
 		check(helper, AugmentService.data(player).fragments() == fragments + 3, "killer gets 3 fragments");
+		check(helper, player.getAdvancements().getOrStartProgress(server.getAdvancements()
+				.get(com.mayhem.augment.ModAdvancements.ELITE_HUNTER)).isDone(), "elite hunter advancement");
 		freshFaction(server);
 		state.reset();
 		helper.succeed();

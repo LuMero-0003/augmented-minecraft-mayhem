@@ -170,6 +170,49 @@ public class XpSourceGameTests {
 		finish(helper, player);
 	}
 
+	@GameTest
+	public void synergyAdvancementsAwarded(GameTestHelper helper) {
+		ServerPlayer player = start(helper, NO_ADVANCEMENT);
+		MinecraftServer server = helper.getLevel().getServer();
+		check(helper, !done(server, player, ModAdvancements.CHEAT_PENALTY), "no cheat penalty yet");
+		for (String cheat : new String[] {"diamond_detector", "esp", "enchant_hack"}) {
+			AugmentService.giveAugment(player, Mayhem.id(cheat), 1);
+		}
+		check(helper, done(server, player, ModAdvancements.CHEAT_PENALTY), "cheat penalty advancement");
+		AugmentService.clear(player);
+		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "no finished synergy yet");
+		giveTag(server, player, "cryomancer", 3);
+		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "3 of 4 is not the last stage");
+		giveTag(server, player, "cryomancer", 4);
+		check(helper, done(server, player, ModAdvancements.SYNERGY_MASTER), "last stage advancement");
+		check(helper, !done(server, player, ModAdvancements.SYNERGY_BURST), "not 5 synergies yet");
+		for (String tag : new String[] {"tamer", "thunder", "archer", "fisher", "miner"}) {
+			giveTag(server, player, tag, 2);
+		}
+		check(helper, done(server, player, ModAdvancements.SYNERGY_BURST), "5 synergies advancement");
+		finish(helper, player);
+	}
+
+	@GameTest
+	public void polymorphAdvancementAwarded(GameTestHelper helper) {
+		ServerPlayer player = start(helper, NO_ADVANCEMENT);
+		MinecraftServer server = helper.getLevel().getServer();
+		AugmentService.polymorph(player, com.mayhem.augment.AugmentTier.DIAMOND);
+		check(helper, !done(server, player, ModAdvancements.POLYMORPH), "nothing to replace");
+		AugmentService.giveAugment(player, Mayhem.id("sturdy_heart"), 1);
+		AugmentService.polymorph(player, com.mayhem.augment.AugmentTier.DIAMOND);
+		check(helper, done(server, player, ModAdvancements.POLYMORPH), "polymorph advancement");
+		finish(helper, player);
+	}
+
+	/** 획득 시 1회 효과가 없는 그 태그 증강을 n개까지 준다(태그 증강이 모자라면 있는 만큼). */
+	private static void giveTag(MinecraftServer server, ServerPlayer player, String tag, int n) {
+		com.mayhem.augment.AugmentRegistry.lookup(server).listElements()
+				.filter(h -> h.key().identifier().getNamespace().equals(Mayhem.MOD_ID) && h.value().tags().contains(tag))
+				.filter(h -> h.value().effects().stream().noneMatch(e -> e instanceof com.mayhem.augment.effect.SynergyBonusEffect))
+				.limit(n).forEach(h -> AugmentService.giveAugment(player, h.key().identifier(), 1));
+	}
+
 	// ---------- 도우미 ----------
 
 	private static ServerPlayer start(GameTestHelper helper, XpRules rules) {
