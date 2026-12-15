@@ -1,16 +1,21 @@
 package com.mayhem.client.screen;
 
+import com.mayhem.augment.AugmentTier;
 import com.mayhem.client.AugmentText;
 import com.mayhem.client.ClientAugmentState;
 import com.mayhem.client.ui.MayhemButton;
+import com.mayhem.client.ui.MayhemCheckbox;
 import com.mayhem.client.ui.MayhemUi;
 import com.mayhem.network.AdminStatePayload.AugmentEntry;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
@@ -22,7 +27,7 @@ import net.minecraft.util.FormattedCharSequence;
 import org.jspecify.annotations.Nullable;
 
 /**
- * 관리자 메뉴(플레이어 탭) 증강 선택기. 위 검색 칸(이름·id), 왼쪽 시너지 카테고리(전체·시너지 없음·시너지별, 개수 표시),
+ * 관리자 메뉴(플레이어 탭) 증강 선택기. 위 검색 칸(이름·id), 그 아래 등급 체크박스(여러 개 가능, 전체 = 거르지 않음), 왼쪽 시너지 카테고리(전체·시너지 없음·시너지별, 개수 표시),
  * 오른쪽 증강 목록(등급순 → 이름순, 등급 색). 증강을 클릭하면 고르고 관리자 메뉴로 돌아간다.
  */
 public class AugmentPickerScreen extends Screen {
@@ -40,6 +45,10 @@ public class AugmentPickerScreen extends Screen {
 	private final Map<String, Integer> categories = new LinkedHashMap<>();
 	private String category = ALL;
 	private String query = "";
+	/** 보는 등급. 비어 있으면 전체 */
+	private final Set<AugmentTier> tiers = EnumSet.noneOf(AugmentTier.class);
+	private final Map<AugmentTier, MayhemCheckbox> tierBoxes = new EnumMap<>(AugmentTier.class);
+	private MayhemCheckbox allTiers;
 	private List<AugmentEntry> visible = List.of();
 	private int categoryScroll;
 	private int listScroll;
@@ -52,17 +61,36 @@ public class AugmentPickerScreen extends Screen {
 		this.augments = augments;
 		this.current = current;
 		this.onPick = onPick;
-		Map<String, Integer> tags = new java.util.TreeMap<>(Comparator.comparing(AugmentPickerScreen::synergyName));
-		int none = 0;
-		for (AugmentEntry entry : augments) {
-			if (entry.tags().isEmpty()) {
-				none++;
-			}
-			entry.tags().forEach(tag -> tags.merge(tag, 1, Integer::sum));
+		Set<String> tags = new java.util.TreeSet<>(Comparator.comparing(AugmentPickerScreen::synergyName));
+		augments.forEach(entry -> tags.addAll(entry.tags()));
+		categories.put(ALL, 0);
+		categories.put(NONE, 0);
+		tags.forEach(tag -> categories.put(tag, 0));
+	}
+
+	private static boolean inCategory(AugmentEntry entry, String category) {
+		return category.equals(ALL) || (category.equals(NONE) ? entry.tags().isEmpty() : entry.tags().contains(category));
+	}
+
+	private boolean inTiers(AugmentEntry entry) {
+		return tiers.isEmpty() || tiers.contains(entry.tier());
+	}
+
+	/** 등급 체크를 켜고 끈다. 모두 켜거나 모두 끄면 전체로 돌아간다. */
+	private void toggleTier(AugmentTier tier) {
+		if (!tiers.remove(tier)) {
+			tiers.add(tier);
 		}
-		categories.put(ALL, augments.size());
-		categories.put(NONE, none);
-		categories.putAll(tags);
+		if (tiers.size() == AugmentTier.values().length) {
+			tiers.clear();
+		}
+		listScroll = 0;
+		refresh();
+	}
+
+	private static Component tierLabel(AugmentTier tier) {
+		Component name = Component.translatable("mayhem.tier." + tier.getSerializedName());
+		return tier == AugmentTier.EMERALD ? Component.translatable("mayhem.admin.picker.hidden", name) : name;
 	}
 
 	private static String synergyName(String tag) {
@@ -96,7 +124,7 @@ public class AugmentPickerScreen extends Screen {
 	}
 
 	private int listTop() {
-		return top() + 44;
+		return top() + 60;
 	}
 
 	private int listBottom() {
@@ -123,18 +151,35 @@ public class AugmentPickerScreen extends Screen {
 		});
 		addRenderableWidget(search);
 		setInitialFocus(search);
+		int x = left() + 10;
+		allTiers = addRenderableWidget(new MayhemCheckbox(x, top() + 40, 14, Component.translatable("mayhem.admin.picker.all"),
+				MayhemUi.TEXT, b -> {
+					tiers.clear();
+					listScroll = 0;
+					refresh();
+				}));
+		x += allTiers.getWidth() + 10;
+		tierBoxes.clear();
+		for (AugmentTier tier : AugmentTier.values()) {
+			MayhemCheckbox box = addRenderableWidget(new MayhemCheckbox(x, top() + 40, 14, tierLabel(tier),
+					MayhemUi.tierColor(tier), b -> toggleTier(tier)));
+			tierBoxes.put(tier, box);
+			x += box.getWidth() + 10;
+		}
 		addRenderableWidget(MayhemButton.builder(Component.translatable("gui.cancel"), b -> onClose())
 				.bounds(width / 2 - 40, listBottom() + 8, 80, 18).build());
 		refresh();
 	}
 
 	private void refresh() {
+		allTiers.checked(tiers.isEmpty());
+		tierBoxes.forEach((tier, box) -> box.checked(tiers.contains(tier)));
+		// 카테고리 옆 개수는 고른 등급 안에서 센다
+		categories.replaceAll((key, count) -> (int) augments.stream().filter(e -> inTiers(e) && inCategory(e, key)).count());
 		String q = query.trim().toLowerCase(Locale.ROOT);
 		List<AugmentEntry> list = new ArrayList<>();
 		for (AugmentEntry entry : augments) {
-			boolean inCategory = category.equals(ALL) || (category.equals(NONE) ? entry.tags().isEmpty()
-					: entry.tags().contains(category));
-			if (!inCategory) {
+			if (!inTiers(entry) || !inCategory(entry, category)) {
 				continue;
 			}
 			if (!q.isEmpty() && !augmentName(entry.id()).toLowerCase(Locale.ROOT).contains(q)

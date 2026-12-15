@@ -233,10 +233,10 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			context.getInput().setCursorPos(pickerButton[0] * pickerGui, pickerButton[1] * pickerGui);
 			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitForScreen(com.mayhem.client.screen.AugmentPickerScreen.class);
-			// 카테고리 목록에서 광부 줄을 실제로 클릭(카테고리 x = 왼쪽 + 10, 줄 = 위 16 + 44 + 12 × 순서)
+			// 카테고리 목록에서 광부 줄을 실제로 클릭(카테고리 x = 왼쪽 + 10, 줄 = 위 16 + 60 + 12 × 순서)
 			int[] minerRow = context.computeOnClient(mc -> {
 				var picker = (com.mayhem.client.screen.AugmentPickerScreen) mc.gui.screen();
-				return new int[] {(picker.width - 420) / 2 + 40, 16 + 44 + 12 * picker.revealCategory("miner") + 5};
+				return new int[] {(picker.width - 420) / 2 + 40, 16 + 60 + 12 * picker.revealCategory("miner") + 5};
 			});
 			context.getInput().setCursorPos(minerRow[0] * pickerGui, minerRow[1] * pickerGui);
 			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
@@ -247,12 +247,20 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 				return !visible.isEmpty() && visible.stream().allMatch(e -> e.tags().contains("miner"));
 			}), "miner category lists only miner augments");
 			context.runOnClient(mc -> ((com.mayhem.client.screen.AugmentPickerScreen) mc.gui.screen()).selectCategory(""));
+			// 등급 체크박스: 하나 → 둘(여러 등급) → 전체
+			requirePickerTiers(context, "Emerald (Hidden)", com.mayhem.augment.AugmentTier.EMERALD);
+			requirePickerTiers(context, "Gold", com.mayhem.augment.AugmentTier.GOLD, com.mayhem.augment.AugmentTier.EMERALD);
+			context.waitTicks(2);
+			context.takeScreenshot(TestScreenshotOptions.of("admin_picker_tiers"));
+			requirePickerTiers(context, "All", com.mayhem.augment.AugmentTier.values());
+			context.runOnClient(mc -> mc.gui.screen().setFocused(mc.gui.screen().children().stream()
+					.filter(EditBox.class::isInstance).findFirst().orElseThrow()));
 			context.getInput().typeChars("vampiric");
 			context.waitFor(mc -> mc.gui.screen() instanceof com.mayhem.client.screen.AugmentPickerScreen picker
 					&& picker.visible().size() == 1);
 			context.takeScreenshot(TestScreenshotOptions.of("admin_picker_search"));
-			// 첫 줄 클릭(목록 x = 왼쪽 + 148, y = 위 16 + 44)
-			int[] firstRow = context.computeOnClient(mc -> new int[] {(mc.gui.screen().width - 420) / 2 + 160, 16 + 44 + 5});
+			// 첫 줄 클릭(목록 x = 왼쪽 + 148, y = 위 16 + 60)
+			int[] firstRow = context.computeOnClient(mc -> new int[] {(mc.gui.screen().width - 420) / 2 + 160, 16 + 60 + 5});
 			context.getInput().setCursorPos(firstRow[0] * pickerGui, firstRow[1] * pickerGui);
 			context.getInput().pressMouse(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitForScreen(AdminScreen.class);
@@ -497,5 +505,13 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 		if (!condition) {
 			throw new AssertionError(message);
 		}
+	}
+
+	/** 증강 선택기에서 등급 체크박스를 누른 뒤 목록에 정확히 그 등급들만 있는지 본다. */
+	private static void requirePickerTiers(ClientGameTestContext context, String button, com.mayhem.augment.AugmentTier... tiers) {
+		context.clickScreenButton(button);
+		var shown = context.computeOnClient(mc -> ((com.mayhem.client.screen.AugmentPickerScreen) mc.gui.screen()).visible().stream()
+				.map(e -> e.tier()).collect(java.util.stream.Collectors.toSet()));
+		require(shown.equals(java.util.Set.of(tiers)), "picker tiers after " + button + ": " + shown);
 	}
 }

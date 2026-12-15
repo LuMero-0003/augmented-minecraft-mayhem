@@ -1026,6 +1026,7 @@
 	"mayhem.admin.field.xp.start_tokens": "Starting picks",
 	"mayhem.admin.picker.search": "Search augments",
 	"mayhem.admin.picker.all": "All",
+	"mayhem.admin.picker.hidden": "%s (Hidden)",
 	"mayhem.admin.picker.no_synergy": "No synergy",
 	"mayhem.admin.picker.count": "%s",
 	"mayhem.admin.picker.empty": "No matching augments",

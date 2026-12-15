@@ -1026,6 +1026,7 @@
 	"mayhem.admin.field.xp.start_tokens": "시작 선택권",
 	"mayhem.admin.picker.search": "증강 검색",
 	"mayhem.admin.picker.all": "전체",
+	"mayhem.admin.picker.hidden": "%s (히든)",
 	"mayhem.admin.picker.no_synergy": "시너지 없음",
 	"mayhem.admin.picker.count": "%s개",
 	"mayhem.admin.picker.empty": "맞는 증강이 없습니다",
