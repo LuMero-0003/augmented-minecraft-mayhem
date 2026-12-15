@@ -9,5 +9,6 @@
   <Folder Name="/shared/dotnet/">
     <Project Path="shared/dotnet/Mayhem.Launcher.Core.Tests/Mayhem.Launcher.Core.Tests.csproj" />
     <Project Path="shared/dotnet/Mayhem.Launcher.Core/Mayhem.Launcher.Core.csproj" />
+    <Project Path="shared/dotnet/Mayhem.Launcher.Ui/Mayhem.Launcher.Ui.csproj" />
   </Folder>
 </Solution>

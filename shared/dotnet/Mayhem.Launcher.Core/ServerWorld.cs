@@ -65,7 +65,7 @@ public static partial class ServerWorld
 		return new ResetResult(level, backup, seed);
 	}
 
-	static string? ReadProperty(string serverDir, string key)
+	internal static string? ReadProperty(string serverDir, string key)
 	{
 		string path = Path.Combine(serverDir, PropertiesFile);
 		if (!File.Exists(path))
@@ -83,7 +83,7 @@ public static partial class ServerWorld
 	}
 
 	/// <summary>그 키의 줄만 바꾸고(없으면 덧붙임) 나머지 줄은 그대로 둔다.</summary>
-	static void WriteProperty(string serverDir, string key, string value)
+	internal static void WriteProperty(string serverDir, string key, string value)
 	{
 		string path = Path.Combine(serverDir, PropertiesFile);
 		var lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : [];

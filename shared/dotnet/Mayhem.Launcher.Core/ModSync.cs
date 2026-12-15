@@ -7,8 +7,9 @@ namespace Mayhem.Launcher.Core;
 /// 매니페스트의 files를 mods 폴더에 맞춘다(shared/README.md §4).
 /// 받을 파일은 모두 먼저 <c>.part</c>로 받아 크기·SHA-256을 확인한 뒤에만 교체하고, 하나라도 실패하면 아무 파일도 바꾸지 않는다.
 /// 예전 파일 정리는 이 런처가 설치한 이름(상태 파일 <see cref="StateFileName"/>)만 대상으로 한다.
+/// progress는 받아야 할 전체 크기 중 받은 비율(0~1)을 알린다.
 /// </summary>
-public sealed class ModSync(HttpClient http, Action<string>? log = null)
+public sealed class ModSync(HttpClient http, Action<string>? log = null, IProgress<double>? progress = null)
 {
 	public const string StateFileName = ".mayhem-launcher.json";
 
@@ -22,6 +23,8 @@ public sealed class ModSync(HttpClient http, Action<string>? log = null)
 		var downloaded = new List<string>();
 		var upToDate = new List<string>();
 		var staged = new List<(string Part, string Target, string Name)>();
+		long totalBytes = Math.Max(1, manifest.Files.Sum(f => f.Size));
+		long doneBytes = 0;
 		try
 		{
 			foreach (var file in manifest.Files)
@@ -30,11 +33,15 @@ public sealed class ModSync(HttpClient http, Action<string>? log = null)
 				if (File.Exists(target) && new FileInfo(target).Length == file.Size && await Sha256Async(target, ct) == file.Sha256)
 				{
 					upToDate.Add(file.Name);
+					doneBytes += file.Size;
+					progress?.Report((double)doneBytes / totalBytes);
 					continue;
 				}
 				string part = target + ".part";
 				log?.Invoke($"내려받는 중: {file.Name} ({file.Size / 1024} KB)");
-				await DownloadVerifiedAsync(http, file, part, ct);
+				long before = doneBytes;
+				await DownloadVerifiedAsync(http, file, part, ct, read => progress?.Report((double)(before + read) / totalBytes));
+				doneBytes += file.Size;
 				staged.Add((part, target, file.Name));
 			}
 		}
@@ -71,7 +78,8 @@ public sealed class ModSync(HttpClient http, Action<string>? log = null)
 	}
 
 	/// <summary>https만, 최종 주소도 https, 크기 초과 시 중단, 크기·해시가 맞을 때만 성공. 실패하면 임시 파일을 지운다.</summary>
-	public static async Task DownloadVerifiedAsync(HttpClient http, ManifestFile file, string partPath, CancellationToken ct)
+	public static async Task DownloadVerifiedAsync(HttpClient http, ManifestFile file, string partPath, CancellationToken ct,
+			Action<long>? received = null)
 	{
 		if (!ManifestValidator.IsHttps(file.Url))
 		{
@@ -99,6 +107,7 @@ public sealed class ModSync(HttpClient http, Action<string>? log = null)
 						throw new InvalidOperationException($"{file.Name}: larger than the manifest size {file.Size}");
 					}
 					await output.WriteAsync(buffer.AsMemory(0, read), ct);
+					received?.Invoke(total);
 				}
 				if (total != file.Size)
 				{

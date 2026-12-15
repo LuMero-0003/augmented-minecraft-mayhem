@@ -7,7 +7,8 @@ public static class LauncherSettings
 {
 	static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
-	public static string Folder =>
+	/// <summary>화면 점검 때는 실제 설정을 건드리지 않게 임시 폴더로 바꾼다.</summary>
+	public static string Folder { get; set; } =
 			Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MayhemLauncher");
 
 	public static T Load<T>(string name) where T : new()

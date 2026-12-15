@@ -3,7 +3,9 @@ using System.IO;
 using System.Net.Http;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 using Mayhem.Launcher.Core;
+using Mayhem.Launcher.Ui;
 using Microsoft.Win32;
 
 namespace Mayhem.Launcher.Server;
@@ -17,7 +19,7 @@ public sealed class ServerSettings
 	public int MemoryMb { get; set; } = 4096;
 }
 
-public partial class MainWindow : Window
+public partial class MainWindow : LauncherWindow
 {
 	const string SettingsName = "server";
 	const int MaxConsoleChars = 400_000;
@@ -25,6 +27,10 @@ public partial class MainWindow : Window
 	readonly ServerSettings settings = LauncherSettings.Load<ServerSettings>(SettingsName);
 	ServerProcess? server;
 	bool closingAfterStop;
+	/// <summary>포트·EULA를 읽어 온 폴더(칸의 폴더가 바뀌었을 때만 다시 읽는다)</summary>
+	string? loadedDir;
+	/// <summary><see cref="SaveSettings"/>에서 검사를 통과한 포트</summary>
+	int port = ServerPort.Default;
 
 	public MainWindow()
 	{
@@ -37,7 +43,7 @@ public partial class MainWindow : Window
 		{
 			Print($"[런처] Java {JavaFinder.RequiredMajor} 이상을 찾지 못했습니다. https://adoptium.net 에서 설치한 뒤 '자동 찾기'를 누르세요.");
 		}
-		EulaBox.IsChecked = Directory.Exists(settings.ServerDir) && ServerInstall.EulaAccepted(settings.ServerDir);
+		LoadServerDir();
 		UpdateButtons();
 		Loaded += async (_, _) => await CheckLauncherUpdateAsync();
 	}
@@ -100,8 +106,77 @@ public partial class MainWindow : Window
 		ConsoleBox.ScrollToEnd();
 	});
 
+	/// <summary>서버 폴더의 포트(server.properties)와 EULA 동의를 화면에 읽어 온다.</summary>
+	void LoadServerDir()
+	{
+		string dir = ServerDirBox.Text.Trim();
+		if (dir == loadedDir)
+		{
+			return;
+		}
+		loadedDir = dir;
+		try
+		{
+			PortBox.Text = ServerPort.Read(dir).ToString();
+			EulaBox.IsChecked = ServerInstall.EulaAccepted(dir);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			PortBox.Text = ServerPort.Default.ToString();
+			EulaBox.IsChecked = false;
+			Print("[런처] 서버 폴더의 설정을 읽지 못했습니다: " + ex.Message);
+		}
+	}
+
+	void ServerDirChanged(object sender, RoutedEventArgs e) => LoadServerDir();
+
+	/// <summary>포트 칸 값을 server.properties에 쓴다. 폴더가 있고 서버가 멈춰 있을 때만 호출한다.</summary>
+	bool SavePort()
+	{
+		try
+		{
+			ServerPort.Write(settings.ServerDir, port);
+			return true;
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			Print("[런처] 포트를 저장하지 못했습니다: " + ex.Message);
+			return false;
+		}
+	}
+
+	void RandomPort(object sender, RoutedEventArgs e)
+	{
+		try
+		{
+			PortBox.Text = ServerPort.Random().ToString();
+		}
+		catch (System.Net.Sockets.SocketException ex)
+		{
+			Print("[런처] 빈 포트를 찾지 못했습니다: " + ex.Message);
+		}
+	}
+
+	void ShowPage(bool console)
+	{
+		ConsoleTab.IsChecked = console;
+		SettingsTab.IsChecked = !console;
+		ConsolePage.Visibility = console ? Visibility.Visible : Visibility.Collapsed;
+		SettingsPage.Visibility = console ? Visibility.Collapsed : Visibility.Visible;
+	}
+
+	void ShowConsole(object sender, RoutedEventArgs e) => ShowPage(console: true);
+
+	void ShowSettings(object sender, RoutedEventArgs e) => ShowPage(console: false);
+
 	bool SaveSettings()
 	{
+		LoadServerDir();
+		if (!ServerPort.TryParse(PortBox.Text.Trim(), out port))
+		{
+			MessageBox.Show(this, "포트는 1~65535 사이의 숫자로 입력하세요. (기본 25565)", "Mayhem", MessageBoxButton.OK, MessageBoxImage.Warning);
+			return false;
+		}
 		if (!int.TryParse(MemoryBox.Text, out int memory) || memory is < 1024 or > 262144)
 		{
 			MessageBox.Show(this, "메모리는 1024~262144 MB 사이로 입력하세요.", "Mayhem", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -131,7 +206,14 @@ public partial class MainWindow : Window
 		InstallButton.IsEnabled = !running;
 		ResetWorldButton.IsEnabled = !running;
 		EulaBox.IsEnabled = !running;
+		ServerDirBox.IsEnabled = !running;
+		BrowseButton.IsEnabled = !running;
+		PortBox.IsEnabled = !running;
+		RandomPortButton.IsEnabled = !running;
+		MemoryBox.IsEnabled = !running;
+		SeedBox.IsEnabled = !running;
 		StatusText.Text = running ? "실행 중" : "정지됨";
+		StatusText.Foreground = (Brush)FindResource(running ? "Good" : "Dim");
 	}
 
 	void BrowseServerDir(object sender, RoutedEventArgs e)
@@ -140,7 +222,7 @@ public partial class MainWindow : Window
 		if (dialog.ShowDialog(this) == true)
 		{
 			ServerDirBox.Text = dialog.FolderName;
-			EulaBox.IsChecked = ServerInstall.EulaAccepted(dialog.FolderName);
+			LoadServerDir();
 		}
 	}
 
@@ -206,6 +288,7 @@ public partial class MainWindow : Window
 			var manifest = await ManifestSource.LoadAsync(Http, settings.Manifest);
 			Print($"[런처] Mayhem {manifest.Version} 설치 중 → {settings.ServerDir}");
 			await ServerInstall.InstallAsync(Http, manifest, settings.ServerDir, line => Print("[런처] " + line));
+			SavePort();
 			Print("[런처] 설치 완료.");
 		}
 		catch (Exception ex) when (ex is InvalidOperationException or HttpRequestException or IOException
@@ -241,6 +324,15 @@ public partial class MainWindow : Window
 			ServerInstall.AcceptEula(settings.ServerDir, DateTime.Now);
 			Print("[런처] EULA 동의를 eula.txt에 기록했습니다.");
 		}
+		if (ServerPort.InUse(port))
+		{
+			Print($"[런처] 포트 {port}: 이 PC의 다른 프로그램이 이미 쓰고 있습니다.\n[런처] 다른 포트를 입력하거나 그 프로그램을 종료하세요.");
+			return;
+		}
+		if (!SavePort())
+		{
+			return;
+		}
 		server = new ServerProcess(java.Executable, settings.ServerDir, settings.MemoryMb);
 		server.Output += Print;
 		server.Exited += code => Dispatcher.BeginInvoke(() =>
@@ -253,7 +345,11 @@ public partial class MainWindow : Window
 			}
 		});
 		server.Start();
-		Print($"[런처] 서버 시작 (Java {java.Major}, 메모리 {settings.MemoryMb} MB)");
+		Print($"[런처] 서버 시작 (Java {java.Major}, 메모리 {settings.MemoryMb} MB, 포트 {port})");
+		if (port != ServerPort.Default)
+		{
+			Print($"[런처] 접속 주소: <서버 주소>:{port}");
+		}
 		UpdateButtons();
 	}
 

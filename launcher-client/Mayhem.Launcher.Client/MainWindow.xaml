@@ -1,48 +1,128 @@
-<Window x:Class="Mayhem.Launcher.Client.MainWindow"
+<ui:LauncherWindow x:Class="Mayhem.Launcher.Client.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Mayhem 런처" Width="720" Height="520" MinWidth="560" MinHeight="420"
-        Background="{StaticResource Bg}" WindowStartupLocation="CenterScreen">
-    <Grid Margin="18">
+        xmlns:ui="clr-namespace:Mayhem.Launcher.Ui;assembly=Mayhem.Launcher.Ui"
+        Title="Mayhem 런처" Width="1040" Height="666" MinWidth="820" MinHeight="540"
+        WindowStartupLocation="CenterScreen" Closing="OnClosing">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="52"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <StackPanel>
-            <TextBlock Text="Augmented Minecraft: Mayhem" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
-            <TextBlock x:Name="VersionText" Margin="0,4,0,0" Foreground="{StaticResource Dim}" Text="설치된 버전: 확인 전"/>
-        </StackPanel>
-        <Grid Grid.Row="1" Margin="0,16,0,8">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="110"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
+        <Image Grid.RowSpan="2" Source="pack://application:,,,/Mayhem.Launcher.Ui;component/Images/background.jpg" Stretch="UniformToFill" HorizontalAlignment="Center"/>
+
+        <ui:ChamferBorder Margin="10,8,10,0" Background="{StaticResource Panel}" BorderBrush="{StaticResource GoldLine}" Cut="8" Padding="8,0,140,0">
+            <DockPanel LastChildFill="False">
+                <RadioButton x:Name="HomeTab" Style="{StaticResource Nav}" VerticalAlignment="Center" IsChecked="True" Click="ShowHome">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE80F;" Style="{StaticResource Icon}" Margin="0,0,8,0"/>
+                        <TextBlock Text="홈" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton x:Name="SettingsTab" Style="{StaticResource Nav}" VerticalAlignment="Center" Margin="6,0,0,0" Click="ShowSettings">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE713;" Style="{StaticResource Icon}" Margin="0,0,8,0"/>
+                        <TextBlock Text="설정" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </RadioButton>
+                <!-- 계정 자리: 지금은 공식 런처의 로그인을 쓴다(계정 연결은 예정) -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE77B;" Style="{StaticResource Icon}" Foreground="{StaticResource Dim}"/>
+                    <TextBlock Text="공식 런처 계정 사용" Margin="8,0,0,0" Foreground="{StaticResource Dim}"/>
+                </StackPanel>
+            </DockPanel>
+        </ui:ChamferBorder>
+
+        <Grid x:Name="HomePage" Grid.Row="1" Margin="22,10,22,20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="184"/>
             </Grid.RowDefinitions>
-            <TextBlock Text="매니페스트" VerticalAlignment="Center"/>
-            <TextBox x:Name="ManifestBox" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,3"
-                     ToolTip="https:// 주소 또는 manifest.json 파일 경로"/>
-            <TextBlock Grid.Row="1" Text="게임 폴더" VerticalAlignment="Center"/>
-            <TextBox x:Name="GameDirBox" Grid.Row="1" Grid.Column="1" Margin="0,3"
-                     ToolTip="Mayhem 전용 게임 폴더(모드·설정·월드). 기존 마인크래프트 폴더와 섞이지 않습니다"/>
-            <Button Grid.Row="1" Grid.Column="2" Content="찾기" Margin="6,3,0,3" Click="BrowseGameDir"/>
-            <TextBlock Grid.Row="2" Text="메모리 (MB)" VerticalAlignment="Center"/>
-            <TextBox x:Name="MemoryBox" Grid.Row="2" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,3"/>
+            <Image Source="pack://application:,,,/Mayhem.Launcher.Ui;component/Images/logo.png" Height="112" Margin="0,0,0,2" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <Viewbox Grid.Row="1" Margin="0,0,0,8">
+                <Canvas Width="830" Height="410" RenderOptions.BitmapScalingMode="HighQuality">
+                        <Image Source="pack://application:,,,/Mayhem.Launcher.Ui;component/Images/card_iron.png" Width="230" Canvas.Left="0" Canvas.Top="62" RenderTransformOrigin="0.5,0.5">
+                            <Image.RenderTransform><RotateTransform Angle="-13"/></Image.RenderTransform>
+                        </Image>
+                        <Image Source="pack://application:,,,/Mayhem.Launcher.Ui;component/Images/card_emerald.png" Width="230" Canvas.Left="600" Canvas.Top="62" RenderTransformOrigin="0.5,0.5">
+                            <Image.RenderTransform><RotateTransform Angle="13"/></Image.RenderTransform>
+                        </Image>
+                        <Image Source="pack://application:,,,/Mayhem.Launcher.Ui;component/Images/card_gold.png" Width="230" Canvas.Left="150" Canvas.Top="26" RenderTransformOrigin="0.5,0.5">
+                            <Image.RenderTransform><RotateTransform Angle="-6"/></Image.RenderTransform>
+                        </Image>
+                        <Image Source="pack://application:,,,/Mayhem.Launcher.Ui;component/Images/card_netherite.png" Width="230" Canvas.Left="450" Canvas.Top="26" RenderTransformOrigin="0.5,0.5">
+                            <Image.RenderTransform><RotateTransform Angle="6"/></Image.RenderTransform>
+                        </Image>
+                        <Image Source="pack://application:,,,/Mayhem.Launcher.Ui;component/Images/card_diamond.png" Width="250" Canvas.Left="290" Canvas.Top="0" RenderTransformOrigin="0.5,0.5">
+                            <Image.RenderTransform><RotateTransform Angle="0"/></Image.RenderTransform>
+                        </Image>
+                </Canvas>
+            </Viewbox>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <ui:ChamferBorder Background="{StaticResource Panel}" BorderBrush="{StaticResource GoldLine}" Cut="10" Padding="18,12,8,12">
+                    <DockPanel>
+                        <TextBlock x:Name="NewsTitle" DockPanel.Dock="Top" Text="업데이트 소식" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="True">
+                            <ItemsControl x:Name="NewsList" Margin="0,0,8,0" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,0,0,7">
+                                            <ui:ChamferBorder Width="8" Height="8" Cut="4" Stroke="0" Background="{StaticResource Accent}"
+                                                              VerticalAlignment="Top" Margin="0,5,10,0"/>
+                                            <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </ui:ChamferBorder>
+                <ui:ChamferBorder Grid.Column="2" Background="{StaticResource Panel}" BorderBrush="{StaticResource GoldLine}" Cut="10" Padding="18,16,18,12">
+                    <DockPanel>
+                        <Button x:Name="PlayButton" DockPanel.Dock="Top" Height="72" Style="{StaticResource GoldButton}" Click="Play"
+                                AutomationProperties.Name="플레이" ToolTip="모드를 최신 버전으로 맞추고 공식 런처를 엽니다">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xF5B0;" Style="{StaticResource Icon}" FontSize="24" Margin="0,2,14,0"/>
+                                <TextBlock Text="플레이" FontSize="30" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Button>
+                        <ProgressBar x:Name="Progress" DockPanel.Dock="Top" Margin="0,12,0,8" AutomationProperties.Name="진행률"/>
+                        <TextBlock x:Name="VersionText" DockPanel.Dock="Top" FontWeight="SemiBold" Text="버전 확인 중..."/>
+                        <TextBlock x:Name="StatusText" Margin="0,3,0,0" Foreground="{StaticResource Dim}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                   Text="공식 런처가 열리면 'Mayhem' 프로필을 골라 플레이하세요."/>
+                    </DockPanel>
+                </ui:ChamferBorder>
+            </Grid>
         </Grid>
-        <Border Grid.Row="2" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1">
-            <TextBox x:Name="LogBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
-                     BorderThickness="0" FontFamily="Consolas" Background="Transparent"/>
-        </Border>
-        <DockPanel Grid.Row="3" Margin="0,12,0,0" LastChildFill="False">
-            <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Foreground="{StaticResource Dim}"
-                       Text="공식 런처에서 'Mayhem' 프로필을 골라 플레이하세요."/>
-            <Button x:Name="PlayButton" DockPanel.Dock="Right" Content="설치·업데이트 후 실행" FontWeight="Bold" Click="Play"/>
-        </DockPanel>
+
+        <ui:ChamferBorder x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" Margin="22,14,22,20" MaxWidth="900"
+                          Background="#F2180F2B" BorderBrush="{StaticResource GoldLine}" Cut="12" Padding="26,20">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="설정" Style="{StaticResource Heading}" Margin="0,0,0,14"/>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="게임 폴더" Style="{StaticResource Label}"/>
+                    <DockPanel Margin="0,0,0,12">
+                        <Button DockPanel.Dock="Right" Content="찾기" Margin="8,0,0,0" Click="BrowseGameDir"/>
+                        <TextBox x:Name="GameDirBox" AutomationProperties.Name="게임 폴더"
+                                 ToolTip="Mayhem 전용 게임 폴더(모드·설정·월드). 기존 마인크래프트 폴더와 섞이지 않습니다"/>
+                    </DockPanel>
+                    <TextBlock Text="게임 메모리" Style="{StaticResource Label}"/>
+                    <ui:MemoryPicker x:Name="MemoryBox" Margin="0,0,0,12"/>
+                    <TextBlock Text="매니페스트 주소" Style="{StaticResource Label}"/>
+                    <TextBox x:Name="ManifestBox" Margin="0,0,0,14" AutomationProperties.Name="매니페스트 주소"
+                             ToolTip="https:// 주소 또는 manifest.json 파일 경로"/>
+                    <TextBlock Text="기록" Style="{StaticResource Label}"/>
+                </StackPanel>
+                <TextBox x:Name="LogBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                         FontFamily="Consolas, Malgun Gothic" AutomationProperties.Name="기록"/>
+            </DockPanel>
+        </ui:ChamferBorder>
     </Grid>
-</Window>
+</ui:LauncherWindow>

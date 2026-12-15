@@ -1,0 +1,11 @@
+<UserControl x:Class="Mayhem.Launcher.Ui.MemoryPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Text="MB" VerticalAlignment="Center" Margin="6,0,0,0" Foreground="{DynamicResource Dim}"/>
+        <TextBox x:Name="Box" DockPanel.Dock="Right" Width="72" Margin="12,0,0,0" TextAlignment="Right" TextChanged="BoxChanged"
+                 AutomationProperties.Name="메모리 (MB)"/>
+        <Slider x:Name="Bar" Minimum="1024" SmallChange="512" LargeChange="1024" TickFrequency="512" IsSnapToTickEnabled="True"
+                VerticalAlignment="Center" ValueChanged="BarChanged" AutomationProperties.Name="메모리"/>
+    </DockPanel>
+</UserControl>

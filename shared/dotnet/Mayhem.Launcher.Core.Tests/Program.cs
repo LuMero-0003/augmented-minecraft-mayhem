@@ -22,6 +22,8 @@ var tests = new List<(string Name, Func<Task> Body)>
 	("launcher update: newer only, verified replace, cleanup", Tests.LauncherSelfUpdate),
 	("launcher update keeps exe on hash mismatch", Tests.LauncherUpdateMismatch),
 	("world reset backs up the world and sets the seed", Tests.WorldReset),
+	("server port is read, validated and only its line changes", Tests.ServerPortProperty),
+	("sync reports download progress", Tests.SyncProgress),
 };
 // --online: 실제 meta.fabricmc.net·Java로 점검(EULA는 동의하지 않는다). 인자: --online <mayhem JAR> <fabric-api JAR>
 if (args.Length == 3 && args[0] == "--online")
@@ -355,6 +357,57 @@ static class Tests
 		File.WriteAllText(Path.Combine(dir, "server.properties"), "level-name=../escape\n");
 		Require(Throws(() => ServerWorld.Reset(dir, "1", now)), "path in level-name rejected");
 		return Task.CompletedTask;
+	}
+
+	public static Task ServerPortProperty()
+	{
+		string dir = TempDir();
+		string path = Path.Combine(dir, "server.properties");
+		Require(ServerPort.Read(dir) == 25565, "default without a file");
+		ServerPort.Write(dir, 25565);
+		Require(!File.Exists(path), "default port does not create a file");
+		File.WriteAllText(path, "#Minecraft server properties\nserver-port=25565\nquery.port=25565\nmotd=hi\n");
+		ServerPort.Write(dir, 30000);
+		string props = File.ReadAllText(path);
+		Require(ServerPort.Read(dir) == 30000 && props.Contains("server-port=30000") && props.Contains("query.port=25565")
+				&& props.Contains("motd=hi"), "only the port line changed");
+		File.WriteAllText(path, "server-port=abc\n");
+		Require(ServerPort.Read(dir) == 25565, "bad value reads as default");
+		Require(ServerPort.TryParse("1", out _) && ServerPort.TryParse("65535", out _), "range ends");
+		foreach (string bad in new[] { "", "0", "65536", "-1", "+5", " 25565", "25565\nop=1" })
+		{
+			Require(!ServerPort.TryParse(bad, out _), "rejected: " + bad);
+		}
+		var listener = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 0);
+		listener.Start();
+		int used = ((IPEndPoint)listener.LocalEndpoint).Port;
+		Require(ServerPort.InUse(used), "used port detected");
+		listener.Stop();
+		Require(!ServerPort.InUse(used), "freed port");
+		int random = ServerPort.Random();
+		Require(random is >= 1024 and <= 65535 && !ServerPort.InUse(random), "random port is free: " + random);
+		return Task.CompletedTask;
+	}
+
+	sealed class Recorder : IProgress<double>
+	{
+		public readonly List<double> Values = [];
+		public void Report(double value) => Values.Add(value);
+	}
+
+	public static async Task SyncProgress()
+	{
+		string mods = TempDir();
+		byte[] mod = new byte[200_000];
+		byte[] api = new byte[100_000];
+		var http = Fake(new() { ["https://h/mayhem.jar"] = mod, ["https://h/api.jar"] = api });
+		var manifest = Manifest("0.1.0", ("mod", "mayhem.jar", mod), ("dependency", "api.jar", api));
+		var first = new Recorder();
+		await new ModSync(http, null, first).SyncAsync(manifest, mods);
+		Require(first.Values.Count > 2 && first.Values.SequenceEqual(first.Values.Order()) && first.Values[^1] == 1, "rises to 1");
+		var second = new Recorder();
+		await new ModSync(http, null, second).SyncAsync(manifest, mods);
+		Require(second.Values[^1] == 1, "up to date also ends at 1");
 	}
 
 	static HttpClient Fake(Dictionary<string, byte[]> responses) => new(new FakeHandler(responses));

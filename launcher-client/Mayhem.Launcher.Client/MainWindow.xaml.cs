@@ -2,7 +2,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Windows;
+using System.Windows.Media;
 using Mayhem.Launcher.Core;
+using Mayhem.Launcher.Ui;
 using Microsoft.Win32;
 
 namespace Mayhem.Launcher.Client;
@@ -17,7 +19,7 @@ public sealed class ClientSettings
 	public string? InstalledVersion { get; set; }
 }
 
-public partial class MainWindow : Window
+public partial class MainWindow : LauncherWindow
 {
 	const string SettingsName = "client";
 	static readonly HttpClient Http = CreateHttp();
@@ -29,9 +31,57 @@ public partial class MainWindow : Window
 		ManifestBox.Text = settings.Manifest;
 		GameDirBox.Text = settings.GameDir;
 		MemoryBox.Text = settings.MemoryMb.ToString();
-		VersionText.Text = "설치된 버전: " + (settings.InstalledVersion ?? "없음");
-		Loaded += async (_, _) => await CheckLauncherUpdateAsync();
+		NewsList.ItemsSource = new[] { "불러오는 중..." };
+		Loaded += async (_, _) =>
+		{
+			await RefreshVersionAsync();
+			await CheckLauncherUpdateAsync();
+		};
 	}
+
+	/// <summary>최신 버전과 업데이트 소식을 읽어 홈에 보인다. 실패해도 플레이 때 다시 읽는다.</summary>
+	async Task RefreshVersionAsync()
+	{
+		string location = settings.Manifest;
+		try
+		{
+			var manifest = await ManifestSource.LoadAsync(Http, location);
+			if (location == settings.Manifest)
+			{
+				ShowVersion(manifest);
+			}
+		}
+		catch (Exception e) when (IsExpected(e))
+		{
+			Log("최신 버전 확인 실패: " + e.Message);
+			VersionText.Text = "설치된 버전: " + (settings.InstalledVersion ?? "없음");
+			NewsList.ItemsSource = new[] { "최신 소식을 불러오지 못했습니다. 인터넷 연결을 확인하세요." };
+		}
+	}
+
+	void ShowVersion(Manifest manifest)
+	{
+		string latest = manifest.Version;
+		VersionText.Text = settings.InstalledVersion is not string installed ? $"v{latest} 설치 필요"
+				: installed == latest ? $"v{latest} 최신 버전" : $"v{installed} → v{latest} 업데이트";
+		if (PlayButton.IsEnabled)
+		{
+			Progress.Value = settings.InstalledVersion == latest ? 1 : 0;
+		}
+		NewsTitle.Text = $"업데이트 소식 v{latest}";
+		// 첫 줄은 버전 제목이라 빼고, 항목 앞의 "- "는 화면의 마름모가 대신한다
+		NewsList.ItemsSource = (manifest.Changelog ?? "").Split('\n').Select(l => l.Trim())
+				.Where(l => l.Length > 0 && l.TrimStart('v') != latest).Select(l => l.StartsWith("- ") ? l[2..] : l).ToList();
+	}
+
+	void SetStatus(string text, bool failed = false)
+	{
+		StatusText.Text = text;
+		StatusText.Foreground = (Brush)FindResource(failed ? "Bad" : "Dim");
+	}
+
+	static bool IsExpected(Exception e) => e is InvalidOperationException or HttpRequestException or IOException
+			or TaskCanceledException or UnauthorizedAccessException or System.Text.Json.JsonException;
 
 	/// <summary>시작할 때 런처 자기 업데이트 확인(단일 EXE로 실행했을 때만). 실패해도 런처는 그대로 쓴다.</summary>
 	async Task CheckLauncherUpdateAsync()
@@ -96,12 +146,12 @@ public partial class MainWindow : Window
 		}
 	}
 
-	async void Play(object sender, RoutedEventArgs e)
+	/// <summary>설정 화면 값을 검사해 저장한다. 잘못된 값이면 저장하지 않고 이유를 돌려준다.</summary>
+	string? ApplySettings()
 	{
 		if (!int.TryParse(MemoryBox.Text, out int memory) || memory is < 1024 or > 65536)
 		{
-			MessageBox.Show(this, "메모리는 1024~65536 MB 사이로 입력하세요.", "Mayhem", MessageBoxButton.OK, MessageBoxImage.Warning);
-			return;
+			return "메모리는 1024~65536 MB 사이로 입력하세요.";
 		}
 		string gameDir;
 		try
@@ -110,7 +160,68 @@ public partial class MainWindow : Window
 		}
 		catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
 		{
-			MessageBox.Show(this, "게임 폴더 경로가 올바르지 않습니다.", "Mayhem", MessageBoxButton.OK, MessageBoxImage.Warning);
+			return "게임 폴더 경로가 올바르지 않습니다.";
+		}
+		settings.Manifest = ManifestBox.Text.Trim();
+		settings.GameDir = gameDir;
+		settings.MemoryMb = memory;
+		try
+		{
+			LauncherSettings.Save(SettingsName, settings);
+		}
+		catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+		{
+			return "설정을 저장하지 못했습니다: " + ex.Message;
+		}
+		return null;
+	}
+
+	/// <summary>잘못된 값이 있으면 알리고 설정 화면에 머문다.</summary>
+	bool TryApplySettings()
+	{
+		if (ApplySettings() is not string error)
+		{
+			return true;
+		}
+		ShowPage(home: false);
+		MessageBox.Show(this, error, "Mayhem", MessageBoxButton.OK, MessageBoxImage.Warning);
+		return false;
+	}
+
+	void ShowPage(bool home)
+	{
+		HomeTab.IsChecked = home;
+		SettingsTab.IsChecked = !home;
+		HomePage.Visibility = home ? Visibility.Visible : Visibility.Collapsed;
+		SettingsPage.Visibility = home ? Visibility.Collapsed : Visibility.Visible;
+	}
+
+	void ShowSettings(object sender, RoutedEventArgs e) => ShowPage(home: false);
+
+	async void ShowHome(object sender, RoutedEventArgs e)
+	{
+		string before = settings.Manifest;
+		if (!TryApplySettings())
+		{
+			return;
+		}
+		ShowPage(home: true);
+		if (settings.Manifest != before)
+		{
+			await RefreshVersionAsync();
+		}
+	}
+
+	void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
+	{
+		// 창을 닫는 중이라 잘못된 값은 저장하지 않고 넘어간다
+		ApplySettings();
+	}
+
+	async void Play(object sender, RoutedEventArgs e)
+	{
+		if (!TryApplySettings())
+		{
 			return;
 		}
 		if (OfficialLauncher.IsRunning())
@@ -119,22 +230,24 @@ public partial class MainWindow : Window
 					"Mayhem", MessageBoxButton.OK, MessageBoxImage.Information);
 			return;
 		}
-		settings.Manifest = ManifestBox.Text.Trim();
-		settings.GameDir = gameDir;
-		settings.MemoryMb = memory;
-		LauncherSettings.Save(SettingsName, settings);
+		string gameDir = settings.GameDir;
+		int memory = settings.MemoryMb;
 
 		PlayButton.IsEnabled = false;
+		Progress.Value = 0;
+		SetStatus("최신 버전을 확인하는 중...");
 		try
 		{
 			Log("매니페스트 확인 중: " + settings.Manifest);
 			var manifest = await ManifestSource.LoadAsync(Http, settings.Manifest);
 			Log($"최신 버전 {manifest.Version} (Minecraft {manifest.Minecraft}, Fabric Loader {manifest.FabricLoader})");
 
-			var result = await new ModSync(Http, Log).SyncAsync(manifest, Path.Combine(gameDir, "mods"));
+			SetStatus("모드를 맞추는 중...");
+			var result = await new ModSync(Http, Log, new Progress<double>(v => Progress.Value = v)).SyncAsync(manifest, Path.Combine(gameDir, "mods"));
 			Log($"모드: 새로 받음 {result.Downloaded.Count}, 최신 {result.UpToDate.Count}, 정리 {result.Removed.Count}");
 
 			string minecraftDir = OfficialLauncher.DefaultMinecraftDir;
+			SetStatus("게임을 준비하는 중...");
 			string versionId = await FabricMeta.InstallClientVersionAsync(Http, minecraftDir, manifest.Minecraft, manifest.FabricLoader);
 			Log("Fabric 버전 설치: " + versionId);
 
@@ -148,21 +261,25 @@ public partial class MainWindow : Window
 
 			settings.InstalledVersion = manifest.Version;
 			LauncherSettings.Save(SettingsName, settings);
-			VersionText.Text = "설치된 버전: " + manifest.Version;
+			ShowVersion(manifest);
+			Progress.Value = 1;
 
 			if (OfficialLauncher.Open())
 			{
 				Log("공식 런처를 열었습니다. 'Mayhem' 프로필을 고르고 플레이를 누르세요.");
+				SetStatus("공식 런처를 열었습니다. 'Mayhem' 프로필을 고르고 플레이를 누르세요.");
 			}
 			else
 			{
 				Log("공식 마인크래프트 런처를 찾지 못했습니다. 설치한 뒤 'Mayhem' 프로필로 실행하세요.");
+				SetStatus("공식 마인크래프트 런처를 찾지 못했습니다. 설치한 뒤 'Mayhem' 프로필로 실행하세요.", failed: true);
 			}
 		}
-		catch (Exception ex) when (ex is InvalidOperationException or HttpRequestException or IOException
-				or TaskCanceledException or UnauthorizedAccessException or System.Text.Json.JsonException)
+		catch (Exception ex) when (IsExpected(ex))
 		{
 			Log("실패: " + ex.Message);
+			SetStatus("실패: " + ex.Message, failed: true);
+			Progress.Value = 0;
 			Log("받다가 실패한 파일은 바꾸지 않았습니다. 문제를 해결한 뒤 다시 누르면 남은 단계부터 이어집니다.");
 		}
 		finally

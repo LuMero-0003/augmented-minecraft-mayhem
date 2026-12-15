@@ -2,7 +2,9 @@
 
 유저용 접속 런처 (.NET 11, WPF). 공식 마인크래프트 런처와 연동한다. 규칙은 루트 `CLAUDE.md`, 매니페스트 규격은 `shared/README.md`.
 
-"설치·업데이트 후 실행" 한 번에:
+화면: 홈(로고·증강 카드·업데이트 소식(매니페스트 `changelog`)·플레이·진행률) / 설정(게임 폴더·메모리·매니페스트 주소·기록). 설정은 홈으로 돌아가거나 플레이를 누르거나 창을 닫을 때 저장된다. 공용 모양은 `shared/dotnet/Mayhem.Launcher.Ui`.
+
+"플레이" 한 번에:
 1. 매니페스트 읽기(https 주소 또는 로컬 파일) → 규칙 검사(실패 시 아무것도 바꾸지 않음)
 2. Mayhem 전용 게임 폴더(기본 `%APPDATA%\.mayhem`)의 `mods/`를 맞춤: 해시가 같으면 건너뛰고, 받은 파일은 크기·SHA-256 확인 뒤 한꺼번에 교체, 예전 파일은 이 런처가 설치한 것만 정리(`mods/.mayhem-launcher.json`)
 3. `%APPDATA%\.minecraft\versions\fabric-loader-<loader>-<mc>\`에 Fabric 버전 JSON 설치(meta.fabricmc.net)
