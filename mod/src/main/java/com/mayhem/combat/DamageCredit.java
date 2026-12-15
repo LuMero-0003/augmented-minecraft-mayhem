@@ -1,7 +1,7 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.network.DamageNumberPayload;
-import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -69,7 +69,7 @@ public final class DamageCredit {
 	}
 
 	/** hurtServer가 중첩될 수 있으므로(반사 피해 등) 스택. 취소로 RETURN이 안 불린 항목은 다음 pop 때 버린다. */
-	private static final Deque<Before> BEFORE = new ArrayDeque<>();
+	private static final Deque<Before> BEFORE = ServerMemory.deque();
 	private static final Map<LivingEntity, Note> CRIT = new WeakHashMap<>();
 	private static final Map<LivingEntity, Bolt> LIGHTNING = new WeakHashMap<>();
 	private static @Nullable VanillaCrit vanillaCrit;

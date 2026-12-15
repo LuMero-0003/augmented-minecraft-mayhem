@@ -28,6 +28,7 @@ public class Mayhem implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ServerMemory.register();
 		LOGGER.info("[{}] common init", MOD_ID);
 		com.mayhem.loot.ChestLootBonus.register();
 		com.mayhem.mining.MiningBonus.register();

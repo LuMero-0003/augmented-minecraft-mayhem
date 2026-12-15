@@ -1,10 +1,10 @@
 package com.mayhem.mining;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.network.OreSensePayload;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -36,7 +36,7 @@ public final class OreSense {
 	public static final TagKey<Block> TARGETS = TagKey.create(Registries.BLOCK, Mayhem.id("ore_sense"));
 	public static final Holder<Attribute> ATTRIBUTE = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE,
 			Mayhem.id("ore_sense"), new RangedAttribute("attribute.name.mayhem.ore_sense", 0.0, 0.0, 32.0));
-	private static final Map<UUID, List<BlockPos>> LAST_SENT = new HashMap<>();
+	private static final Map<UUID, List<BlockPos>> LAST_SENT = ServerMemory.map();
 
 	private OreSense() {
 	}

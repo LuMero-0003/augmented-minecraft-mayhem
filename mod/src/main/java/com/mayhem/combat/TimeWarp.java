@@ -1,5 +1,6 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.NetheriteRewards;
 import com.mayhem.fx.SkillFx;
 import com.mayhem.mixin.LivingEntityTimeAccessor;
@@ -65,12 +66,12 @@ public final class TimeWarp {
 	private record Zone(ServerPlayer owner, double radius, float ratio, int endTick, boolean sandevistan, boolean mobsOnly) {
 	}
 
-	private static final List<Zone> ZONES = new ArrayList<>();
-	private static final Map<UUID, Integer> ACCELERATED = new HashMap<>();
-	private static final Map<UUID, Integer> IMMUNE = new HashMap<>();
+	private static final List<Zone> ZONES = ServerMemory.list();
+	private static final Map<UUID, Integer> ACCELERATED = ServerMemory.map();
+	private static final Map<UUID, Integer> IMMUNE = ServerMemory.map();
 	private static final Map<Entity, Float> FACTOR = new WeakHashMap<>();
 	private static final Map<Entity, Float> PROGRESS = new WeakHashMap<>();
-	private static final Map<UUID, Float> SENT = new HashMap<>();
+	private static final Map<UUID, Float> SENT = ServerMemory.map();
 
 	private TimeWarp() {
 	}
@@ -232,13 +233,13 @@ public final class TimeWarp {
 	}
 
 	/** 잔상 팔다리 흔들림용: 마지막 위치·누적 걸은 거리(산데비스탄 중인 플레이어만, 메모리). */
-	private static final Map<UUID, Vec3> GHOST_LAST = new HashMap<>();
-	private static final Map<UUID, Double> GHOST_WALK = new HashMap<>();
+	private static final Map<UUID, Vec3> GHOST_LAST = ServerMemory.map();
+	private static final Map<UUID, Double> GHOST_WALK = ServerMemory.map();
 
 	// ---- 서버 속도 제한(조작한 클라이언트가 감속 영역에서 빨리 움직이지 못하게) ----
 
 	/** 최근 위치(감속 중인 플레이어만) */
-	private static final Map<UUID, ArrayDeque<Vec3>> HISTORY = new HashMap<>();
+	private static final Map<UUID, ArrayDeque<Vec3>> HISTORY = ServerMemory.map();
 	private static final int HISTORY_TICKS = 10;
 
 	/**

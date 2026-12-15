@@ -1,10 +1,10 @@
 package com.mayhem.pet;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.game.GameState;
 import com.mayhem.mixin.MobAccessor;
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -105,7 +105,7 @@ public final class Companions {
 		int respawnAt;
 	}
 
-	private static final Map<UUID, Map<Kind, Slot>> SLOTS = new HashMap<>();
+	private static final Map<UUID, Map<Kind, Slot>> SLOTS = ServerMemory.map();
 	/** 소환 중(addFreshEntity → ENTITY_LOAD)에는 아직 슬롯에 등록되기 전이다. */
 	private static boolean summoning;
 

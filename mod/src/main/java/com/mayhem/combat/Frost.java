@@ -1,11 +1,11 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.game.GameState;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.Skill;
 import com.mayhem.skill.Skills;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -58,7 +58,7 @@ public final class Frost {
 			int amplifier, boolean follow) {
 	}
 
-	private static final List<Zone> ZONES = new ArrayList<>();
+	private static final List<Zone> ZONES = ServerMemory.list();
 
 	private Frost() {
 	}

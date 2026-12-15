@@ -1,6 +1,6 @@
 package com.mayhem.pet;
 
-import java.util.HashMap;
+import com.mayhem.ServerMemory;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
@@ -27,7 +27,7 @@ public final class PiedPiper {
 	public static final int LURE_TICKS = 200;
 	private static final int PERIOD = 10;
 
-	private static final Map<UUID, Integer> SONGS = new HashMap<>();
+	private static final Map<UUID, Integer> SONGS = ServerMemory.map();
 
 	private PiedPiper() {
 	}

@@ -1,10 +1,10 @@
 package com.mayhem.combat;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.game.GameState;
 import com.mayhem.skill.ModSounds;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -56,9 +56,9 @@ public final class Phoenix {
 	private record Egg(PhoenixEgg entity, DamageSource cause, int hatchAt) {
 	}
 
-	private static final Map<UUID, Egg> EGGS = new HashMap<>();
+	private static final Map<UUID, Egg> EGGS = ServerMemory.map();
 	/** 플레이어 → 다시 쓸 수 있는 서버 tick(메모리, 새 게임이면 서버 tick 기준이라 자연히 지남) */
-	private static final Map<UUID, Integer> READY_AT = new HashMap<>();
+	private static final Map<UUID, Integer> READY_AT = ServerMemory.map();
 
 	private Phoenix() {
 	}

@@ -1,11 +1,11 @@
 package com.mayhem.cheat;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.game.GameState;
 import com.mayhem.mixin.MobAccessor;
 import com.mayhem.pet.Companion;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -55,7 +55,7 @@ public final class BanWave {
 		int nextRoll;
 	}
 
-	private static final Map<UUID, State> STATES = new HashMap<>();
+	private static final Map<UUID, State> STATES = ServerMemory.map();
 	private static boolean spawning;
 
 	private BanWave() {

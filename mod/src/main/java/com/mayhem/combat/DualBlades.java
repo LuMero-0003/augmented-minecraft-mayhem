@@ -1,9 +1,9 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.skill.ModSounds;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -38,8 +38,8 @@ public final class DualBlades {
 	}
 
 	/** 공격자 → 이번 tick 첫 근접 공격의 추가 타격 후보(피해가 실제로 들어가면 예약) */
-	private static final Map<UUID, Pending> PENDING = new HashMap<>();
-	private static final List<Echo> ECHOES = new ArrayList<>();
+	private static final Map<UUID, Pending> PENDING = ServerMemory.map();
+	private static final List<Echo> ECHOES = ServerMemory.list();
 
 	private DualBlades() {
 	}

@@ -1,6 +1,7 @@
 package com.mayhem.game;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.combat.Survivor;
@@ -78,8 +79,8 @@ public final class BrPerks {
 		return best;
 	}
 
-	private static final Map<java.util.UUID, net.minecraft.world.phys.Vec3> LAST_POS = new java.util.HashMap<>();
-	private static final Map<java.util.UUID, Integer> IDLE = new java.util.HashMap<>();
+	private static final Map<java.util.UUID, net.minecraft.world.phys.Vec3> LAST_POS = ServerMemory.map();
+	private static final Map<java.util.UUID, Integer> IDLE = ServerMemory.map();
 
 	/**
 	 * 위장용 정지 tick: 자리를 지키고 이동 입력·공격·아이템 사용이 없으면 센다. 시선(마우스)은 움직여도 된다

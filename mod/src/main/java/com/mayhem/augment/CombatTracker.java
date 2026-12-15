@@ -1,6 +1,6 @@
 package com.mayhem.augment;
 
-import java.util.HashMap;
+import com.mayhem.ServerMemory;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -14,9 +14,9 @@ import net.minecraft.world.entity.LivingEntity;
 public final class CombatTracker {
 	/** 5초(임시 값) */
 	public static final int COMBAT_TICKS = 100;
-	private static final Map<UUID, Integer> LAST_COMBAT = new HashMap<>();
+	private static final Map<UUID, Integer> LAST_COMBAT = ServerMemory.map();
 	/** 다른 플레이어와 주고받은 마지막 피해(방랑자 배틀로얄 단계) */
-	private static final Map<UUID, Integer> LAST_PLAYER_COMBAT = new HashMap<>();
+	private static final Map<UUID, Integer> LAST_PLAYER_COMBAT = ServerMemory.map();
 
 	private CombatTracker() {
 	}

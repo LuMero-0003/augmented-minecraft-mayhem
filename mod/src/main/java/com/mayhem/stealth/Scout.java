@@ -1,11 +1,11 @@
 package com.mayhem.stealth;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.game.GameState;
 import com.mayhem.network.ScoutPayload;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,8 +37,8 @@ public final class Scout {
 	public static final double AIM_ANGLE = Math.toRadians(2.5);
 
 	/** 관찰자 → (표시한 개체 → 만료 tick) */
-	private static final Map<UUID, Map<Entity, Integer>> MARKS = new HashMap<>();
-	private static final Map<UUID, ScoutPayload> LAST_SENT = new HashMap<>();
+	private static final Map<UUID, Map<Entity, Integer>> MARKS = ServerMemory.map();
+	private static final Map<UUID, ScoutPayload> LAST_SENT = ServerMemory.map();
 
 	private Scout() {
 	}

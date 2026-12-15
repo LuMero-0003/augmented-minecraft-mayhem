@@ -1,6 +1,6 @@
 package com.mayhem.skill;
 
-import java.util.HashMap;
+import com.mayhem.ServerMemory;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiConsumer;
@@ -29,7 +29,7 @@ public final class GroundSlam {
 	private record Pending(long start, float power, boolean dived) {
 	}
 
-	private static final Map<UUID, Pending> PENDING = new HashMap<>();
+	private static final Map<UUID, Pending> PENDING = ServerMemory.map();
 	private static BiConsumer<ServerPlayer, Float> slam = (player, power) -> {
 	};
 

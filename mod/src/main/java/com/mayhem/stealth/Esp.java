@@ -1,10 +1,10 @@
 package com.mayhem.stealth;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.network.EspPayload;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -36,7 +36,7 @@ public final class Esp {
 			Mayhem.id("esp"), new RangedAttribute("attribute.name.mayhem.esp", 0.0, 0.0, 64.0));
 	public static final Holder<Attribute> PLAYERS = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE,
 			Mayhem.id("esp_players"), new RangedAttribute("attribute.name.mayhem.esp_players", 0.0, 0.0, 1.0));
-	private static final Map<UUID, List<Integer>> LAST_SENT = new HashMap<>();
+	private static final Map<UUID, List<Integer>> LAST_SENT = ServerMemory.map();
 
 	private Esp() {
 	}

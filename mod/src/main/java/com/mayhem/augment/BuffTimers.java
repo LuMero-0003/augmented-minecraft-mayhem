@@ -1,5 +1,6 @@
 package com.mayhem.augment;
 
+import com.mayhem.ServerMemory;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -7,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 /** 스킬이 켜는 짧은 버프의 시작 시각(서버 tick, 메모리). scaled_attribute source가 읽는다. 저장하지 않는다. */
 public final class BuffTimers {
-	private static final Map<String, Map<UUID, Integer>> STARTED = new HashMap<>();
+	private static final Map<String, Map<UUID, Integer>> STARTED = ServerMemory.map();
 
 	private BuffTimers() {
 	}

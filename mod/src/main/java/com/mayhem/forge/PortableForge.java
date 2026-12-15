@@ -1,6 +1,7 @@
 package com.mayhem.forge;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.gear.Blacksmith;
 import com.mayhem.item.ModItems;
 import com.mayhem.mixin.FurnaceInvoker;
@@ -166,7 +167,7 @@ public final class PortableForge {
 	private static final Map<AbstractContainerMenu, Boolean> FORGE_MENUS = Collections.synchronizedMap(new WeakHashMap<>());
 	/** 휠 전환 최소 간격(tick) */
 	private static final int SWITCH_COOLDOWN = 4;
-	private static final Map<java.util.UUID, Long> LAST_SWITCH = new java.util.HashMap<>();
+	private static final Map<java.util.UUID, Long> LAST_SWITCH = ServerMemory.map();
 	private static BlastFurnaceBlockEntity fuelProbe;
 
 	private PortableForge() {

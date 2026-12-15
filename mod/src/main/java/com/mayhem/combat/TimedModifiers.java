@@ -1,6 +1,6 @@
 package com.mayhem.combat;
 
-import java.util.ArrayList;
+import com.mayhem.ServerMemory;
 import java.util.List;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Holder;
@@ -16,7 +16,7 @@ public final class TimedModifiers {
 	private record Entry(LivingEntity entity, Holder<Attribute> attribute, Identifier id, int endTick) {
 	}
 
-	private static final List<Entry> ENTRIES = new ArrayList<>();
+	private static final List<Entry> ENTRIES = ServerMemory.list();
 
 	private TimedModifiers() {
 	}

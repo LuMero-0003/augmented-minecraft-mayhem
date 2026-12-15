@@ -1,11 +1,11 @@
 package com.mayhem.engineer;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.combat.Targets;
 import com.mayhem.game.GameState;
 import com.mayhem.skill.ModSounds;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -48,7 +48,7 @@ public class Drone extends Entity {
 	public static final double RANGE = 16;
 	public static final double ARROW_DAMAGE = 3;
 
-	private static final Map<UUID, UUID> DRONES = new HashMap<>();
+	private static final Map<UUID, UUID> DRONES = ServerMemory.map();
 
 	private UUID owner;
 

@@ -1,9 +1,9 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.network.StatusAttackPayload;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -25,7 +25,7 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 public final class StatusAttack {
 	public static final double RANGE = 32;
 	public static final double PET_RANGE = 48;
-	private static final Map<UUID, StatusAttackPayload> LAST_SENT = new HashMap<>();
+	private static final Map<UUID, StatusAttackPayload> LAST_SENT = ServerMemory.map();
 
 	private StatusAttack() {
 	}

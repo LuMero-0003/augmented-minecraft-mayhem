@@ -110,6 +110,26 @@ public class BrOverhaulGameTests {
 		helper.succeed();
 	}
 
+	/** 다이아 축제와 금 축제는 같은 게임에 같이 걸리지 않는다 */
+	@GameTest
+	public void startEffectFestivalsNeverTogether(GameTestHelper helper) {
+		var diamond = StartEffects.Effect.DIAMOND_FESTIVAL;
+		var gold = StartEffects.Effect.GOLD_FESTIVAL;
+		var random = net.minecraft.util.RandomSource.create(1);
+		boolean sawDiamond = false;
+		boolean sawGold = false;
+		for (int i = 0; i < 2000; i++) {
+			var picked = StartEffects.pick(java.util.List.of(StartEffects.Effect.values()), 3, random);
+			check(helper, picked.size() == 3 && new HashSet<>(picked).size() == 3, "three distinct effects " + picked);
+			check(helper, !(picked.contains(diamond) && picked.contains(gold)), "both festivals " + picked);
+			sawDiamond |= picked.contains(diamond);
+			sawGold |= picked.contains(gold);
+		}
+		check(helper, sawDiamond && sawGold, "each festival still appears");
+		check(helper, StartEffects.pick(java.util.List.of(diamond, gold), 3, random).size() == 1, "only one when just the two are on");
+		helper.succeed();
+	}
+
 	@GameTest
 	public void builtInPresetsParse(GameTestHelper helper) {
 		MinecraftServer server = helper.getLevel().getServer();

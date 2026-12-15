@@ -1,13 +1,13 @@
 package com.mayhem.stealth;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.Skill;
 import com.mayhem.skill.Skills;
 import com.mojang.datafixers.util.Pair;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -55,9 +55,9 @@ public final class Assassin {
 	public static final int VANISH_TICKS = 60;
 	public static final double SHADOW_STEP_RANGE = 16;
 
-	private static final Map<UUID, Integer> SNEAK_START = new HashMap<>();
+	private static final Map<UUID, Integer> SNEAK_START = ServerMemory.map();
 	/** 완전 투명화가 끝나는 서버 tick */
-	private static final Map<UUID, Integer> VANISHED = new HashMap<>();
+	private static final Map<UUID, Integer> VANISHED = ServerMemory.map();
 
 	private Assassin() {
 	}

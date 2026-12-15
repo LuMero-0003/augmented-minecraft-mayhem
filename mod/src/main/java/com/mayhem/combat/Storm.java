@@ -1,11 +1,11 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.BuffTimers;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.Skill;
 import com.mayhem.skill.Skills;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -34,8 +34,8 @@ public final class Storm {
 	public static final int THUNDER_GOD_TICKS = 100;
 	public static final int THUNDER_GOD_INTERVAL = 10;
 
-	private static final Map<UUID, Integer> CHAINED_AT = new HashMap<>();
-	private static final Map<UUID, Integer> BOLT_AT = new HashMap<>();
+	private static final Map<UUID, Integer> CHAINED_AT = ServerMemory.map();
+	private static final Map<UUID, Integer> BOLT_AT = ServerMemory.map();
 
 	private Storm() {
 	}

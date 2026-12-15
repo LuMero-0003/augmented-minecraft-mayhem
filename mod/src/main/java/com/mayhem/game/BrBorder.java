@@ -1,6 +1,6 @@
 package com.mayhem.game;
 
-import java.util.HashMap;
+import com.mayhem.ServerMemory;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.network.chat.Component;
@@ -28,7 +28,7 @@ public final class BrBorder {
 	public static final int WARNING_TICKS = 200;
 	private static int warnedShrink = -1;
 	private static int warnedGame = -1;
-	private static final Map<UUID, Long> GLOW = new HashMap<>();
+	private static final Map<UUID, Long> GLOW = ServerMemory.map();
 
 	private BrBorder() {
 	}

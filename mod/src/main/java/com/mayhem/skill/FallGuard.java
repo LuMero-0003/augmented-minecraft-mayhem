@@ -1,6 +1,6 @@
 package com.mayhem.skill;
 
-import java.util.HashMap;
+import com.mayhem.ServerMemory;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -17,7 +17,7 @@ public final class FallGuard {
 	static final int MIN_TICKS = 5;
 	public static final int MAX_TICKS = 200;
 	/** 플레이어 → 시작 tick */
-	private static final Map<UUID, Long> GUARDED = new HashMap<>();
+	private static final Map<UUID, Long> GUARDED = ServerMemory.map();
 
 	private FallGuard() {
 	}

@@ -1,12 +1,12 @@
 package com.mayhem.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.game.GameState;
 import com.mayhem.item.ModItems;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(FishingHook.class)
 public abstract class FishingHookMixin {
 	@Unique
-	private static final Map<UUID, Integer> MAYHEM_MISSES = new HashMap<>();
+	private static final Map<UUID, Integer> MAYHEM_MISSES = ServerMemory.map();
 
 	@ModifyExpressionValue(method = "retrieve", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/level/storage/loot/LootTable;getRandomItems(Lnet/minecraft/world/level/storage/loot/LootParams;)Lit/unimi/dsi/fastutil/objects/ObjectArrayList;"))

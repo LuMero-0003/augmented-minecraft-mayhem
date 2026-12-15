@@ -1,6 +1,7 @@
 package com.mayhem.pet;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentMarks;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.combat.Cleric;
@@ -11,7 +12,6 @@ import com.mayhem.game.GameState;
 import com.mayhem.mixin.MobAccessor;
 import com.mayhem.music.Musician;
 import com.mayhem.skill.SkillService;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
@@ -55,9 +55,9 @@ public final class Minions {
 	public static final int LIFETIME = 600;
 	public static final double UNDEAD_CHANCE = 0.2;
 	public static final double BAT_SIGHT = 12;
-	private static final java.util.Set<UUID> ACTIVE = new java.util.HashSet<>();
-	private static final Map<UUID, Integer> EXPIRES = new HashMap<>();
-	private static final Map<UUID, UUID> OWNER = new HashMap<>();
+	private static final java.util.Set<UUID> ACTIVE = ServerMemory.set();
+	private static final Map<UUID, Integer> EXPIRES = ServerMemory.map();
+	private static final Map<UUID, UUID> OWNER = ServerMemory.map();
 	private static boolean summoning;
 
 	private Minions() {
@@ -149,7 +149,7 @@ public final class Minions {
 		return n;
 	}
 
-	private static final Map<UUID, String> TYPE = new HashMap<>();
+	private static final Map<UUID, String> TYPE = ServerMemory.map();
 
 	private static void spawn(ServerPlayer owner, Mob mob, LivingEntity at) {
 		mob.snapTo(at.getX(), at.getY(), at.getZ(), at.getYRot(), 0);

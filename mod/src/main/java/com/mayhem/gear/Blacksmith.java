@@ -1,8 +1,8 @@
 package com.mayhem.gear;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.item.ModItems;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -56,7 +56,7 @@ public final class Blacksmith {
 			EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
 	/** 용광로 위치 → 마지막으로 연 플레이어(메모리) */
-	private static final Map<GlobalPos, UUID> FURNACE_USERS = new HashMap<>();
+	private static final Map<GlobalPos, UUID> FURNACE_USERS = ServerMemory.map();
 
 	private Blacksmith() {
 	}

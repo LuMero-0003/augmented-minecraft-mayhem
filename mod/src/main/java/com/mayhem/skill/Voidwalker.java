@@ -1,12 +1,11 @@
 package com.mayhem.skill;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.BuffTimers;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.combat.Targets;
 import com.mayhem.fx.SkillFx;
 import com.mayhem.game.GameState;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -48,11 +47,11 @@ public final class Voidwalker {
 	private record MiniWell(UUID owner, ServerLevel level, Vec3 center, int end) {
 	}
 
-	private static final List<MiniWell> WELLS = new ArrayList<>();
-	private static final List<ServerPlayer> PEARL_COOLDOWNS = new ArrayList<>();
-	private static final Map<UUID, Boolean> JUMP_WAS = new HashMap<>();
-	private static final Map<UUID, Integer> VOID_STEP_AT = new HashMap<>();
-	private static final Map<UUID, Integer> ARROW_WELL_AT = new HashMap<>();
+	private static final List<MiniWell> WELLS = ServerMemory.list();
+	private static final List<ServerPlayer> PEARL_COOLDOWNS = ServerMemory.list();
+	private static final Map<UUID, Boolean> JUMP_WAS = ServerMemory.map();
+	private static final Map<UUID, Integer> VOID_STEP_AT = ServerMemory.map();
+	private static final Map<UUID, Integer> ARROW_WELL_AT = ServerMemory.map();
 
 	private Voidwalker() {
 	}

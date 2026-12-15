@@ -1,6 +1,7 @@
 package com.mayhem.augment;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.effect.AugmentEffect;
 import com.mayhem.augment.effect.ScaledAttributeEffect;
 import com.mayhem.game.GameState;
@@ -28,14 +29,14 @@ public final class ScaledEffects {
 	public static final int PERIOD = 5;
 	private static final int STEPS = 20;
 	/** player → 지금 붙어 있는 모디파이어(속성, id) */
-	private static final Map<UUID, Map<Identifier, Holder<Attribute>>> APPLIED = new HashMap<>();
+	private static final Map<UUID, Map<Identifier, Holder<Attribute>>> APPLIED = ServerMemory.map();
 	/** player → (모디파이어 id → sprint 진행도 0~1) */
-	private static final Map<UUID, Map<Identifier, Float>> RAMP = new HashMap<>();
+	private static final Map<UUID, Map<Identifier, Float>> RAMP = ServerMemory.map();
 	/** 주 손 무기 조건 보너스(ADD_VALUE)의 손 비율을 뺀 값. 쌍검 보조 손 피해 계산용(2026-12-14). */
 	public record HeldBonus(Holder<Attribute> attribute, com.mayhem.augment.effect.RegistryFilter filter, double amount) {
 	}
 
-	private static final Map<UUID, java.util.List<HeldBonus>> HELD = new HashMap<>();
+	private static final Map<UUID, java.util.List<HeldBonus>> HELD = ServerMemory.map();
 
 	private ScaledEffects() {
 	}

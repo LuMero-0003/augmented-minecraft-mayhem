@@ -1,11 +1,11 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.game.GameState;
 import com.mayhem.pet.TamerBonus;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.Skill;
 import com.mayhem.skill.Skills;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -61,8 +61,8 @@ public final class Pyromancer {
 	private record Breath(UUID owner, float power, int startTick, int endTick) {
 	}
 
-	private static final List<Zone> ZONES = new ArrayList<>();
-	private static final List<Breath> BREATHS = new ArrayList<>();
+	private static final List<Zone> ZONES = ServerMemory.list();
+	private static final List<Breath> BREATHS = ServerMemory.list();
 
 	private Pyromancer() {
 	}
@@ -188,7 +188,7 @@ public final class Pyromancer {
 	private record Slam(UUID owner, Mob pet, LivingEntity target, float damage, int endTick, SlamCast cast) {
 	}
 
-	private static final List<Slam> SLAMS = new ArrayList<>();
+	private static final List<Slam> SLAMS = ServerMemory.list();
 
 	private static void tickSlams(MinecraftServer server, int now) {
 		SLAMS.removeIf(slam -> {

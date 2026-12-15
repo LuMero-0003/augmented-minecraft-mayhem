@@ -1,12 +1,12 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.BuffTimers;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.game.GameState;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.Skill;
 import com.mayhem.skill.Skills;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -48,13 +48,13 @@ public final class Survivor {
 	public static final int PRAYER_TICKS = 60;
 	public static final double BLESSING_RADIUS = 8;
 
-	private static final Map<UUID, Integer> INVULNERABLE_UNTIL = new HashMap<>();
-	private static final Map<UUID, Integer> LAST_STAND_END = new HashMap<>();
-	private static final Map<String, Integer> COOLDOWN_UNTIL = new HashMap<>();
+	private static final Map<UUID, Integer> INVULNERABLE_UNTIL = ServerMemory.map();
+	private static final Map<UUID, Integer> LAST_STAND_END = ServerMemory.map();
+	private static final Map<String, Integer> COOLDOWN_UNTIL = ServerMemory.map();
 	private record Pose(Vec3 pos, float yRot, float xRot) {
 	}
-	private static final Map<UUID, Pose> LAST_POSE = new HashMap<>();
-	private static final Map<UUID, Integer> STILL_TICKS = new HashMap<>();
+	private static final Map<UUID, Pose> LAST_POSE = ServerMemory.map();
+	private static final Map<UUID, Integer> STILL_TICKS = ServerMemory.map();
 
 	private Survivor() {
 	}

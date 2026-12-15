@@ -1,9 +1,9 @@
 package com.mayhem.combat;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -38,7 +38,7 @@ public final class SpectatorHold {
 	private record Hold(ServerLevel level, Vec3 pos, int until, Consumer<ServerPlayer> onEnd) {
 	}
 
-	private static final Map<UUID, Hold> HOLDS = new HashMap<>();
+	private static final Map<UUID, Hold> HOLDS = ServerMemory.map();
 
 	private SpectatorHold() {
 	}

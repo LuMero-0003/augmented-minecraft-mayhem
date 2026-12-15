@@ -1,6 +1,7 @@
 package com.mayhem.music;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.game.GameState;
 import com.mayhem.item.ModItems;
@@ -58,7 +59,7 @@ public final class Musician {
 	private record Playing(Holder<JukeboxSong> song, long endTick) {
 	}
 
-	private static final Map<UUID, Playing> PLAYING = new HashMap<>();
+	private static final Map<UUID, Playing> PLAYING = ServerMemory.map();
 	private static final Set<LivingEntity> DEBUFFED = java.util.Collections.newSetFromMap(new WeakHashMap<>());
 
 	private Musician() {

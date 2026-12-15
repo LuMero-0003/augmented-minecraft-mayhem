@@ -1,6 +1,7 @@
 package com.mayhem.skill;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.combat.Targets;
 import com.mayhem.combat.TimedModifiers;
 import java.util.HashMap;
@@ -46,7 +47,7 @@ public final class ExtraSkills {
 	private record Thrill(int stacks, int endTick) {
 	}
 
-	private static final Map<UUID, Thrill> THRILL = new HashMap<>();
+	private static final Map<UUID, Thrill> THRILL = ServerMemory.map();
 
 	private ExtraSkills() {
 	}
@@ -126,7 +127,7 @@ public final class ExtraSkills {
 	private record Well(UUID owner, ServerLevel level, Vec3 center, int start, float damage, java.util.Set<UUID> hit) {
 	}
 
-	private static final List<Well> WELLS = new java.util.ArrayList<>();
+	private static final List<Well> WELLS = ServerMemory.list();
 
 	public static void register() {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(ExtraSkills::tickWells);

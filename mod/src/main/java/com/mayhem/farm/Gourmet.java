@@ -1,6 +1,7 @@
 package com.mayhem.farm;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentMarks;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.combat.Cleric;
@@ -51,7 +52,7 @@ public final class Gourmet {
 	private record Pending(ServerPlayer player, ItemStack stack) {
 	}
 
-	private static final List<Pending> PENDING = new ArrayList<>();
+	private static final List<Pending> PENDING = ServerMemory.list();
 
 	private Gourmet() {
 	}

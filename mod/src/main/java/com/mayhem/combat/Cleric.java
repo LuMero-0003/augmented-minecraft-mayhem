@@ -1,12 +1,12 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.game.GameState;
 import com.mayhem.pet.TamerBonus;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.Skill;
 import com.mayhem.skill.Skills;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -44,8 +44,8 @@ public final class Cleric {
 	public static final int DIVINE_TICKS = 20;
 	public static final int DIVINE_COOLDOWN = 3600;
 
-	private static final Map<UUID, Integer> SHIELD_UNTIL = new HashMap<>();
-	private static final Map<UUID, Integer> DIVINE_READY = new HashMap<>();
+	private static final Map<UUID, Integer> SHIELD_UNTIL = ServerMemory.map();
+	private static final Map<UUID, Integer> DIVINE_READY = ServerMemory.map();
 
 	private Cleric() {
 	}

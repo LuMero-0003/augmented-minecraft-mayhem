@@ -1,11 +1,11 @@
 package com.mayhem.combat;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.augment.NetheriteRewards;
 import com.mayhem.pet.TamerBonus;
 import com.mayhem.stealth.Scout;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityCombatEvents;
@@ -41,8 +41,8 @@ public final class Hunter {
 	private record Streak(EntityType<?> type, int count) {
 	}
 
-	private static final Map<UUID, Streak> STREAKS = new HashMap<>();
-	private static final Map<UUID, Entity> TRACKED = new HashMap<>();
+	private static final Map<UUID, Streak> STREAKS = ServerMemory.map();
+	private static final Map<UUID, Entity> TRACKED = ServerMemory.map();
 
 	private Hunter() {
 	}

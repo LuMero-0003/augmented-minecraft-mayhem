@@ -1,6 +1,7 @@
 package com.mayhem.engineer;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.item.ModItems;
 import com.mayhem.skill.FallGuard;
@@ -10,7 +11,6 @@ import com.mayhem.skill.Skills;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -88,7 +88,7 @@ public final class Engineer {
 	public static final ResourceKey<Recipe<?>> LANDMINE_RECIPE = ResourceKey.create(Registries.RECIPE, Mayhem.id("landmine"));
 
 	private static final ThreadLocal<ServerPlayer> DEVICE = new ThreadLocal<>();
-	private static final Map<UUID, List<Turret>> TURRETS = new HashMap<>();
+	private static final Map<UUID, List<Turret>> TURRETS = ServerMemory.map();
 
 	private Engineer() {
 	}

@@ -1,13 +1,13 @@
 package com.mayhem.combat;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.fx.SkillFx;
 import com.mayhem.game.GameState;
 import com.mayhem.skill.FallGuard;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.Skills;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -67,13 +67,13 @@ public final class Crusher {
 			};
 	private static final Identifier HEAVY_ID = Mayhem.id("heavy_landing");
 
-	private static final Map<UUID, Double> PEAK_FALL = new HashMap<>();
-	private static final Map<UUID, Boolean> DIVING = new HashMap<>();
+	private static final Map<UUID, Double> PEAK_FALL = ServerMemory.map();
+	private static final Map<UUID, Boolean> DIVING = ServerMemory.map();
 	private record Titan(int end, float power) {
 	}
-	private static final Map<UUID, Titan> TITAN = new HashMap<>();
+	private static final Map<UUID, Titan> TITAN = ServerMemory.map();
 	/** 슈퍼 히어로 랜딩 착지 뒤 다시 쓸 수 있는 tick(블록 모서리에 걸쳐 착지·발동이 반복되던 버그, 2026-12-14) */
-	private static final Map<UUID, Integer> HERO_READY = new HashMap<>();
+	private static final Map<UUID, Integer> HERO_READY = ServerMemory.map();
 	public static final int HERO_COOLDOWN_TICKS = 20;
 
 	private Crusher() {

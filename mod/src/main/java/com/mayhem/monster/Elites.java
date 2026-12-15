@@ -1,6 +1,7 @@
 package com.mayhem.monster;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.augment.AugmentTier;
 import com.mayhem.augment.ModAttributes;
@@ -9,7 +10,6 @@ import com.mayhem.skill.ModSounds;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -82,7 +82,7 @@ public final class Elites {
 	static final int BEAM_HEIGHT = 32;
 	private static final DustParticleOptions BEAM = new DustParticleOptions(0xFF2020, 1.6F);
 
-	private static final Map<UUID, ServerBossEvent> BARS = new HashMap<>();
+	private static final Map<UUID, ServerBossEvent> BARS = ServerMemory.map();
 
 	private Elites() {
 	}

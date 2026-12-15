@@ -1,5 +1,6 @@
 package com.mayhem.augment;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.effect.MobEffectEffect;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,7 +24,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 public final class PersistentEffects {
 	public static final int PERIOD = 20;
 	/** 플레이어별 효과 목록(조건 포함) */
-	private static final Map<UUID, List<MobEffectEffect>> WANTED = new HashMap<>();
+	private static final Map<UUID, List<MobEffectEffect>> WANTED = ServerMemory.map();
 
 	private PersistentEffects() {
 	}

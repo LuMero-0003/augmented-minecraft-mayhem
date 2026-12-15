@@ -1,10 +1,10 @@
 package com.mayhem.mobility;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.network.AirJumpPayload;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.Skills;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -30,7 +30,7 @@ public final class AirJump {
 	public static final Holder<Attribute> ATTRIBUTE = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE,
 			Mayhem.id("air_jumps"),
 			new RangedAttribute("attribute.name.mayhem.air_jumps", 0.0, 0.0, 5.0).setSyncable(true));
-	private static final Map<UUID, Integer> USED = new HashMap<>();
+	private static final Map<UUID, Integer> USED = ServerMemory.map();
 
 	private AirJump() {
 	}

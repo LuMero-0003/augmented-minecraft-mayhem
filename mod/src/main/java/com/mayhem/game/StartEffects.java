@@ -20,6 +20,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -223,14 +224,24 @@ public final class StartEffects {
 			// 2026-12-13: 관리자 메뉴가 켜기/끄기 + 효과 목록 켜고 끄기로 바뀌어 예전 저장값 SELECTED도 무작위로 본다.
 			// 켠 효과가 하나도 없으면 효과 없이 시작한다.
 			case RANDOM, SELECTED -> {
-				List<Effect> list = new ArrayList<>(candidates(server));
-				List<Effect> picked = new ArrayList<>();
-				while (picked.size() < data.count && !list.isEmpty()) {
-					picked.add(list.remove(server.overworld().getRandom().nextInt(list.size())));
-				}
-				yield picked;
+				yield pick(candidates(server), data.count, server.overworld().getRandom());
 			}
 		};
+	}
+
+	/** pool에서 서로 다른 효과를 count개까지 뽑는다. 다이아 축제와 금 축제는 같이 뽑지 않는다(2026-12-15). */
+	public static List<Effect> pick(List<Effect> pool, int count, RandomSource random) {
+		List<Effect> list = new ArrayList<>(pool);
+		List<Effect> picked = new ArrayList<>();
+		while (picked.size() < count && !list.isEmpty()) {
+			Effect effect = list.remove(random.nextInt(list.size()));
+			picked.add(effect);
+			if (effect == Effect.DIAMOND_FESTIVAL || effect == Effect.GOLD_FESTIVAL) {
+				list.remove(Effect.DIAMOND_FESTIVAL);
+				list.remove(Effect.GOLD_FESTIVAL);
+			}
+		}
+		return picked;
 	}
 
 	private static void tick(MinecraftServer server) {

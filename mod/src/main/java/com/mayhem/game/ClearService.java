@@ -1,10 +1,10 @@
 package com.mayhem.game;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.network.ClearProgressPayload;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -33,7 +33,7 @@ public final class ClearService {
 	public static final String COOP_KEY = "coop";
 	private static final int CHECK_INTERVAL = 20;
 	/** 플레이어별 마지막으로 보낸 진행도(바뀐 경우에만 다시 보낸다). */
-	private static final Map<UUID, ClearProgressPayload> LAST_SENT = new HashMap<>();
+	private static final Map<UUID, ClearProgressPayload> LAST_SENT = ServerMemory.map();
 
 	private ClearService() {
 	}

@@ -1,8 +1,8 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.CombatTracker;
 import com.mayhem.augment.ModAttributes;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -31,9 +31,9 @@ public final class DamageHooks {
 	private record Mark(UUID attacker, int tick) {
 	}
 
-	private static final Map<UUID, Mark> RETALIATE = new HashMap<>();
+	private static final Map<UUID, Mark> RETALIATE = ServerMemory.map();
 	/** 철벽으로 생긴 흡수 체력 */
-	private static final Map<UUID, Float> GUARD = new HashMap<>();
+	private static final Map<UUID, Float> GUARD = ServerMemory.map();
 
 	private DamageHooks() {
 	}

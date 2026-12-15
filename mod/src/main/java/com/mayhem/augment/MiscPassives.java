@@ -1,6 +1,7 @@
 package com.mayhem.augment;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.combat.Survivor;
 import com.mayhem.game.GameState;
 import com.mojang.serialization.Codec;
@@ -77,7 +78,7 @@ public final class MiscPassives {
 	/** 양봉업자: 꿀병 지급 간격 */
 	public static final int HONEY_TICKS = 1200;
 	/** 역행 보유자가 마지막으로 땅에 서 있던 자리(메모리). 공허에서 일어날 때만 쓴다. */
-	private static final java.util.Map<java.util.UUID, GlobalPos> LAST_GROUND = new java.util.HashMap<>();
+	private static final java.util.Map<java.util.UUID, GlobalPos> LAST_GROUND = ServerMemory.map();
 
 	private MiscPassives() {
 	}

@@ -1,9 +1,8 @@
 package com.mayhem.game;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -33,10 +32,10 @@ public final class BrRespawn {
 	private record Left(long deadline, List<ItemStack> items, BlockPos pos) {
 	}
 
-	private static final Map<UUID, Pending> WAITING = new HashMap<>();
-	private static final Map<UUID, BlockPos> DEATH_POS = new HashMap<>();
-	private static final Map<UUID, Left> LEFT = new HashMap<>();
-	private static final Set<UUID> FORFEITED = new HashSet<>();
+	private static final Map<UUID, Pending> WAITING = ServerMemory.map();
+	private static final Map<UUID, BlockPos> DEATH_POS = ServerMemory.map();
+	private static final Map<UUID, Left> LEFT = ServerMemory.map();
+	private static final Set<UUID> FORFEITED = ServerMemory.set();
 
 	private BrRespawn() {
 	}

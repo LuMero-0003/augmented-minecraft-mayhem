@@ -1,10 +1,10 @@
 package com.mayhem.skill;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.effect.ActiveEffect;
 import com.mayhem.network.SkillAimConfirmPayload;
 import com.mayhem.network.SkillAimPayload;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -34,7 +34,7 @@ public final class Targeting {
 	private record Aim(Identifier augment, ActiveEffect effect, float scale, int expires) {
 	}
 
-	private static final Map<UUID, Aim> AIMS = new HashMap<>();
+	private static final Map<UUID, Aim> AIMS = ServerMemory.map();
 
 	private Targeting() {
 	}

@@ -1,8 +1,8 @@
 package com.mayhem.game;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.combat.DamageCredit;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -41,9 +41,9 @@ public final class BrRewards {
 			Identifier.fromNamespaceAndPath("mayhem", "chests/br_supply_late"));
 
 	/** 대상 UUID → (공격자 UUID → 마지막 피해 tick) */
-	private static final Map<UUID, Map<UUID, Long>> DAMAGERS = new HashMap<>();
+	private static final Map<UUID, Map<UUID, Long>> DAMAGERS = ServerMemory.map();
 	/** 공용 보급 상자 위치(이번 게임, 아직 열리지 않은 것) */
-	private static final List<BlockPos> SUPPLIES = new ArrayList<>();
+	private static final List<BlockPos> SUPPLIES = ServerMemory.list();
 	private static int supplyGame = -1;
 	/** 떠돌이의 감: 다음 축소 보급 위치를 미리 정해 둔다(게임 id, 축소 번호, 위치) */
 	private static int hintGame = -1;

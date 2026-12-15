@@ -1,6 +1,7 @@
 package com.mayhem.game;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.network.BattleRoyaleStatePayload;
 import java.util.HashMap;
@@ -39,7 +40,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  */
 public final class BattleRoyale {
 	private static final int SCATTER_ATTEMPTS = 40;
-	private static final Map<UUID, BattleRoyaleStatePayload> LAST_SENT = new HashMap<>();
+	private static final Map<UUID, BattleRoyaleStatePayload> LAST_SENT = ServerMemory.map();
 
 	private BattleRoyale() {
 	}
@@ -62,6 +63,12 @@ public final class BattleRoyale {
 			BrRespawn.onDisconnect(handler.player);
 		});
 		BrRewards.register();
+		// 게임 id는 월드마다 다시 1부터라 앞 월드 값이 남으면 평화 종료·축소 공지가 빠진다
+		ServerMemory.onStop(() -> {
+			peaceAnnouncedGame = -1;
+			BrBorder.reset();
+			BrRewards.reset();
+		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			BrBorder.tickOpen(server);
 			if (server.getTickCount() % 20 == 0) {

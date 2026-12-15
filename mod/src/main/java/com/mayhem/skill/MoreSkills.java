@@ -1,6 +1,7 @@
 package com.mayhem.skill;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.combat.AugmentDamage;
 import com.mayhem.combat.Cleric;
@@ -12,7 +13,6 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -130,13 +130,13 @@ public final class MoreSkills {
 	private record Swarm(UUID owner, List<Bee> bees, int endTick) {
 	}
 
-	private static final List<Trail> TRAILS = new ArrayList<>();
-	private static final List<Meteor> METEORS = new ArrayList<>();
-	private static final List<Storm> STORMS = new ArrayList<>();
+	private static final List<Trail> TRAILS = ServerMemory.list();
+	private static final List<Meteor> METEORS = ServerMemory.list();
+	private static final List<Storm> STORMS = ServerMemory.list();
 	private static final Set<LightningBolt> STORM_BOLTS = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
-	private static final Map<UUID, Deque<Snapshot>> HISTORY = new HashMap<>();
-	private static final List<Swarm> SWARMS = new ArrayList<>();
-	private static final Map<UUID, Integer> STATIC_HITS = new HashMap<>();
+	private static final Map<UUID, Deque<Snapshot>> HISTORY = ServerMemory.map();
+	private static final List<Swarm> SWARMS = ServerMemory.list();
+	private static final Map<UUID, Integer> STATIC_HITS = ServerMemory.map();
 
 	private MoreSkills() {
 	}

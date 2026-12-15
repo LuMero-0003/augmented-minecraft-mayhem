@@ -1,6 +1,7 @@
 package com.mayhem.skill;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentDefinition;
 import com.mayhem.augment.AugmentRegistry;
 import com.mayhem.augment.AugmentService;
@@ -38,7 +39,7 @@ public final class SkillService {
 	/** 액티브 슬롯(키) 수. 보유 액티브 수에는 제한이 없다(나머지는 보관함, ActiveLoadout). */
 	public static final int MAX_ACTIVE_SLOTS = 4;
 	/** player → (키 → 사용 가능해지는 서버 tick). 키: 액티브 "증강id", 트리거 "증강id#순번" */
-	private static final Map<UUID, Map<String, Integer>> READY_AT = new HashMap<>();
+	private static final Map<UUID, Map<String, Integer>> READY_AT = ServerMemory.map();
 	/** 스킬이 낸 피해로 다시 트리거가 발동하는 연쇄를 막는다. */
 	private static boolean running;
 	/** 스킬 피해로 발동하는 중: {@link #CHAIN_SAFE} 스킬만 */

@@ -1,8 +1,8 @@
 package com.mayhem.game;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.network.MinimapPayload;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.GameType;
  */
 public final class Minimap {
 	public static final int WILD_RADIUS = 100;
-	private static final Map<UUID, Boolean> SENT_OFF = new HashMap<>();
+	private static final Map<UUID, Boolean> SENT_OFF = ServerMemory.map();
 
 	private Minimap() {
 	}

@@ -1,10 +1,10 @@
 package com.mayhem.loot;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.network.LootSensePayload;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -34,7 +34,7 @@ public final class LootSense {
 	public static final int PERIOD = 20;
 	public static final Holder<Attribute> ATTRIBUTE = Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE,
 			Mayhem.id("loot_sense"), new RangedAttribute("attribute.name.mayhem.loot_sense", 0.0, 0.0, 64.0));
-	private static final Map<UUID, List<BlockPos>> LAST_SENT = new HashMap<>();
+	private static final Map<UUID, List<BlockPos>> LAST_SENT = ServerMemory.map();
 
 	private LootSense() {
 	}

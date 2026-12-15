@@ -1,6 +1,7 @@
 package com.mayhem.wild;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ModAttributes;
 import com.mayhem.game.GameState;
 import com.mayhem.item.BoundItems;
@@ -33,7 +34,7 @@ public final class Sailor {
 	public static final String MARK = "mayhem_sailor";
 	public static final String OWNER = "mayhem_owner";
 
-	private static final List<ThrownTrident> TRIDENTS = new ArrayList<>();
+	private static final List<ThrownTrident> TRIDENTS = ServerMemory.list();
 
 	private Sailor() {
 	}

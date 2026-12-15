@@ -1,10 +1,10 @@
 package com.mayhem.skill;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.combat.AugmentDamage;
 import com.mayhem.combat.Targets;
 import com.mayhem.fx.SkillFx;
 import com.mayhem.pet.Companion;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -42,13 +42,13 @@ public final class NatureSkills {
 	private record Bait(UUID owner, ServerLevel level, Vec3 pos, int end) {
 	}
 
-	private static final List<Bait> BAITS = new ArrayList<>();
+	private static final List<Bait> BAITS = ServerMemory.list();
 
 	/** 해일 물소리(2026-12-14 사용자 선택 C3): 시전음 뒤 3 tick마다 6번, 크기 100% → 30%, 파도 앞머리 위치에서 */
 	private record WaveSound(ServerLevel level, Vec3 origin, Vec3 dir, int start) {
 	}
 
-	private static final List<WaveSound> WAVE_SOUNDS = new ArrayList<>();
+	private static final List<WaveSound> WAVE_SOUNDS = ServerMemory.list();
 	public static final int WAVE_SOUND_INTERVAL = 3;
 	public static final int WAVE_SOUND_COUNT = 6;
 	private static final float WAVE_VOLUME = 1.2F;

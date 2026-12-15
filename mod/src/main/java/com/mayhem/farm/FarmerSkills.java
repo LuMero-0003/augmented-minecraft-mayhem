@@ -1,9 +1,9 @@
 package com.mayhem.farm;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.game.GameState;
-import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -43,7 +43,7 @@ public final class FarmerSkills {
 	public static final int TWERK_RADIUS = 4;
 	public static final int TWERK_HEIGHT = 2;
 
-	private static final Set<UUID> SNEAKING = new HashSet<>();
+	private static final Set<UUID> SNEAKING = ServerMemory.set();
 
 	private FarmerSkills() {
 	}

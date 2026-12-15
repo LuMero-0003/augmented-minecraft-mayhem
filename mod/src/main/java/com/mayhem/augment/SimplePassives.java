@@ -1,12 +1,11 @@
 package com.mayhem.augment;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.combat.AugmentDamage;
 import com.mayhem.combat.Targets;
 import com.mayhem.game.GameState;
 import com.mayhem.skill.ModSounds;
 import com.mayhem.skill.SkillService;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -74,11 +73,11 @@ public final class SimplePassives {
 	public static final int SIXTH_SENSE_COOLDOWN = 40;
 	private static final String[] ARROWS = { "↑", "↗", "→", "↘", "↓", "↙", "←", "↖" };
 
-	private static final Map<UUID, Integer> LAST_HURT = new HashMap<>();
-	private static final Map<UUID, Integer> LAST_CHARGE = new HashMap<>();
-	private static final Map<UUID, Integer> LAST_ALERT = new HashMap<>();
-	private static final Set<UUID> WAS_IN_COMBAT = new HashSet<>();
-	private static final Map<UUID, GlobalPos> LAMPS = new HashMap<>();
+	private static final Map<UUID, Integer> LAST_HURT = ServerMemory.map();
+	private static final Map<UUID, Integer> LAST_CHARGE = ServerMemory.map();
+	private static final Map<UUID, Integer> LAST_ALERT = ServerMemory.map();
+	private static final Set<UUID> WAS_IN_COMBAT = ServerMemory.set();
+	private static final Map<UUID, GlobalPos> LAMPS = ServerMemory.map();
 
 	private SimplePassives() {
 	}

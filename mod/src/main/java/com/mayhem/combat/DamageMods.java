@@ -1,8 +1,8 @@
 package com.mayhem.combat;
 
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.CombatTracker;
 import com.mayhem.augment.ModAttributes;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -36,8 +36,8 @@ public final class DamageMods {
 	private record Combo(UUID target, int stacks, int tick) {
 	}
 
-	private static final Map<UUID, Combo> COMBO = new HashMap<>();
-	private static final Map<UUID, Set<UUID>> STRUCK = new HashMap<>();
+	private static final Map<UUID, Combo> COMBO = ServerMemory.map();
+	private static final Map<UUID, Set<UUID>> STRUCK = ServerMemory.map();
 
 	private DamageMods() {
 	}

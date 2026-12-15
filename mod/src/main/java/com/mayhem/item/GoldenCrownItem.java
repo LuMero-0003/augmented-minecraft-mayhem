@@ -1,8 +1,8 @@
 package com.mayhem.item;
 
 import com.mayhem.Mayhem;
+import com.mayhem.ServerMemory;
 import com.mayhem.augment.ItemGrants;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -40,7 +40,7 @@ public class GoldenCrownItem extends Item {
 	public static final int MAX_PROTECTION = 5;
 	private static final Identifier HEALTH_ID = Mayhem.id("golden_crown_health");
 	private static final Identifier DAMAGE_ID = Mayhem.id("golden_crown_damage");
-	private static final Map<UUID, Integer> WORN = new HashMap<>();
+	private static final Map<UUID, Integer> WORN = ServerMemory.map();
 
 	public GoldenCrownItem(Properties properties) {
 		super(properties);
