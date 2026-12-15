@@ -225,6 +225,83 @@ public class CombatSystemsGameTests {
 		helper.succeed();
 	}
 
+	/** 역행: 죽을 피해 1번을 막고 체력 50%, 두 번째는 죽는다. 재사용되는 죽음 방지가 있으면 아껴 둔다. 공허는 마지막 땅으로. */
+	@GameTest
+	public void rewindDeathPreventsOneDeath(GameTestHelper helper) {
+		ServerPlayer player = start(helper);
+		var sources = helper.getLevel().damageSources();
+		var death = net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.invoker();
+		check(helper, death.allowDeath(player, sources.generic(), 100), "dies without the augment");
+
+		AugmentService.giveAugment(player, id("rewind_death"), 1);
+		check(helper, death.allowDeath(player, sources.genericKill(), 100), "/kill is not prevented");
+		player.getAttribute(ModAttributes.DEATH_GUARD).setBaseValue(1);
+		player.setHealth(1);
+		check(helper, !death.allowDeath(player, sources.generic(), 100) && player.getHealth() == 1, "death guard goes first");
+		player.getAttribute(ModAttributes.DEATH_GUARD).setBaseValue(0);
+		var before = player.position();
+		check(helper, !death.allowDeath(player, sources.generic(), 100), "rewind prevents the death");
+		check(helper, player.getHealth() == player.getMaxHealth() * 0.5F, "half health, got " + player.getHealth());
+		check(helper, player.position().equals(before), "stays where it was");
+		check(helper, death.allowDeath(player, sources.generic(), 100), "only once");
+
+		AugmentService.clear(player);
+		AugmentService.giveAugment(player, id("rewind_death"), 1);
+		check(helper, com.mayhem.augment.AugmentMarks.get(player, "rewind_death", 0) == 0, "one charge per game");
+		com.mayhem.augment.AugmentMarks.add(player, "rewind_death", 1);
+		player.setOnGround(true);
+		com.mayhem.augment.MiscPassives.rememberGround(player);
+		player.snapTo(player.getX(), helper.getLevel().getMinY() - 70, player.getZ());
+		check(helper, !death.allowDeath(player, sources.fellOutOfWorld(), 100), "rewind works in the void");
+		check(helper, player.getY() == before.y, "back on the last ground, y " + player.getY());
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	/** 엑스칼리버: 귀속 검 1개, 공격 피해 10·속도 1.6, 부서지지 않음, 검 증강 적용. */
+	@GameTest
+	public void excaliburGranted(GameTestHelper helper) {
+		ServerPlayer player = start(helper);
+		AugmentService.giveAugment(player, id("excalibur"), 1);
+		ItemStack sword = player.getInventory().getNonEquipmentItems().stream().filter(s -> s.is(ModItems.EXCALIBUR)).findFirst()
+				.orElse(ItemStack.EMPTY);
+		check(helper, !sword.isEmpty() && com.mayhem.item.BoundItems.isBound(sword), "bound Excalibur granted");
+		check(helper, !sword.isDamageableItem(), "no durability");
+		check(helper, sword.is(net.minecraft.tags.ItemTags.SWORDS) && ModItems.isBlade(sword), "counts as a sword");
+		double[] damage = {1};
+		double[] speed = {4};
+		sword.forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (attribute, modifier) -> {
+			if (attribute.is(Attributes.ATTACK_DAMAGE)) {
+				damage[0] += modifier.amount();
+			} else if (attribute.is(Attributes.ATTACK_SPEED)) {
+				speed[0] += modifier.amount();
+			}
+		});
+		check(helper, Math.abs(damage[0] - 10) < 1e-6 && Math.abs(speed[0] - 1.6) < 1e-6,
+				"damage 10, speed 1.6: " + damage[0] + " / " + speed[0]);
+		AugmentService.clear(player);
+		helper.succeed();
+	}
+
+	/** 강철 장비는 다이아 장비가 속한 아이템 태그(바닐라·모드)에 모두 들어가야 한다: 검 증강·마법 부여·도구 증강·원시인 금지. */
+	@GameTest
+	public void steelGearSharesDiamondTags(GameTestHelper helper) {
+		var items = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+		for (String gear : java.util.List.of("sword", "pickaxe", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots")) {
+			ItemStack steel = new ItemStack(items.getValue(id("steel_" + gear)));
+			var diamond = items.getValue(Identifier.withDefaultNamespace("diamond_" + gear));
+			check(helper, !steel.isEmpty(), "steel_" + gear + " exists");
+			var missing = items.wrapAsHolder(diamond).tags()
+					.filter(tag -> !tag.location().getNamespace().equals("c") && !steel.is(tag))
+					.map(tag -> tag.location().toString()).toList();
+			check(helper, missing.isEmpty(), "steel_" + gear + " lacks " + missing);
+		}
+		var sharpness = helper.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+				.getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS);
+		check(helper, sharpness.value().canEnchant(new ItemStack(ModItems.STEEL_SWORD)), "steel sword takes Sharpness");
+		helper.succeed();
+	}
+
 	private static ServerPlayer start(GameTestHelper helper) {
 		GameState state = GameState.get(helper.getLevel().getServer());
 		state.reset();

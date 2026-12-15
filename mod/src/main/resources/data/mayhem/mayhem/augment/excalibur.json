@@ -1,0 +1,10 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "swordsman"
+  ],
+  "icon": "mayhem:excalibur",
+  "effects": [
+    { "type": "grant_item", "item": "mayhem:excalibur", "components": { "mayhem:bound": {} } }
+  ]
+}

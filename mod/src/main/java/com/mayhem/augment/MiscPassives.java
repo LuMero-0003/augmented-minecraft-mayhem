@@ -1,6 +1,7 @@
 package com.mayhem.augment;
 
 import com.mayhem.Mayhem;
+import com.mayhem.combat.Survivor;
 import com.mayhem.game.GameState;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -27,6 +28,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -44,7 +47,8 @@ import net.minecraft.world.phys.Vec3;
  * <ul>
  * <li>보험(게임 표식 {@code insurance}): 다음 사망 1번 인벤토리 전체 유지 / 차원 주머니 {@code mayhem:keep_hotbar}: 사망 시 단축바 유지.
  * 사망 직전(PlayerDeathBoundMixin) 같은 칸 번호로 첨부 {@code mayhem:kept_slots}에 빼 두고 부활·접속 시 그 칸에 돌려준다.</li>
- * <li>되감기 사망(표식 {@code rewind_death}): 사망 1번, 죽은 자리에서 부활</li>
+ * <li>역행(표식 {@code rewind_death}): 죽을 피해 1번을 막고 그 자리에서 최대 체력 50%로 일어난다(사망 처리 없음).
+ * 다른 죽음 방지가 모두 실패했을 때만 쓴다(Survivor가 마지막 순서로 등록).</li>
  * <li>대기만성 {@code mayhem:late_bloomer}(레벨당 최대 체력): 얻은 뒤 오른 증강 레벨 × 값, 최대 {@link #LATE_BLOOMER_MAX}</li>
  * <li>캠핑의 달인 {@code mayhem:camp_spawn}: 빈손으로 불 붙은 모닥불 우클릭 = 스폰 지점</li>
  * <li>식목일 {@code mayhem:arbor_day}: 땅 위 원목을 캐면 맞는 묘목을 심고, 원목에서 확률(값)로 사과</li>
@@ -65,9 +69,11 @@ public final class MiscPassives {
 
 	public static final AttachmentType<List<Kept>> KEPT = AttachmentRegistry.<List<Kept>>builder()
 			.persistent(Kept.CODEC.listOf()).copyOnDeath().initializer(List::of).buildAndRegister(Mayhem.id("kept_slots"));
-	/** 되감기 사망: 부활할 자리 */
-	public static final AttachmentType<GlobalPos> REWIND_POS = AttachmentRegistry.<GlobalPos>builder()
-			.persistent(GlobalPos.CODEC).copyOnDeath().buildAndRegister(Mayhem.id("rewind_death_pos"));
+	/** 역행: 회복량(최대 체력 비율)·직후 무적 tick */
+	public static final float REWIND_HEALTH = 0.5F;
+	public static final int REWIND_INVULNERABLE_TICKS = 20;
+	/** 역행 보유자가 마지막으로 땅에 서 있던 자리(메모리). 공허에서 일어날 때만 쓴다. */
+	private static final java.util.Map<java.util.UUID, GlobalPos> LAST_GROUND = new java.util.HashMap<>();
 
 	private MiscPassives() {
 	}
@@ -75,14 +81,9 @@ public final class MiscPassives {
 	public static void register() {
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
 			restore(newPlayer);
-			rewindRespawn(newPlayer);
 		});
 		ServerPlayerEvents.JOIN.register(MiscPassives::restore);
-		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
-			if (entity instanceof ServerPlayer player) {
-				onDeath(player);
-			}
-		});
+		ServerPlayerEvents.LEAVE.register(player -> LAST_GROUND.remove(player.getUUID()));
 		// 독 바른 칼날 {@code mayhem:backstab_poison}(초): 뒤치기 근접이면 독 II
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, base, taken, blocked) -> {
 			if (taken > 0 && source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
@@ -175,35 +176,51 @@ public final class MiscPassives {
 	/** 새 게임 초기화(PlayerReset) */
 	public static void clear(ServerPlayer player) {
 		player.setAttached(KEPT, List.of());
-		player.removeAttached(REWIND_POS);
+		LAST_GROUND.remove(player.getUUID());
 	}
 
-	/** 사망 시(ALLOW_DEATH 뒤): 되감기 사망 횟수가 있으면 자리를 기억한다 */
-	public static void onDeath(ServerPlayer player) {
-		if (AugmentMarks.get(player, "rewind_death", 0) > 0) {
-			AugmentMarks.add(player, "rewind_death", -1);
-			player.setAttached(REWIND_POS, GlobalPos.of(player.level().dimension(), player.blockPosition()));
+	/**
+	 * 역행: 횟수가 남아 있으면 1번 쓰고 죽음을 막는다. /kill은 막지 않고, 공허에서는 마지막으로 서 있던 땅으로 돌아간다
+	 * (그런 자리가 없으면 쓰지 않는다).
+	 *
+	 * @return 죽음을 막았으면 true
+	 */
+	public static boolean rewindDeath(ServerPlayer player, DamageSource source) {
+		if (source.is(DamageTypes.GENERIC_KILL) || !GameState.get(player.level().getServer()).isPlaying()
+				|| AugmentMarks.get(player, "rewind_death", 0) <= 0) {
+			return false;
 		}
-	}
-
-	private static void rewindRespawn(ServerPlayer player) {
-		GlobalPos pos = player.getAttached(REWIND_POS);
-		if (pos == null) {
-			return;
+		ServerLevel level = player.level();
+		if (source.is(DamageTypes.FELL_OUT_OF_WORLD)) {
+			GlobalPos ground = LAST_GROUND.get(player.getUUID());
+			if (ground == null || !ground.dimension().equals(level.dimension())) {
+				return false;
+			}
+			BlockPos at = ground.pos();
+			player.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), player.getYRot(),
+					player.getXRot(), true);
 		}
-		player.removeAttached(REWIND_POS);
-		ServerLevel level = player.level().getServer().getLevel(pos.dimension());
-		if (level == null) {
-			return;
-		}
-		BlockPos at = pos.pos();
-		if (at.getY() < level.getMinY()) {
-			at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at);
-		}
-		player.teleportTo(level, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), player.getYRot(), player.getXRot(),
-				true);
-		player.sendSystemMessage(Component.translatable("mayhem.rewind_death.used"));
+		AugmentMarks.add(player, "rewind_death", -1);
+		player.setHealth(Math.max(1, player.getMaxHealth() * REWIND_HEALTH));
+		player.clearFire();
+		player.resetFallDistance();
+		Survivor.invulnerable(player, REWIND_INVULNERABLE_TICKS);
+		// 부활로 친다: 부활 보너스·불굴 4단계
+		SimplePassives.respawnBonus(player);
+		BuffTimers.mark(player, "respawn");
 		level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.8, 0.4, 0.05);
+		com.mayhem.fx.SkillFx.spawn(level, player.position(), "rewind", 1.6F, 16, null);
+		com.mayhem.skill.Skills.sound(player, com.mayhem.skill.ModSounds.SKILL_REWIND, 1F);
+		com.mayhem.skill.Skills.cue(player, "teleport", 12);
+		player.sendSystemMessage(Component.translatable("mayhem.rewind_death.used"));
+		return true;
+	}
+
+	/** 역행 횟수가 있는 플레이어가 땅에 서 있으면 자리를 기억한다(1초마다). */
+	public static void rememberGround(ServerPlayer player) {
+		if (player.onGround() && AugmentMarks.get(player, "rewind_death", 0) > 0) {
+			LAST_GROUND.put(player.getUUID(), GlobalPos.of(player.level().dimension(), player.blockPosition()));
+		}
 	}
 
 	// ---- 주기 ----
@@ -216,6 +233,7 @@ public final class MiscPassives {
 		boolean interest = state.isPlaying() && state.elapsedTicks() > 0 && state.elapsedTicks() / INTEREST_TICKS
 				!= (state.elapsedTicks() - 20) / INTEREST_TICKS;
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			rememberGround(player);
 			lateBloomer(player);
 			double rate = ModAttributes.value(player, ModAttributes.FRAGMENT_INTEREST);
 			if (interest && rate > 0) {

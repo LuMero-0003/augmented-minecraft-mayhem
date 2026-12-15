@@ -1,5 +1,8 @@
 {
   "tier": "gold",
+  "tags": [
+    "survivor"
+  ],
   "icon": "mayhem:augment_icon/rewind_death",
   "effects": [
     {

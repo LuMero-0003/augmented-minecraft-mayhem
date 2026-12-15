@@ -131,6 +131,15 @@ public final class ModItems {
 			new Item.Properties().fireResistant());
 	public static final Item STEEL_DAGGER = dagger("steel_dagger", STEEL_TOOL, new Item.Properties());
 
+	/**
+	 * 엑스칼리버(2026-12-15): 공격 피해 10(1 + 5 + 네더라이트 4)·공격 속도 1.6, 부서지지 않음. 모습은 Blender 메시를 그대로
+	 * 그린다(클라이언트 item/ExcaliburRenderer, 원본 design/models/excalibur).
+	 */
+	public static final Item EXCALIBUR = register("excalibur", new Item.Properties()
+			.sword(net.minecraft.world.item.ToolMaterial.NETHERITE, 5.0F, -2.4F).fireResistant()
+			.component(net.minecraft.core.component.DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE)
+			.rarity(net.minecraft.world.item.Rarity.EPIC), Item::new);
+
 	/** 검 또는 단검(쌍검·공중 베기·회전 베기 판정) */
 	public static boolean isBlade(net.minecraft.world.item.ItemStack stack) {
 		return stack.is(net.minecraft.tags.ItemTags.SWORDS) || stack.is(DAGGERS);

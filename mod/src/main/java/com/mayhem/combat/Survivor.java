@@ -61,6 +61,9 @@ public final class Survivor {
 
 	public static void register() {
 		ServerLivingEntityEvents.ALLOW_DEATH.register(Survivor::allowDeath);
+		// 역행(게임당 1번)은 재사용되는 죽음 방지가 모두 실패한 뒤에만 쓴다
+		ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> !(entity instanceof ServerPlayer player)
+				|| !com.mayhem.augment.MiscPassives.rewindDeath(player, source));
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !isInvulnerable(entity, source));
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> BuffTimers.mark(newPlayer, "respawn"));
 		ServerTickEvents.END_SERVER_TICK.register(Survivor::tick);

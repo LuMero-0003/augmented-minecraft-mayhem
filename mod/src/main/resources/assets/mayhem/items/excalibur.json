@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "mayhem:item/excalibur",
+    "model": {
+      "type": "mayhem:excalibur"
+    }
+  }
+}

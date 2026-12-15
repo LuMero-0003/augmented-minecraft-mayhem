@@ -17,6 +17,9 @@
     "mayhem:iron_dagger",
     "mayhem:diamond_dagger",
     "mayhem:netherite_dagger",
-    "mayhem:steel_dagger"
+    "mayhem:steel_dagger",
+    "mayhem:steel_sword",
+    "mayhem:steel_axe",
+    "mayhem:excalibur"
   ]
 }

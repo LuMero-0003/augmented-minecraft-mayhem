@@ -32,6 +32,7 @@ public class MayhemClient implements ClientModInitializer {
 		Mayhem.LOGGER.info("[{}] client init", Mayhem.MOD_ID);
 		ClientSettings.load();
 		AugmentKeys.init();
+		com.mayhem.client.item.ExcaliburRenderer.register();
 		com.mayhem.client.forge.ForgeScrollClient.init();
 		com.mayhem.client.combat.CombatClient.init();
 		// 접속 시 버전 확인: 서버가 묻으면 자기 버전을 답한다(판정은 서버)
