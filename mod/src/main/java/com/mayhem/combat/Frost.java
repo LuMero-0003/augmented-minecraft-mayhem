@@ -148,11 +148,20 @@ public final class Frost {
 
 	/** 대상에게 빙결 I을 power초 */
 	public static boolean freezeSkill(Skill.Context c) {
+		return freezeSkill(c, 0);
+	}
+
+	/** 대상에게 빙결 II를 power초(서리 갑옷) */
+	public static boolean deepFreeze(Skill.Context c) {
+		return freezeSkill(c, 1);
+	}
+
+	private static boolean freezeSkill(Skill.Context c, int amplifier) {
 		LivingEntity target = c.target();
 		if (target == null || !target.isAlive()) {
 			return false;
 		}
-		boolean frozen = freeze(target, Math.round(20 * c.power()), 0, c.player());
+		boolean frozen = freeze(target, Math.round(20 * c.power()), amplifier, c.player());
 		if (frozen && target.level() instanceof ServerLevel level) {
 			// 얼음 조각이 튀는 발동 연출(서리 갑옷·냉기 적중 공통)
 			Vec3 at = target.getBoundingBox().getCenter();

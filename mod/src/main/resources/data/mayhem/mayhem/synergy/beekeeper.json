@@ -1,0 +1,14 @@
+{
+  "levels": [
+    {
+      "count": 2,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:honey_supply",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

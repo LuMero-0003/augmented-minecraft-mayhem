@@ -108,6 +108,8 @@ public final class ModAttributes {
 	public static final Holder<Attribute> HEAL_GIVEN = server("heal_given", 5);
 	public static final Holder<Attribute> HEAL_ABSORB = server("heal_absorb", 20);
 	public static final Holder<Attribute> UNDEAD_DAMAGE = server("undead_damage", 10);
+	/** 퇴마사(배틀로얄): 언데드 종족 증강을 가진 플레이어에게 주는 피해 + */
+	public static final Holder<Attribute> UNDEAD_RACE_DAMAGE = server("undead_race_damage", 10);
 	public static final Holder<Attribute> DIVINE_WILL = server("divine_will", 1);
 	public static final Holder<Attribute> HOLY_WATER = server("holy_water", 1);
 	// 사냥꾼(combat/Hunter)
@@ -162,6 +164,8 @@ public final class ModAttributes {
 	public static final Holder<Attribute> FIRST_STRIKE = server("first_strike", 10);
 	public static final Holder<Attribute> SHIELD_COUNTER = server("shield_counter", 40);
 	public static final Holder<Attribute> XP_BONUS = server("xp_bonus", 10);
+	/** 경험 증폭: 게임 플레이로 얻는 증강 경험치 + (AugmentService.earnXp) */
+	public static final Holder<Attribute> AUGMENT_XP_BONUS = server("augment_xp_bonus", 10);
 	public static final Holder<Attribute> ANTIDOTE = server("antidote", 1);
 	public static final Holder<Attribute> AERIAL_SHOT = server("aerial_shot", 10);
 	public static final Holder<Attribute> QUICK_RECOVERY = server("quick_recovery", 60);
@@ -229,6 +233,8 @@ public final class ModAttributes {
 	public static final Holder<Attribute> GOLDEN_APPLE_BOOST = server("golden_apple_boost", 1);
 	public static final Holder<Attribute> HONEY_CURE = server("honey_cure", 1);
 	public static final Holder<Attribute> STEW_SAFE = server("stew_safe", 1);
+	/** 양봉업자: 1분마다 꿀병 이 수만큼(augment/MiscPassives) */
+	public static final Holder<Attribute> HONEY_SUPPLY = server("honey_supply", 16);
 	public static final Holder<Attribute> BANQUET = server("banquet", 1);
 	// 불굴(combat/Survivor)
 	public static final Holder<Attribute> DEATH_GUARD = server("death_guard", 1);

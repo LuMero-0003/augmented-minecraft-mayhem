@@ -84,6 +84,13 @@ public final class Races {
 		return definition.tags().contains("race") && !ModAttributes.drawback(player) ? RACE_BOOST : 1;
 	}
 
+	/** 언데드로 치는 종족 증강(퇴마사 배틀로얄 추가 효과) */
+	private static final java.util.Set<Identifier> UNDEAD_RACES = java.util.Set.of(Mayhem.id("vampire"));
+
+	public static boolean undead(ServerPlayer player) {
+		return UNDEAD_RACES.stream().anyMatch(id -> AugmentService.data(player).stacks(id) > 0);
+	}
+
 	/** MobTargetMixin: true면 이 몹은 대상을 잡지 않는다 */
 	public static boolean peaceful(Mob mob, LivingEntity target) {
 		if (!(target instanceof ServerPlayer player) || ModAttributes.value(player, ModAttributes.RACE_PEACE) <= 0) {

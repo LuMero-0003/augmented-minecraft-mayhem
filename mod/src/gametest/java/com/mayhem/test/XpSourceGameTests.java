@@ -181,10 +181,17 @@ public class XpSourceGameTests {
 		check(helper, done(server, player, ModAdvancements.CHEAT_PENALTY), "cheat penalty advancement");
 		AugmentService.clear(player);
 		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "no finished synergy yet");
-		giveTag(server, player, "cryomancer", 3);
-		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "3 of 4 is not the last stage");
 		giveTag(server, player, "cryomancer", 4);
+		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "a 4-stage synergy does not count");
+		AugmentService.clear(player);
+		giveTag(server, player, "guardian", 6);
+		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "guardian's 6th stage is battle royale only");
+		AugmentService.clear(player);
+		giveTag(server, player, "weak_point", 5);
+		check(helper, !done(server, player, ModAdvancements.SYNERGY_MASTER), "5 of 6 is not the last stage");
+		giveTag(server, player, "weak_point", 6);
 		check(helper, done(server, player, ModAdvancements.SYNERGY_MASTER), "last stage advancement");
+		AugmentService.clear(player);
 		check(helper, !done(server, player, ModAdvancements.SYNERGY_BURST), "not 5 synergies yet");
 		for (String tag : new String[] {"tamer", "thunder", "archer", "fisher", "miner"}) {
 			giveTag(server, player, tag, 2);

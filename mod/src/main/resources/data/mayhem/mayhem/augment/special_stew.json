@@ -9,6 +9,30 @@
       "type": "attribute",
       "attribute": "mayhem:stew_safe",
       "amount": 1
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:suspicious_stew",
+      "components": {
+        "minecraft:suspicious_stew_effects": [
+          {
+            "id": "minecraft:regeneration",
+            "duration": 160
+          }
+        ]
+      }
+    },
+    {
+      "type": "grant_item",
+      "item": "minecraft:suspicious_stew",
+      "components": {
+        "minecraft:suspicious_stew_effects": [
+          {
+            "id": "minecraft:saturation",
+            "duration": 7
+          }
+        ]
+      }
     }
   ]
 }

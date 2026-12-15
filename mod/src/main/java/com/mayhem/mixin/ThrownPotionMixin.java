@@ -24,6 +24,7 @@ public abstract class ThrownPotionMixin {
 		AbstractThrownPotion self = (AbstractThrownPotion) (Object) this;
 		if (!self.level().isClientSide()) {
 			mayhem$previous = Alchemy.push(self.getOwner() instanceof LivingEntity owner ? owner : null);
+			Alchemy.thrown(new java.util.HashSet<>());
 		}
 	}
 
@@ -31,6 +32,7 @@ public abstract class ThrownPotionMixin {
 	private void mayhem$hitEnd(HitResult hit, CallbackInfo ci) {
 		if (!((AbstractThrownPotion) (Object) this).level().isClientSide()) {
 			Alchemy.pop(mayhem$previous);
+			Alchemy.thrown(null);
 			mayhem$previous = null;
 		}
 	}

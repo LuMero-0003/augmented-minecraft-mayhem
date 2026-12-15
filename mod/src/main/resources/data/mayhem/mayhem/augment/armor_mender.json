@@ -8,7 +8,7 @@
     {
       "type": "attribute",
       "attribute": "mayhem:durability_saving",
-      "amount": 0.3
+      "amount": 0.4
     }
   ]
 }

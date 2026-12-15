@@ -8,7 +8,7 @@
     {
       "type": "trigger",
       "event": "hurt",
-      "skill": "freeze",
+      "skill": "deep_freeze",
       "power": 2
     }
   ]

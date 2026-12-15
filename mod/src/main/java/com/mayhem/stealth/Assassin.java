@@ -51,7 +51,7 @@ public final class Assassin {
 	public static final Holder<Attribute> ARMOR_PIERCE = attribute("armor_pierce", 30);
 	public static final Holder<Attribute> SNEAK_VANISH = attribute("sneak_vanish", 1);
 
-	public static final int SNEAK_VANISH_TICKS = 50;
+	public static final int SNEAK_VANISH_TICKS = 40;
 	public static final int VANISH_TICKS = 60;
 	public static final double SHADOW_STEP_RANGE = 16;
 

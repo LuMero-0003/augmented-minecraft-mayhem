@@ -30,7 +30,7 @@
 			"com.mayhem.test.WildRaceGameTests",
 			"com.mayhem.test.XpSourceGameTests",
 			"com.mayhem.test.PlaytestFixGameTests",
-			"com.mayhem.test.CombatSystemsGameTests",
+			"com.mayhem.test.CombatSystemsGameTests", "com.mayhem.test.BalanceGameTests",
 			"com.mayhem.test.EditorFixGameTests",
 			"com.mayhem.test.BrOverhaulGameTests"
 		]

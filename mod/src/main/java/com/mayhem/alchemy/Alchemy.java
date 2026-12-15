@@ -95,8 +95,34 @@ public final class Alchemy {
 		SOURCE.set(previous);
 	}
 
+	/** 지금 효과를 주는 것이 던진 물약(투척·잔류 구름)이면 그 물약이 이미 회복시킨 대상, 아니면 null(성수) */
+	private static final ThreadLocal<java.util.Set<java.util.UUID>> THROWN = new ThreadLocal<>();
+
+	public static void thrown(java.util.@Nullable Set<java.util.UUID> healed) {
+		THROWN.set(healed);
+	}
+
+	/** 성수: 던진 물약이 아군에게 닿으면 회복시킨다. @return 성수가 적용되는 대상이면 true */
+	private static boolean holyWater(LivingEntity target) {
+		ServerPlayer user = SOURCE.get();
+		java.util.Set<java.util.UUID> healed = THROWN.get();
+		return user != null && healed != null && com.mayhem.combat.Cleric.holyWater(user, target, healed);
+	}
+
+	/** 던진 물약의 즉시 효과(즉시 피해·치유)를 줄지: 성수의 아군에게 해가 되면 false. 언데드는 피해·치유가 뒤바뀐다. */
+	public static boolean allowInstant(LivingEntity target, net.minecraft.world.effect.MobEffect effect) {
+		if (!holyWater(target)) {
+			return true;
+		}
+		boolean harmful = effect.getCategory() == MobEffectCategory.HARMFUL;
+		return harmful == target.isInvertedHealAndHarm();
+	}
+
 	/** 효과를 받기 전: 자기 물약의 해로운 효과면 false(막음). */
 	public static boolean allow(LivingEntity target, MobEffectInstance effect) {
+		if (holyWater(target) && effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) {
+			return false;
+		}
 		ServerPlayer user = SOURCE.get();
 		return user == null || target != user || effect.getEffect().value().getCategory() != MobEffectCategory.HARMFUL
 				|| user.getAttributeValue(SELF_IMMUNE) <= 0;

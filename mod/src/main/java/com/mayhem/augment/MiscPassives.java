@@ -47,7 +47,7 @@ import net.minecraft.world.phys.Vec3;
  * <ul>
  * <li>보험(게임 표식 {@code insurance}): 다음 사망 1번 인벤토리 전체 유지 / 차원 주머니 {@code mayhem:keep_hotbar}: 사망 시 단축바 유지.
  * 사망 직전(PlayerDeathBoundMixin) 같은 칸 번호로 첨부 {@code mayhem:kept_slots}에 빼 두고 부활·접속 시 그 칸에 돌려준다.</li>
- * <li>역행(표식 {@code rewind_death}): 죽을 피해 1번을 막고 그 자리에서 최대 체력 50%로 일어난다(사망 처리 없음).
+ * <li>역행(표식 {@code rewind_death}): 죽을 피해 1번을 막고 {@link #REWIND_DELAY_TICKS} 동안 그 자리에 관전 모드로 묶였다가 최대 체력 50%로 일어난다(사망 처리 없음).
  * 다른 죽음 방지가 모두 실패했을 때만 쓴다(Survivor가 마지막 순서로 등록).</li>
  * <li>대기만성 {@code mayhem:late_bloomer}(레벨당 최대 체력): 얻은 뒤 오른 증강 레벨 × 값, 최대 {@link #LATE_BLOOMER_MAX}</li>
  * <li>캠핑의 달인 {@code mayhem:camp_spawn}: 빈손으로 불 붙은 모닥불 우클릭 = 스폰 지점</li>
@@ -72,6 +72,10 @@ public final class MiscPassives {
 	/** 역행: 회복량(최대 체력 비율)·직후 무적 tick */
 	public static final float REWIND_HEALTH = 0.5F;
 	public static final int REWIND_INVULNERABLE_TICKS = 20;
+	/** 역행: 쓰러진 뒤 일어나기까지 */
+	public static final int REWIND_DELAY_TICKS = 60;
+	/** 양봉업자: 꿀병 지급 간격 */
+	public static final int HONEY_TICKS = 1200;
 	/** 역행 보유자가 마지막으로 땅에 서 있던 자리(메모리). 공허에서 일어날 때만 쓴다. */
 	private static final java.util.Map<java.util.UUID, GlobalPos> LAST_GROUND = new java.util.HashMap<>();
 
@@ -204,6 +208,15 @@ public final class MiscPassives {
 		player.setHealth(Math.max(1, player.getMaxHealth() * REWIND_HEALTH));
 		player.clearFire();
 		player.resetFallDistance();
+		level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.4, 0.8, 0.4, 0.05);
+		player.sendSystemMessage(Component.translatable("mayhem.rewind_death.waiting"), true);
+		com.mayhem.combat.SpectatorHold.start(player, player.position(), REWIND_DELAY_TICKS, MiscPassives::rise);
+		return true;
+	}
+
+	/** 역행으로 일어나는 순간 */
+	private static void rise(ServerPlayer player) {
+		ServerLevel level = player.level();
 		Survivor.invulnerable(player, REWIND_INVULNERABLE_TICKS);
 		// 부활로 친다: 부활 보너스·불굴 4단계
 		SimplePassives.respawnBonus(player);
@@ -213,7 +226,6 @@ public final class MiscPassives {
 		com.mayhem.skill.Skills.sound(player, com.mayhem.skill.ModSounds.SKILL_REWIND, 1F);
 		com.mayhem.skill.Skills.cue(player, "teleport", 12);
 		player.sendSystemMessage(Component.translatable("mayhem.rewind_death.used"));
-		return true;
 	}
 
 	/** 역행 횟수가 있는 플레이어가 땅에 서 있으면 자리를 기억한다(1초마다). */
@@ -232,7 +244,12 @@ public final class MiscPassives {
 		GameState state = GameState.get(server);
 		boolean interest = state.isPlaying() && state.elapsedTicks() > 0 && state.elapsedTicks() / INTEREST_TICKS
 				!= (state.elapsedTicks() - 20) / INTEREST_TICKS;
+		boolean honey = state.isPlaying() && state.elapsedTicks() > 0 && state.elapsedTicks() / HONEY_TICKS
+				!= (state.elapsedTicks() - 20) / HONEY_TICKS;
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			if (honey) {
+				honeySupply(player);
+			}
 			rememberGround(player);
 			lateBloomer(player);
 			double rate = ModAttributes.value(player, ModAttributes.FRAGMENT_INTEREST);
@@ -243,6 +260,17 @@ public final class MiscPassives {
 					player.sendSystemMessage(Component.translatable("mayhem.interest.paid", gain), true);
 				}
 			}
+		}
+	}
+
+	/** 양봉업자: 꿀병 지급. 들어갈 칸이 없으면 그 회차는 건너뛴다(대기열에 계속 쌓이지 않게). */
+	public static void honeySupply(ServerPlayer player) {
+		int count = (int) Math.round(ModAttributes.value(player, ModAttributes.HONEY_SUPPLY));
+		ItemStack honey = new ItemStack(Items.HONEY_BOTTLE, Math.max(1, count));
+		Inventory inventory = player.getInventory();
+		if (count > 0 && player.isAlive() && !player.isSpectator()
+				&& (inventory.getSlotWithRemainingSpace(honey) >= 0 || inventory.getFreeSlot() >= 0)) {
+			ItemGrants.give(player, honey);
 		}
 	}
 

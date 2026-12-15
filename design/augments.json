@@ -499,7 +499,7 @@
         {
           "count": 3,
           "battleRoyale": false,
-          "effect": "소환수 부활 대기시간 60초 감소"
+          "effect": "소환수 부활 대기시간 30초 감소"
         }
       ],
       "note": ""
@@ -886,6 +886,18 @@
         }
       ],
       "note": "Claude 추천 초안(2026-12-13), 수치 임시"
+    },
+    {
+      "id": "beekeeper",
+      "name": "양봉업자",
+      "levels": [
+        {
+          "count": 2,
+          "battleRoyale": false,
+          "effect": "1분 마다 꿀 병 하나를 획득합니다."
+        }
+      ],
+      "note": ""
     }
   ],
   "augments": [
@@ -1137,7 +1149,8 @@
       ],
       "battleRoyale": false,
       "description": "전리품 상자 행운 +0.5\n전리품 상자 증강 경험치 +50%",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "blood_rage",
@@ -1666,7 +1679,7 @@
       "id": "shadow_cloak",
       "name": "은신",
       "tier": "gold",
-      "description": "2.5초 동안 웅크리고 있으면 완전 투명화 상태가 됩니다.",
+      "description": "2초 동안 웅크리고 있으면 완전 투명화 상태가 됩니다.",
       "synergies": [
         "assassin"
       ],
@@ -1820,7 +1833,8 @@
         "wild"
       ],
       "battleRoyale": false,
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "swimmer",
@@ -2174,7 +2188,8 @@
         "tamer"
       ],
       "battleRoyale": false,
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "no_augment",
@@ -2249,7 +2264,8 @@
       "name": "꿀벌 군주",
       "tier": "iron",
       "synergies": [
-        "summoner"
+        "summoner",
+        "beekeeper"
       ],
       "battleRoyale": false,
       "description": "[액티브] 꿀벌 3마리를 소환합니다. 꿀벌은 주변의 적을 공격합니다. 쿨다운 30초\n10초가 지나면 소환됐던 꿀벌이 모두 소환 해제됩니다.",
@@ -2404,7 +2420,7 @@
         "cryomancer"
       ],
       "battleRoyale": false,
-      "description": "나를 공격한 대상에게 2초 동안 빙결을 부여합니다.",
+      "description": "나를 공격한 대상에게 2초 동안 빙결 II를 부여합니다.",
       "battleRoyaleExtra": ""
     },
     {
@@ -2577,7 +2593,7 @@
         "alchemist"
       ],
       "battleRoyale": false,
-      "description": "내가 던진 물약은 아군에게 회복 효과로 적용됩니다.",
+      "description": "내가 던진 물약이 아군에게 3의 체력을 회복시킵니다.\n내가 던진 물약의 디버프 효과가 아군에게 적용되지 않습니다.",
       "battleRoyaleExtra": ""
     },
     {
@@ -2589,7 +2605,7 @@
       ],
       "battleRoyale": false,
       "description": "언데드에게 주는 피해 +30%",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "(언데드 종류의 종족 증강을 획득한 플레이어에게 피해 +15% 적용)"
     },
     {
       "id": "divine_shield",
@@ -2611,7 +2627,8 @@
       ],
       "battleRoyale": false,
       "description": "동물 처치 시 가죽과 고기를 2배로 얻습니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "tracker_eye",
@@ -2714,7 +2731,8 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "사용하면 스폰 지점으로 귀환하는 1회용 주문서 3장을 획득합니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "late_bloomer",
@@ -2722,8 +2740,9 @@
       "tier": "gold",
       "synergies": [],
       "battleRoyale": false,
-      "description": "증강 레벨이 오를 때마다 최대 체력 +0.5 (최대 +10)",
-      "battleRoyaleExtra": ""
+      "description": "지금부터 증강 레벨이 오를 때마다 최대 체력 +0.5 (최대 +10)",
+      "battleRoyaleExtra": "",
+      "note": "증강 레벨 3 이하에서만 등장하며, 등장 확률이 다른 증강에 비해 아주 약간 높게 보정"
     },
     {
       "id": "beginners_luck",
@@ -2731,7 +2750,7 @@
       "tier": "gold",
       "synergies": [],
       "battleRoyale": false,
-      "description": "게임 시작 10분 안에 획득하면 증강 선택권 +2, 그 뒤에는 +1",
+      "description": "증강 선택권 +2\n(게임 시작 10분 안에만 등장)",
       "battleRoyaleExtra": ""
     },
     {
@@ -2742,7 +2761,7 @@
         "survivor"
       ],
       "battleRoyale": false,
-      "description": "사망 시 1번, 사망하지 않고 사망 직전 위치에서 50%의 체력을 회복한 채 부활합니다.",
+      "description": "사망 시 1번, 사망으로 판정되지 않고 약 3초 후 사망 직전 위치에서 50%의 체력을 회복한 채 부활합니다.",
       "battleRoyaleExtra": ""
     },
     {
@@ -2773,7 +2792,8 @@
         "crusher"
       ],
       "battleRoyale": false,
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "note": "착지 폭발이 블럭도 파괴 (6칸 이상 떨어진 착지만, 피해·밀쳐냄은 그대로)"
     },
     {
       "id": "sturdy_stance",
@@ -2830,7 +2850,8 @@
       ],
       "battleRoyale": false,
       "description": "소모되지 않는 횃불을 얻습니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "emergency_rations",
@@ -2995,7 +3016,8 @@
       "synergies": [],
       "battleRoyale": false,
       "description": "광산 수레·보트 속도 +30%",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "meat_lover",
@@ -3058,7 +3080,7 @@
         "blacksmith"
       ],
       "battleRoyale": false,
-      "description": "장비 내구도 소모 -30%",
+      "description": "내구도 소모 -40%",
       "battleRoyaleExtra": ""
     },
     {
@@ -3096,10 +3118,11 @@
       "name": "경험 증폭",
       "tier": "gold",
       "synergies": [
-        "enchanter"
+        "enchanter",
+        "mystic"
       ],
       "battleRoyale": false,
-      "description": "바닐라 경험치 구슬 획득량 +25%",
+      "description": "바닐라 경험치 구슬 획득량 +50%, 증강 경험치 획득량 +25%",
       "battleRoyaleExtra": ""
     },
     {
@@ -3157,7 +3180,8 @@
       ],
       "battleRoyale": false,
       "description": "어두운 곳에서 자신 주변이 밝아집니다.",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "survivalOnly": true
     },
     {
       "id": "aerial_shot",
@@ -3633,7 +3657,8 @@
       "name": "꿀단지",
       "tier": "iron",
       "synergies": [
-        "gourmet"
+        "gourmet",
+        "beekeeper"
       ],
       "battleRoyale": false,
       "description": "꿀병을 마시면 해로운 효과를 모두 지우고 재생 I를 5초 동안 얻습니다.",
@@ -3648,7 +3673,7 @@
         "gourmet"
       ],
       "battleRoyale": false,
-      "description": "수상한 스튜가 이로운 효과만 줍니다.",
+      "description": "수상한 스튜 2개 획득, 수상한 스튜가 이로운 효과만 줍니다.",
       "battleRoyaleExtra": "",
       "note": "Claude 추천 초안(2026-12-13), 수치 임시"
     },
@@ -3770,7 +3795,7 @@
         "summoner"
       ],
       "battleRoyale": false,
-      "description": "박쥐 소환수 2마리가 주변을 날며 근처 적을 발광시킵니다.",
+      "description": "박쥐 소환수 2마리가 주변을 날며 근처 적을 발광시킵니다.\n\n박쥐는 사망 시 60초 후 부활합니다.",
       "battleRoyaleExtra": "",
       "note": "Claude 추천 초안(2026-12-13), 수치 임시"
     },
@@ -3782,7 +3807,7 @@
         "summoner"
       ],
       "battleRoyale": false,
-      "description": "벡스 소환수 2마리가 곁을 따라다니며 적을 공격합니다.",
+      "description": "벡스 소환수 2마리가 곁을 따라다니며 적을 공격합니다.\n\n벡스는 사망 시 60초 후 부활합니다.",
       "battleRoyaleExtra": "",
       "note": "Claude 추천 초안(2026-12-13), 수치 임시"
     },
@@ -3844,7 +3869,8 @@
       "battleRoyale": false,
       "description": "[액티브] 미끼를 던지고, 10초 동안 주변 몹이 그 자리로 모입니다. (쿨다운 30초)",
       "battleRoyaleExtra": "",
-      "note": "Claude 추천 초안(2026-12-13), 수치 임시"
+      "note": "Claude 추천 초안(2026-12-13), 수치 임시",
+      "survivalOnly": true
     },
     {
       "id": "trophy_hunt",
@@ -3893,7 +3919,7 @@
         "gambler"
       ],
       "battleRoyale": false,
-      "description": "리롤권을 쓸 때 10% 확률로 돌려받습니다.",
+      "description": "리롤권을 쓸 때 20% 확률로 돌려받습니다.",
       "battleRoyaleExtra": "",
       "note": "Claude 추천 초안(2026-12-13), 수치 임시"
     },
@@ -4050,7 +4076,7 @@
     },
     {
       "id": "zone_walker",
-      "name": "자기장 산책자",
+      "name": "존버",
       "tier": "gold",
       "synergies": [
         "wanderer"
@@ -19510,11 +19536,567 @@
         "note": "모드 추가 검 아이템. 공격피해 10에 내구도 없음, 공격속도 1.6. GPT-6.3 Astra를 Ultra로 해서 블렌더로 로우폴리 모델링 요청해서 제작해줘. 뜬금없이 3d 모델링된게 등장하는거야."
       },
       "applied": true
+    },
+    {
+      "seq": 713,
+      "time": "2026-12-15T18:33:57",
+      "action": "edit",
+      "kind": "augment",
+      "id": "miners_lamp",
+      "name": "광부의 등불",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 714,
+      "time": "2026-12-15T18:34:07",
+      "action": "edit",
+      "kind": "augment",
+      "id": "recall_scroll",
+      "name": "귀환 주문서",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 715,
+      "time": "2026-12-15T18:34:53",
+      "action": "add",
+      "kind": "synergy",
+      "id": "beekeeper",
+      "name": "양봉업자",
+      "data": {
+        "id": "beekeeper",
+        "name": "양봉업자",
+        "levels": [
+          {
+            "count": 2,
+            "battleRoyale": false,
+            "effect": "1분 마다 꿀 병 하나를 획득합니다."
+          }
+        ],
+        "note": ""
+      },
+      "applied": true
+    },
+    {
+      "seq": 716,
+      "time": "2026-12-15T18:35:00",
+      "action": "edit",
+      "kind": "augment",
+      "id": "honey_jar",
+      "name": "꿀단지",
+      "changes": {
+        "synergies": {
+          "before": [
+            "gourmet"
+          ],
+          "after": [
+            "gourmet",
+            "beekeeper"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 717,
+      "time": "2026-12-15T18:35:06",
+      "action": "edit",
+      "kind": "augment",
+      "id": "bee_lord",
+      "name": "꿀벌 군주",
+      "changes": {
+        "synergies": {
+          "before": [
+            "summoner"
+          ],
+          "after": [
+            "summoner",
+            "beekeeper"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 718,
+      "time": "2026-12-15T18:37:46",
+      "action": "edit",
+      "kind": "augment",
+      "id": "tanner",
+      "name": "무두장이",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 719,
+      "time": "2026-12-15T18:37:51",
+      "action": "edit",
+      "kind": "augment",
+      "id": "bait",
+      "name": "미끼",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 720,
+      "time": "2026-12-15T18:38:51",
+      "action": "edit",
+      "kind": "augment",
+      "id": "bat_scouts",
+      "name": "박쥐 정찰대",
+      "changes": {
+        "description": {
+          "before": "박쥐 소환수 2마리가 주변을 날며 근처 적을 발광시킵니다.",
+          "after": "박쥐 소환수 2마리가 주변을 날며 근처 적을 발광시킵니다.\n\n박쥐는 사망 시 60초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 721,
+      "time": "2026-12-15T18:40:37",
+      "action": "edit",
+      "kind": "augment",
+      "id": "holy_water",
+      "name": "성수",
+      "changes": {
+        "description": {
+          "before": "내가 던진 물약은 아군에게 회복 효과로 적용됩니다.",
+          "after": "내가 던진 물약이 아군에게 3의 체력을 회복시킵니다.\n내가 던진 물약의 디버프 효과가 아군에게 적용되지 않습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 722,
+      "time": "2026-12-15T18:40:50",
+      "action": "edit",
+      "kind": "augment",
+      "id": "cart_driver",
+      "name": "수레 운전사",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 723,
+      "time": "2026-12-15T18:41:06",
+      "action": "edit",
+      "kind": "augment",
+      "id": "nocturnal",
+      "name": "야행성",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 724,
+      "time": "2026-12-15T18:41:34",
+      "action": "edit",
+      "kind": "augment",
+      "id": "thread_of_fate",
+      "name": "운명의 실",
+      "changes": {
+        "description": {
+          "before": "리롤권을 쓸 때 10% 확률로 돌려받습니다.",
+          "after": "리롤권을 쓸 때 20% 확률로 돌려받습니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 725,
+      "time": "2026-12-15T18:42:05",
+      "action": "edit",
+      "kind": "augment",
+      "id": "exorcist",
+      "name": "퇴마사",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 726,
+      "time": "2026-12-15T18:42:47",
+      "action": "edit",
+      "kind": "augment",
+      "id": "exorcist",
+      "name": "퇴마사",
+      "changes": {
+        "description": {
+          "before": "언데드에게 주는 피해 +30%",
+          "after": "몬스터에게 주는 피해 +30%\n(몬스터 종족 증강을 획득한 플레이어에게도 적용)"
+        },
+        "survivalOnly": {
+          "before": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 727,
+      "time": "2026-12-15T18:43:03",
+      "action": "edit",
+      "kind": "augment",
+      "id": "exorcist",
+      "name": "퇴마사",
+      "changes": {
+        "description": {
+          "before": "몬스터에게 주는 피해 +30%\n(몬스터 종족 증강을 획득한 플레이어에게도 적용)",
+          "after": "몬스터에게 주는 피해 +30%"
+        },
+        "battleRoyaleExtra": {
+          "before": "",
+          "after": "(몬스터 종족 증강을 획득한 플레이어에게 피해 +15% 적용)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 728,
+      "time": "2026-12-15T18:43:34",
+      "action": "edit",
+      "kind": "augment",
+      "id": "exorcist",
+      "name": "퇴마사",
+      "changes": {
+        "description": {
+          "before": "몬스터에게 주는 피해 +30%",
+          "after": "언데드에게 주는 피해 +30%"
+        },
+        "battleRoyaleExtra": {
+          "before": "(몬스터 종족 증강을 획득한 플레이어에게 피해 +15% 적용)",
+          "after": "(언데드 종족 증강을 획득한 플레이어에게 피해 +15% 적용)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 729,
+      "time": "2026-12-15T18:44:22",
+      "action": "edit",
+      "kind": "augment",
+      "id": "exorcist",
+      "name": "퇴마사",
+      "changes": {
+        "battleRoyaleExtra": {
+          "before": "(언데드 종족 증강을 획득한 플레이어에게 피해 +15% 적용)",
+          "after": "(언데드 종류의 종족 증강을 획득한 플레이어에게 피해 +15% 적용)"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 730,
+      "time": "2026-12-15T18:44:36",
+      "action": "edit",
+      "kind": "augment",
+      "id": "special_stew",
+      "name": "특제 스튜",
+      "changes": {
+        "description": {
+          "before": "수상한 스튜가 이로운 효과만 줍니다.",
+          "after": "수상한 스튜 2개 획득, 수상한 스튜가 이로운 효과만 줍니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 731,
+      "time": "2026-12-15T18:45:20",
+      "action": "edit",
+      "kind": "augment",
+      "id": "pied_piper",
+      "name": "피리 부는 사나이",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 732,
+      "time": "2026-12-15T18:45:31",
+      "action": "edit",
+      "kind": "augment",
+      "id": "torch_bearer",
+      "name": "횃불지기",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 733,
+      "time": "2026-12-15T18:45:58",
+      "action": "edit",
+      "kind": "augment",
+      "id": "xp_amplifier",
+      "name": "경험 증폭",
+      "changes": {
+        "description": {
+          "before": "바닐라 경험치 구슬 획득량 +25%",
+          "after": "바닐라 경험치 구슬 획득량 +50%, 증강 경험치 획득량 +25%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 734,
+      "time": "2026-12-15T18:46:06",
+      "action": "edit",
+      "kind": "augment",
+      "id": "xp_amplifier",
+      "name": "경험 증폭",
+      "changes": {
+        "synergies": {
+          "before": [
+            "enchanter"
+          ],
+          "after": [
+            "enchanter",
+            "mystic"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 735,
+      "time": "2026-12-15T18:47:42",
+      "action": "edit",
+      "kind": "augment",
+      "id": "late_bloomer",
+      "name": "대기만성",
+      "changes": {
+        "description": {
+          "before": "증강 레벨이 오를 때마다 최대 체력 +0.5 (최대 +10)",
+          "after": "지금부터 증강 레벨이 오를 때마다 최대 체력 +0.5 (최대 +10)"
+        },
+        "note": {
+          "after": "증강 레벨 3 이하에서만 등장하며, 등장 확률이 다른 증강에 비해 아주 약간 높게 보정"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 736,
+      "time": "2026-12-15T18:48:28",
+      "action": "edit",
+      "kind": "synergy",
+      "id": "summoner",
+      "name": "소환사",
+      "changes": {
+        "levels": {
+          "before": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "소환수 체력 및 공격력 +25%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "소환수 부활 대기시간 60초 감소"
+            }
+          ],
+          "after": [
+            {
+              "count": 2,
+              "battleRoyale": false,
+              "effect": "소환수 체력 및 공격력 +25%"
+            },
+            {
+              "count": 3,
+              "battleRoyale": false,
+              "effect": "소환수 부활 대기시간 30초 감소"
+            }
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 737,
+      "time": "2026-12-15T18:49:03",
+      "action": "edit",
+      "kind": "augment",
+      "id": "vex_pact",
+      "name": "벡스 계약",
+      "changes": {
+        "description": {
+          "before": "벡스 소환수 2마리가 곁을 따라다니며 적을 공격합니다.",
+          "after": "벡스 소환수 2마리가 곁을 따라다니며 적을 공격합니다.\n\n벡스는 사망 시 60초 후 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 738,
+      "time": "2026-12-15T18:51:02",
+      "action": "edit",
+      "kind": "augment",
+      "id": "frost_armor",
+      "name": "서리 갑옷",
+      "changes": {
+        "description": {
+          "before": "나를 공격한 대상에게 2초 동안 빙결을 부여합니다.",
+          "after": "나를 공격한 대상에게 2초 동안 빙결 II를 부여합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 739,
+      "time": "2026-12-15T18:51:10",
+      "action": "edit",
+      "kind": "augment",
+      "id": "armor_mender",
+      "name": "수리공",
+      "changes": {
+        "description": {
+          "before": "장비 내구도 소모 -30%",
+          "after": "장비 내구도 소모 -40%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 740,
+      "time": "2026-12-15T18:51:21",
+      "action": "edit",
+      "kind": "augment",
+      "id": "armor_mender",
+      "name": "수리공",
+      "changes": {
+        "description": {
+          "before": "장비 내구도 소모 -40%",
+          "after": "내구도 소모 -40%"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 741,
+      "time": "2026-12-15T18:55:43",
+      "action": "edit",
+      "kind": "augment",
+      "id": "rewind_death",
+      "name": "역행",
+      "changes": {
+        "description": {
+          "before": "사망 시 1번, 사망하지 않고 사망 직전 위치에서 50%의 체력을 회복한 채 부활합니다.",
+          "after": "사망 시 1번, 사망으로 판정되지 않고 약 3초 후 사망 직전 위치에서 50%의 체력을 회복한 채 부활합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 742,
+      "time": "2026-12-15T18:57:01",
+      "action": "edit",
+      "kind": "augment",
+      "id": "shadow_cloak",
+      "name": "은신",
+      "changes": {
+        "description": {
+          "before": "2.5초 동안 웅크리고 있으면 완전 투명화 상태가 됩니다.",
+          "after": "2초 동안 웅크리고 있으면 완전 투명화 상태가 됩니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 743,
+      "time": "2026-12-15T18:57:11",
+      "action": "edit",
+      "kind": "augment",
+      "id": "zone_walker",
+      "name": "존버",
+      "changes": {
+        "name": {
+          "before": "자기장 산책자",
+          "after": "존버"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 744,
+      "time": "2026-12-15T18:58:35",
+      "action": "edit",
+      "kind": "augment",
+      "id": "beginners_luck",
+      "name": "초심자의 행운",
+      "changes": {
+        "description": {
+          "before": "게임 시작 10분 안에 획득하면 증강 선택권 +2, 그 뒤에는 +1",
+          "after": "게임 시작 10분 안에만 등장 획득하면 증강 선택권 +2"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 745,
+      "time": "2026-12-15T18:59:00",
+      "action": "edit",
+      "kind": "augment",
+      "id": "treasure_hunter",
+      "name": "트레저 헌터",
+      "changes": {
+        "survivalOnly": {
+          "after": true
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 746,
+      "time": "2026-12-15T19:00:53",
+      "action": "edit",
+      "kind": "augment",
+      "id": "colossal_titan",
+      "name": "얘가 초대형거인이야.",
+      "changes": {
+        "note": {
+          "after": "착지 폭발이 블럭도 파괴"
+        }
+      },
+      "applied": true
     }
   ],
   "memo": {
-    "text": "",
-    "updated": "2026-12-15T17:18:28",
-    "checkedText": ""
+    "text": "1. 시너지 완성 발전과제 조건 추가 - 6시너지 이상인 시너지 최종 완성 시. 주의: 수호자 같이 배틀로얄에서만 6시너지 이상이 생기는 시너지는 배틀로얄에서만 달성 가능. 일반 모드에서 수호자 5시너지를 켜도 발전과제 조건이 되지 않아 달성 불가.\n2. 마크 자체 스폰 근처 블럭 파괴 방지같은 기능이 있는 것으로 아는데, 배틀 로얄 모드에서는 서버 설정과 관계없이 해제",
+    "updated": "2026-12-15T18:54:23",
+    "checkedText": "1. 시너지 완성 발전과제 조건 추가 - 6시너지 이상인 시너지 최종 완성 시. 주의: 수호자 같이 배틀로얄에서만 6시너지 이상이 생기는 시너지는 배틀로얄에서만 달성 가능. 일반 모드에서 수호자 5시너지를 켜도 발전과제 조건이 되지 않아 달성 불가.\n2. 마크 자체 스폰 근처 블럭 파괴 방지같은 기능이 있는 것으로 아는데, 배틀 로얄 모드에서는 서버 설정과 관계없이 해제"
   }
 }

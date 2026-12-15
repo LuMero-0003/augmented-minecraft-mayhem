@@ -111,6 +111,7 @@ public final class AugmentService {
 	public static int earnXp(ServerPlayer player, int amount) {
 		int percent = GameState.get(player.level().getServer()).xpRules().multiplierPercent();
 		return addXp(player, (int) Math.round(amount * percent / 100.0
+				* (1 + ModAttributes.value(player, ModAttributes.AUGMENT_XP_BONUS))
 				* com.mayhem.game.StartEffects.xpScale(player.level().getServer())));
 	}
 
@@ -156,7 +157,7 @@ public final class AugmentService {
 			// A4: 네더라이트 선택권이 먼저 열린다. 네더라이트 후보가 다 떨어졌으면 다이아 → 금 → 철 순으로 대신 제시한다.
 			int netheriteSize = OFFER_SIZE + com.mayhem.game.StartEffects.extraCards(server);
 			for (AugmentTier tier : fallbackOrder(AugmentTier.NETHERITE)) {
-				List<Identifier> picked = pickRandom(candidates(server, data, tier, Set.of()), netheriteSize, random);
+				List<Identifier> picked = pickRandom(server, candidates(server, data, tier, Set.of()), netheriteSize, random);
 				if (!picked.isEmpty()) {
 					List<AugmentOffer.Slot> slots = withPerCardRerolls(server, data,
 							tarot(player, data, tier, mysticUpgrade(player, data, tier, slotsFor(player, picked))));
@@ -264,7 +265,7 @@ public final class AugmentService {
 		Set<Identifier> exclude = new HashSet<>();
 		offer.slots().forEach(slot -> exclude.add(slot.augment()));
 		AugmentOffer.Slot current = offer.slots().get(slotIndex);
-		List<Identifier> picked = pickRandom(
+		List<Identifier> picked = pickRandom(player.level().getServer(),
 				candidates(player.level().getServer(), data, current.tierOr(offer.tier()), exclude), 1, player.getRandom());
 		if (picked.isEmpty()) {
 			return Result.NO_CANDIDATES;
@@ -365,7 +366,7 @@ public final class AugmentService {
 			return Result.NO_CANDIDATES;
 		}
 		PlayerAugmentData data = data(player);
-		List<Identifier> picked = pickRandom(candidates(player.level().getServer(), data, tier, Set.of()), OFFER_SIZE,
+		List<Identifier> picked = pickRandom(player.level().getServer(), candidates(player.level().getServer(), data, tier, Set.of()), OFFER_SIZE,
 				player.getRandom());
 		if (picked.isEmpty()) {
 			return Result.NO_CANDIDATES;
@@ -551,7 +552,7 @@ public final class AugmentService {
 		}
 		Set<Identifier> exclude = new HashSet<>();
 		slots.forEach(slot -> exclude.add(slot.augment()));
-		List<Identifier> picked = pickRandom(candidates(player.level().getServer(), data, upper, exclude), 1, player.getRandom());
+		List<Identifier> picked = pickRandom(player.level().getServer(), candidates(player.level().getServer(), data, upper, exclude), 1, player.getRandom());
 		if (picked.isEmpty()) {
 			return slots;
 		}
@@ -578,7 +579,7 @@ public final class AugmentService {
 				: (current == AugmentTier.DIAMOND ? AugmentTier.GOLD : AugmentTier.IRON);
 		Set<Identifier> exclude = new HashSet<>();
 		slots.forEach(slot -> exclude.add(slot.augment()));
-		List<Identifier> picked = pickRandom(candidates(player.level().getServer(), data, target, exclude), 1, player.getRandom());
+		List<Identifier> picked = pickRandom(player.level().getServer(), candidates(player.level().getServer(), data, target, exclude), 1, player.getRandom());
 		if (picked.isEmpty()) {
 			return slots;
 		}
@@ -754,14 +755,19 @@ public final class AugmentService {
 						.orElse(holder.value().tier() != AugmentTier.NETHERITE))
 				.filter(holder -> holder.value().mode().allows(battleRoyale))
 				.filter(holder -> data.stacks(holder.key().identifier()) == 0)
-				.filter(holder -> drawable(data, holder))
+				.filter(holder -> drawable(server, data, holder))
 				.map(holder -> holder.key().identifier())
 				.toList();
 	}
 
 	/** 추첨·무작위 획득 공통 제외: "증강이 없습니다!!!", 보유 증강이 많을 때의 폴리모프, 불운 보정이 확정됐을 때의 금 연금술. */
-	private static boolean drawable(PlayerAugmentData data, Holder.Reference<AugmentDefinition> holder) {
+	private static boolean drawable(MinecraftServer server, PlayerAugmentData data, Holder.Reference<AugmentDefinition> holder) {
 		if (holder.key().identifier().equals(NO_AUGMENT)) {
+			return false;
+		}
+		// 초반 전용: 증강 레벨(대기만성)·게임 진행 시간(초심자의 행운)
+		if (holder.value().maxLevel().filter(max -> data.level() > max).isPresent()
+				|| holder.value().beforeTicks() > 0 && GameState.get(server).elapsedTicks() >= holder.value().beforeTicks()) {
 			return false;
 		}
 		// 연계 증강: requires의 증강을 모두 가지고 있어야 나온다
@@ -959,7 +965,7 @@ public final class AugmentService {
 					// 다시 얻으려면 무작위 획득 효과 등 추첨 밖의 경로를 쓴다.
 					return !exclude.contains(id) && data.stacks(id) < def.maxStacks() && !data.seen().contains(id);
 				})
-				.filter(holder -> drawable(data, holder))
+				.filter(holder -> drawable(server, data, holder))
 				.map(Holder.Reference::key)
 				.map(key -> key.identifier())
 				.toList();
@@ -980,7 +986,7 @@ public final class AugmentService {
 	private static List<Identifier> pickWithSynergyBias(MinecraftServer server, PlayerAugmentData data, List<Identifier> pool,
 			int count, RandomSource random) {
 		if (pool.isEmpty() || count <= 0 || random.nextDouble() >= SYNERGY_BIAS_CHANCE) {
-			return pickRandom(pool, count, random);
+			return pickRandom(server, pool, count, random);
 		}
 		Set<String> synergyTags = new HashSet<>();
 		AugmentRegistry.synergies(server).listElements().forEach(h -> synergyTags.add(h.key().identifier().getPath()));
@@ -992,24 +998,32 @@ public final class AugmentService {
 		List<Identifier> matching = pool.stream().filter(id -> AugmentRegistry.get(server, id)
 				.map(def -> def.tags().stream().anyMatch(ownedTags::contains)).orElse(false)).toList();
 		if (matching.isEmpty()) {
-			return pickRandom(pool, count, random);
+			return pickRandom(server, pool, count, random);
 		}
 		Identifier first = matching.get(random.nextInt(matching.size()));
 		List<Identifier> rest = new ArrayList<>(pool);
 		rest.remove(first);
 		List<Identifier> result = new ArrayList<>();
 		result.add(first);
-		result.addAll(pickRandom(rest, count - 1, random));
+		result.addAll(pickRandom(server, rest, count - 1, random));
 		// 보정 카드가 늘 같은 자리에 있지 않게 섞는다
 		java.util.Collections.swap(result, 0, random.nextInt(result.size()));
 		return result;
 	}
 
-	private static List<Identifier> pickRandom(List<Identifier> pool, int count, RandomSource random) {
+	/** 서로 다른 count개를 증강 가중치(weight, 기본 1)에 비례해 뽑는다. */
+	private static List<Identifier> pickRandom(MinecraftServer server, List<Identifier> pool, int count, RandomSource random) {
 		List<Identifier> copy = new ArrayList<>(pool);
 		List<Identifier> result = new ArrayList<>();
 		while (!copy.isEmpty() && result.size() < count) {
-			result.add(copy.remove(random.nextInt(copy.size())));
+			double[] weights = copy.stream().mapToDouble(id -> AugmentRegistry.get(server, id).map(AugmentDefinition::weight).orElse(1.0))
+					.toArray();
+			double roll = random.nextDouble() * java.util.Arrays.stream(weights).sum();
+			int index = 0;
+			while (index < weights.length - 1 && (roll -= weights[index]) >= 0) {
+				index++;
+			}
+			result.add(copy.remove(index));
 		}
 		return result;
 	}

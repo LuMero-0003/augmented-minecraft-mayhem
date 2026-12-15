@@ -30,6 +30,8 @@ public final class ModAdvancements {
 	public static final Identifier LAST_STANDING = Mayhem.id("last_standing");
 	/** 시너지 폭발: 동시에 켜진 시너지 수 */
 	public static final int SYNERGY_BURST_COUNT = 5;
+	/** 끝을 본 자: 현재 모드의 마지막 단계가 증강 이 수 이상을 요구하는 시너지만 센다 */
+	public static final int SYNERGY_MASTER_MIN = 6;
 	private static final String CRITERION = "done";
 
 	private ModAdvancements() {
@@ -71,8 +73,8 @@ public final class ModAdvancements {
 				continue;
 			}
 			active++;
-			// 단계가 하나뿐인 전용 시너지(강태공)는 "마지막 단계"로 치지 않는다
-			finished |= levels.size() > 1 && count >= levels.getLast().count();
+			// 6단계가 배틀로얄에만 있는 시너지(수호자)는 야생에서 5단계를 켜도 치지 않는다(levels가 현재 모드 단계만 담음)
+			finished |= levels.getLast().count() >= SYNERGY_MASTER_MIN && count >= levels.getLast().count();
 			if (tag.equals("miner")) {
 				award(player, MINER_SYNERGY);
 			} else if (tag.equals("cheat")) {

@@ -54,6 +54,7 @@ public final class Skills {
 			Map.entry("ink", com.mayhem.combat.Pyromancer::ink),
 			Map.entry("body_slam", com.mayhem.combat.Pyromancer::bodySlam),
 			Map.entry("freeze", com.mayhem.combat.Frost::freezeSkill),
+			Map.entry("deep_freeze", com.mayhem.combat.Frost::deepFreeze),
 			Map.entry("melee_freeze", com.mayhem.combat.Frost::meleeFreeze),
 			Map.entry("melee_bleed", com.mayhem.combat.Bleed::meleeBleed),
 			Map.entry("frost_zone", com.mayhem.combat.Frost::frostZone),

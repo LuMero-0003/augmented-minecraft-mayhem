@@ -364,9 +364,12 @@ public class MonsterGameTests {
 			}
 		}
 		BlockPos spot = floor.above();
-		check(helper, com.mayhem.monster.Elites.fits(level, spot, EntityTypes.ZOMBIE), "zombie fits a 2-high gap");
-		check(helper, !com.mayhem.monster.Elites.fits(level, spot, EntityTypes.ENDERMAN), "enderman does not fit a 2-high gap");
-		helper.succeed();
+		// 햇빛 판정이 천장을 반영하도록 조명이 갱신된 뒤에 본다
+		helper.runAfterDelay(5, () -> {
+			check(helper, com.mayhem.monster.Elites.fits(level, spot, EntityTypes.ZOMBIE), "zombie fits a 2-high gap");
+			check(helper, !com.mayhem.monster.Elites.fits(level, spot, EntityTypes.ENDERMAN), "enderman does not fit a 2-high gap");
+			helper.succeed();
+		});
 	}
 
 	@GameTest

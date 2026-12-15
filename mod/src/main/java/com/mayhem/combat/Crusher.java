@@ -38,7 +38,7 @@ import net.minecraft.world.phys.Vec3;
  * <li>{@code superhero_landing}: 땅에서 {@link #HERO_HEIGHT}칸 이상 높이에서 웅크리면 급강하, 착지 시 낙하 피해 없음·주변 밀쳐냄·
  * 1.5초 이동 불가 + 완전 무적({@link Survivor#invulnerable}).</li>
  * <li>{@code mace_radius}(분쇄자 3): 철퇴 강타 넉백 범위 ×(1 + 값).</li>
- * <li>거신화(titan) 중 착지: 폭발(블록 파괴 없음). {@link #startTitan}</li>
+ * <li>거신화(titan) 중 착지: 폭발. {@link #TITAN_BREAK_FALL}칸 이상 떨어졌을 때만 블록도 부순다. {@link #startTitan}</li>
  * </ul>
  */
 public final class Crusher {
@@ -49,6 +49,22 @@ public final class Crusher {
 	public static final double HERO_RADIUS = 4;
 	public static final int HERO_LOCK_TICKS = 30;
 	public static final double TITAN_RADIUS = 4;
+	/** 이만큼 떨어져 착지해야 블록을 부순다: 폭발로 파인 구덩이에 떨어져 다시 터지며 끝없이 파고들지 않게 */
+	public static final double TITAN_BREAK_FALL = 6;
+	public static final float TITAN_BREAK_POWER = 4F;
+	/** 피해·밀쳐냄은 slam이 주므로 폭발은 블록만 부순다 */
+	private static final net.minecraft.world.level.ExplosionDamageCalculator BLOCKS_ONLY =
+			new net.minecraft.world.level.ExplosionDamageCalculator() {
+				@Override
+				public boolean shouldDamageEntity(net.minecraft.world.level.Explosion explosion, net.minecraft.world.entity.Entity entity) {
+					return false;
+				}
+
+				@Override
+				public float getKnockbackMultiplier(net.minecraft.world.entity.Entity entity) {
+					return 0;
+				}
+			};
 	private static final Identifier HEAVY_ID = Mayhem.id("heavy_landing");
 
 	private static final Map<UUID, Double> PEAK_FALL = new HashMap<>();
@@ -129,7 +145,7 @@ public final class Crusher {
 			titan = null;
 		}
 		if (titan != null && peak >= 1.5) {
-			titanLanding(player, titan.power());
+			titanLanding(player, titan.power(), peak >= TITAN_BREAK_FALL);
 			return;
 		}
 		if (peak >= SHOCK_FALL && ModAttributes.value(player, ModAttributes.LANDING_SHOCK) > 0) {
@@ -184,9 +200,13 @@ public final class Crusher {
 		Skills.cue(player, "shockwave", 12);
 	}
 
-	private static void titanLanding(ServerPlayer player, float power) {
+	public static void titanLanding(ServerPlayer player, float power, boolean breakBlocks) {
 		ServerLevel level = player.level();
 		slam(player, TITAN_RADIUS, 8 * power, 1.4);
+		if (breakBlocks) {
+			level.explode(player, null, BLOCKS_ONLY, player.getX(), player.getY(), player.getZ(), TITAN_BREAK_POWER, false,
+					net.minecraft.world.level.Level.ExplosionInteraction.MOB);
+		}
 		level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, player.getX(), player.getY() + 0.5, player.getZ(), 1, 0, 0, 0, 0);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.5F, 0.8F);
 		Skills.cue(player, "shockwave", 12);

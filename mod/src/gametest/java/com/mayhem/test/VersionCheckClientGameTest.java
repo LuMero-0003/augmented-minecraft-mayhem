@@ -20,6 +20,27 @@ public class VersionCheckClientGameTest implements FabricClientGameTest {
 			VersionCheck.testClientVersion = bumpPatch(VersionCheck.current());
 			try (TestDedicatedServerConnection connection = server.connect()) {
 				require(context.computeOnClient(mc -> mc.player != null), "joined with patch difference");
+				// 배틀로얄 모드에서는 바닐라 스폰 보호를 끈다(관리자가 1명 이상 있어야 바닐라가 보호함)
+				String protection = server.computeOnServer(s -> {
+					var op = new net.minecraft.server.players.NameAndId(new java.util.UUID(1, 2), "someone");
+					var player = s.getPlayerList().getPlayers().getFirst();
+					var state = com.mayhem.game.GameState.get(s);
+					boolean wasBattleRoyale = state.battleRoyale();
+					((net.minecraft.server.dedicated.DedicatedServer) s).setSpawnProtectionRadius(16);
+					// 테스트 도구가 접속한 플레이어를 관리자로 만든다: 관리자는 보호를 받지 않으므로 잠시 뗀다
+					s.getPlayerList().op(op);
+					s.getPlayerList().deop(player.nameAndId());
+					var spawn = s.overworld().getRespawnData().pos();
+					state.setBattleRoyale(false);
+					boolean survival = s.isUnderSpawnProtection(s.overworld(), spawn, player);
+					state.setBattleRoyale(true);
+					boolean battleRoyale = s.isUnderSpawnProtection(s.overworld(), spawn, player);
+					state.setBattleRoyale(wasBattleRoyale);
+					s.getPlayerList().op(player.nameAndId());
+					s.getPlayerList().deop(op);
+					return survival + "/" + battleRoyale;
+				});
+				require(protection.equals("true/false"), "spawn protection survival/battle royale: " + protection);
 			}
 
 			// MINOR가 다르면 거부

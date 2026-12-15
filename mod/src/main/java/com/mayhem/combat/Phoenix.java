@@ -23,8 +23,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,7 +36,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 불사조 {@code mayhem:phoenix}: 죽을 피해를 받으면 죽지 않고 불사조 알({@link PhoenixEgg}, 체력 {@link #EGG_HEALTH}·
- * 방어력 {@link #EGG_ARMOR})이 된다. 알 상태 동안 플레이어는 피해를 받지 않고(무적 무시 피해 제외) 알 자리에 묶이며,
+ * 방어력 {@link #EGG_ARMOR})이 된다. 알 상태 동안 플레이어는 관전 모드로 알 자리에 묶이며({@link SpectatorHold}) 피해를 받지 않고,
  * 알은 {@link #BURN_RADIUS}칸 안 적(배틀로얄은 다른 플레이어, 그 밖은 적대 몹)을 불태운다.
  * {@link #HATCH_TICKS} 동안 알이 버티면 체력 {@link #REVIVE_HEALTH} 비율로 부활하고, 그 전에 알이 부서지면 원래 피해로 죽는다.
  * 재사용 대기 {@link #COOLDOWN_TICKS}(임시, 기획 미정). 게임 중(isPlaying)에만.
@@ -112,7 +110,9 @@ public final class Phoenix {
 		READY_AT.put(player.getUUID(), now + COOLDOWN_TICKS);
 		EGGS.put(player.getUUID(), new Egg(egg, source, now + HATCH_TICKS));
 		player.setHealth(1);
-		player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, HATCH_TICKS + 5, 0, false, false, false));
+		// 푸는 것은 hatch·eggBroken이 한다(시간은 안전장치)
+		SpectatorHold.start(player, egg.position(), HATCH_TICKS + 20, p -> {
+		});
 		level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1, player.getZ(), 40, 0.5, 0.8, 0.5, 0.05);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.SKILL_PHOENIX, SoundSource.PLAYERS, 1F, 0.8F);
 		player.sendSystemMessage(Component.translatable("mayhem.phoenix.egg"), true);
@@ -139,11 +139,6 @@ public final class Phoenix {
 			PhoenixEgg entity = egg.entity();
 			if (!entity.isAlive()) {
 				continue; // AFTER_DEATH가 처리한다
-			}
-			// 알 자리에 묶는다
-			if (player.level() == entity.level()) {
-				player.teleportTo(entity.getX(), entity.getY(), entity.getZ());
-				player.setDeltaMovement(0, 0, 0);
 			}
 			embers(entity, now);
 			if (now % 10 == 0) {
@@ -183,7 +178,7 @@ public final class Phoenix {
 
 	private static void hatch(ServerPlayer player, PhoenixEgg egg) {
 		egg.discard();
-		player.removeEffect(MobEffects.INVISIBILITY);
+		SpectatorHold.cancel(player);
 		player.setHealth(Math.max(1, player.getMaxHealth() * REVIVE_HEALTH));
 		player.clearFire();
 		ServerLevel level = player.level();
@@ -204,7 +199,7 @@ public final class Phoenix {
 			iterator.remove();
 			ServerPlayer player = egg.level().getServer().getPlayerList().getPlayer(entry.getKey());
 			if (player != null && player.isAlive()) {
-				player.removeEffect(MobEffects.INVISIBILITY);
+				SpectatorHold.cancel(player);
 				player.hurtServer(player.level(), entry.getValue().cause(), Float.MAX_VALUE);
 			}
 			return;

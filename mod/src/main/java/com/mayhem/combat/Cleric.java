@@ -32,14 +32,14 @@ import net.minecraft.world.phys.AABB;
  * <li>{@code mayhem:heal_absorb}(성직자 3): 내가 회복시킨 아군에게 흡수 I(2칸) 30초</li>
  * <li>{@code mayhem:undead_damage}(퇴마사): 언데드에게 주는 피해 × (1 + 값)</li>
  * <li>{@code mayhem:divine_will}(신성의 의지): 체력이 20% 이하가 되면 1초 무적, 재사용 3분(메모리)</li>
- * <li>{@code mayhem:holy_water}(성수): 내가 던진 물약의 해로운 효과는 아군에게 걸리지 않고 대신 체력을 회복시킨다(alchemy/Alchemy.allow)</li>
+ * <li>{@code mayhem:holy_water}(성수): 내가 던진 물약은 아군을 {@link #HOLY_WATER_HEAL} 회복시키고(물약 1개당 대상마다 1번) 해로운 효과는 걸리지 않는다(alchemy/Alchemy)</li>
  * </ul>
  * 스킬 healing_bell(치유의 종): 8칸 안 아군 6 × power 회복.
  */
 public final class Cleric {
 	public static final double BELL_RADIUS = 8;
 	public static final float BELL_HEAL = 6F;
-	public static final float HOLY_WATER_HEAL = 4F;
+	public static final float HOLY_WATER_HEAL = 3F;
 	public static final float DIVINE_THRESHOLD = 0.2F;
 	public static final int DIVINE_TICKS = 20;
 	public static final int DIVINE_COOLDOWN = 3600;
@@ -111,8 +111,10 @@ public final class Cleric {
 	}
 
 	public static float modify(LivingEntity target, DamageSource source, float amount) {
-		if (source.getEntity() instanceof ServerPlayer attacker && attacker != target && target.is(EntityTypeTags.UNDEAD)) {
-			double bonus = ModAttributes.value(attacker, ModAttributes.UNDEAD_DAMAGE);
+		if (source.getEntity() instanceof ServerPlayer attacker && attacker != target) {
+			double bonus = target.is(EntityTypeTags.UNDEAD) ? ModAttributes.value(attacker, ModAttributes.UNDEAD_DAMAGE)
+					: target instanceof ServerPlayer victim && com.mayhem.race.Races.undead(victim)
+							? ModAttributes.value(attacker, ModAttributes.UNDEAD_RACE_DAMAGE) : 0;
 			if (bonus > 0) {
 				amount *= 1 + (float) bonus;
 			}
@@ -145,13 +147,18 @@ public final class Cleric {
 		player.sendSystemMessage(Component.translatable("mayhem.cleric.divine_will"), true);
 	}
 
-	/** alchemy/Alchemy.allow: 성수 — 내 물약의 해로운 효과를 아군 대신 회복으로. @return true면 효과를 막는다 */
-	public static boolean holyWater(ServerPlayer user, LivingEntity target, MobEffectInstance effect) {
-		if (ModAttributes.value(user, ModAttributes.HOLY_WATER) <= 0
-				|| effect.getEffect().value().getCategory() != MobEffectCategory.HARMFUL || !ally(user, target)) {
+	/**
+	 * 성수: 내가 던진 물약이 아군에게 닿을 때마다(효과마다) 불린다. healed(그 물약이 이미 회복시킨 대상)에 없으면 회복시킨다.
+	 *
+	 * @return 성수가 이 대상에게 적용되면 true(해로운 효과는 막아야 함)
+	 */
+	public static boolean holyWater(ServerPlayer user, LivingEntity target, java.util.Set<UUID> healed) {
+		if (ModAttributes.value(user, ModAttributes.HOLY_WATER) <= 0 || !ally(user, target)) {
 			return false;
 		}
-		heal(user, target, HOLY_WATER_HEAL);
+		if (healed.add(target.getUUID())) {
+			heal(user, target, HOLY_WATER_HEAL);
+		}
 		return true;
 	}
 

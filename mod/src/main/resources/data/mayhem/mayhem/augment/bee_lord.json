@@ -1,7 +1,8 @@
 {
   "tier": "iron",
   "tags": [
-    "summoner"
+    "summoner",
+    "beekeeper"
   ],
   "icon": "mayhem:augment_icon/bee_lord",
   "effects": [

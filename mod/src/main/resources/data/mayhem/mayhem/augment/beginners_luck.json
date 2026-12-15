@@ -1,13 +1,12 @@
 {
   "tier": "gold",
+  "before_ticks": 12000,
   "icon": "mayhem:augment_icon/beginners_luck",
   "effects": [
     {
       "type": "one_shot",
       "action": "tokens",
-      "amount": 1,
-      "early_amount": 2,
-      "early_ticks": 12000
+      "amount": 2
     }
   ]
 }

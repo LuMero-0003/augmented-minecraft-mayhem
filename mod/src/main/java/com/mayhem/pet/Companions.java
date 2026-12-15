@@ -68,8 +68,8 @@ public final class Companions {
 		/** 골렘 경호원: 작은 철 골렘. 주인을 때린 대상을 공격, 주인과 멀수록 빨라진다 */
 		GOLEM_GUARD("golem_guard"),
 		/** 박쥐 정찰병(2026-12-14): 박쥐 2마리, 주변 적을 주인에게만 발광으로 보여 준다({@link com.mayhem.pet.Minions#batScouts}) */
-		BAT("bat", null, 600),
-		BAT_2("bat_2", BAT, 600),
+		BAT("bat", null, 1200),
+		BAT_2("bat_2", BAT, 1200),
 		/** 벡스 계약(2026-12-14): 벡스 2마리 */
 		VEX("vex", null, 1200),
 		VEX_2("vex_2", VEX, 1200);

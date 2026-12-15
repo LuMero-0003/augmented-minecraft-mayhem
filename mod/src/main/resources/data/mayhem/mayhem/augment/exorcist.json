@@ -9,6 +9,12 @@
       "type": "attribute",
       "attribute": "mayhem:undead_damage",
       "amount": 0.3
+    },
+    {
+      "type": "attribute",
+      "attribute": "mayhem:undead_race_damage",
+      "amount": 0.15,
+      "mode": "battle_royale"
     }
   ]
 }

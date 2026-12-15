@@ -4,6 +4,8 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"WorldBorderOpenMixin",
+		"SpawnProtectionMixin",
+		"SplashPotionHolyMixin",
 		"FurnaceResultSlotMixin",
 		"ItemStackUseDurationMixin",
 		"LivingEntityBedMixin",

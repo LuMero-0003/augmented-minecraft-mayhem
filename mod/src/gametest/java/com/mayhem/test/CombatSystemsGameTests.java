@@ -226,7 +226,7 @@ public class CombatSystemsGameTests {
 	}
 
 	/** 역행: 죽을 피해 1번을 막고 체력 50%, 두 번째는 죽는다. 재사용되는 죽음 방지가 있으면 아껴 둔다. 공허는 마지막 땅으로. */
-	@GameTest
+	@GameTest(maxTicks = 100)
 	public void rewindDeathPreventsOneDeath(GameTestHelper helper) {
 		ServerPlayer player = start(helper);
 		var sources = helper.getLevel().damageSources();
@@ -240,7 +240,10 @@ public class CombatSystemsGameTests {
 		check(helper, !death.allowDeath(player, sources.generic(), 100) && player.getHealth() == 1, "death guard goes first");
 		player.getAttribute(ModAttributes.DEATH_GUARD).setBaseValue(0);
 		var before = player.position();
+		var mode = player.gameMode.getGameModeForPlayer();
 		check(helper, !death.allowDeath(player, sources.generic(), 100), "rewind prevents the death");
+		check(helper, player.gameMode.getGameModeForPlayer() == net.minecraft.world.level.GameType.SPECTATOR
+				&& com.mayhem.combat.SpectatorHold.active(player), "waits as a spectator");
 		check(helper, player.getHealth() == player.getMaxHealth() * 0.5F, "half health, got " + player.getHealth());
 		check(helper, player.position().equals(before), "stays where it was");
 		check(helper, death.allowDeath(player, sources.generic(), 100), "only once");
@@ -254,8 +257,22 @@ public class CombatSystemsGameTests {
 		player.snapTo(player.getX(), helper.getLevel().getMinY() - 70, player.getZ());
 		check(helper, !death.allowDeath(player, sources.fellOutOfWorld(), 100), "rewind works in the void");
 		check(helper, player.getY() == before.y, "back on the last ground, y " + player.getY());
-		AugmentService.clear(player);
-		helper.succeed();
+		var ground = player.position();
+		int[] ticks = {0};
+		helper.onEachTick(() -> {
+			if (ticks[0]++ < 50) {
+				check(helper, player.gameMode.getGameModeForPlayer() == net.minecraft.world.level.GameType.SPECTATOR,
+						"still waiting at tick " + ticks[0]);
+			}
+		});
+		helper.runAfterDelay(10, () -> player.snapTo(player.getX() + 5, player.getY() + 5, player.getZ()));
+		helper.runAfterDelay(15, () -> check(helper, player.position().distanceTo(ground) < 0.1, "pinned to the spot"));
+		helper.runAfterDelay(com.mayhem.augment.MiscPassives.REWIND_DELAY_TICKS + 5, () -> {
+			check(helper, player.gameMode.getGameModeForPlayer() == mode, "original game mode restored");
+			check(helper, player.getAbilities().getFlyingSpeed() > 0, "fly speed restored");
+			AugmentService.clear(player);
+			helper.succeed();
+		});
 	}
 
 	/** 엑스칼리버: 귀속 검 1개, 공격 피해 10·속도 1.6, 부서지지 않음, 검 증강 적용. */

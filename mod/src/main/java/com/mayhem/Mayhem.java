@@ -72,6 +72,7 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.combat.DualBlades.register();
 		com.mayhem.combat.StatusAttack.register();
 		com.mayhem.combat.Crits.register();
+		com.mayhem.combat.SpectatorHold.register();
 		com.mayhem.combat.Phoenix.register();
 		com.mayhem.music.Musician.register();
 		com.mayhem.item.GoldenCrownItem.register();

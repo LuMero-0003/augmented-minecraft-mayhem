@@ -1,7 +1,8 @@
 {
   "tier": "iron",
   "tags": [
-    "gourmet"
+    "gourmet",
+    "beekeeper"
   ],
   "icon": "mayhem:augment_icon/honey_jar",
   "effects": [

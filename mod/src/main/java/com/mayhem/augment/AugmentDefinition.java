@@ -14,7 +14,8 @@ import net.minecraft.util.StringRepresentable;
  * 이름·설명은 id에서 파생한 번역 키(augment.&lt;ns&gt;.&lt;path&gt;, .desc)를 쓴다.
  */
 public record AugmentDefinition(AugmentTier tier, List<String> tags, int maxStacks, List<AugmentEffect> effects,
-		Mode mode, Optional<Identifier> icon, Optional<UnlockCondition> unlock, List<Identifier> requires) {
+		Mode mode, Optional<Identifier> icon, Optional<UnlockCondition> unlock, List<Identifier> requires,
+		Optional<Integer> maxLevel, int beforeTicks, double weight) {
 	public static final Codec<AugmentDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			AugmentTier.CODEC.fieldOf("tier").forGetter(AugmentDefinition::tier),
 			Codec.STRING.listOf().optionalFieldOf("tags", List.of()).forGetter(AugmentDefinition::tags),
@@ -26,11 +27,17 @@ public record AugmentDefinition(AugmentTier tier, List<String> tags, int maxStac
 			// 에메랄드(히든) 증강의 획득 조건
 			UnlockCondition.CODEC.optionalFieldOf("unlock").forGetter(AugmentDefinition::unlock),
 			// 이 증강들을 모두 보유해야 추첨·무작위 획득 후보에 나온다(연계 증강, 예: 부메랑 도끼 ← 도끼 투척)
-			Identifier.CODEC.listOf().optionalFieldOf("requires", List.of()).forGetter(AugmentDefinition::requires)
+			Identifier.CODEC.listOf().optionalFieldOf("requires", List.of()).forGetter(AugmentDefinition::requires),
+			// 증강 레벨이 이 값 이하일 때만 나온다(대기만성)
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("max_level").forGetter(AugmentDefinition::maxLevel),
+			// 게임 진행 시간이 이 tick 전일 때만 나온다, 0 = 제한 없음(초심자의 행운)
+			Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("before_ticks", 0).forGetter(AugmentDefinition::beforeTicks),
+			// 후보 추첨 가중치(같은 등급 안에서 다른 증강 대비)
+			Codec.doubleRange(0.01, 100).optionalFieldOf("weight", 1.0).forGetter(AugmentDefinition::weight)
 	).apply(instance, AugmentDefinition::new));
 
 	public AugmentDefinition(AugmentTier tier, List<String> tags, int maxStacks, List<AugmentEffect> effects) {
-		this(tier, tags, maxStacks, effects, Mode.ANY, Optional.empty(), Optional.empty(), List.of());
+		this(tier, tags, maxStacks, effects, Mode.ANY, Optional.empty(), Optional.empty(), List.of(), Optional.empty(), 0, 1.0);
 	}
 
 	/** 등장하는 게임 모드. battle_royale이면 배틀로얄 전용 증강. */

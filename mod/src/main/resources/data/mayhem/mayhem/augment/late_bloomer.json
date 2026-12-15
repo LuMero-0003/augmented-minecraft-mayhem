@@ -1,5 +1,7 @@
 {
   "tier": "gold",
+  "max_level": 3,
+  "weight": 1.25,
   "icon": "mayhem:augment_icon/late_bloomer",
   "effects": [
     {
