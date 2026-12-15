@@ -393,7 +393,7 @@ function filteredAugments() {
 		.filter(a => !filters.pending || pendingIds.has(a.id))
 		.filter(a => !filters.tier || a.tier === filters.tier)
 		.filter(a => !filters.synergy || (filters.synergy === "-" ? a.synergies.length === 0 : a.synergies.includes(filters.synergy)))
-		.filter(a => !filters.br || (filters.br === "br") === !!a.battleRoyale)
+		.filter(a => !filters.br || filters.br === (a.battleRoyale ? "br" : a.survivalOnly ? "survival" : "any"))
 		.filter(a => !q || (a.name + "\n" + a.description + "\n" + (a.battleRoyaleExtra || "")).toLowerCase().includes(q))
 		.sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.name.localeCompare(b.name, "ko"));
 	return list;
@@ -431,6 +431,7 @@ function renderAugments() {
 		h("select", { onchange: e => { filters.br = e.target.value; render(); } },
 			h("option", { value: "" }, "모든 모드"),
 			h("option", { value: "any", selected: filters.br === "any" }, "공용"),
+			h("option", { value: "survival", selected: filters.br === "survival" }, "야생 전용"),
 			h("option", { value: "br", selected: filters.br === "br" }, "배틀로얄 전용")),
 		h("select", { onchange: e => { filters.pending = e.target.value; render(); } },
 			h("option", { value: "" }, "모든 반영 상태"),
