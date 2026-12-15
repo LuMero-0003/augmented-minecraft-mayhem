@@ -180,7 +180,7 @@ public final class Musician {
 
 	private static void applyEffects(MinecraftServer server, int now) {
 		GameState state = GameState.get(server);
-		boolean active = state.isPlaying();
+		boolean active = state.allowsSkills();
 		boolean battleRoyale = state.battleRoyale();
 		Map<ServerPlayer, Double> speed = new HashMap<>();
 		Set<LivingEntity> debuffed = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());

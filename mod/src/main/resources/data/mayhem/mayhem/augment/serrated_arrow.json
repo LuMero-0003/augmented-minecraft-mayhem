@@ -9,7 +9,7 @@
     {
       "type": "attribute",
       "attribute": "mayhem:bow_crit_chance",
-      "amount": 0.3
+      "amount": 0.2
     },
     {
       "type": "attribute",

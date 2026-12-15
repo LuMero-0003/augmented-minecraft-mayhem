@@ -134,7 +134,7 @@ public final class Companions {
 	private static boolean wanted(ServerPlayer player, Kind kind) {
 		AttributeInstance attr = player.getAttribute(kind.attribute);
 		return attr != null && attr.getValue() > 0 && player.isAlive() && !player.isSpectator()
-				&& GameState.get(player.level().getServer()).isPlaying();
+				&& GameState.get(player.level().getServer()).allowsSkills();
 	}
 
 	public static void tick(ServerPlayer player) {
@@ -353,6 +353,11 @@ public final class Companions {
 						respawnTicks(owner, kind.respawn) / 20), false);
 			}
 		}
+	}
+
+	/** 새 게임·디버그: 쓰러진 소환수의 부활 대기를 없앤다 */
+	public static void resetRespawn(ServerPlayer player) {
+		SLOTS.getOrDefault(player.getUUID(), Map.of()).values().forEach(slot -> slot.respawnAt = 0);
 	}
 
 	private static void dismiss(MinecraftServer server, UUID owner, Kind kind) {

@@ -69,6 +69,10 @@ public final class StatusWindowClient {
 		}
 		// 같은 대상을 두 번 그리지 않는다(상태창! 대상이 내 동물이어도 한 번)
 		Set<Integer> drawn = new java.util.HashSet<>();
+		// 타고 있는 동물의 상태창은 시야를 가리므로 그리지 않는다(2026-12-16)
+		if (player.getVehicle() != null) {
+			drawn.add(player.getVehicle().getId());
+		}
 		try (var collection = minecraft.collectPerTickGizmos()) {
 			if (target != null) {
 				draw(target);
@@ -120,7 +124,7 @@ public final class StatusWindowClient {
 	}
 
 	private static boolean valid(LivingEntity entity, net.minecraft.world.entity.player.Player player) {
-		return entity != player && entity.isAlive() && !entity.isSpectator() && !(entity instanceof ArmorStand)
+		return entity != player && entity != player.getVehicle() && entity.isAlive() && !entity.isSpectator() && !(entity instanceof ArmorStand)
 				&& !entity.isInvisibleTo(player);
 	}
 

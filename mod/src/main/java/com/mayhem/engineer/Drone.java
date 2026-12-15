@@ -67,7 +67,7 @@ public class Drone extends Entity {
 		}
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			boolean wanted = ModAttributes.value(player, ModAttributes.DRONE) > 0 && player.isAlive() && !player.isSpectator()
-					&& GameState.get(server).isPlaying();
+					&& GameState.get(server).allowsSkills();
 			UUID id = DRONES.get(player.getUUID());
 			Entity existing = id == null ? null : player.level().getEntity(id);
 			if (!wanted) {

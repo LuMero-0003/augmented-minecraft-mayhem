@@ -30,6 +30,7 @@ import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
@@ -110,7 +111,8 @@ public final class Archery {
 		ServerTickEvents.END_SERVER_TICK.register(server -> steer());
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
 			if (damageTaken > 0 && source.getDirectEntity() instanceof AbstractArrow arrow
-					&& arrow.getOwner() instanceof ServerPlayer owner && appliesTo(owner, arrow.getWeaponItem())) {
+					&& arrow.getOwner() instanceof ServerPlayer owner
+					&& (arrow instanceof ThrownTrident || appliesTo(owner, arrow.getWeaponItem()))) {
 				double seconds = owner.getAttributeValue(FREEZE);
 				if (seconds > 0) {
 					Frost.freeze(entity, (int) Math.round(seconds * 20), 0, owner);
@@ -182,6 +184,25 @@ public final class Archery {
 		} finally {
 			spawningExtras = false;
 		}
+		home(player, arrows);
+	}
+
+	/**
+	 * 던진 삼지창도 화살처럼 속도·중력·튕김·유도를 받는다(2026-12-16). 되돌아와야 하는 무기라 복제(3발·분열)는 하지 않는다.
+	 *
+	 * @return 피해 배율(화살 피해·주몽·공중 사격). 삼지창은 화살 기본 피해를 쓰지 않아 wild/Sailor가 따로 곱한다.
+	 */
+	public static double onTridentThrown(ServerPlayer player, ThrownTrident trident) {
+		configure(player, trident);
+		home(player, List.of(trident));
+		double scale = 1 + player.getAttributeValue(DAMAGE) + (mounted(player) ? MOUNTED_BONUS : 0);
+		if (!player.onGround() && !player.isInWater() && !player.onClimbable()) {
+			scale *= 1 + com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.AERIAL_SHOT);
+		}
+		return scale;
+	}
+
+	private static void home(ServerPlayer player, List<? extends AbstractArrow> arrows) {
 		if (player.getAttributeValue(HOMING) > 0) {
 			Entity target = findTarget(player, player.getEyePosition(), player.getLookAngle());
 			for (AbstractArrow each : arrows) {
@@ -341,6 +362,12 @@ public final class Archery {
 			var entry = iterator.next();
 			AbstractArrow arrow = entry.getKey();
 			Entity target = entry.getValue();
+			// 이미 맞혔거나 돌아오는 삼지창은 더 꺾지 않는다
+			if (arrow instanceof ThrownTrident trident
+					&& (trident.isNoPhysics() || ((com.mayhem.mixin.ThrownTridentAccessor) trident).mayhem$dealtDamage())) {
+				iterator.remove();
+				continue;
+			}
 			if (arrow.isRemoved() || target.isRemoved() || !target.isAlive() || arrow.getDeltaMovement().lengthSqr() < 0.01
 					|| arrow.level() != target.level()) {
 				iterator.remove();

@@ -8,12 +8,12 @@
     {
       "type": "attribute",
       "attribute": "mayhem:crit_chance",
-      "amount": 0.3
+      "amount": 0.15
     },
     {
       "type": "attribute",
       "attribute": "mayhem:crit_damage",
-      "amount": 0.15
+      "amount": 0.1
     }
   ]
 }

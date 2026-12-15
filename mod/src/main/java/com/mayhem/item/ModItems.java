@@ -45,10 +45,10 @@ public final class ModItems {
 			DataComponentType.<net.minecraft.world.item.alchemy.PotionContents>builder()
 					.persistent(net.minecraft.world.item.alchemy.PotionContents.CODEC)
 					.networkSynchronized(net.minecraft.world.item.alchemy.PotionContents.STREAM_CODEC).build());
-	/** 간이 대장간 현재 기능 순번(forge/PortableForge.Mode) */
-	public static final DataComponentType<Integer> FORGE_MODE = Registry.register(
-			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("forge_mode"),
-			DataComponentType.<Integer>builder().persistent(Codec.intRange(0, 15)).networkSynchronized(ByteBufCodecs.VAR_INT)
+	/** 실전 단조: 이 무기로 처치한 수(gear/BattleForging) */
+	public static final DataComponentType<Integer> FORGED_KILLS = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE, Mayhem.id("forged_kills"),
+			DataComponentType.<Integer>builder().persistent(Codec.intRange(0, 10000)).networkSynchronized(ByteBufCodecs.VAR_INT)
 					.build());
 
 	// ---- 강철(대장장이): 다이아몬드와 같은 성능, 내구도 1.5배 ----
@@ -73,9 +73,6 @@ public final class ModItems {
 	public static final Item STEEL_CHESTPLATE = armor("steel_chestplate", net.minecraft.world.item.equipment.ArmorType.CHESTPLATE);
 	public static final Item STEEL_LEGGINGS = armor("steel_leggings", net.minecraft.world.item.equipment.ArmorType.LEGGINGS);
 	public static final Item STEEL_BOOTS = armor("steel_boots", net.minecraft.world.item.equipment.ArmorType.BOOTS);
-
-	public static final Item PORTABLE_FORGE = register("portable_forge",
-			new Item.Properties().stacksTo(1).component(FORGE_MODE, 0), com.mayhem.forge.PortableForgeItem::new);
 
 	/** 짐꾼: 27칸 귀속 배낭(내용은 플레이어 첨부 mayhem:backpack) */
 	public static final Item BACKPACK = register("backpack",
@@ -118,8 +115,8 @@ public final class ModItems {
 	public static final Item RECALL_SCROLL = register("recall_scroll", new Item.Properties().stacksTo(16), RecallScrollItem::new);
 
 	/**
-	 * 단검(2026-12-13 메모): 같은 재료 검의 피해 절반(검 총 피해 4 + 재료 보너스의 절반), 공격 속도 2배(1.6 → 3.2),
-	 * 엔티티 상호작용 거리 −1. 태그 mayhem:daggers. 검 전용 증강 보너스는 50%만 받는다(ScaledEffects).
+	 * 단검(2026-12-13 메모): 같은 재료 검의 피해 절반 + 1(2026-12-16), 공격 속도 2배(1.6 → 3.2),
+	 * 엔티티 상호작용 거리 −0.5(2026-12-16, 예전 −1). 태그 mayhem:daggers. 검 전용 증강 보너스는 50%만 받는다(ScaledEffects).
 	 */
 	public static final net.minecraft.tags.TagKey<Item> DAGGERS = net.minecraft.tags.TagKey.create(Registries.ITEM, Mayhem.id("daggers"));
 	public static final Item WOODEN_DAGGER = dagger("wooden_dagger", net.minecraft.world.item.ToolMaterial.WOOD, new Item.Properties());
@@ -147,8 +144,8 @@ public final class ModItems {
 
 	private static Item dagger(String path, net.minecraft.world.item.ToolMaterial material, Item.Properties properties) {
 		float bonus = material.attackDamageBonus();
-		// 검(바닐라 sword 3.0F, -2.4F)의 총 피해 1 + 3 + bonus의 절반 → 모디파이어 = (2 + bonus) / 2
-		float damage = (2F + bonus) / 2F;
+		// 검(바닐라 sword 3.0F, -2.4F)의 총 피해 1 + 3 + bonus의 절반 → 모디파이어 = (2 + bonus) / 2, 거기에 +1(2026-12-16)
+		float damage = (2F + bonus) / 2F + 1F;
 		var attributes = net.minecraft.world.item.component.ItemAttributeModifiers.builder()
 				.add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
 						new net.minecraft.world.entity.ai.attributes.AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage,
@@ -159,7 +156,7 @@ public final class ModItems {
 								net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
 						net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
 				.add(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE,
-						new net.minecraft.world.entity.ai.attributes.AttributeModifier(Mayhem.id("dagger_range"), -1,
+						new net.minecraft.world.entity.ai.attributes.AttributeModifier(Mayhem.id("dagger_range"), -0.5,
 								net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
 						net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
 				.build();

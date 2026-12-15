@@ -3,10 +3,8 @@ package com.mayhem.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mayhem.alchemy.ImbuedGear;
 import com.mayhem.enchant.Enchanting;
-import com.mayhem.forge.PortableForge;
 import com.mayhem.gear.Blacksmith;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
@@ -27,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * 모루: 비용 할인(수리 = 대장장이, 그 밖 = 마법부여사), 포션 합성 결과, 경험치 페이백,
- * 모루 손상 방지(대장장이 3단계)와 간이 대장간 모루 손상.
+ * 모루 손상 방지(대장장이 3단계).
  */
 @Mixin(AnvilMenu.class)
 public abstract class AnvilMenuMixin extends ItemCombinerMenu {
@@ -50,13 +48,10 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
 		mayhem$levelBefore = taker.experienceLevel;
 	}
 
-	/** 경험치 페이백: 모루로 쓴 레벨만큼. 간이 대장간 모루 손상 판정. */
+	/** 경험치 페이백: 모루로 쓴 레벨만큼. */
 	@Inject(method = "onTake", at = @At("RETURN"))
 	private void mayhem$afterTake(Player taker, ItemStack stack, CallbackInfo ci) {
 		Enchanting.payback(taker, mayhem$levelBefore, taker.experienceLevel);
-		if (taker instanceof ServerPlayer serverPlayer) {
-			PortableForge.afterAnvilUse((AnvilMenu) (Object) this, serverPlayer);
-		}
 	}
 
 	/** 대장장이 3단계: 모루 블록 손상 판정을 크리에이티브처럼 건너뛴다. */

@@ -16,21 +16,6 @@
       ]
     },
     {
-      "count": 3,
-      "effects": [
-        {
-          "type": "attribute",
-          "attribute": "mayhem:crit_chance",
-          "amount": 0.1
-        },
-        {
-          "type": "attribute",
-          "attribute": "mayhem:crit_damage",
-          "amount": 0.1
-        }
-      ]
-    },
-    {
       "count": 4,
       "effects": [
         {
@@ -42,21 +27,6 @@
           "type": "attribute",
           "attribute": "mayhem:crit_damage",
           "amount": 0.1
-        }
-      ]
-    },
-    {
-      "count": 5,
-      "effects": [
-        {
-          "type": "attribute",
-          "attribute": "mayhem:crit_chance",
-          "amount": 0.2
-        },
-        {
-          "type": "attribute",
-          "attribute": "mayhem:crit_damage",
-          "amount": 0.2
         }
       ]
     },

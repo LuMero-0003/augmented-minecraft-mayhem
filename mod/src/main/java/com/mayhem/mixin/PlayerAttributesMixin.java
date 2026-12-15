@@ -25,12 +25,10 @@ public abstract class PlayerAttributesMixin {
 				.add(com.mayhem.skill.KillAura.PLAYERS).add(com.mayhem.stealth.Esp.ATTRIBUTE).add(com.mayhem.stealth.Esp.PLAYERS)
 				.add(com.mayhem.enchant.Enchanting.DISCOUNT).add(com.mayhem.enchant.Enchanting.ANVIL_DISCOUNT)
 				.add(com.mayhem.enchant.Enchanting.OPTIMAL).add(com.mayhem.enchant.Enchanting.REVEAL)
-				.add(com.mayhem.pet.Companions.Kind.WOLF.attribute).add(com.mayhem.pet.Companions.Kind.POLAR_BEAR.attribute)
 				.add(com.mayhem.pet.TamerBonus.HEALTH).add(com.mayhem.pet.TamerBonus.DAMAGE).add(com.mayhem.cheat.BanWave.ATTRIBUTE)
 				.add(com.mayhem.enchant.Enchanting.XP_PAYBACK).add(com.mayhem.gear.LowTierBoost.ATTRIBUTE)
 				.add(com.mayhem.farm.CropGrowth.ATTRIBUTE).add(com.mayhem.farm.CropGrowth.FARM_RANGE)
-				.add(com.mayhem.pet.Companions.Kind.SWIFT_WOLF.attribute)
-				.add(com.mayhem.pet.Companions.Kind.SKELETON_KNIGHT.attribute).add(com.mayhem.pet.Companions.Kind.GOLEM_GUARD.attribute).add(com.mayhem.pet.TamerBonus.PEACE)
+				.add(com.mayhem.pet.TamerBonus.PEACE)
 				.add(com.mayhem.farm.Appetite.HUNGER_RATE).add(com.mayhem.farm.FarmerSkills.TWERK)
 				.add(com.mayhem.farm.FarmerSkills.HARVEST_XP)
 				.add(com.mayhem.combat.Archery.DAMAGE).add(com.mayhem.combat.Archery.SPEED)
@@ -50,6 +48,10 @@ public abstract class PlayerAttributesMixin {
 				.add(com.mayhem.gear.Blacksmith.REPAIR_DISCOUNT).add(com.mayhem.gear.Blacksmith.AUTO_REPAIR)
 				.add(com.mayhem.gear.Blacksmith.STEEL).add(com.mayhem.stealth.Scout.ATTRIBUTE)
 				.add(com.mayhem.shop.ShopService.SELL_HAY).add(com.mayhem.shop.ShopService.SELL_POTIONS);
+		// 종류를 하나씩 적으면 빠뜨린다(박쥐·벡스가 빠져 소환되지 않던 버그, 2026-12-16)
+		for (com.mayhem.pet.Companions.Kind kind : com.mayhem.pet.Companions.Kind.values()) {
+			cir.getReturnValue().add(kind.attribute);
+		}
 		com.mayhem.augment.ModAttributes.addTo(cir.getReturnValue());
 	}
 }

@@ -33,6 +33,7 @@
 			"com.mayhem.test.PlaytestFixGameTests",
 			"com.mayhem.test.CombatSystemsGameTests", "com.mayhem.test.BalanceGameTests",
 			"com.mayhem.test.EditorFixGameTests",
+			"com.mayhem.test.EditorMemoGameTests",
 			"com.mayhem.test.BrOverhaulGameTests"
 		]
 	},

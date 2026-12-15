@@ -3,7 +3,6 @@ package com.mayhem.test;
 import com.mayhem.augment.AugmentService;
 import com.mayhem.augment.ItemGrants;
 import com.mayhem.combat.Archery;
-import com.mayhem.forge.PortableForge;
 import com.mayhem.game.GameState;
 import com.mayhem.game.PlayerReset;
 import com.mayhem.item.BoundItems;
@@ -27,7 +26,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ArrowItem;
@@ -37,7 +35,6 @@ import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.BlastFurnaceBlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 /** 2026-12-12 5인 멀티 테스트 피드백 수정 검증. */
@@ -79,7 +76,7 @@ public class PlaytestFixGameTests {
 		ServerPlayer player = start(helper);
 		SimpleContainer chest = new SimpleContainer(27);
 		ChestMenu menu = ChestMenu.threeRows(1, player.getInventory(), chest);
-		player.getInventory().setItem(0, bound(new ItemStack(ModItems.PORTABLE_FORGE)));
+		player.getInventory().setItem(0, bound(new ItemStack(ModItems.PORTABLE_ANVIL)));
 		player.getInventory().setItem(1, new ItemStack(Items.DIRT));
 		int hotbar0 = 27 + 27; // 상자 27칸 + 인벤토리 27칸 뒤가 단축바
 		menu.clicked(hotbar0, 0, ContainerInput.QUICK_MOVE, player);
@@ -201,41 +198,6 @@ public class PlaytestFixGameTests {
 		plain.setAttached(Archery.BOUNCES, 1);
 		check(helper, Archery.ignoresOwner(plain, player), "ricochet arrow ignores owner");
 		helper.succeed();
-	}
-
-	@GameTest
-	public void forgeWheelSwitchesMode(GameTestHelper helper) {
-		ServerPlayer player = start(helper);
-		ItemStack forge = new ItemStack(ModItems.PORTABLE_FORGE);
-		forge.set(ModItems.FORGE_MODE, PortableForge.Mode.CHEST.ordinal());
-		player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, forge);
-		check(helper, !PortableForge.switchMode(player, true), "no forge screen open: ignored");
-		PortableForge.open(player, PortableForge.Mode.CHEST);
-		check(helper, PortableForge.switchMode(player, true), "switched");
-		check(helper, player.containerMenu instanceof AnvilMenu
-				&& player.getMainHandItem().get(ModItems.FORGE_MODE) == PortableForge.Mode.ANVIL.ordinal(), "next after chest = anvil");
-		player.closeContainer();
-		helper.succeed();
-	}
-
-	@GameTest(maxTicks = 300)
-	public void forgeFurnaceMatchesBlastFurnace(GameTestHelper helper) {
-		ServerPlayer player = start(helper);
-		BlockPos pos = new BlockPos(1, 1, 1);
-		helper.setBlock(pos, Blocks.BLAST_FURNACE);
-		BlastFurnaceBlockEntity real = (BlastFurnaceBlockEntity) helper.getBlockEntity(pos, BlastFurnaceBlockEntity.class);
-		real.setItem(0, new ItemStack(Items.RAW_IRON, 8));
-		real.setItem(1, new ItemStack(Items.COAL, 1));
-		var furnace = PortableForge.data(player).furnace(0);
-		furnace.items().setItem(0, new ItemStack(Items.RAW_IRON, 8));
-		furnace.items().setItem(1, new ItemStack(Items.COAL, 1));
-		helper.runAfterDelay(250, () -> {
-			int vanilla = real.getItem(2).getCount();
-			int forge = furnace.items().getItem(2).getCount();
-			check(helper, vanilla > 0 && Math.abs(vanilla - forge) <= 1, "same speed as a blast furnace: vanilla " + vanilla
-					+ ", forge " + forge);
-			helper.succeed();
-		});
 	}
 
 	private static net.minecraft.world.InteractionResult useOn(GameTestHelper helper, ServerPlayer player, BlockPos relative,

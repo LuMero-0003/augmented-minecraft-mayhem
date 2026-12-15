@@ -60,7 +60,7 @@ public final class Crits {
 			return amount;
 		}
 		effects(attacker, target);
-		onCrit(attacker, target, melee, arrow);
+		onCrit(attacker, target, melee, source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow);
 		float multiplier = (float) (ModAttributes.value(attacker, ModAttributes.CRIT_DAMAGE)
 				+ weaponDamage(weaponOf(attacker, source)));
 		DamageCredit.noteCrit(target, multiplier);
@@ -112,7 +112,7 @@ public final class Crits {
 	}
 
 	/** 이번 피해를 낸 무기: 화살·삼지창은 쏜 무기, 근접은 주 손. */
-	static net.minecraft.world.item.ItemStack weaponOf(ServerPlayer attacker, DamageSource source) {
+	public static net.minecraft.world.item.ItemStack weaponOf(ServerPlayer attacker, DamageSource source) {
 		if (weaponOverride != null) {
 			return weaponOverride;
 		}
@@ -138,7 +138,7 @@ public final class Crits {
 
 	private static final java.util.Map<LivingEntity, Pierce> PIERCE = new java.util.WeakHashMap<>();
 
-	/** 찌르기(근접 치명타·찌르는 무기: 방어력 무시 + 출혈), 톱날 화살(화살 치명타: 출혈) */
+	/** 찌르기(근접 치명타·찌르는 무기: 방어력 무시 + 출혈), 톱날 화살(화살·던진 삼지창 치명타: 출혈) */
 	private static void onCrit(ServerPlayer attacker, LivingEntity target, boolean melee, boolean arrow) {
 		if (melee && attacker.getMainHandItem().is(STAB_WEAPONS)) {
 			if (ModAttributes.value(attacker, ModAttributes.CRIT_ARMOR_PIERCE) > 0) {

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "mayhem:item/portable_forge"
+    "layer0": "mayhem:item/augment_icon/battle_forging"
   }
 }

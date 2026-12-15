@@ -44,7 +44,7 @@ public final class KillAura {
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			if (server.getTickCount() % PERIOD != 0 || !GameState.get(server).isPlaying()) {
+			if (server.getTickCount() % PERIOD != 0 || !GameState.get(server).allowsSkills()) {
 				return;
 			}
 			server.getPlayerList().getPlayers().forEach(KillAura::tick);

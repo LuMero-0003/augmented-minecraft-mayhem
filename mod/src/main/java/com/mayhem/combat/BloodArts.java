@@ -57,7 +57,7 @@ public final class BloodArts {
 	}
 
 	private static void onKill(ServerPlayer player, LivingEntity killed) {
-		if (!GameState.get(player.level().getServer()).isPlaying()) {
+		if (!GameState.get(player.level().getServer()).allowsSkills()) {
 			return;
 		}
 		double feast = ModAttributes.value(player, ModAttributes.BLOOD_FEAST);
@@ -100,7 +100,7 @@ public final class BloodArts {
 
 	private static void tick(ServerPlayer player) {
 		applyGrowth(player);
-		if (!player.isAlive() || player.isSpectator() || !GameState.get(player.level().getServer()).isPlaying()) {
+		if (!player.isAlive() || player.isSpectator() || !GameState.get(player.level().getServer()).allowsSkills()) {
 			return;
 		}
 		double scent = ModAttributes.value(player, ModAttributes.BLOOD_SCENT);

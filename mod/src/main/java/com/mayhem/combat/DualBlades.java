@@ -88,7 +88,7 @@ public final class DualBlades {
 	}
 
 	/** 아이템 자체 공격력(주 손 ADD_VALUE 모디파이어 합). */
-	static double itemDamage(net.minecraft.world.item.ItemStack stack) {
+	public static double itemDamage(net.minecraft.world.item.ItemStack stack) {
 		double[] sum = {0};
 		stack.forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (attribute, modifier) -> {
 			if (attribute.equals(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)

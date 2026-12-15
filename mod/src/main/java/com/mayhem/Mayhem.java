@@ -58,7 +58,7 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.alchemy.Alchemy.register();
 		com.mayhem.alchemy.ImbuedGear.register();
 		com.mayhem.gear.Blacksmith.register();
-		com.mayhem.forge.PortableForge.register();
+		com.mayhem.gear.BattleForging.register();
 		com.mayhem.stealth.Scout.register();
 		com.mayhem.augment.ModAttributes.init();
 		com.mayhem.combat.Bleed.init();

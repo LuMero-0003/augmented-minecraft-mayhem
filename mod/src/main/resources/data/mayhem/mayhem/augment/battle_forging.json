@@ -1,0 +1,14 @@
+{
+  "tier": "iron",
+  "tags": [
+    "blacksmith"
+  ],
+  "icon": "mayhem:augment_icon/battle_forging",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:battle_forging",
+      "amount": 1
+    }
+  ]
+}

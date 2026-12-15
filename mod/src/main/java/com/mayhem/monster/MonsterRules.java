@@ -28,7 +28,7 @@ public record MonsterRules(boolean enabled, int firstThreshold, int thresholdGro
 		int xpPerRound, float forgeHealth, float forgeDamage, int eliteGraceTicks, float eliteChance, int eliteMax,
 		int eliteLifetimeTicks, float eliteHealthMultiplier, int eliteFragments) {
 	public static final MonsterRules DEFAULT = new MonsterRules(true, 3, 1, 12000, 36000, 1, 0.10F, 0.05F, 24000, 0.05F, 2,
-			12000, 2.0F, 3);
+			12000, 3.0F, 3);
 
 	/** 다음 기준 = 지금 기준 + (2 + 지금까지 뽑은 라운드 수 × 증가량). 기본값으로 3, 5, 8, 12, 17. */
 	public int thresholdAfter(int threshold, int rounds) {

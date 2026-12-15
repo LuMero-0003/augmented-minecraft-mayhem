@@ -219,11 +219,9 @@ public class ArcheryCraftGameTests {
 	}
 
 	@GameTest
-	public void forgeAndPouchGrantItems(GameTestHelper helper) {
+	public void pouchGrantsItems(GameTestHelper helper) {
 		ServerPlayer player = start(helper);
-		AugmentService.giveAugment(player, id("portable_forge"), 1);
 		AugmentService.giveAugment(player, id("material_pouch"), 1);
-		check(helper, count(player, ModItems.PORTABLE_FORGE) == 1, "portable forge");
 		check(helper, count(player, Items.IRON_INGOT) == 32 && count(player, Items.OAK_LOG) == 16
 				&& count(player, Items.COBBLESTONE) == 64, "material pouch");
 		AugmentService.clear(player);

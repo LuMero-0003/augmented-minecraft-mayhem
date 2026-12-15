@@ -24,6 +24,11 @@ public class MayhemClient implements ClientModInitializer {
 				lines.add(net.minecraft.network.chat.Component.translatable("mayhem.netherite.ingot_tooltip",
 						ClientAugmentState.nextIngotCost()).withStyle(style -> style.withColor(0xC77DFF)));
 			}
+			int forged = com.mayhem.gear.BattleForging.level(stack);
+			if (forged > 0) {
+				lines.add(net.minecraft.network.chat.Component.translatable("mayhem.battle_forging.tooltip", forged,
+						com.mayhem.gear.BattleForging.MAX_LEVEL).withStyle(style -> style.withColor(0xFFAA55)));
+			}
 			if (com.mayhem.item.BoundItems.isBound(stack)) {
 				lines.add(net.minecraft.network.chat.Component.translatable("mayhem.item.bound_tooltip")
 						.withStyle(style -> style.withColor(0xFF6B6B)));
@@ -33,7 +38,6 @@ public class MayhemClient implements ClientModInitializer {
 		ClientSettings.load();
 		AugmentKeys.init();
 		com.mayhem.client.item.ExcaliburRenderer.register();
-		com.mayhem.client.forge.ForgeScrollClient.init();
 		com.mayhem.client.combat.CombatClient.init();
 		// 접속 시 버전 확인: 서버가 묻으면 자기 버전을 답한다(판정은 서버)
 		net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking.registerGlobalReceiver(

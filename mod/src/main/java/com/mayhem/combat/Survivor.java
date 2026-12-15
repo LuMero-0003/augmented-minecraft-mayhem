@@ -91,13 +91,19 @@ public final class Survivor {
 				&& !source.is(DamageTypes.GENERIC_KILL);
 	}
 
+	/** 새 게임·디버그: 최후의 저항·죽음 버티기·기적 재사용 대기 초기화 */
+	public static void resetCooldowns(ServerPlayer player) {
+		String id = player.getUUID().toString();
+		COOLDOWN_UNTIL.keySet().removeIf(key -> key.contains(id));
+	}
+
 	private static boolean ready(String key, LivingEntity entity) {
 		return now(entity) >= COOLDOWN_UNTIL.getOrDefault(key, 0);
 	}
 
 	private static boolean allowDeath(LivingEntity entity, DamageSource source, float amount) {
 		if (source.is(DamageTypes.FELL_OUT_OF_WORLD) || source.is(DamageTypes.GENERIC_KILL)
-				|| !GameState.get(entity.level().getServer()).isPlaying()) {
+				|| !GameState.get(entity.level().getServer()).allowsSkills()) {
 			return true;
 		}
 		if (entity instanceof ServerPlayer player) {
@@ -172,7 +178,7 @@ public final class Survivor {
 			double prayer = ModAttributes.value(player, ModAttributes.PRAYER);
 			int still = stillTicks(player);
 			if (prayer > 0 && still > 0 && still % PRAYER_TICKS == 0 && player.isAlive()
-					&& player.getHealth() < player.getMaxHealth() && GameState.get(server).isPlaying()) {
+					&& player.getHealth() < player.getMaxHealth() && GameState.get(server).allowsSkills()) {
 				player.heal((float) prayer);
 				player.level().sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 2.1, player.getZ(), 4, 0.2, 0.1, 0.2, 0.01);
 			}

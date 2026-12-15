@@ -233,7 +233,7 @@ public final class Frost {
 		if (ZONES.isEmpty()) {
 			return;
 		}
-		boolean playing = GameState.get(server).isPlaying();
+		boolean playing = GameState.get(server).allowsSkills();
 		ZONES.removeIf(zone -> {
 			ServerPlayer owner = server.getPlayerList().getPlayer(zone.owner());
 			if (!playing || owner == null || !owner.isAlive() || now >= zone.endTick()

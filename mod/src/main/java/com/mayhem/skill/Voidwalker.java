@@ -51,6 +51,9 @@ public final class Voidwalker {
 	private static final List<ServerPlayer> PEARL_COOLDOWNS = ServerMemory.list();
 	private static final Map<UUID, Boolean> JUMP_WAS = ServerMemory.map();
 	private static final Map<UUID, Integer> VOID_STEP_AT = ServerMemory.map();
+	/** 마지막으로 땅에 있던 서버 tick: 점프 입력이 처리될 때는 이동 패킷으로 이미 땅을 떠나 있다. */
+	private static final Map<UUID, Integer> GROUND_AT = ServerMemory.map();
+	private static final int GROUND_GRACE = 4;
 	private static final Map<UUID, Integer> ARROW_WELL_AT = ServerMemory.map();
 
 	private Voidwalker() {
@@ -129,9 +132,13 @@ public final class Voidwalker {
 	private static void voidStep(ServerPlayer player, int now) {
 		boolean jump = player.getLastClientInput().jump();
 		boolean was = Boolean.TRUE.equals(JUMP_WAS.put(player.getUUID(), jump));
-		if (!jump || was || !player.getLastClientInput().shift() || !player.onGround()
+		if (player.onGround()) {
+			GROUND_AT.put(player.getUUID(), now);
+		}
+		boolean grounded = now - GROUND_AT.getOrDefault(player.getUUID(), now - GROUND_GRACE - 1) <= GROUND_GRACE;
+		if (!jump || was || !player.getLastClientInput().shift() || !grounded
 				|| ModAttributes.value(player, ModAttributes.VOID_STEP) <= 0 || player.isSpectator()
-				|| !GameState.get(player.level().getServer()).isPlaying()
+				|| !GameState.get(player.level().getServer()).allowsSkills()
 				|| now < VOID_STEP_AT.getOrDefault(player.getUUID(), 0)) {
 			return;
 		}
@@ -159,6 +166,7 @@ public final class Voidwalker {
 	public static void clear(UUID player) {
 		JUMP_WAS.remove(player);
 		VOID_STEP_AT.remove(player);
+		GROUND_AT.remove(player);
 		ARROW_WELL_AT.remove(player);
 	}
 }

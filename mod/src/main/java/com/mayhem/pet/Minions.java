@@ -92,7 +92,7 @@ public final class Minions {
 	}
 
 	private static void onKill(ServerLevel level, ServerPlayer player, LivingEntity killed) {
-		if (!GameState.get(level.getServer()).isPlaying()) {
+		if (!GameState.get(level.getServer()).allowsSkills()) {
 			return;
 		}
 		double thief = ModAttributes.value(player, ModAttributes.TIME_THIEF);

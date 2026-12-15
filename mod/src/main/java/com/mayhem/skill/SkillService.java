@@ -116,7 +116,7 @@ public final class SkillService {
 	}
 
 	private static boolean active(ServerPlayer player) {
-		return GameState.get(player.level().getServer()).isPlaying() && !player.isSpectator()
+		return GameState.get(player.level().getServer()).allowsSkills() && !player.isSpectator()
 				&& player.isAlive();
 	}
 
@@ -352,6 +352,12 @@ public final class SkillService {
 	/** 쿨다운 초기화(새 게임·디버그). */
 	public static void resetCooldowns(ServerPlayer player) {
 		READY_AT.remove(player.getUUID());
+		// 대기실에서도 쓸 수 있어(2026-12-16) 긴 재사용 대기가 새 게임에 남지 않게 같이 지운다
+		Voidwalker.clear(player.getUUID());
+		com.mayhem.combat.Phoenix.reset(player);
+		com.mayhem.combat.Survivor.resetCooldowns(player);
+		com.mayhem.combat.Crusher.resetCooldowns(player);
+		com.mayhem.pet.Companions.resetRespawn(player);
 		sync(player);
 	}
 

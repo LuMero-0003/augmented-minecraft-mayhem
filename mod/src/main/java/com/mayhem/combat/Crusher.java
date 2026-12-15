@@ -91,6 +91,10 @@ public final class Crusher {
 		});
 	}
 
+	public static void resetCooldowns(ServerPlayer player) {
+		HERO_READY.remove(player.getUUID());
+	}
+
 	public static void startTitan(ServerPlayer player, int ticks, float power) {
 		TITAN.put(player.getUUID(), new Titan(player.level().getServer().getTickCount() + ticks, power));
 	}
@@ -113,7 +117,7 @@ public final class Crusher {
 				gravity.addTransientModifier(new AttributeModifier(HEAVY_ID, 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
 			}
 			if (shift && !DIVING.containsKey(id) && ModAttributes.value(player, ModAttributes.SUPERHERO_LANDING) > 0
-					&& server.getTickCount() >= HERO_READY.getOrDefault(id, 0) && heroClear(player) && GameState.get(server).isPlaying()) {
+					&& server.getTickCount() >= HERO_READY.getOrDefault(id, 0) && heroClear(player) && GameState.get(server).allowsSkills()) {
 				DIVING.put(id, true);
 				FallGuard.protect(player);
 				player.setDeltaMovement(player.getDeltaMovement().multiply(0.2, 0, 0.2).add(0, -3, 0));

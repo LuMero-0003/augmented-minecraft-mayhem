@@ -38,6 +38,11 @@
             },
             "mayhem:bound": {}
           }
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:trident_speed",
+          "amount": 0.25
         }
       ]
     },
@@ -52,6 +57,21 @@
         {
           "type": "attribute",
           "attribute": "mayhem:loyalty_speed",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "count": 5,
+      "effects": [
+        {
+          "type": "attribute",
+          "attribute": "mayhem:trident_speed",
+          "amount": 0.25
+        },
+        {
+          "type": "attribute",
+          "attribute": "mayhem:trident_return",
           "amount": 1
         }
       ]

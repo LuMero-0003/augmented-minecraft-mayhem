@@ -90,7 +90,7 @@ public final class Phoenix {
 		MinecraftServer server = player.level().getServer();
 		int now = server.getTickCount();
 		if (EGGS.containsKey(player.getUUID()) || ModAttributes.value(player, ModAttributes.PHOENIX) <= 0
-				|| source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || !GameState.get(server).isPlaying()
+				|| source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || !GameState.get(server).allowsSkills()
 				|| READY_AT.getOrDefault(player.getUUID(), 0) > now) {
 			return false;
 		}

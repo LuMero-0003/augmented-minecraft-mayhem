@@ -171,6 +171,14 @@ public final class GameState extends SavedData {
 		return phase == GamePhase.RUNNING || (phase == GamePhase.ENDED && !battleRoyale);
 	}
 
+	/**
+	 * 스킬·소환수·전투 증강 효과가 동작하는지: 게임 플레이 중 + 대기실(2026-12-16 결정, 미리 써 볼 수 있게).
+	 * 배틀로얄에서 우승자가 나온 뒤에만 멈춘다. 경험치·조각·지급 아이템 같은 성장은 {@link #isPlaying}을 본다.
+	 */
+	public boolean allowsSkills() {
+		return phase == GamePhase.LOBBY || isPlaying();
+	}
+
 	/** 매 서버 tick 호출. 게임 플레이 중일 때만 시간이 흐른다. */
 	public void tickRunning() {
 		if (isPlaying()) {

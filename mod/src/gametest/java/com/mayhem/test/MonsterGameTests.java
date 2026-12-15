@@ -255,7 +255,7 @@ public class MonsterGameTests {
 		int level = AugmentService.data(player).level();
 		Mob elite = spawnElite(helper);
 		List<Identifier> extra = elite.getAttached(Elites.ELITE).extra();
-		check(helper, elite.getMaxHealth() >= 40, "elite health doubled, got " + elite.getMaxHealth());
+		check(helper, elite.getMaxHealth() >= 60, "elite health tripled, got " + elite.getMaxHealth());
 		elite.hurtServer(helper.getLevel(), player.damageSources().playerAttack(player), 10000F);
 		check(helper, faction.sealed(Mayhem.id("undead")).containsAll(extra) && !extra.isEmpty(), "extras sealed in undead group");
 		check(helper, faction.sealed(Mayhem.id("creature")).isEmpty() && faction.sealed(MonsterGroup.ALL).isEmpty(), "other groups untouched");
