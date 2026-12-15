@@ -24,6 +24,7 @@ var tests = new List<(string Name, Func<Task> Body)>
 	("world reset backs up the world and sets the seed", Tests.WorldReset),
 	("server port is read, validated and only its line changes", Tests.ServerPortProperty),
 	("sync reports download progress", Tests.SyncProgress),
+	("release history: versions, local dates and note lines", Tests.History),
 };
 // --online: 실제 meta.fabricmc.net·Java로 점검(EULA는 동의하지 않는다). 인자: --online <mayhem JAR> <fabric-api JAR>
 if (args.Length == 3 && args[0] == "--online")
@@ -408,6 +409,23 @@ static class Tests
 		var second = new Recorder();
 		await new ModSync(http, null, second).SyncAsync(manifest, mods);
 		Require(second.Values[^1] == 1, "up to date also ends at 1");
+	}
+
+	public static async Task History()
+	{
+		var korea = TimeZoneInfo.CreateCustomTimeZone("KST", TimeSpan.FromHours(9), "KST", "KST");
+		Require(ReleaseHistory.LocalDate("2026-12-15T17:41:29Z", korea) == "2026.12.16", "UTC evening is the next day in Korea");
+		Require(ReleaseHistory.LocalDate(null) == "" && ReleaseHistory.LocalDate("soon") == "", "unreadable date is empty");
+		const string json = """
+			[{"tag_name":"v0.3.0","draft":true,"published_at":null,"body":"draft"},
+			{"tag_name":"v0.2.0","draft":false,"published_at":"2026-12-15T01:00:00Z","body":"0.2.0\r\n\r\n**전투**\r\n- 첫째 **강조**\r\n  - 둘째"},
+			{"tag_name":"v0.1.0","draft":false,"published_at":"2026-12-10T01:00:00Z","body":null}]
+			""";
+		var notes = await ReleaseHistory.LoadAsync(Fake(new() { ["https://h/releases"] = Encoding.UTF8.GetBytes(json) }), "https://h/releases");
+		Require(notes.Select(n => n.Version).SequenceEqual(["0.2.0", "0.1.0"]), "drafts skipped, newest first");
+		Require(notes[0].Lines.SequenceEqual([new NoteLine("전투", false), new NoteLine("첫째 강조", true), new NoteLine("둘째", true)]), "note lines");
+		Require(notes[1].Lines.Count == 0, "empty body");
+		Require(Throws(() => ReleaseHistory.Parse("{}")), "not a list");
 	}
 
 	static HttpClient Fake(Dictionary<string, byte[]> responses) => new(new FakeHandler(responses));

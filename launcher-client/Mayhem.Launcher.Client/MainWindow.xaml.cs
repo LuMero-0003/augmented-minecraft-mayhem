@@ -23,6 +23,7 @@ public partial class MainWindow : LauncherWindow
 {
 	const string SettingsName = "client";
 	static readonly HttpClient Http = CreateHttp();
+	bool historyLoading;
 	readonly ClientSettings settings = LauncherSettings.Load<ClientSettings>(SettingsName);
 
 	public MainWindow()
@@ -31,7 +32,7 @@ public partial class MainWindow : LauncherWindow
 		ManifestBox.Text = settings.Manifest;
 		GameDirBox.Text = settings.GameDir;
 		MemoryBox.Text = settings.MemoryMb.ToString();
-		NewsList.ItemsSource = new[] { "불러오는 중..." };
+		NewsList.ItemsSource = new[] { new NoteLine("불러오는 중...", false) };
 		Loaded += async (_, _) =>
 		{
 			await RefreshVersionAsync();
@@ -55,7 +56,9 @@ public partial class MainWindow : LauncherWindow
 		{
 			Log("최신 버전 확인 실패: " + e.Message);
 			VersionText.Text = "설치된 버전: " + (settings.InstalledVersion ?? "없음");
-			NewsList.ItemsSource = new[] { "최신 소식을 불러오지 못했습니다. 인터넷 연결을 확인하세요." };
+			NewsTitle.Text = "업데이트 소식";
+			NewsDate.Text = "";
+			NewsList.ItemsSource = new[] { new NoteLine("최신 소식을 불러오지 못했습니다. 인터넷 연결을 확인하세요.", false) };
 		}
 	}
 
@@ -69,9 +72,8 @@ public partial class MainWindow : LauncherWindow
 			Progress.Value = settings.InstalledVersion == latest ? 1 : 0;
 		}
 		NewsTitle.Text = $"업데이트 소식 v{latest}";
-		// 첫 줄은 버전 제목이라 빼고, 항목 앞의 "- "는 화면의 마름모가 대신한다
-		NewsList.ItemsSource = (manifest.Changelog ?? "").Split('\n').Select(l => l.Trim())
-				.Where(l => l.Length > 0 && l.TrimStart('v') != latest).Select(l => l.StartsWith("- ") ? l[2..] : l).ToList();
+		NewsDate.Text = ReleaseHistory.LocalDate(manifest.ReleasedAt);
+		NewsList.ItemsSource = ReleaseHistory.Lines(manifest.Changelog, latest);
 	}
 
 	void SetStatus(string text, bool failed = false)
@@ -183,20 +185,54 @@ public partial class MainWindow : LauncherWindow
 		{
 			return true;
 		}
-		ShowPage(home: false);
+		ShowPage(SettingsPage);
 		MessageBox.Show(this, error, "Mayhem", MessageBoxButton.OK, MessageBoxImage.Warning);
 		return false;
 	}
 
-	void ShowPage(bool home)
+	/// <summary>화면 하나만 보인다. 업데이트 기록은 홈에서 여는 화면이라 홈 탭에 속한다.</summary>
+	void ShowPage(UIElement page)
 	{
-		HomeTab.IsChecked = home;
-		SettingsTab.IsChecked = !home;
-		HomePage.Visibility = home ? Visibility.Visible : Visibility.Collapsed;
-		SettingsPage.Visibility = home ? Visibility.Collapsed : Visibility.Visible;
+		HomeTab.IsChecked = page != SettingsPage;
+		SettingsTab.IsChecked = page == SettingsPage;
+		foreach (UIElement each in new UIElement[] { HomePage, HistoryPage, SettingsPage })
+		{
+			each.Visibility = each == page ? Visibility.Visible : Visibility.Collapsed;
+		}
 	}
 
-	void ShowSettings(object sender, RoutedEventArgs e) => ShowPage(home: false);
+	void ShowSettings(object sender, RoutedEventArgs e) => ShowPage(SettingsPage);
+
+	/// <summary>업데이트 기록을 연다. 한 번 읽으면 런처를 끌 때까지 다시 받지 않는다(실패하면 다시 시도 가능).</summary>
+	async void ShowHistory(object sender, RoutedEventArgs e)
+	{
+		ShowPage(HistoryPage);
+		HistoryBack.Focus();
+		if (historyLoading || HistoryList.ItemsSource is not null)
+		{
+			return;
+		}
+		historyLoading = true;
+		HistoryRetry.Visibility = Visibility.Collapsed;
+		HistoryStatus.Text = "불러오는 중...";
+		HistoryStatusBox.Visibility = Visibility.Visible;
+		try
+		{
+			using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+			HistoryList.ItemsSource = await ReleaseHistory.LoadAsync(Http, ct: timeout.Token);
+			HistoryStatusBox.Visibility = Visibility.Collapsed;
+		}
+		catch (Exception ex) when (IsExpected(ex))
+		{
+			Log("업데이트 기록 읽기 실패: " + ex.Message);
+			HistoryStatus.Text = "업데이트 기록을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.";
+			HistoryRetry.Visibility = Visibility.Visible;
+		}
+		finally
+		{
+			historyLoading = false;
+		}
+	}
 
 	async void ShowHome(object sender, RoutedEventArgs e)
 	{
@@ -205,7 +241,7 @@ public partial class MainWindow : LauncherWindow
 		{
 			return;
 		}
-		ShowPage(home: true);
+		ShowPage(HomePage);
 		if (settings.Manifest != before)
 		{
 			await RefreshVersionAsync();

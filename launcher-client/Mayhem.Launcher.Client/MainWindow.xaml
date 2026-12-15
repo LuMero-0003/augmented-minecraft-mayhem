@@ -4,6 +4,22 @@
         xmlns:ui="clr-namespace:Mayhem.Launcher.Ui;assembly=Mayhem.Launcher.Ui"
         Title="Mayhem 런처" Width="1040" Height="666" MinWidth="820" MinHeight="540"
         WindowStartupLocation="CenterScreen" Closing="OnClosing">
+    <Window.Resources>
+        <!-- 업데이트 소식 한 줄: 항목은 금색 마름모, 소제목은 금색 글자 -->
+        <DataTemplate x:Key="NoteLine">
+            <DockPanel Margin="0,0,0,7">
+                <ui:ChamferBorder x:Name="Mark" Width="8" Height="8" Cut="4" Stroke="0" Background="{StaticResource Accent}"
+                                  VerticalAlignment="Top" Margin="0,5,10,0"/>
+                <TextBlock x:Name="Line" Text="{Binding Text}" TextWrapping="Wrap"/>
+            </DockPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Bullet}" Value="False">
+                    <Setter TargetName="Mark" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="Line" Property="Foreground" Value="{StaticResource Accent}"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="52"/>
@@ -67,19 +83,16 @@
                 </Grid.ColumnDefinitions>
                 <ui:ChamferBorder Background="{StaticResource Panel}" BorderBrush="{StaticResource GoldLine}" Cut="10" Padding="18,12,8,12">
                     <DockPanel>
-                        <TextBlock x:Name="NewsTitle" DockPanel.Dock="Top" Text="업데이트 소식" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,8,8">
+                            <Button DockPanel.Dock="Right" Content="업데이트 기록 보기" Padding="10,4" FontSize="12" VerticalAlignment="Top" Click="ShowHistory"
+                                    ToolTip="지난 버전의 업데이트 내용을 봅니다"/>
+                            <WrapPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="NewsTitle" Text="업데이트 소식" Style="{StaticResource Heading}" Margin="0,0,10,0"/>
+                                <TextBlock x:Name="NewsDate" Foreground="{StaticResource Dim}" VerticalAlignment="Center"/>
+                            </WrapPanel>
+                        </DockPanel>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="True">
-                            <ItemsControl x:Name="NewsList" Margin="0,0,8,0" Focusable="False">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <DockPanel Margin="0,0,0,7">
-                                            <ui:ChamferBorder Width="8" Height="8" Cut="4" Stroke="0" Background="{StaticResource Accent}"
-                                                              VerticalAlignment="Top" Margin="0,5,10,0"/>
-                                            <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
-                                        </DockPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                            <ItemsControl x:Name="NewsList" Margin="0,0,8,0" Focusable="False" ItemTemplate="{StaticResource NoteLine}"/>
                         </ScrollViewer>
                     </DockPanel>
                 </ui:ChamferBorder>
@@ -101,6 +114,36 @@
                 </ui:ChamferBorder>
             </Grid>
         </Grid>
+
+        <ui:ChamferBorder x:Name="HistoryPage" Grid.Row="1" Visibility="Collapsed" Margin="22,14,22,20" MaxWidth="900"
+                          Background="#F2180F2B" BorderBrush="{StaticResource GoldLine}" Cut="12" Padding="26,20,14,20">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,12,14">
+                    <Button x:Name="HistoryBack" DockPanel.Dock="Right" Content="홈으로" Click="ShowHome"/>
+                    <TextBlock Text="업데이트 기록" Style="{StaticResource Heading}" VerticalAlignment="Center"/>
+                </DockPanel>
+                <StackPanel x:Name="HistoryStatusBox" DockPanel.Dock="Top" Margin="0,0,12,0">
+                    <TextBlock x:Name="HistoryStatus" Foreground="{StaticResource Dim}" TextWrapping="Wrap"/>
+                    <Button x:Name="HistoryRetry" Content="다시 시도" HorizontalAlignment="Left" Margin="0,10,0,0" Visibility="Collapsed" Click="ShowHistory"/>
+                </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="True">
+                    <ItemsControl x:Name="HistoryList" Margin="0,0,12,0" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,16">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="{Binding Version, StringFormat=v{0}}" FontSize="16" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding Date}" Margin="10,0,0,0" Foreground="{StaticResource Dim}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <ItemsControl ItemsSource="{Binding Lines}" ItemTemplate="{StaticResource NoteLine}" Focusable="False"/>
+                                    <Border Height="1" Margin="0,6,0,0" Background="{StaticResource Line}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </ui:ChamferBorder>
 
         <ui:ChamferBorder x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" Margin="22,14,22,20" MaxWidth="900"
                           Background="#F2180F2B" BorderBrush="{StaticResource GoldLine}" Cut="12" Padding="26,20">
