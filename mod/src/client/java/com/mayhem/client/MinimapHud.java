@@ -117,7 +117,7 @@ public final class MinimapHud implements HudElement {
 		}
 		int bottom = graphics.guiHeight() - 6;
 		// 액티브 칸(단축바 오른쪽, 최대 4칸)과 겹치면 그 위로 올린다
-		int activeRight = graphics.guiWidth() / 2 + 91 + 28 + 4 * 26;
+		int activeRight = ActiveBarHud.maxRight(graphics.guiWidth());
 		if (activeRight > graphics.guiWidth() - SIZE - 10) {
 			bottom = graphics.guiHeight() - 22 - 15;
 		}

@@ -365,6 +365,7 @@
 	"mayhem.br.peace_over.chat": "⚔ Peace time is over. PVP is now allowed and the border will shrink.",
 	"mayhem.br.camouflaged": "Camouflaged: your name tag is hidden",
 	"item.mayhem.crit_bonus": "%s Critical chance +%s%%",
+	"item.mayhem.crit_damage_bonus": "%s Critical damage +%s%%",
 	"mayhem.br.shrink": "⚠ Border stage %s/%s: shrinking to %s blocks!",
 	"mayhem.br.lives_left": "You died. Lives left: %s",
 	"mayhem.br.eliminated": "☠ %s was eliminated! %s player(s) left",

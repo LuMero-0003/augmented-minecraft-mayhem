@@ -63,6 +63,9 @@ public class EditorFixGameTests {
 		check(helper, Crits.weaponBonus(new ItemStack(Items.TRIDENT)) == 0.15, "trident");
 		check(helper, Crits.weaponBonus(new ItemStack(Items.IRON_SPEAR)) == 0.15, "spear");
 		check(helper, Crits.weaponBonus(new ItemStack(ModItems.IRON_DAGGER)) == 0.20, "dagger");
+		check(helper, Crits.weaponBonus(new ItemStack(ModItems.EXCALIBUR)) == 0.30, "excalibur crit chance");
+		check(helper, Crits.weaponDamage(new ItemStack(ModItems.EXCALIBUR)) == 0.20, "excalibur crit damage");
+		check(helper, Crits.weaponDamage(new ItemStack(Items.DIAMOND_SWORD)) == 0, "other swords have no crit damage bonus");
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		check(helper, Math.abs(player.getAttributeValue(com.mayhem.augment.ModAttributes.CRIT_CHANCE) - Crits.BASE_CHANCE) < 1e-6,
 				"base crit 10%");

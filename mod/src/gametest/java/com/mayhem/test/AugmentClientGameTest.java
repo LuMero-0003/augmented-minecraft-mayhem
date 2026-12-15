@@ -89,6 +89,9 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 			world.getServer().runCommand("mayhem augment xp @a 60");
 			context.waitFor(mc -> ClientAugmentState.xp().level() == 1);
 			context.waitTicks(2);
+			// 액티브가 없어도 빈 슬롯 3칸과 보관함 아이콘이 보인다
+			require(context.computeOnClient(mc -> com.mayhem.client.ClientSkillState.slots().size() == 3
+					&& !com.mayhem.client.ClientSkillState.hasAny()), "empty active slots are sent");
 			context.takeScreenshot(TestScreenshotOptions.of("xp_hud"));
 			context.getInput().pressKey(AugmentKeys.STATUS);
 			context.waitForScreen(AugmentStatusScreen.class);

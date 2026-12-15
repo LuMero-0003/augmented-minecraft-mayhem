@@ -365,6 +365,7 @@
 	"mayhem.br.peace_over.chat": "⚔ 평화 시간이 끝났습니다. 이제부터 PVP가 허용되고 자기장이 줄어듭니다.",
 	"mayhem.br.camouflaged": "위장 중: 이름표가 숨겨졌습니다",
 	"item.mayhem.crit_bonus": "%s 치명타 확률 +%s%%",
+	"item.mayhem.crit_damage_bonus": "%s 치명타 피해 +%s%%",
 	"mayhem.br.shrink": "⚠ 자기장 %s/%s단계: %s블록으로 줄어듭니다!",
 	"mayhem.br.lives_left": "사망했습니다. 남은 목숨: %s",
 	"mayhem.br.eliminated": "☠ %s님이 탈락했습니다! 남은 인원 %s명",

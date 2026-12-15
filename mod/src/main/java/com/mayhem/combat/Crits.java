@@ -61,7 +61,8 @@ public final class Crits {
 		}
 		effects(attacker, target);
 		onCrit(attacker, target, melee, arrow);
-		float multiplier = (float) ModAttributes.value(attacker, ModAttributes.CRIT_DAMAGE);
+		float multiplier = (float) (ModAttributes.value(attacker, ModAttributes.CRIT_DAMAGE)
+				+ weaponDamage(weaponOf(attacker, source)));
 		DamageCredit.noteCrit(target, multiplier);
 		return amount * multiplier;
 	}
@@ -81,10 +82,13 @@ public final class Crits {
 		});
 	}
 
-	/** 무기별 치명타 확률 보너스: 철퇴·도끼 +5%, 검·활·쇠뇌 +10%, 창·삼지창 +15%, 단검 +20%. */
+	/** 무기별 치명타 확률 보너스: 철퇴·도끼 +5%, 검·활·쇠뇌 +10%, 창·삼지창 +15%, 단검 +20%, 엑스칼리버 +30%(검 10% + 고유 20%). */
 	public static double weaponBonus(net.minecraft.world.item.ItemStack stack) {
 		if (stack == null || stack.isEmpty()) {
 			return 0;
+		}
+		if (stack.is(com.mayhem.item.ModItems.EXCALIBUR)) {
+			return 0.30;
 		}
 		if (stack.is(com.mayhem.item.ModItems.DAGGERS)) {
 			return 0.20;
@@ -100,6 +104,11 @@ public final class Crits {
 			return 0.05;
 		}
 		return 0;
+	}
+
+	/** 무기별 치명타 피해 배율 보너스(기본 배율 1.5에 더함): 엑스칼리버 +20%. */
+	public static double weaponDamage(net.minecraft.world.item.ItemStack stack) {
+		return stack != null && stack.is(com.mayhem.item.ModItems.EXCALIBUR) ? 0.20 : 0;
 	}
 
 	/** 이번 피해를 낸 무기: 화살·삼지창은 쏜 무기, 근접은 주 손. */
