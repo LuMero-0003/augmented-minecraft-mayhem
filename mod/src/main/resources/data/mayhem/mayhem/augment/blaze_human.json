@@ -1,7 +1,8 @@
 {
   "tier": "gold",
   "tags": [
-    "race"
+    "race",
+    "pyromancer"
   ],
   "icon": "mayhem:augment_icon/blaze_human",
   "effects": [

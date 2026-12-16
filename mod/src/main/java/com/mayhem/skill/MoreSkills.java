@@ -24,6 +24,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -33,6 +34,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
@@ -131,6 +133,8 @@ public final class MoreSkills {
 	}
 
 	private static final List<Trail> TRAILS = ServerMemory.list();
+	/** 화염 돌진이 놓은 불 → 시전자(시전자에게는 불이 붙지 않는다, mixin/BaseFireBlockMixin). 불이 꺼지면 지운다. */
+	private static final Map<GlobalPos, UUID> DASH_FIRES = ServerMemory.map();
 	private static final List<Meteor> METEORS = ServerMemory.list();
 	private static final List<Storm> STORMS = ServerMemory.list();
 	private static final Set<LightningBolt> STORM_BOLTS = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
@@ -169,6 +173,7 @@ public final class MoreSkills {
 	private static void tick(MinecraftServer server) {
 		int now = server.getTickCount();
 		tickTrails(server, now);
+		forgetBurntOutFires(server);
 		tickMeteors(server);
 		tickStorms(server, now);
 		tickSwarms(server, now);
@@ -215,9 +220,23 @@ public final class MoreSkills {
 			if (level.getBlockState(pos).isAir() && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(),
 					net.minecraft.core.Direction.UP)) {
 				level.setBlockAndUpdate(pos, BaseFireBlock.getState(level, pos));
+				DASH_FIRES.put(GlobalPos.of(level.dimension(), pos.immutable()), trail.owner());
 			}
 			level.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.3, player.getZ(), 6, 0.3, 0.2, 0.3, 0.02);
 			return false;
+		});
+	}
+
+	/** 이 불이 entity가 화염 돌진으로 놓은 불인가 */
+	public static boolean isOwnDashFire(Level level, BlockPos pos, Entity entity) {
+		return !DASH_FIRES.isEmpty() && entity instanceof ServerPlayer
+				&& entity.getUUID().equals(DASH_FIRES.get(GlobalPos.of(level.dimension(), pos)));
+	}
+
+	private static void forgetBurntOutFires(MinecraftServer server) {
+		DASH_FIRES.keySet().removeIf(at -> {
+			ServerLevel level = server.getLevel(at.dimension());
+			return level == null || level.isLoaded(at.pos()) && !(level.getBlockState(at.pos()).getBlock() instanceof BaseFireBlock);
 		});
 	}
 

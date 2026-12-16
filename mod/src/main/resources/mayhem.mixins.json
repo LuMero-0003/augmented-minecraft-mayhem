@@ -37,6 +37,7 @@
 		"EntityDeflectionMixin",
 		"MannequinAccessor",
 		"BlockItemPlaceMixin",
+		"BaseFireBlockMixin",
 		"BlocksAttacksMixin",
 		"PistonMoveMixin",
 		"EntityThunderMixin",

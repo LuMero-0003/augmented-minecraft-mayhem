@@ -1935,7 +1935,8 @@
       "tier": "gold",
       "description": "화염 피해 면역, 영구 느린 낙하 I / 물, 비에 피해를 입습니다.",
       "synergies": [
-        "race"
+        "race",
+        "pyromancer"
       ],
       "battleRoyale": false,
       "battleRoyaleExtra": ""
@@ -2426,7 +2427,8 @@
       ],
       "battleRoyale": false,
       "description": "[액티브] 앞으로 돌진하며 지나간 자리에 불길을 남깁니다. (쿨다운 15초)",
-      "battleRoyaleExtra": ""
+      "battleRoyaleExtra": "",
+      "note": "불길이 본인에게도 불을 붙이는 문제를 해결해줘"
     },
     {
       "id": "meteor",
@@ -3301,7 +3303,7 @@
     },
     {
       "id": "sandevistan",
-      "name": "산데비스탄",
+      "name": "싼데 비슷한",
       "tier": "diamond",
       "synergies": [
         "chronomancer"
@@ -4520,9 +4522,9 @@
     },
     {
       "id": "sans",
-      "name": "와 샌즈!",
+      "name": "와!",
       "tier": "diamond",
-      "description": "언더테일 아시는구나!\n\n최대 체력 1 고정, 모든 종류의 효과 및 피해에 대해서 99%의 고정 확률로 회피합니다.",
+      "description": "아시는구나!\n\n최대 체력 1 고정, 모든 종류의 효과 및 피해에 대해서 99%의 고정 확률로 회피합니다.",
       "synergies": [],
       "battleRoyale": false,
       "battleRoyaleExtra": "",
@@ -22049,11 +22051,94 @@
         }
       },
       "applied": true
+    },
+    {
+      "seq": 817,
+      "time": "2026-12-16T19:51:30",
+      "action": "edit",
+      "kind": "augment",
+      "id": "blaze_human",
+      "name": "블레이즈 인간",
+      "changes": {
+        "synergies": {
+          "before": [
+            "race"
+          ],
+          "after": [
+            "race",
+            "pyromancer"
+          ]
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 818,
+      "time": "2026-12-16T19:55:26",
+      "action": "edit",
+      "kind": "augment",
+      "id": "flame_dash",
+      "name": "불꽃 질주",
+      "changes": {
+        "note": {
+          "after": "불길이 본인에게 불을 붙이는 문제를 해결해줘"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 819,
+      "time": "2026-12-16T19:55:31",
+      "action": "edit",
+      "kind": "augment",
+      "id": "flame_dash",
+      "name": "불꽃 질주",
+      "changes": {
+        "note": {
+          "before": "불길이 본인에게 불을 붙이는 문제를 해결해줘",
+          "after": "불길이 본인에게도 불을 붙이는 문제를 해결해줘"
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 820,
+      "time": "2026-12-16T19:56:23",
+      "action": "edit",
+      "kind": "augment",
+      "id": "sans",
+      "name": "와!",
+      "changes": {
+        "name": {
+          "before": "와 샌즈!",
+          "after": "와!"
+        },
+        "description": {
+          "before": "언더테일 아시는구나!\n\n최대 체력 1 고정, 모든 종류의 효과 및 피해에 대해서 99%의 고정 확률로 회피합니다.",
+          "after": "아시는구나!\n\n최대 체력 1 고정, 모든 종류의 효과 및 피해에 대해서 99%의 고정 확률로 회피합니다."
+        }
+      },
+      "applied": true
+    },
+    {
+      "seq": 821,
+      "time": "2026-12-16T19:56:31",
+      "action": "edit",
+      "kind": "augment",
+      "id": "sandevistan",
+      "name": "싼데 비슷한",
+      "changes": {
+        "name": {
+          "before": "산데비스탄",
+          "after": "싼데 비슷한"
+        }
+      },
+      "applied": true
     }
   ],
   "memo": {
     "text": "",
     "updated": "2026-12-16T16:46:46",
-    "checkedText": "1. 공허 걸음 사용 안됨\n2. 노숙 한 번 하고 나니 안됨\n3. 단검 버프 - 상호작용 범위 -0.5로, 무기 공격력 1 추가\n4. 정예가 일반 몹의 3배 정도 체력으로 나오게 해줘\n5. 조련한 탈것 타고있으면 밑의 동물의 상태창이 나와서 가림. 타고있으면 안뜨게 해줘\n6. 간이 대장간에 템 넣고 다시 열면 사라짐\n7. 대기실 상태에서 스킬 사용 안됨\n8. 약점 타격 관련 증강 너프 예정 - 사유: 너무 강력함(밸런스 너무 많이 붕괴)\n9. 박쥐 정찰대 박쥐 안나옴 - 소환사 증강들도 다 한번씩 확인해봐.\n10. 삼지창 던졌을 때 피해도 공격력이나 삼지창 피해, 투사체 효과 같은거 다 적용 되게 해줘.\n11. 12-13 추천 메모 지워줘\n12. 간이 대장간 삭제. 버그가 너무 많음. 간이 대장간 이미지는 새로운 증강에 쓸 수 있게 아이콘에 어울리는 증강 하나 제작해줘."
+    "checkedText": ""
   }
 }

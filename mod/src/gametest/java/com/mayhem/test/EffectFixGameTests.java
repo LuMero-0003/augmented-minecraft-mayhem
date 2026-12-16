@@ -17,6 +17,7 @@ import com.mayhem.skill.Skill;
 import com.mayhem.skill.SkillService;
 import com.mayhem.skill.Skills;
 import java.util.List;
+import java.util.function.Consumer;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -27,8 +28,11 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.entity.InsideBlockEffectType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.golem.IronGolem;
@@ -473,6 +477,50 @@ public class EffectFixGameTests {
 		}
 		check(helper, count == 1, "boomboxes " + count);
 		helper.succeed();
+	}
+
+	/** 불꽃 질주: 자기가 남긴 불길은 자신에게 붙지 않고 다른 사람에게는 붙는다 */
+	@GameTest
+	public void flameDashFireSparesTheCaster(GameTestHelper helper) {
+		ServerPlayer caster = player(helper, 2.5);
+		ServerPlayer other = player(helper, 5.5);
+		BlockPos pos = caster.blockPosition();
+		helper.getLevel().setBlockAndUpdate(pos.below(), Blocks.NETHERRACK.defaultBlockState());
+		check(helper, Skills.get("flame_dash").run(new Skill.Context(caster, 1, null, 0)), "dashed");
+		// 돌진이 끝나(10 tick) 불을 더 놓지 않을 때 확인한다
+		helper.runAfterDelay(13, () -> {
+			check(helper, helper.getLevel().getBlockState(pos).is(Blocks.FIRE), "fire left behind");
+			check(helper, fireEffects(helper, pos, caster) == 0, "own fire does nothing to the caster");
+			check(helper, fireEffects(helper, pos, other) > 0, "the fire still burns others");
+			helper.getLevel().removeBlock(pos, false);
+			helper.runAfterDelay(2, () -> {
+				helper.getLevel().setBlockAndUpdate(pos, Blocks.FIRE.defaultBlockState());
+				check(helper, fireEffects(helper, pos, caster) > 0, "a later fire on the same spot is an ordinary one");
+				helper.getLevel().removeBlock(pos, false);
+				helper.succeed();
+			});
+		});
+	}
+
+	private static int fireEffects(GameTestHelper helper, BlockPos pos, ServerPlayer player) {
+		int[] count = {0};
+		helper.getLevel().getBlockState(pos).entityInside(helper.getLevel(), pos, player, new InsideBlockEffectApplier() {
+			@Override
+			public void apply(InsideBlockEffectType type) {
+				count[0]++;
+			}
+
+			@Override
+			public void runBefore(InsideBlockEffectType type, Consumer<Entity> action) {
+				count[0]++;
+			}
+
+			@Override
+			public void runAfter(InsideBlockEffectType type, Consumer<Entity> action) {
+				count[0]++;
+			}
+		}, true);
+		return count[0];
 	}
 
 	static BlockHitResult hit(BlockPos pos) {
