@@ -1563,7 +1563,7 @@
 	"mayhem.start_effect.extra_card": "풍성한 선택지",
 	"mayhem.start_effect.extra_card.desc": "증강 후보가 항상 1장 더 나옵니다.",
 	"mayhem.admin.start_effect.mode": "시작 효과: %s",
-	"mayhem.title.subtitle": "마인크래프트용 증강 모드",
+	"mayhem.title.subtitle": "아수라장 모드",
 	"mayhem.admin.tab.settings": "게임 설정",
 	"mayhem.admin.start_effect.list": "효과 목록 (%s/%s 켜짐)",
 	"mayhem.admin.start_effect.list_title": "시작 효과: 눌러서 켜고 끕니다. 켠 효과 중 하나가 무작위로 걸립니다.",
