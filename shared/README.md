@@ -13,7 +13,7 @@
 
 ## 1. 매니페스트 (`manifest.json`, schemaVersion 1)
 
-릴리스마다 GitHub Releases에 JAR들과 함께 올린다. 런처는 고정 URL `https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/latest/download/manifest.json`으로 조회한다. Fabric API JAR도 같은 Release에 올린다(파일 이름의 `+`는 `-`로 바꿔 올림, 예: `fabric-api-0.169.3-26.4.jar`).
+릴리스마다 GitHub Releases에 JAR들과 함께 올린다. 런처는 고정 URL `https://github.com/LuMero-0003/mayhem/releases/latest/download/manifest.json`으로 조회한다. Fabric API JAR도 같은 Release에 올린다(파일 이름의 `+`는 `-`로 바꿔 올림, 예: `fabric-api-0.169.3-26.4.jar`).
 
 | 필드 | 형식 | 설명 |
 |---|---|---|
@@ -51,7 +51,7 @@
 - 생성기는 결과를 바로 검증하고, 규칙 위반이면 파일을 쓰지 않는다.
 
 ```powershell
-python shared/tools/manifest.py generate --version 0.1.0 --minecraft 26.4 --fabric-loader 0.20.1 --url-base https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/download/v0.1.0 --mod mod/build/libs/mayhem-0.1.0.jar --dependency <fabric-api JAR 경로> <fabric-api 다운로드 URL> --out manifest.json
+python shared/tools/manifest.py generate --version 0.1.0 --minecraft 26.4 --fabric-loader 0.20.1 --url-base https://github.com/LuMero-0003/mayhem/releases/download/v0.1.0 --mod mod/build/libs/mayhem-0.1.0.jar --dependency <fabric-api JAR 경로> <fabric-api 다운로드 URL> --out manifest.json
 ```
 
 ```powershell
@@ -74,7 +74,7 @@ python shared/tools/manifest.py validate manifest.json --files <JAR 폴더>
 
 ## 5. 런처 자기 업데이트 (`launcher.json`, schemaVersion 1)
 
-런처는 시작할 때 `https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/latest/download/launcher.json`을 읽어, 자기 종류(`client`/`server`)의 `version`이 지금 런처보다 높으면 업데이트할지 묻는다. 모드 매니페스트와 따로 둔 이유: 이미 배포된 런처는 `manifest.json`의 모르는 필드를 거부한다(§1).
+런처는 시작할 때 `https://github.com/LuMero-0003/mayhem/releases/latest/download/launcher.json`을 읽어, 자기 종류(`client`/`server`)의 `version`이 지금 런처보다 높으면 업데이트할지 묻는다. 모드 매니페스트와 따로 둔 이유: 이미 배포된 런처는 `manifest.json`의 모르는 필드를 거부한다(§1).
 
 | 필드 | 형식 | 설명 |
 |---|---|---|
@@ -96,5 +96,5 @@ python shared/tools/manifest.py validate manifest.json --files <JAR 폴더>
 - 런처를 바꾸면 `Directory.Build.props`의 `Version`을 올리고, EXE를 게시해 Release에 올린 뒤 생성기로 `launcher.json`을 만든다.
 
 ```powershell
-python shared/tools/launcher_manifest.py generate --version 1.1.0 --url-base https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/download/v0.5.0 --client Mayhem-Launcher.exe --server Mayhem-Server-Launcher.exe --out launcher.json
+python shared/tools/launcher_manifest.py generate --version 1.1.0 --url-base https://github.com/LuMero-0003/mayhem/releases/download/v0.5.0 --client Mayhem-Launcher.exe --server Mayhem-Server-Launcher.exe --out launcher.json
 ```

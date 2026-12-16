@@ -12,7 +12,7 @@ public sealed record ReleaseNote(string Version, string Date, IReadOnlyList<Note
 /// <summary>업데이트 기록: 공개 GitHub Releases 목록(로그인 없이 읽음)에서 버전·날짜·설명을 읽는다.</summary>
 public static class ReleaseHistory
 {
-	public const string DefaultUrl = "https://api.github.com/repos/LuMero-0003/augmented-minecraft-mayhem/releases?per_page=100";
+	public const string DefaultUrl = "https://api.github.com/repos/LuMero-0003/mayhem/releases?per_page=100";
 	const int MaxBytes = 4 * 1024 * 1024;
 
 	public static async Task<IReadOnlyList<ReleaseNote>> LoadAsync(HttpClient http, string url = DefaultUrl, CancellationToken ct = default)

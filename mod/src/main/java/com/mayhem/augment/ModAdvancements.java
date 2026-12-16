@@ -9,7 +9,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * 모드 발전과제 탭 "마인크래프트: 아수라장"(data/mayhem/advancement/). 자식 발전과제는 조건 {@code minecraft:impossible}
+ * 모드 발전과제 탭 "아수라장"(data/mayhem/advancement/). 자식 발전과제는 조건 {@code minecraft:impossible}
  * ("done")이고 여기서 직접 준다. 보유 증강·시너지 조건은 증강 상태가 저장될 때마다(AugmentService.save) {@link #check}가,
  * 나머지는 그 일이 일어난 곳에서 {@link #award}를 부른다. 게임 진행 중에만 준다.
  * 새 게임 시작 때 PlayerReset이 발전과제를 비우므로 게임마다 다시 얻는다.

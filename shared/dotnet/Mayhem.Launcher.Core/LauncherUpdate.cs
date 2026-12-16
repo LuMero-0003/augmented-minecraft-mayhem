@@ -26,8 +26,8 @@ public sealed record LauncherFile(
 /// </summary>
 public static partial class LauncherUpdate
 {
-	public const string DefaultUrl = "https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/latest/download/launcher.json";
-	public const string ReleasesPage = "https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/latest";
+	public const string DefaultUrl = "https://github.com/LuMero-0003/mayhem/releases/latest/download/launcher.json";
+	public const string ReleasesPage = "https://github.com/LuMero-0003/mayhem/releases/latest";
 	public const int SchemaVersion = 1;
 
 	static readonly HashSet<string> TopKeys = ["schemaVersion", "version", "releasedAt", "files"];

@@ -9,7 +9,7 @@ A mod for Minecraft with augment-based survival multiplayer, plus its launchers.
 
 ## 설치
 
-Minecraft: Java Edition과 공식 런처가 필요합니다. [Releases](https://github.com/LuMero-0003/augmented-minecraft-mayhem/releases/latest)에서 받으세요.
+Minecraft: Java Edition과 공식 런처가 필요합니다. [Releases](https://github.com/LuMero-0003/mayhem/releases/latest)에서 받으세요.
 
 - 플레이어: `Mayhem-Launcher.exe` — 모드를 최신 버전으로 맞추고 공식 런처를 엽니다.
 - 서버 호스트: `Mayhem-Server-Launcher.exe`

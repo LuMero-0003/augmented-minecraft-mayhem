@@ -1,4 +1,4 @@
-# CLAUDE.md — Augmented Minecraft: Mayhem
+# CLAUDE.md — Mayhem (a mod for Minecraft)
 
 증강(Augment) 기반 야생 멀티플레이 Fabric 모드 + 전용 런처 모노레포.
 이 문서는 모든 하위 프로젝트에 우선 적용된다. 규칙과 충돌하는 코드는 작성하지 않는다.
@@ -15,7 +15,7 @@
 | `/shared` | manifest 스키마, 버전/해시 규격 (Single Source of Truth) | — |
 
 - 하위 프로젝트 간 코드 의존은 `/shared` 규격(스키마·문서)으로만 연결한다. 런처가 모드 소스를 직접 참조하지 않는다.
-- 비공식 안내(`NOT AN OFFICIAL MINECRAFT PRODUCT…`)·제작자(LuMero)·문의 이메일(lumero00003@gmail.com)은 Minecraft 사용 지침에 따라 런처(`Mayhem.Launcher.Ui/LegalNotice`)·`fabric.mod.json`·`README.md`에 둔다. 릴리스 글에도 넣는다(2026-12-16).
+- 비공식 안내(`NOT AN OFFICIAL MINECRAFT PRODUCT…`)·제작자(LuMero)·문의 이메일(lumero00003@gmail.com)은 Minecraft 사용 지침에 따라 런처(`Mayhem.Launcher.Ui/LegalNotice`)·`fabric.mod.json`·`README.md`에 둔다. 릴리스 글에도 넣는다(2026-12-16). 이름은 **Mayhem**만 쓰고, "Minecraft"는 이름·로고에 넣지 않고 "a mod for Minecraft" 같은 작은 설명으로만 쓴다(공식 로고처럼 보이는 글자 모양도 금지).
 - 빌드 산출물(JAR, EXE)은 커밋하지 않는다. 배포는 GitHub Releases에만 올린다.
 
 ---
@@ -196,7 +196,7 @@
     - 화면에 표시되는 발전과제 최초 완료(`mixin/PlayerAdvancementsMixin`): `advancement`, 도전(보라색, `AdvancementType.CHALLENGE`)은 `advancement_challenge`(100). 모드 탭 뿌리는 제외.
   - 수치·곡선은 `XpRules`(GameState `xp_rules`, 임시 기본값 적대 10/평화 2/기타 광석 3/발전과제 25/도전 100/상자 15, 레벨 L→L+1 필요량 50+25L). 테스트용 `/mayhem augment xp <targets> <amount>`.
   - 시작 선택권(`xp_rules.start_tokens`, 기본 1, 0~3): 게임 시작 시 접속자 전원, 진행 중 처음 들어온 플레이어(`AugmentService.grantStartTokens`).
-- 모드 발전과제(`augment/ModAdvancements`, `data/mayhem/advancement/`): 탭 "마인크래프트: 아수라장"(뿌리 `mayhem:root`, 조건 tick). 자식은 조건 `minecraft:impossible`("done")이고 `ModAdvancements.award`가 준다(게임 진행 중 `isPlaying`에만, 경험치는 바닐라 발전과제와 같은 규칙: 일반·목표 25 / 도전 100). 증강 상태 저장(`AugmentService.save`) 때 판정: `diamond_augment`(다이아 등급 증강 첫 보유, 목표), `emerald_augment`(에메랄드 증강, 도전·숨김), `miner_synergy`(광부 시너지 첫 단계 켜짐), `synergy_burst`(시너지 5개 동시, 목표), `synergy_master`(현재 모드의 마지막 단계가 증강 6개 이상인 시너지를 그 단계까지, 도전, 2026-12-15. 수호자는 2·4·6·8·10단계라 10개가 필요하다), `cheat_penalty`(치트 시너지 켜짐, 숨김). 그 일이 일어난 곳에서 호출(2026-12-15): `elite_hunter`(정예 처치, 목표), `ban_wave`(나를 쫓는 관리자를 직접 처치, 도전·숨김), `polymorph`(폴리모프로 1개 이상 교체, 목표), 배틀로얄 `first_supply`(공용 보급 첫 개봉)·`first_blood`(그 판 첫 플레이어 처치, `BattleRoyaleRun.firstBlood`)·`last_standing`(우승, 팀전은 접속 중인 팀 전원, 종료 직전에 지급, 도전). 새 게임마다 발전과제가 초기화되므로 다시 얻는다. 새 발전과제는 JSON + 번역(`advancements.mayhem.<id>.title/.description`) + 판정 추가.
+- 모드 발전과제(`augment/ModAdvancements`, `data/mayhem/advancement/`): 탭 "아수라장"(뿌리 `mayhem:root`, 조건 tick). 자식은 조건 `minecraft:impossible`("done")이고 `ModAdvancements.award`가 준다(게임 진행 중 `isPlaying`에만, 경험치는 바닐라 발전과제와 같은 규칙: 일반·목표 25 / 도전 100). 증강 상태 저장(`AugmentService.save`) 때 판정: `diamond_augment`(다이아 등급 증강 첫 보유, 목표), `emerald_augment`(에메랄드 증강, 도전·숨김), `miner_synergy`(광부 시너지 첫 단계 켜짐), `synergy_burst`(시너지 5개 동시, 목표), `synergy_master`(현재 모드의 마지막 단계가 증강 6개 이상인 시너지를 그 단계까지, 도전, 2026-12-15. 수호자는 2·4·6·8·10단계라 10개가 필요하다), `cheat_penalty`(치트 시너지 켜짐, 숨김). 그 일이 일어난 곳에서 호출(2026-12-15): `elite_hunter`(정예 처치, 목표), `ban_wave`(나를 쫓는 관리자를 직접 처치, 도전·숨김), `polymorph`(폴리모프로 1개 이상 교체, 목표), 배틀로얄 `first_supply`(공용 보급 첫 개봉)·`first_blood`(그 판 첫 플레이어 처치, `BattleRoyaleRun.firstBlood`)·`last_standing`(우승, 팀전은 접속 중인 팀 전원, 종료 직전에 지급, 도전). 새 게임마다 발전과제가 초기화되므로 다시 얻는다. 새 발전과제는 JSON + 번역(`advancements.mayhem.<id>.title/.description`) + 판정 추가.
 - 추첨·선택 규칙(임시 값, `AugmentService` 상수): 불운 보정 A5(철이 `PITY_STREAK`=2번 연속이면(2026-12-13 3→2) 다음은 금 이상, `PlayerAugmentData.iron_streak`. 다음이 금 이상으로 확정된 동안에는 금을 정해 주는 연금술(연금술 I)을 후보·리롤·무작위 획득에서 뺀다, `AugmentService.drawable`, 2026-12-15). 증강 JSON 추첨 조건(2026-12-15): `max_level`(증강 레벨이 이 값 이하일 때만, 대기만성 3)·`before_ticks`(게임 진행 시간이 이 tick 전일 때만, 초심자의 행운 12000)·`weight`(같은 등급 안 후보 추첨 가중치, 기본 1, 대기만성 1.25) — 앞의 둘은 무작위 획득에도 적용, 선택권 보유 상한은 없다(2026-12-13 결정, 예전 A6 상한 3·넘친 레벨업 조각 전환 폐지), 전투 잠금 A6(`CombatTracker`: 생명체와 주고받은 피해 후 5초 동안 OPEN·PICK 거부 `IN_COMBAT`), 늦은 합류 A13(진행 중 처음 접속해 초기화된 플레이어에게 다른 접속자 평균 경험치까지 `AugmentService.catchUp`). 보유 증강 수는 무제한(A10, 결정). A7로 그 등급 후보가 정한 장 수보다 적게 남으면 남은 만큼만 제시하고 채팅으로 알린다(`mayhem.augment.short_offer`, 연금술로 줄인 장 수는 제외). 제시할 일반 증강이 하나도 없으면 선택권 1개를 쓰고 카드 1장 `mayhem:no_augment`("증강이 없습니다!!!", `AugmentService.NO_AUGMENT`, 잠김·리롤 불가)를 가운데에 연다: 골라도 아무것도 얻지 않고 seen에도 넣지 않아 다음에 또 나온다. 이 증강은 추첨·무작위 획득·묘지에서 항상 빠진다. **후보 열기·리롤·선택·묘지 가져오기는 대기실과 배틀로얄 종료 뒤에도 된다**(2026-12-15, 획득 시 1회 효과 `ItemGrants.claim`도 단계를 보지 않음). 경험치·상점·스킬·지급 아이템·발전과제는 그대로 진행 중에만이고, 다음 게임을 시작하면 대기실에서 고른 증강도 초기화된다. 폴리모프 효과 증강은 보유 증강(중첩 포함) 10개 이상이면 추첨·무작위 획득에서 빠진다(`POLYMORPH_MAX_OWNED`, `AugmentService.drawable`). 증강 선택 화면은 카드 수에 맞춰 가운데 정렬하고 4장 이상이면 카드 폭을 줄인다.
 - 증강 조각(`PlayerAugmentData.fragments`, 상점 화폐): 열린 후보를 포기(`AugmentService.forfeit`)하면 등급별 조각(`FragmentRules`, GameState `fragment_rules`, 임시 기본값 철 1/금 2/다이아 4, 네더라이트는 다이아×2). 증감은 `addFragments`/`spendFragments`만 쓴다.
   - 정예 몹 처치 시 조각 1개 확률 = 1 - (1 - `MonsterRules.fragment_chance_per_augment`)^강화 수(임시 0.2). 보유 증강 되팔기는 하지 않는다(결정).
@@ -328,7 +328,7 @@ cd mod
   dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests -- --online <mayhem JAR> <fabric-api JAR>  # 실제 meta·Java로 서버 기동 점검(EULA 미동의로 멈추는 것까지)
   dotnet run --project shared/dotnet/Mayhem.Launcher.Core.Tests -- --release <manifest URL> [이전 manifest URL]  # 실제 Release에서 받아 해시 검증·재실행 시 최신 확인, 이전 URL을 주면 업데이트 교체·정리까지(임시 폴더)
   ```
-  - 저장소: https://github.com/LuMero-0003/augmented-minecraft-mayhem (공개). 릴리스마다 모드 JAR·Fabric API JAR(`+`→`-`)·manifest.json을 같은 Release에 올린다.
+  - 저장소: https://github.com/LuMero-0003/mayhem (공개). 릴리스마다 모드 JAR·Fabric API JAR(`+`→`-`)·manifest.json을 같은 Release에 올린다.
   - 런처 배포: 두 런처를 자체 포함 단일 EXE로 게시해 같은 Release에 `Mayhem-Launcher.exe`·`Mayhem-Server-Launcher.exe`로 올린다. 런처는 시작할 때 `launcher.json`(규격 `shared/README.md` §5, 생성 `shared/tools/launcher_manifest.py`)으로 자기 업데이트를 확인하므로 **모든 Release에 `launcher.json`을 올린다**(런처가 그대로면 직전 것을 다시 올림). 런처 버전은 루트 `Directory.Build.props`의 `Version`. WPF의 `DirectWriteForwarder.dll`(C++/CLI)은 묶음 안에서 로드되지 않으므로 `IncludeAllContentForSelfExtract=true`가 필수(빠지면 시작 즉시 BadImageFormatException).
     ```powershell
     dotnet publish launcher-client/Mayhem.Launcher.Client -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o <출력 폴더>

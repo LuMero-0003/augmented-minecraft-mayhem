@@ -28,7 +28,7 @@ public final class VersionCheck {
 			} else {
 				Mayhem.LOGGER.info("Rejected {}: Mayhem mod missing on client", name(handler));
 				handler.disconnect(Component.translatableWithFallback("mayhem.version.missing",
-						"This server requires the Augmented Minecraft: Mayhem mod %s. Install it with the Mayhem launcher.",
+						"This server requires the Mayhem mod %s. Install it with the Mayhem launcher.",
 						current()));
 			}
 		});
