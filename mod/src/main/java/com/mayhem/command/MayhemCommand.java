@@ -185,6 +185,8 @@ public final class MayhemCommand {
 		if (!state.isConfigurable()) {
 			return false;
 		}
+		// 사망 화면인 사람은 먼저 부활시킨다: 죽은 채로 체력을 채우면 부활 버튼이 듣지 않는다
+		java.util.List.copyOf(server.getPlayerList().getPlayers()).forEach(com.mayhem.game.PlayerReset::respawnIfDead);
 		state.start();
 		// 새 게임: 접속자 전원의 증강 상태·인벤토리·상태 초기화(미접속자는 진행 중 처음 접속할 때)
 		server.getPlayerList().getPlayers().forEach(player -> {

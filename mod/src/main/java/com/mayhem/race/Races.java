@@ -148,7 +148,8 @@ public final class Races {
 		if (ModAttributes.value(player, ModAttributes.DEATH_EXPLOSION) <= 0) {
 			return;
 		}
-		float power = EXPLOSION_PER_20_HEALTH * player.getMaxHealth() / 20F;
+		// 속성은 켜짐 표시(최대 1)라 종족 4단계 강화를 폭발력에 직접 곱한다
+		float power = EXPLOSION_PER_20_HEALTH * player.getMaxHealth() / 20F * (ModAttributes.drawback(player) ? 1F : (float) RACE_BOOST);
 		player.level().explode(player, null, KEEP_ITEMS, player.getX(), player.getY(), player.getZ(), power, false,
 				Level.ExplosionInteraction.MOB);
 	}

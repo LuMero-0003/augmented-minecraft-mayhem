@@ -200,7 +200,8 @@ public final class Guards {
 				0.15, 0.15, 0.2);
 		Skills.sound(player, ModSounds.SKILL_ORB_BLOCK, 1F);
 		player.sendSystemMessage(Component.translatable("mayhem.guard.orbs", orbs.count() - 1), true);
-		if (!(projectile instanceof ThrownTrident)) {
+		// 삼지창·던진 도끼는 실제 아이템이라 지우지 않는다(바닐라·ThrownAxe가 떨어뜨린다)
+		if (!(projectile instanceof ThrownTrident) && !(projectile instanceof ThrownAxe)) {
 			projectile.discard();
 		}
 		return true;

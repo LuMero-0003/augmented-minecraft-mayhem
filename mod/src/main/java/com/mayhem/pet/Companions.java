@@ -208,7 +208,8 @@ public final class Companions {
 		} else if (kind == Kind.GOLEM_GUARD) {
 			net.minecraft.world.entity.animal.golem.IronGolem golem = EntityTypes.IRON_GOLEM.create(level,
 					EntitySpawnReason.MOB_SUMMONED);
-			golem.setPlayerCreated(true);
+			// 플레이어가 만든 골렘은 바닐라에서 플레이어를 공격하지 못한다. 주인은 friendly()가 보호한다
+			golem.setPlayerCreated(false);
 			golem.getAttribute(Attributes.SCALE).setBaseValue(0.5);
 			golem.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60);
 			golem.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(10);
@@ -312,6 +313,10 @@ public final class Companions {
 		targets.removeAllGoals(goal -> goal instanceof EnemyTargetGoal);
 		if (kind != Kind.GOLEM_GUARD && kind != Kind.BAT && kind != Kind.BAT_2) {
 			targets.addGoal(kind == Kind.WOLF || kind == Kind.SWIFT_WOLF ? 5 : 1, new EnemyTargetGoal(mob));
+			if (kind != Kind.WOLF && kind != Kind.SWIFT_WOLF) {
+				// 늑대는 바닐라 목표(주인이 때린 대상)가 플레이어도 노린다
+				targets.addGoal(0, new RivalTargetGoal(mob));
+			}
 		}
 	}
 
@@ -387,6 +392,22 @@ public final class Companions {
 	public static Entity companion(ServerPlayer player, Kind kind) {
 		Slot slot = SLOTS.getOrDefault(player.getUUID(), Map.of()).get(kind);
 		return slot == null || slot.entity == null ? null : find(player.level().getServer(), slot.entity);
+	}
+
+	/** 배틀로얄: 주인이 공격할 수 있는 다른 플레이어(평화 시간·아군 제외)인가 */
+	public static boolean rival(Mob mob, LivingEntity target) {
+		Companion companion = Companion.of(mob);
+		MinecraftServer server = mob.level().getServer();
+		return companion != null && server != null && com.mayhem.game.BattleRoyale.isRunning(GameState.get(server))
+				&& server.getPlayerList().getPlayer(companion.owner()) instanceof ServerPlayer owner && owner.level() == target.level()
+				&& com.mayhem.combat.Targets.canHit(owner, target);
+	}
+
+	/** 배틀로얄 적 플레이어 자동 공격(북극곰·해골 기사·벡스) */
+	static final class RivalTargetGoal extends NearestAttackableTargetGoal<net.minecraft.world.entity.player.Player> {
+		RivalTargetGoal(Mob mob) {
+			super(mob, net.minecraft.world.entity.player.Player.class, 10, true, false, (target, level) -> rival(mob, target));
+		}
 	}
 
 	/** 근처 적(크리퍼 제외) 자동 공격. 탑승 중에는 쉰다. */

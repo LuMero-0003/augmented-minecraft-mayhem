@@ -97,6 +97,7 @@ public final class DamageHooks {
 		if (Guards.settling()) {
 			return amount;
 		}
+		amount = com.mayhem.pet.TamerBonus.rangedBonus(source, amount);
 		DualBlades.onMelee(target, source, amount);
 		amount = Crits.apply(target, source, amount);
 		if (source.getEntity() instanceof ServerPlayer attacker && attacker != target && target.isOnFire()) {
@@ -155,6 +156,15 @@ public final class DamageHooks {
 		}
 		FIRE_EXTENDED.put(target, now);
 		target.setRemainingFireTicks(target.getRemainingFireTicks() + (int) Math.round(seconds * 20));
+	}
+
+	/** 증강이 불을 붙인다: 화염술사 2단계 {@code fire_duration}을 처음부터 더한다(이어지는 적중에서 또 늘리지 않음). */
+	public static void ignite(ServerPlayer attacker, LivingEntity target, float seconds) {
+		double bonus = ModAttributes.value(attacker, ModAttributes.FIRE_DURATION);
+		target.igniteForSeconds(seconds + (float) bonus);
+		if (bonus > 0) {
+			FIRE_EXTENDED.put(target, attacker.level().getServer().getTickCount());
+		}
 	}
 
 	/** LivingEntityDamageMixin: 방패로 막았다 */

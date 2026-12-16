@@ -2,6 +2,7 @@ package com.mayhem.alchemy;
 
 import com.mayhem.Mayhem;
 import com.mayhem.item.ModItems;
+import com.mayhem.skill.SkillService;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -60,7 +61,7 @@ public final class ImbuedGear {
 		});
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
 			if (source.getEntity() instanceof ServerPlayer attacker && source.getDirectEntity() == attacker
-					&& entity != attacker && entity.isAlive()) {
+					&& entity != attacker && entity.isAlive() && SkillService.isMeleeHit(source)) {
 				onHit(attacker, entity);
 			}
 		});

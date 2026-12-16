@@ -66,7 +66,10 @@ public class BardLyreItem extends Item {
 			ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0), player);
 			TimedModifiers.apply(ally, Attributes.MAX_ABSORPTION, Mayhem.id("bard_lyre"), MAX_ABSORPTION,
 					AttributeModifier.Operation.ADD_VALUE, 60);
-			ally.setAbsorptionAmount(Math.min(MAX_ABSORPTION, ally.getAbsorptionAmount() + 1));
+			// 다른 효과로 이미 더 많으면 깎지 않는다
+			if (ally.getAbsorptionAmount() < MAX_ABSORPTION) {
+				ally.setAbsorptionAmount(Math.min(MAX_ABSORPTION, ally.getAbsorptionAmount() + 1));
+			}
 			player.level().sendParticles(ParticleTypes.NOTE, ally.getX(), ally.getY() + ally.getBbHeight() + 0.4, ally.getZ(), 2, 0.3,
 					0.1, 0.3, 1);
 		}

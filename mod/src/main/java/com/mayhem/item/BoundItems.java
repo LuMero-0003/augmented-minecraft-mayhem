@@ -7,8 +7,10 @@ import java.util.List;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -44,8 +46,11 @@ public final class BoundItems {
 	}
 
 	public static void register() {
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> restore(newPlayer));
+		ServerPlayerEvents.AFTER_RESPAWN.register(com.mayhem.Mayhem.AFTER_COPY, (oldPlayer, newPlayer, alive) -> restore(newPlayer));
 		ServerPlayerEvents.JOIN.register(BoundItems::restore);
+		// 저장보다 먼저: 커서에 든 채 나가면 바닐라가 바닥에 떨어뜨린다
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> stashCarried(handler.player));
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> server.getPlayerList().getPlayers().forEach(BoundItems::stashCarried));
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hit) ->
 				isBound(player.getItemInHand(hand))
 						&& (entity instanceof ItemFrame || entity instanceof ArmorStand || entity instanceof Allay)
@@ -106,6 +111,16 @@ public final class BoundItems {
 		}
 		if (!kept.isEmpty()) {
 			player.setAttached(STASH, List.copyOf(kept));
+		}
+	}
+
+	private static void stashCarried(ServerPlayer player) {
+		ItemStack carried = player.containerMenu.getCarried();
+		if (isBound(carried)) {
+			List<ItemStack> kept = new ArrayList<>(player.getAttachedOrElse(STASH, List.of()));
+			kept.add(carried.copy());
+			player.setAttached(STASH, List.copyOf(kept));
+			player.containerMenu.setCarried(ItemStack.EMPTY);
 		}
 	}
 

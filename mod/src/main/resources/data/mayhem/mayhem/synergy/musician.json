@@ -1,6 +1,12 @@
 {
   "levels": [
     {
+      "count": 1,
+      "effects": [
+        { "type": "grant_item", "item": "mayhem:boombox", "components": { "mayhem:bound": {} } }
+      ]
+    },
+    {
       "count": 2,
       "effects": [
         { "type": "attribute", "attribute": "mayhem:musician_speed", "amount": 0.15 }

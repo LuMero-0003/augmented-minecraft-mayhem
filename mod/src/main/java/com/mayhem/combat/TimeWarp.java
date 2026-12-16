@@ -81,7 +81,7 @@ public final class TimeWarp {
 		PayloadTypeRegistry.clientboundPlay().register(TimeZonesPayload.TYPE, TimeZonesPayload.CODEC);
 		ServerTickEvents.START_SERVER_TICK.register(TimeWarp::update);
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> forget(handler.player));
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> reset(newPlayer));
+		ServerPlayerEvents.AFTER_RESPAWN.register(com.mayhem.Mayhem.AFTER_COPY, (oldPlayer, newPlayer, alive) -> reset(newPlayer));
 		ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> reset(player));
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (entity instanceof ServerPlayer player) {

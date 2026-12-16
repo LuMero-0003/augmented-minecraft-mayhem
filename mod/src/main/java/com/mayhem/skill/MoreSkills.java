@@ -267,7 +267,7 @@ public final class MoreSkills {
 					new net.minecraft.world.phys.AABB(at, at).inflate(METEOR_RADIUS),
 					e -> Frost.enemy(owner, e) && e.position().distanceToSqr(at) <= METEOR_RADIUS * METEOR_RADIUS)) {
 				AugmentDamage.deal(owner, target, meteor.level.damageSources().indirectMagic(owner, owner), 10 * meteor.power, false);
-				target.igniteForSeconds(4);
+				com.mayhem.combat.DamageHooks.ignite(owner, target, 4);
 			}
 		}
 	}

@@ -345,7 +345,7 @@ public final class Skills {
 		if (target == null || !target.isAlive() || target.fireImmune()) {
 			return false;
 		}
-		target.igniteForSeconds(3F * c.power());
+		com.mayhem.combat.DamageHooks.ignite(c.player(), target, 3F * c.power());
 		particles(c.player().level(), ParticleTypes.FLAME, target.getX(), target.getY() + 1, target.getZ(), 10, 0.3);
 		return true;
 	}

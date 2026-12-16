@@ -71,7 +71,7 @@ public final class AxeThrow {
 
 	public static void throwAxe(ServerPlayer player, net.minecraft.world.InteractionHand hand) {
 		ItemStack held = player.getItemInHand(hand);
-		float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE)
+		float damage = (float) (attack(player, hand)
 				* (1 + ModAttributes.value(player, ModAttributes.AXE_THROW)));
 		ItemStack axe = held.copy();
 		player.setItemInHand(hand, ItemStack.EMPTY);
@@ -85,6 +85,18 @@ public final class AxeThrow {
 		player.level().addFreshEntity(thrown);
 		player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIDENT_THROW,
 				SoundSource.PLAYERS, 1F, 1.2F);
+	}
+
+	/** 던지는 손의 도끼로 친 공격력: 속성은 주 손 무기 기준이라, 보조 손 도끼면 주 손 몫을 빼고 도끼 몫을 더한다 */
+	private static double attack(ServerPlayer player, net.minecraft.world.InteractionHand hand) {
+		double value = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
+		if (hand == net.minecraft.world.InteractionHand.MAIN_HAND) {
+			return value;
+		}
+		ItemStack main = player.getMainHandItem();
+		ItemStack off = player.getOffhandItem();
+		return value - DualBlades.itemDamage(main) - com.mayhem.augment.ScaledEffects.heldBonus(player, Attributes.ATTACK_DAMAGE, main)
+				+ DualBlades.itemDamage(off) + com.mayhem.augment.ScaledEffects.heldBonus(player, Attributes.ATTACK_DAMAGE, off);
 	}
 
 	/** 떨어진 도끼를 던진 사람 것으로(배틀로얄은 잠시 뒤 풀림) */

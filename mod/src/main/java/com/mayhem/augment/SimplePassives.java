@@ -98,7 +98,7 @@ public final class SimplePassives {
 			return harvest(serverLevel, serverPlayer, hit.getBlockPos()) ? InteractionResult.SUCCESS : InteractionResult.PASS;
 		});
 		ServerTickEvents.END_SERVER_TICK.register(SimplePassives::tick);
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+		ServerPlayerEvents.AFTER_RESPAWN.register(com.mayhem.Mayhem.AFTER_COPY, (oldPlayer, newPlayer, alive) -> {
 			if (alive) {
 				return;
 			}
@@ -107,10 +107,9 @@ public final class SimplePassives {
 				newPlayer.totalExperience = oldPlayer.totalExperience;
 				newPlayer.experienceProgress = oldPlayer.experienceProgress;
 			}
-			respawnBonus(newPlayer);
 		});
 		EntitySleepEvents.STOP_SLEEPING.register((entity, pos) -> {
-			if (entity instanceof ServerPlayer player && player.level().isBrightOutside()) {
+			if (entity instanceof ServerPlayer player && sleptThroughNight(player)) {
 				double seconds = ModAttributes.value(player, ModAttributes.DEEP_SLEEP);
 				if (seconds > 0) {
 					player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, (int) Math.round(seconds * 20), 0));
@@ -178,6 +177,11 @@ public final class SimplePassives {
 			}
 		}
 		level.setBlockAndUpdate(pos, crop.getStateForAge(0));
+		// 캔 것과 똑같이: 풍년·경험의 씨앗
+		if (GameState.get(level.getServer()).isPlaying()) {
+			MiscPassives.bumperHarvest(level, player, pos, state);
+		}
+		com.mayhem.farm.FarmerSkills.harvest(level, player, pos, state);
 		level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.8F, 1F);
 		level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0);
 		return true;
@@ -278,7 +282,18 @@ public final class SimplePassives {
 
 	// ---- 회복·보호 ----
 
-	/** 부활 직후(바닐라 리스폰·불사조 부활) */
+	/** 끝까지 자서 아침이 됐는가. 깨는 순간 시각은 아침이지만 하늘 밝기는 아직 갱신되지 않아 밝기로는 알 수 없다 */
+	private static boolean sleptThroughNight(ServerPlayer player) {
+		return player.isSleepingLongEnough() && Conditions.morning(player);
+	}
+
+	/** 부활로 친다: 부활 보너스 + 불굴 4단계(source respawned) */
+	public static void revived(ServerPlayer player) {
+		respawnBonus(player);
+		BuffTimers.mark(player, "respawn");
+	}
+
+	/** 부활 직후. 바닐라 리스폰은 증강 속성을 다시 붙인 뒤(Mayhem), 배틀로얄은 부활 대기가 끝났을 때(BrRespawn) 부른다 */
 	public static void respawnBonus(ServerPlayer player) {
 		double seconds = ModAttributes.value(player, ModAttributes.RESPAWN_BONUS);
 		if (seconds > 0) {

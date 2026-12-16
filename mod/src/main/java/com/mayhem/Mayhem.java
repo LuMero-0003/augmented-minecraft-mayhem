@@ -26,8 +26,15 @@ public class Mayhem implements ModInitializer {
 	public static final String MOD_ID = "mayhem";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	/**
+	 * 부활 이벤트에서 Fabric이 플레이어 첨부(보유 증강·귀속 보관함 등)를 새 플레이어로 옮긴 뒤에 실행되는 단계.
+	 * Fabric도 같은 이벤트의 기본 단계에서 옮기고 모드 순서는 정해져 있지 않으므로, 이 모드의 부활 처리는 모두 여기에 등록한다.
+	 */
+	public static final Identifier AFTER_COPY = id("after_copy");
+
 	@Override
 	public void onInitialize() {
+		ServerPlayerEvents.AFTER_RESPAWN.addPhaseOrdering(net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE, AFTER_COPY);
 		ServerMemory.register();
 		LOGGER.info("[{}] common init", MOD_ID);
 		com.mayhem.loot.ChestLootBonus.register();
@@ -157,7 +164,12 @@ public class Mayhem implements ModInitializer {
 			AugmentNetworking.sync(player);
 			com.mayhem.skill.SkillService.sync(player);
 		});
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> AugmentService.applyEffects(newPlayer));
+		ServerPlayerEvents.AFTER_RESPAWN.register(AFTER_COPY, (oldPlayer, newPlayer, alive) -> {
+			AugmentService.applyEffects(newPlayer);
+			if (!alive && !com.mayhem.game.BrRespawn.waiting(newPlayer)) {
+				com.mayhem.augment.SimplePassives.respawnBonus(newPlayer);
+			}
+		});
 		CommandRegistrationCallback.EVENT.register(
 				(dispatcher, registryAccess, environment) -> MayhemCommand.register(dispatcher));
 	}

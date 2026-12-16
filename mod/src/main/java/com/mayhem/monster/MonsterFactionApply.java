@@ -65,9 +65,10 @@ public final class MonsterFactionApply {
 		});
 	}
 
-	/** 진영 효과를 받는 몹: 적대 몹, 보스 제외. */
+	/** 진영 효과를 받는 몹: 적대 몹. 보스와 플레이어의 소환수(해골 기사·벡스·일어나라)는 제외. */
 	public static boolean eligible(Mob mob) {
-		return mob instanceof Enemy && !mob.getType().builtInRegistryHolder().is(MonsterAugments.EXCLUDED);
+		return mob instanceof Enemy && com.mayhem.pet.TamerBonus.owner(mob) == null
+				&& !mob.getType().builtInRegistryHolder().is(MonsterAugments.EXCLUDED);
 	}
 
 	public static boolean isMember(Mob mob) {

@@ -38,4 +38,13 @@ public abstract class PotionContentsMixin {
 			mayhem$previous.remove();
 		}
 	}
+
+	/** 연금술사 3: 내가 마신 물약의 즉시 피해도 받지 않는다 */
+	@com.llamalad7.mixinextras.injector.v2.WrapWithCondition(method = "lambda$applyToLivingEntity$0", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/world/effect/MobEffect;applyInstantaneousEffect(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;"
+					+ "Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/LivingEntity;ID)V"))
+	private static boolean mayhem$selfInstant(net.minecraft.world.effect.MobEffect effect, net.minecraft.server.level.ServerLevel level,
+			net.minecraft.world.entity.Entity source, net.minecraft.world.entity.Entity owner, LivingEntity target, int amplifier, double scale) {
+		return Alchemy.allowInstant(target, effect);
+	}
 }

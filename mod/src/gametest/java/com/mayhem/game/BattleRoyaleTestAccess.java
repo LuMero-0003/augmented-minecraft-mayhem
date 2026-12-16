@@ -34,4 +34,36 @@ public final class BattleRoyaleTestAccess {
 	public static List<StartEffects.Effect> chooseStartEffects(MinecraftServer server) {
 		return StartEffects.choose(server);
 	}
+
+	/** 접속 끊김 탈락을 바로 처리한다(지금 인벤토리를 pos의 상자로). */
+	public static void forfeit(ServerPlayer player, BlockPos pos) {
+		List<net.minecraft.world.item.ItemStack> items = new java.util.ArrayList<>();
+		for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+			items.add(player.getInventory().getItem(i).copy());
+		}
+		BrRespawn.forfeit(player.level().getServer(), player.getUUID(), new BrRespawn.Left(0, items, pos));
+	}
+
+	/** 서버를 다시 켠 것처럼 메모리 상태만 지운다. */
+	public static void clearMemory() {
+		BrRespawn.reset();
+	}
+
+	public static void join(ServerPlayer player) {
+		BrRespawn.onJoin(player);
+	}
+
+	/** BrRespawn의 1초 처리를 지정한 tick에 실행한 것처럼 부른다. */
+	public static void tickSecond(MinecraftServer server, long now) {
+		BrRespawn.tickSecond(server, now);
+	}
+
+	/** 접속했을 때의 배틀로얄 처리(늦게 들어온 사람은 관전) */
+	public static void connect(ServerPlayer player) {
+		BattleRoyale.onJoin(player);
+	}
+
+	public static void dropChest(ServerLevel level, BlockPos pos, List<net.minecraft.world.item.ItemStack> items) {
+		BrRespawn.dropChest(level, pos, items);
+	}
 }

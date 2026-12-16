@@ -84,7 +84,7 @@ public final class MiscPassives {
 	}
 
 	public static void register() {
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+		ServerPlayerEvents.AFTER_RESPAWN.register(com.mayhem.Mayhem.AFTER_COPY, (oldPlayer, newPlayer, alive) -> {
 			restore(newPlayer);
 		});
 		ServerPlayerEvents.JOIN.register(MiscPassives::restore);
@@ -117,7 +117,7 @@ public final class MiscPassives {
 			}
 			BlockPos pos = hit.getBlockPos();
 			serverPlayer.setRespawnPosition(new ServerPlayer.RespawnConfig(
-					net.minecraft.world.level.storage.LevelData.RespawnData.of(level.dimension(), pos.above(), player.getYRot(), 0),
+					net.minecraft.world.level.storage.LevelData.RespawnData.of(level.dimension(), besideCampfire(level, pos), player.getYRot(), 0),
 					true), false);
 			serverPlayer.sendSystemMessage(Component.translatable("mayhem.camp.spawn_set"), true);
 			level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.6F, 1.4F);
@@ -131,6 +131,20 @@ public final class MiscPassives {
 			arborDay(serverLevel, serverPlayer, pos, state);
 			bumperHarvest(serverLevel, serverPlayer, pos, state);
 		});
+	}
+
+	/** 부활 자리: 모닥불 옆 설 수 있는 칸(불 위에서 일어나 화상을 입지 않게). 없으면 모닥불 위 */
+	private static BlockPos besideCampfire(net.minecraft.world.level.Level level, BlockPos fire) {
+		for (BlockPos pos : BlockPos.withinManhattan(fire, 2)) {
+			if ((pos.getX() != fire.getX() || pos.getZ() != fire.getZ())
+					&& level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
+					&& level.getBlockState(pos).getCollisionShape(level, pos).isEmpty() && level.getFluidState(pos).isEmpty()
+					&& level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
+					&& level.getFluidState(pos.above()).isEmpty()) {
+				return pos.immutable();
+			}
+		}
+		return fire.above();
 	}
 
 	// ---- 사망 시 유지 ----
@@ -305,7 +319,7 @@ public final class MiscPassives {
 		if (player.getRandom().nextDouble() < appleChance) {
 			Block.popResource(level, pos, new ItemStack(Items.APPLE));
 		}
-		if (!level.getBlockState(pos).isAir() || !level.getBlockState(pos.below()).is(BlockTags.DIRT)) {
+		if (!level.getBlockState(pos).isAir() || !level.getBlockState(pos.below()).is(BlockTags.SUBSTRATE_OVERWORLD)) {
 			return;
 		}
 		Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
@@ -322,7 +336,7 @@ public final class MiscPassives {
 		});
 	}
 
-	private static void bumperHarvest(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state) {
+	static void bumperHarvest(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state) {
 		double chance = ModAttributes.value(player, ModAttributes.HARVEST_DOUBLE);
 		if (chance <= 0 || !(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)
 				|| player.getRandom().nextDouble() >= chance) {

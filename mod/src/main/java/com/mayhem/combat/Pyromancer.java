@@ -47,9 +47,9 @@ public final class Pyromancer {
 	public static final int ZONE_TICKS = 60;
 	public static final double BREATH_RANGE = 8;
 	public static final int BREATH_TICKS = 60;
-	/** 브레스 피해 간격(tick)과 1회 피해(× power). 3초 동안 12번 = 총 18 × power. 몬스터(적대 몹)에게는 2배(2026-12-12). */
-	public static final int BREATH_HIT_INTERVAL = 5;
-	public static final float BREATH_HIT_DAMAGE = 1.5F;
+	/** 브레스 피해 간격(tick)과 1회 피해(× power). 3초 동안 15번 = 총 30 × power. 몬스터(적대 몹)에게는 2배(2026-12-12). */
+	public static final int BREATH_HIT_INTERVAL = 4;
+	public static final float BREATH_HIT_DAMAGE = 2F;
 	public static final float BREATH_MONSTER_MULTIPLIER = 2F;
 	public static final double INK_RADIUS = 6;
 	public static final double SLAM_RANGE = 24;
@@ -86,7 +86,7 @@ public final class Pyromancer {
 				|| !c.source().is(DamageTypes.PLAYER_ATTACK)) {
 			return false;
 		}
-		target.igniteForSeconds(3F * c.power());
+		DamageHooks.ignite(c.player(), target, 3F * c.power());
 		c.player().level().sendParticles(ParticleTypes.FLAME, target.getX(), target.getY() + 1, target.getZ(), 10, 0.3, 0.3,
 				0.3, 0.02);
 		return true;
@@ -121,7 +121,7 @@ public final class Pyromancer {
 	public static boolean ink(Skill.Context c) {
 		ServerPlayer player = c.player();
 		List<ServerPlayer> targets = player.level().getEntitiesOfClass(ServerPlayer.class,
-				player.getBoundingBox().inflate(INK_RADIUS), p -> p != player && !p.isSpectator() && p.isAlive()
+				player.getBoundingBox().inflate(INK_RADIUS), p -> Targets.canHit(player, p)
 						&& p.distanceToSqr(player) <= INK_RADIUS * INK_RADIUS);
 		if (targets.isEmpty()) {
 			return false;
@@ -247,7 +247,8 @@ public final class Pyromancer {
 		if (!SLAMS.isEmpty()) {
 			tickSlams(server, now);
 		}
-		for (Zone zone : ZONES) {
+		// 불길로 처치하면 그 자리에서 새 불길이 생길 수 있어(화염술사 5) 복사본을 돈다
+		for (Zone zone : java.util.List.copyOf(ZONES)) {
 			ServerPlayer owner = server.getPlayerList().getPlayer(zone.owner());
 			ServerLevel level = zone.level();
 			level.sendParticles(ParticleTypes.FLAME, zone.center().x, zone.center().y + 0.2, zone.center().z, 8,
@@ -300,7 +301,7 @@ public final class Pyromancer {
 			level.playSound(null, owner.getX(), owner.getY(), owner.getZ(), ModSounds.SKILL_BREATH, SoundSource.PLAYERS, 1F,
 					0.9F + owner.getRandom().nextFloat() * 0.2F);
 		}
-		// 0.25초마다 피해(쓰는 즉시 포함 3초에 12번)
+		// 0.2초마다 피해(쓰는 즉시 포함 3초에 15번)
 		if (elapsed % BREATH_HIT_INTERVAL != 0) {
 			return;
 		}

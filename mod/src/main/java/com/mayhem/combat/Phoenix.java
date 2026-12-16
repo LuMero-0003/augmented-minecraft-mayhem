@@ -138,7 +138,10 @@ public final class Phoenix {
 			}
 			PhoenixEgg entity = egg.entity();
 			if (!entity.isAlive()) {
-				continue; // AFTER_DEATH가 처리한다
+				// 깨진 알은 AFTER_DEATH가 이미 지웠다. 남아 있으면 죽지 않고 사라진 것이라 바로 부화시킨다
+				iterator.remove();
+				hatch(player, entity);
+				continue;
 			}
 			embers(entity, now);
 			if (now % 10 == 0) {
@@ -172,7 +175,7 @@ public final class Phoenix {
 		for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(egg.blockPosition()).inflate(BURN_RADIUS),
 				e -> e != owner && e != egg && e.isAlive() && e.distanceToSqr(egg) <= BURN_RADIUS * BURN_RADIUS
 						&& !(e instanceof PhoenixEgg) && Targets.canHit(owner, e))) {
-			target.igniteForSeconds(3);
+			DamageHooks.ignite(owner, target, 3);
 		}
 	}
 
@@ -186,7 +189,7 @@ public final class Phoenix {
 		level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1, player.getZ(), 30, 0.5, 0.8, 0.5, 0.3);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.SKILL_PHOENIX, SoundSource.PLAYERS, 1.2F, 1.3F);
 		player.sendSystemMessage(Component.translatable("mayhem.phoenix.revived"), true);
-		com.mayhem.augment.SimplePassives.respawnBonus(player);
+		com.mayhem.augment.SimplePassives.revived(player);
 	}
 
 	private static void eggBroken(PhoenixEgg egg) {

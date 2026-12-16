@@ -169,6 +169,17 @@ public final class TamerBonus {
 				+ (summon ? com.mayhem.augment.ModAttributes.value(owner, com.mayhem.augment.ModAttributes.SUMMON_DAMAGE) : 0));
 	}
 
+	/** 활을 쏘는 소환수·동물(해골 기사 등): 화살 피해는 공격력 속성을 쓰지 않으므로 공격력 보너스를 여기서 곱한다 */
+	public static float rangedBonus(net.minecraft.world.damagesource.DamageSource source, float amount) {
+		if (!(source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile)
+				|| !(source.getEntity() instanceof net.minecraft.world.entity.Mob shooter)) {
+			return amount;
+		}
+		AttributeInstance attack = shooter.getAttribute(Attributes.ATTACK_DAMAGE);
+		AttributeModifier bonus = attack == null ? null : attack.getModifier(MODIFIER);
+		return bonus == null ? amount : amount * (1 + (float) bonus.amount());
+	}
+
 	/** 자연 회복(2026-12-12): 주인이 접속 중인 소환수·길들인 동물은 5초 동안 몹에게 맞지 않았으면 1초마다 최대 체력의 2%. */
 	static final float REGEN_FRACTION = 0.02F;
 	static final int REGEN_DELAY_TICKS = 100;

@@ -40,6 +40,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  */
 public final class BattleRoyale {
 	private static final int SCATTER_ATTEMPTS = 40;
+	/** 배틀로얄이 관전으로 바꾼 플레이어(엔티티 태그, 저장됨): 판이 끝나면 서바이벌로 되돌린다 */
+	private static final String SPECTATING = "mayhem_br_spectator";
 	private static final Map<UUID, BattleRoyaleStatePayload> LAST_SENT = ServerMemory.map();
 
 	private BattleRoyale() {
@@ -48,7 +50,7 @@ public final class BattleRoyale {
 	public static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(BattleRoyaleStatePayload.TYPE, BattleRoyaleStatePayload.CODEC);
 		ServerLivingEntityEvents.AFTER_DEATH.register(BattleRoyale::afterDeath);
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+		ServerPlayerEvents.AFTER_RESPAWN.register(com.mayhem.Mayhem.AFTER_COPY, (oldPlayer, newPlayer, alive) -> {
 			if (!alive) {
 				afterRespawn(newPlayer);
 			}
@@ -171,6 +173,7 @@ public final class BattleRoyale {
 		BrTeams.apply(server, run);
 
 		for (ServerPlayer player : players) {
+			player.removeTag(SPECTATING);
 			player.setGameMode(GameType.SURVIVAL);
 			player.setHealth(player.getMaxHealth());
 		}
@@ -184,7 +187,7 @@ public final class BattleRoyale {
 		syncAll(server);
 	}
 
-	/** 대기실 복귀 시 월드보더 복원, 탈락자 관전 해제. */
+	/** 대기실 복귀 시 월드보더 복원, 탈락자·늦게 들어온 사람의 관전 해제. */
 	public static void onReset(MinecraftServer server) {
 		GameState state = GameState.get(server);
 		BattleRoyaleRun run = state.battleRoyaleRun();
@@ -195,7 +198,8 @@ public final class BattleRoyale {
 			border.setDamagePerBlock(backup.damagePerBlock());
 		});
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			if (run.participant(player.getStringUUID()) && player.gameMode() == GameType.SPECTATOR) {
+			if ((player.removeTag(SPECTATING) | run.participant(player.getStringUUID()))
+					&& player.gameMode.getGameModeForPlayer() == GameType.SPECTATOR) {
 				player.setGameMode(GameType.SURVIVAL);
 			}
 		}
@@ -354,7 +358,7 @@ public final class BattleRoyale {
 			return;
 		}
 		if (run.livesOf(player.getStringUUID()) <= 0) {
-			player.setGameMode(GameType.SPECTATOR);
+			spectate(player);
 			return;
 		}
 		if (state.phase() == GamePhase.RUNNING) {
@@ -373,12 +377,25 @@ public final class BattleRoyale {
 		}
 	}
 
-	private static void onJoin(ServerPlayer player) {
+	static void spectate(ServerPlayer player) {
+		// 스스로 관전하던 사람(관리자 등)은 표시하지 않는다: 판이 끝나도 관전 그대로
+		if (player.gameMode.getGameModeForPlayer() != GameType.SPECTATOR) {
+			player.addTag(SPECTATING);
+		}
+		player.setGameMode(GameType.SPECTATOR);
+	}
+
+	static void onJoin(ServerPlayer player) {
 		GameState state = GameState.get(player.level().getServer());
+		if ((!state.battleRoyale() || state.phase() == GamePhase.LOBBY) && player.removeTag(SPECTATING)
+				&& player.gameMode.getGameModeForPlayer() == GameType.SPECTATOR) {
+			// 관전 중에 나갔다가 판이 끝난 뒤 들어왔다
+			player.setGameMode(GameType.SURVIVAL);
+		}
 		if (isRunning(state) && player.gameMode() != GameType.SPECTATOR
 				&& state.battleRoyaleRun().livesOf(player.getStringUUID()) <= 0) {
 			// 늦게 들어온 사람·탈락자는 관전
-			player.setGameMode(GameType.SPECTATOR);
+			spectate(player);
 		}
 	}
 

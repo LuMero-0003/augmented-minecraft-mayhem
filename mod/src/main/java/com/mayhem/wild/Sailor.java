@@ -149,7 +149,10 @@ public final class Sailor {
 		}
 		ItemStack copy = stack.copy();
 		CustomData.update(DataComponents.CUSTOM_DATA, copy, t -> t.remove(OWNER));
-		if (GameState.get(server).battleRoyale() && player.isSpectator()) {
+		// 관전 모드로 보면 부활 대기·불사조 알 동안에도 지워지므로 남은 목숨으로 판정한다
+		GameState state = GameState.get(server);
+		if (state.battleRoyale() && state.battleRoyaleRun().participant(player.getStringUUID())
+				&& state.battleRoyaleRun().livesOf(player.getStringUUID()) <= 0) {
 			item.discard();
 			return;
 		}

@@ -195,6 +195,7 @@ public final class Crusher {
 		player.resetFallDistance();
 		slam(player, HERO_RADIUS, 4F, 1.6);
 		Survivor.invulnerable(player, HERO_LOCK_TICKS);
+		com.mayhem.skill.DefenseSkills.lock(player, HERO_LOCK_TICKS);
 		TimedModifiers.apply(player, Attributes.MOVEMENT_SPEED, Mayhem.id("hero_landing"), -1,
 				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, HERO_LOCK_TICKS);
 		TimedModifiers.apply(player, Attributes.JUMP_STRENGTH, Mayhem.id("hero_landing"), -1,

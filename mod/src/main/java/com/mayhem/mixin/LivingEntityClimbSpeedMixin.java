@@ -20,6 +20,10 @@ public abstract class LivingEntityClimbSpeedMixin {
 			return;
 		}
 		double bonus = ModAttributes.value(self, ModAttributes.CLIMB_SPEED);
+		if (ModAttributes.value(self, ModAttributes.WALL_CLIMB) > 0 && !ModAttributes.drawback(self)) {
+			// 종족 4단계: 거미 다리의 오르는 속도 1.5배
+			bonus += com.mayhem.race.Races.RACE_BOOST - 1;
+		}
 		if (bonus > 0) {
 			cir.setReturnValue(new Vec3(movement.x, movement.y * (1 + bonus), movement.z));
 		}

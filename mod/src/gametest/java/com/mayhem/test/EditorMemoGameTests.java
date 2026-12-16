@@ -152,6 +152,8 @@ public class EditorMemoGameTests {
 		player.getAttribute(ModAttributes.CRIT_CHANCE).setBaseValue(0);
 		player.getAttribute(ModAttributes.TRIDENT_RETURN).setBaseValue(1);
 		Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(1, 2, 5), EntitySpawnReason.COMMAND);
+		// 5% 확률로 나오는 아기 좀비는 작아서 삼지창이 머리 위로 지나간다
+		zombie.setBaby(false);
 		zombie.setNoAi(true);
 		zombie.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200);
 		zombie.setHealth(200);

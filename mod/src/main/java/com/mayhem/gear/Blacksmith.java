@@ -162,11 +162,11 @@ public final class Blacksmith {
 		return null;
 	}
 
-	/** 강철 굽기 허용 여부(용광로 주인·연료) */
-	public static boolean canSmeltSteel(ServerLevel level, BlockPos pos, ItemStack fuel) {
+	/** 강철 굽기 허용 여부(마지막으로 용광로를 연 플레이어). 연료는 FurnaceSteelMixin이 본다 */
+	public static boolean canSmeltSteel(ServerLevel level, BlockPos pos) {
 		UUID user = FURNACE_USERS.get(GlobalPos.of(level.dimension(), pos));
 		ServerPlayer player = user == null ? null : level.getServer().getPlayerList().getPlayer(user);
-		return player != null && player.getAttributeValue(STEEL) > 0 && fuel.is(STEEL_FUELS);
+		return player != null && player.getAttributeValue(STEEL) > 0;
 	}
 
 	public static boolean canSmeltSteel(ServerPlayer player, ItemStack fuel) {

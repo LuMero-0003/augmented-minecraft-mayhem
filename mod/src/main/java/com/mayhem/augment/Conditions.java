@@ -92,13 +92,13 @@ public final class Conditions {
 				<= DARK_LIGHT;
 	}
 
-	/** 흙·풀·경작지 위(2026-12-14, 비옥한 대지): 발밑 블록이 #minecraft:dirt 또는 경작지 */
+	/** 흙·풀·경작지 위(2026-12-14, 비옥한 대지): 발밑 블록이 #minecraft:substrate_overworld(흙·잔디·이끼·진흙) 또는 경작지 */
 	public static boolean onSoil(ServerPlayer player) {
 		if (!player.onGround()) {
 			return false;
 		}
 		var below = player.level().getBlockState(player.getBlockPosBelowThatAffectsMyMovement());
-		return below.is(net.minecraft.tags.BlockTags.DIRT) || below.is(net.minecraft.world.level.block.Blocks.FARMLAND);
+		return below.is(net.minecraft.tags.BlockTags.SUBSTRATE_OVERWORLD) || below.is(net.minecraft.world.level.block.Blocks.FARMLAND);
 	}
 
 	/** 배틀로얄 자기장 밖(2026-12-14, 자기장 산책자) */

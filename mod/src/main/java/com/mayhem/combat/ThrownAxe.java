@@ -81,9 +81,23 @@ public class ThrownAxe extends ThrowableItemProjectile {
 				e -> e instanceof LivingEntity living && living.isAlive() && e != owner && !returnHits.contains(e)
 						&& !owner.getUUID().equals(com.mayhem.pet.TamerBonus.owner(living)))) {
 			returnHits.add(target);
+			// 나갈 때 맞은 대상도 돌아올 때 다시 맞게: 첫 적중의 무적 시간을 지운다
+			((LivingEntity) target).damageCooldownTime = 0;
+			target.setInvulnerableTime(0);
 			hitTarget(level, target);
 		}
 		setPos(position().add(motion));
+	}
+
+	public boolean isReturning() {
+		return returning;
+	}
+
+	/** 결계 등에 막혔을 때: 부메랑 도끼면 돌아가고 아니면 그 자리에 떨어진다 */
+	public void stop() {
+		if (!startReturn()) {
+			dropHere();
+		}
 	}
 
 	private void dropHere() {

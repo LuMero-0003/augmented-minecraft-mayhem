@@ -24,8 +24,9 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="52"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Image Grid.RowSpan="2" Source="pack://application:,,,/Mayhem.Launcher.Ui;component/Images/background.jpg" Stretch="UniformToFill" HorizontalAlignment="Center"/>
+        <Image Grid.RowSpan="3" Source="pack://application:,,,/Mayhem.Launcher.Ui;component/Images/background.jpg" Stretch="UniformToFill" HorizontalAlignment="Center"/>
 
         <ui:ChamferBorder Margin="10,8,10,0" Background="{StaticResource Panel}" BorderBrush="{StaticResource GoldLine}" Cut="8" Padding="8,0,140,0">
             <DockPanel LastChildFill="False">
@@ -49,7 +50,7 @@
             </DockPanel>
         </ui:ChamferBorder>
 
-        <Grid x:Name="HomePage" Grid.Row="1" Margin="22,10,22,20">
+        <Grid x:Name="HomePage" Grid.Row="1" Margin="22,10,22,8">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
@@ -115,7 +116,7 @@
             </Grid>
         </Grid>
 
-        <ui:ChamferBorder x:Name="HistoryPage" Grid.Row="1" Visibility="Collapsed" Margin="22,14,22,20" MaxWidth="900"
+        <ui:ChamferBorder x:Name="HistoryPage" Grid.Row="1" Visibility="Collapsed" Margin="22,14,22,8" MaxWidth="900"
                           Background="#F2180F2B" BorderBrush="{StaticResource GoldLine}" Cut="12" Padding="26,20,14,20">
             <DockPanel>
                 <DockPanel DockPanel.Dock="Top" Margin="0,0,12,14">
@@ -145,7 +146,7 @@
             </DockPanel>
         </ui:ChamferBorder>
 
-        <ui:ChamferBorder x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" Margin="22,14,22,20" MaxWidth="900"
+        <ui:ChamferBorder x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" Margin="22,14,22,8" MaxWidth="900"
                           Background="#F2180F2B" BorderBrush="{StaticResource GoldLine}" Cut="12" Padding="26,20">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Text="설정" Style="{StaticResource Heading}" Margin="0,0,0,14"/>
@@ -167,5 +168,7 @@
                          FontFamily="Consolas, Malgun Gothic" AutomationProperties.Name="기록"/>
             </DockPanel>
         </ui:ChamferBorder>
+
+        <ui:LegalNotice Grid.Row="2" Margin="22,0,22,8"/>
     </Grid>
 </ui:LauncherWindow>

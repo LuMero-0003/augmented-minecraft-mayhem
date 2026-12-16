@@ -435,7 +435,9 @@ public final class Elites {
 		}
 		com.mayhem.augment.ModAdvancements.award(killer, com.mayhem.augment.ModAdvancements.ELITE_HUNTER);
 		AugmentService.grantTokens(killer, 1);
-		AugmentService.addFragments(killer, state.monsterRules().eliteFragments());
+		// 사냥꾼 4단계(야생): 정예 조각 × (1 + 값)
+		AugmentService.addFragments(killer, (int) Math.round(state.monsterRules().eliteFragments()
+				* (1 + com.mayhem.augment.ModAttributes.value(killer, com.mayhem.augment.ModAttributes.ELITE_FRAGMENT))));
 		if (sealed.isEmpty()) {
 			broadcast(server, Component.translatable("mayhem.elite.killed", killer.getDisplayName(),
 					mob.getType().getDescription()).withStyle(ChatFormatting.GOLD));

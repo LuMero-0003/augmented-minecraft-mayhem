@@ -11,14 +11,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * S2C: 액티브 슬롯 3칸(위치 고정, 빈 칸은 {@link Slot#EMPTY})과 보관함(슬롯 밖 액티브 증강), 쿨다운.
+ * S2C: 액티브 슬롯 3칸(무한의 건틀릿이 있으면 4칸, 위치 고정, 빈 칸은 {@link Slot#EMPTY})과 보관함(슬롯 밖 액티브 증강), 쿨다운.
  * 획득·사용·교체·접속 시 보낸다. 남은 쿨다운은 받은 시점 기준 tick. combat = 지금 전투 중(교체 불가 표시용).
  */
 public record ActiveStatePayload(List<Slot> slots, List<Slot> storage, boolean combat) implements CustomPacketPayload {
 	public static final Type<ActiveStatePayload> TYPE = new Type<>(Mayhem.id("active_state"));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, ActiveStatePayload> CODEC = StreamCodec.composite(
-			Slot.CODEC.apply(ByteBufCodecs.collection(ArrayList::new, 3)), ActiveStatePayload::slots,
+			Slot.CODEC.apply(ByteBufCodecs.collection(ArrayList::new, com.mayhem.skill.SkillService.MAX_ACTIVE_SLOTS)), ActiveStatePayload::slots,
 			Slot.CODEC.apply(ByteBufCodecs.collection(ArrayList::new, 256)), ActiveStatePayload::storage,
 			ByteBufCodecs.BOOL, ActiveStatePayload::combat,
 			ActiveStatePayload::new);

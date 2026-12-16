@@ -35,7 +35,9 @@
 			"com.mayhem.test.EditorFixGameTests",
 			"com.mayhem.test.EditorMemoGameTests",
 			"com.mayhem.test.BrOverhaulGameTests",
-			"com.mayhem.test.DefenseGameTests"
+			"com.mayhem.test.DefenseGameTests",
+			"com.mayhem.test.AuditFixGameTests",
+			"com.mayhem.test.EffectFixGameTests"
 		]
 	},
 	"depends": {

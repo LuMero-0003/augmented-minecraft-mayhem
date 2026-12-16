@@ -109,9 +109,11 @@ public final class Alchemy {
 		return user != null && healed != null && com.mayhem.combat.Cleric.holyWater(user, target, healed);
 	}
 
-	/** 던진 물약의 즉시 효과(즉시 피해·치유)를 줄지: 성수의 아군에게 해가 되면 false. 언데드는 피해·치유가 뒤바뀐다. */
+	/** 물약의 즉시 효과(즉시 피해·치유)를 줄지: 성수의 아군이나 자기 물약에 면역인 본인에게 해가 되면 false. 언데드는 피해·치유가 뒤바뀐다. */
 	public static boolean allowInstant(LivingEntity target, net.minecraft.world.effect.MobEffect effect) {
-		if (!holyWater(target)) {
+		ServerPlayer user = SOURCE.get();
+		boolean selfImmune = user != null && target == user && user.getAttributeValue(SELF_IMMUNE) > 0;
+		if (!holyWater(target) && !selfImmune) {
 			return true;
 		}
 		boolean harmful = effect.getCategory() == MobEffectCategory.HARMFUL;

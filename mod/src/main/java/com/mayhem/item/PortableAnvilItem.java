@@ -5,7 +5,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
@@ -21,7 +20,7 @@ public class PortableAnvilItem extends Item {
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		if (!level.isClientSide()) {
-			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new AnvilMenu(id, inventory),
+			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new PortableAnvilMenu(id, inventory),
 					Component.translatable("container.repair")));
 		}
 		return InteractionResult.SUCCESS;

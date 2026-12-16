@@ -47,11 +47,11 @@ public final class Frost {
 	public static final double ZONE_RADIUS = 16;
 	public static final int ZONE_TICKS = 200;
 	public static final float ZONE_DAMAGE = 2F;
-	/** 눈보라: 반경·지속(3초, 0.2초마다 1.5 피해)·최대 시전 거리 */
+	/** 눈보라: 반경·지속(3초, 0.2초마다 1 피해)·최대 시전 거리 */
 	public static final double BLIZZARD_RADIUS = 4;
 	public static final int BLIZZARD_TICKS = 60;
 	public static final int BLIZZARD_PERIOD = 4;
-	public static final float BLIZZARD_DAMAGE = 1.5F;
+	public static final float BLIZZARD_DAMAGE = 1F;
 	public static final double BLIZZARD_RANGE = 24;
 
 	private record Zone(UUID owner, ServerLevel level, Vec3 center, double radius, int endTick, int period, float damage,
@@ -194,7 +194,7 @@ public final class Frost {
 		return true;
 	}
 
-	/** 눈보라(지점 지정, skill/Targeting): 지정한 곳 반경 4칸에 3초 동안 0.2초마다 1.5 피해 + 빙결 I. */
+	/** 눈보라(지점 지정, skill/Targeting): 지정한 곳 반경 4칸에 3초 동안 0.2초마다 1 피해 + 빙결 I. */
 	public static boolean blizzard(Skill.Context c) {
 		if (c.pos() == null) {
 			return false;

@@ -86,6 +86,29 @@ public final class Storm {
 		}
 	}
 
+	/** EntityThunderMixin: 플레이어가 일으킨 낙뢰의 첫 적중은 남아 있던 무적 시간을 무시한다(끝나면 되돌림) */
+	public static void strike(net.minecraft.world.entity.Entity entity, LightningBolt bolt, Runnable hit) {
+		// 바닐라: 무적 시간이 10 tick보다 많이 남아 있을 때만 피해를 막는다
+		if (!(entity instanceof LivingEntity target) || bolt.getCause() == null || target == bolt.getCause()
+				|| target.damageCooldownTime <= 10 || bolt.getHitEntities().anyMatch(e -> e == entity)) {
+			hit.run();
+			return;
+		}
+		var hurt = (com.mayhem.mixin.LivingEntityHurtAccessor) target;
+		int cooldown = target.damageCooldownTime;
+		int invulnerable = target.getInvulnerableTime();
+		float lastHurt = hurt.mayhem$getLastHurt();
+		target.damageCooldownTime = 0;
+		target.setInvulnerableTime(0);
+		try {
+			hit.run();
+		} finally {
+			target.damageCooldownTime = cooldown;
+			target.setInvulnerableTime(invulnerable);
+			hurt.mayhem$setLastHurt(lastHurt);
+		}
+	}
+
 	private static void spark(ServerLevel level, Vec3 from, Vec3 to) {
 		Vec3 step = to.subtract(from);
 		for (int i = 0; i <= 10; i++) {

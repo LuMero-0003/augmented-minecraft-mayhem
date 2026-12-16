@@ -14,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -64,6 +65,8 @@ public final class Builder {
 			.mapColor(MapColor.METAL).strength(-1F, 3600000F).noLootTable().sound(BlockSoundSets.METAL).dynamicShape()
 			.pushReaction(PushReaction.IMMOVEABLE), false);
 
+	public static final TagKey<Item> BLOCK_SAVE_EXCLUDED = TagKey.create(Registries.ITEM, Mayhem.id("block_save_excluded"));
+
 	private Builder() {
 	}
 
@@ -77,8 +80,13 @@ public final class Builder {
 		boolean keep = ModAttributes.value(server, ModAttributes.SCAFFOLD_INFINITE) > 0
 				&& (stack.is(Items.SCAFFOLDING) || stack.is(Items.LADDER));
 		double chance = ModAttributes.value(server, ModAttributes.BLOCK_SAVE);
-		keep |= chance > 0 && server.getRandom().nextDouble() < chance;
+		keep |= chance > 0 && saveable(stack) && server.getRandom().nextDouble() < chance;
 		return keep;
+	}
+
+	/** 건축가 3으로 아낄 수 있는 블록: 놓고 다시 캐면 복제되는 값진 블록과 내용물이 있는 블록은 제외 */
+	public static boolean saveable(ItemStack stack) {
+		return stack.getItem() instanceof BlockItem item && !(item.getBlock() instanceof EntityBlock) && !stack.is(BLOCK_SAVE_EXCLUDED);
 	}
 
 	public static void afterPlace(BlockPlaceContext context, ItemStack stack) {

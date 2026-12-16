@@ -29,6 +29,7 @@ public abstract class LivingEntityLootMixin {
 			return;
 		}
 		LivingEntity self = (LivingEntity) (Object) this;
+		Hunter.extraBossDrop(self, level, source);
 		int extra = Hunter.extraRolls(self, level, source);
 		int tanner = Hunter.tannerRolls(self, level, source);
 		if (extra <= 0 && tanner <= 0) {

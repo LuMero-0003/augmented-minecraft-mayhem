@@ -90,8 +90,12 @@ public final class ShopService {
 			return AugmentService.Result.EMPTY_GRAVEYARD;
 		}
 		int price = price(player, id, entry.get());
+		double exact = exactPrice(player, listPrice(player, id, entry.get()));
 		if (!AugmentService.spendFragments(player, price)) {
 			return AugmentService.Result.NOT_ENOUGH_FRAGMENTS;
+		}
+		if (discounted(player)) {
+			com.mayhem.augment.AugmentMarks.add(player, CREDIT, (int) Math.round((price - exact) * 1000));
 		}
 		if (entry.get().priceStep() > 0 || entry.get().limit() > 0) {
 			com.mayhem.augment.AugmentMarks.add(player, "shop:" + id, 1);
@@ -187,13 +191,29 @@ public final class ShopService {
 	/** 속성 mayhem:shop_discount(0~0.9)를 적용한 가격. 반올림, 최소 1. */
 	/** 오름 가격(price_step × 이번 게임 구매 수)을 더한 뒤 할인 */
 	public static int price(ServerPlayer player, Identifier id, ShopEntry entry) {
-		return price(player, entry.cost() + entry.priceStep() * com.mayhem.augment.AugmentMarks.get(player, "shop:" + id, 0));
+		return price(player, listPrice(player, id, entry));
+	}
+
+	private static int listPrice(ServerPlayer player, Identifier id, ShopEntry entry) {
+		return entry.cost() + entry.priceStep() * com.mayhem.augment.AugmentMarks.get(player, "shop:" + id, 0);
+	}
+
+	/** 할인된 값의 반올림으로 더 낸(+)·덜 낸(−) 조각(1000분의 1, 이번 게임). 다음 가격에서 정산해 싼 품목도 할인이 쌓인다 */
+	private static final String CREDIT = "shop_credit";
+
+	private static boolean discounted(ServerPlayer player) {
+		return exactPrice(player, 1) < 1;
 	}
 
 	public static int price(ServerPlayer player, int cost) {
+		double credit = discounted(player) ? com.mayhem.augment.AugmentMarks.get(player, CREDIT, 0) / 1000.0 : 0;
+		return Math.max(1, (int) Math.round(exactPrice(player, cost) - credit));
+	}
+
+	private static double exactPrice(ServerPlayer player, int cost) {
 		net.minecraft.world.entity.ai.attributes.AttributeInstance discount = player.getAttribute(DISCOUNT);
 		double d = discount == null ? 0 : discount.getValue();
-		return Math.max(1, (int) Math.round(cost * (1 - d) * com.mayhem.game.StartEffects.shopScale(player.level().getServer())));
+		return cost * (1 - d) * com.mayhem.game.StartEffects.shopScale(player.level().getServer());
 	}
 
 	/** 게임당 구매 제한(limit)을 다 채웠는지 */

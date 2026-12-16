@@ -48,6 +48,12 @@ public class PhoenixEgg extends MagmaCube {
 		return 0;
 	}
 
+	/** 포탈로 다른 차원에 가면 주인과 떨어진다 */
+	@Override
+	public boolean canUsePortal(boolean ignorePassenger) {
+		return false;
+	}
+
 	@Override
 	public boolean removeWhenFarAway(double distance) {
 		return false;

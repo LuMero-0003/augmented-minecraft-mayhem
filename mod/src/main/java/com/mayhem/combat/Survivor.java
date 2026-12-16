@@ -65,7 +65,7 @@ public final class Survivor {
 		ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> !(entity instanceof ServerPlayer player)
 				|| !com.mayhem.augment.MiscPassives.rewindDeath(player, source));
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> !isInvulnerable(entity, source));
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> BuffTimers.mark(newPlayer, "respawn"));
+		ServerPlayerEvents.AFTER_RESPAWN.register(com.mayhem.Mayhem.AFTER_COPY, (oldPlayer, newPlayer, alive) -> BuffTimers.mark(newPlayer, "respawn"));
 		ServerTickEvents.END_SERVER_TICK.register(Survivor::tick);
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
 			UUID id = handler.player.getUUID();

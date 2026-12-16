@@ -1,8 +1,0 @@
-{
-  "tier": "iron",
-  "tags": [ "musician" ],
-  "icon": "mayhem:boombox",
-  "effects": [
-    { "type": "grant_item", "item": "mayhem:boombox", "components": { "mayhem:bound": {} } }
-  ]
-}

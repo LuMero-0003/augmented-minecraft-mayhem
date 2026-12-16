@@ -27,7 +27,7 @@ import net.minecraft.world.item.Item;
  * <ul>
  * <li>{@code mayhem:loot_reroll}(사냥꾼 2): 내가(소환수·길들인 동물 포함) 처치한 몹의 전리품을 그 수만큼 한 번 더 굴린다</li>
  * <li>{@code mayhem:hunter_streak}(사냥꾼 3): 같은 종류를 연속 처치할 때마다 그 종류에게 주는 피해 +값(최대 {@link #STREAK_MAX}번)</li>
- * <li>{@code mayhem:elite_fragment}(사냥꾼 4): 정예 몹 조각 확률 × (1 + 값) — AugmentXpSources</li>
+ * <li>{@code mayhem:elite_fragment}(사냥꾼 4): 정예 몹 처치 조각 × (1 + 값) — monster/Elites</li>
  * <li>{@code mayhem:tanner}(무두장이): 동물 전리품 중 태그 {@code mayhem:tanner_drops}(가죽·날고기)를 값만큼 더</li>
  * <li>{@code mayhem:tracker_eye}(추적자의 눈, 초): 마지막으로 피해를 준 대상을 그 시간 동안 발광(본인에게만, stealth/Scout)</li>
  * <li>{@code mayhem:taxidermist}(박제사): 보스(태그 mayhem:netherite_bosses) 처치 보상 2배 — 전리품·바닐라 경험치·증강 경험치·네더라이트 선택권</li>
@@ -43,6 +43,8 @@ public final class Hunter {
 
 	private static final Map<UUID, Streak> STREAKS = ServerMemory.map();
 	private static final Map<UUID, Entity> TRACKED = ServerMemory.map();
+	/** 엔더 드래곤을 마지막으로 때린 플레이어: 경험치는 쓰러지는 연출(10초) 중에 나와 바닐라 기록이 사라진 뒤다 */
+	private static final Map<Entity, UUID> DRAGON_HIT = new java.util.WeakHashMap<>();
 
 	private Hunter() {
 	}
@@ -57,6 +59,13 @@ public final class Hunter {
 			}
 		});
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
+			if (entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon && source.getEntity() != null
+					&& entity.level() instanceof ServerLevel level) {
+				ServerPlayer last = credited(level, source);
+				if (last != null) {
+					DRAGON_HIT.put(entity, last.getUUID());
+				}
+			}
 			if (damageTaken > 0 && source.getEntity() instanceof ServerPlayer player && player != entity) {
 				double seconds = ModAttributes.value(player, ModAttributes.TRACKER_EYE);
 				if (seconds > 0 && entity.isAlive()) {
@@ -116,6 +125,24 @@ public final class Hunter {
 	public static int tannerRolls(LivingEntity killed, ServerLevel level, DamageSource source) {
 		ServerPlayer player = credited(level, source);
 		return player == null || killed instanceof Player ? 0 : (int) Math.round(ModAttributes.value(player, ModAttributes.TANNER));
+	}
+
+	/** 박제사: 전리품 테이블 밖에서 나오는 보스 보상(위더의 네더의 별)을 하나 더 */
+	public static void extraBossDrop(LivingEntity killed, ServerLevel level, DamageSource source) {
+		ServerPlayer player = credited(level, source);
+		if (killed instanceof net.minecraft.world.entity.boss.wither.WitherBoss && player != null && bossMultiplier(player, killed) > 1) {
+			var star = killed.spawnAtLocation(level, net.minecraft.world.item.Items.NETHER_STAR);
+			if (star != null) {
+				star.setExtendedLifetime();
+			}
+		}
+	}
+
+	/** EnderDragonXpMixin: 박제사가 마지막으로 때린 드래곤이면 경험치 2배 */
+	public static int dragonExperience(Entity dragon, int amount) {
+		UUID id = DRAGON_HIT.get(dragon);
+		ServerPlayer player = id == null || dragon.level().getServer() == null ? null : dragon.level().getServer().getPlayerList().getPlayer(id);
+		return player == null ? amount : amount * bossMultiplier(player, dragon);
 	}
 
 	/** 박제사: 바닐라 경험치를 한 번 더 */

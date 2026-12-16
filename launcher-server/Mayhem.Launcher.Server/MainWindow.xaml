@@ -12,9 +12,10 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.RowSpan="2" Background="#FF1A1230" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+        <Border Grid.RowSpan="3" Background="#FF1A1230" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
             <StackPanel Margin="8,60,8,0">
                 <RadioButton x:Name="ConsoleTab" Style="{StaticResource Nav}" Padding="0" Height="46" IsChecked="True" Click="ShowConsole"
                              ToolTip="서버" AutomationProperties.Name="서버">
@@ -29,7 +30,7 @@
         <TextBlock Grid.Column="1" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" Margin="20,0,0,0"
                    VerticalAlignment="Center" Foreground="{StaticResource Dim}"/>
 
-        <Grid x:Name="ConsolePage" Grid.Row="1" Grid.Column="1" Margin="20,0,20,18">
+        <Grid x:Name="ConsolePage" Grid.Row="1" Grid.Column="1" Margin="20,0,20,8">
             <Grid.RowDefinitions>
                 <RowDefinition Height="120"/>
                 <RowDefinition Height="Auto"/>
@@ -138,5 +139,7 @@
                 <TextBox x:Name="ManifestBox" ToolTip="https:// 주소 또는 manifest.json 파일 경로" AutomationProperties.Name="매니페스트 주소"/>
             </StackPanel>
         </ui:ChamferBorder>
+
+        <ui:LegalNotice Grid.Row="2" Grid.Column="1" Margin="20,0,20,8"/>
     </Grid>
 </ui:LauncherWindow>

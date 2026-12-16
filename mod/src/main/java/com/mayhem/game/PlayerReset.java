@@ -21,6 +21,14 @@ public final class PlayerReset {
 	private PlayerReset() {
 	}
 
+	/** 사망 화면인 플레이어를 부활 버튼을 누른 것과 같은 경로로 부활시킨다. 살아 있으면 아무 일도 없다. */
+	public static void respawnIfDead(ServerPlayer player) {
+		if (player.isDeadOrDying()) {
+			player.connection.handleClientCommand(new net.minecraft.network.protocol.game.ServerboundClientCommandPacket(
+					net.minecraft.network.protocol.game.ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
+		}
+	}
+
 	public static void reset(ServerPlayer player) {
 		player.closeContainer();
 		player.containerMenu.setCarried(ItemStack.EMPTY);

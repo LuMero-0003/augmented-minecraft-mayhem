@@ -116,12 +116,9 @@ public final class Gourmet {
 			}
 			if (ModAttributes.value(player, ModAttributes.GOLDEN_APPLE_BOOST) > 0
 					&& (stack.is(Items.GOLDEN_APPLE) || stack.is(Items.ENCHANTED_GOLDEN_APPLE))) {
-				for (Holder<MobEffect> effect : consumeEffects(stack).stream().map(MobEffectInstance::getEffect).toList()) {
-					MobEffectInstance current = player.getEffect(effect);
-					if (current != null) {
-						player.removeEffect(effect);
-						player.addEffect(new MobEffectInstance(effect, current.getDuration() * 2, (current.getAmplifier() + 1) * 2 - 1));
-					}
+				// 지금 걸린 효과가 아니라 사과의 효과를 2배로 한다(이어 먹어도 커지지 않게)
+				for (MobEffectInstance effect : consumeEffects(stack)) {
+					player.addEffect(new MobEffectInstance(effect.getEffect(), effect.getDuration() * 2, (effect.getAmplifier() + 1) * 2 - 1));
 				}
 			}
 			if (ModAttributes.value(player, ModAttributes.BANQUET) > 0 && player.isShiftKeyDown()) {

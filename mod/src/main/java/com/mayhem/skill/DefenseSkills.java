@@ -8,6 +8,7 @@ import com.mayhem.combat.Frost;
 import com.mayhem.combat.Guards;
 import com.mayhem.combat.Survivor;
 import com.mayhem.combat.Targets;
+import com.mayhem.combat.ThrownAxe;
 import com.mayhem.combat.TimedModifiers;
 import com.mayhem.fx.SkillFx;
 import com.mayhem.item.ModItems;
@@ -45,9 +46,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.Mannequin;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
@@ -173,7 +176,12 @@ public final class DefenseSkills {
 				: InteractionResult.PASS;
 	}
 
-	/** 얼음 껍질·위상 이동 중이라 공격·아이템·스킬을 쓸 수 없는가 */
+	/** 공격·아이템·스킬을 ticks 동안 막는다(슈퍼 히어로 랜딩) */
+	public static void lock(ServerPlayer player, int ticks) {
+		LOCKED.merge(player.getUUID(), now(player) + ticks, Math::max);
+	}
+
+	/** 얼음 껍질·위상 이동·슈퍼 히어로 랜딩 중이라 공격·아이템·스킬을 쓸 수 없는가 */
 	public static boolean locked(ServerPlayer player) {
 		return active(LOCKED, player);
 	}
@@ -237,8 +245,19 @@ public final class DefenseSkills {
 	}
 
 	/** mixin/EntityDeflectionMixin: 이 투사체를 쳐낼 수 있는가 */
+	/** 주인이 바뀌면 안 되는 투사체: 아이템으로 돌아가는 삼지창·도끼 */
+	private static boolean keepsOwner(Projectile projectile) {
+		return projectile instanceof ThrownTrident || projectile instanceof ThrownAxe;
+	}
+
+	private static boolean returningAxe(Projectile projectile) {
+		return projectile instanceof ThrownAxe axe && axe.isReturning();
+	}
+
+	/** 엔더 진주(주인이 순간이동)·낚시찌(주인에게 묶임)·돌아가는 도끼는 쳐내지 않는다 */
 	public static boolean wards(ServerPlayer player, Projectile projectile) {
-		return active(WARD, player) && projectile.getOwner() != player && ModItems.isBlade(player.getMainHandItem())
+		return !(projectile instanceof ThrownEnderpearl) && !(projectile instanceof FishingHook) && !returningAxe(projectile)
+				&& active(WARD, player) && projectile.getOwner() != player && ModItems.isBlade(player.getMainHandItem())
 				&& inFront(player, projectile.position().subtract(projectile.getDeltaMovement()));
 	}
 
@@ -246,7 +265,9 @@ public final class DefenseSkills {
 		return (projectile, entity, random, velocity) -> {
 			projectile.setDeltaMovement(projectile.getDeltaMovement().scale(-1));
 			projectile.needsSync = true;
-			REOWN.put(projectile, player);
+			if (!keepsOwner(projectile)) {
+				REOWN.put(projectile, player);
+			}
 			bladeEffect(player, projectile);
 		};
 	}
@@ -262,7 +283,9 @@ public final class DefenseSkills {
 			if (motion.lengthSqr() > 0.01 && wards(player, projectile)
 					&& motion.dot(player.getEyePosition().subtract(projectile.position())) > 0) {
 				projectile.setDeltaMovement(motion.scale(-1));
-				projectile.setOwner(player);
+				if (!keepsOwner(projectile)) {
+					projectile.setOwner(player);
+				}
 				projectile.needsSync = true;
 				bladeEffect(player, projectile);
 			}
@@ -432,7 +455,8 @@ public final class DefenseSkills {
 		for (Projectile projectile : dome.level().getEntitiesOfClass(Projectile.class, area)) {
 			Vec3 from = projectile.position();
 			Vec3 motion = projectile.getDeltaMovement();
-			if (motion.lengthSqr() < 0.04 || dome.contains(from) || projectile instanceof ThrownEnderpearl || !fromOutside(dome, projectile)) {
+			if (motion.lengthSqr() < 0.04 || dome.contains(from) || projectile instanceof ThrownEnderpearl || returningAxe(projectile)
+					|| !fromOutside(dome, projectile)) {
 				continue;
 			}
 			double along = Math.clamp(dome.center().subtract(from).dot(motion) / motion.lengthSqr(), 0.0, 1.0);
@@ -444,6 +468,8 @@ public final class DefenseSkills {
 			if (projectile instanceof AbstractArrow) {
 				projectile.setDeltaMovement(motion.normalize().scale(-0.1));
 				projectile.needsSync = true;
+			} else if (projectile instanceof ThrownAxe axe) {
+				axe.stop();
 			} else {
 				projectile.discard();
 			}

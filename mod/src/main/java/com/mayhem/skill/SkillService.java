@@ -26,6 +26,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -96,6 +98,12 @@ public final class SkillService {
 						chainSafeOnly = false;
 					}
 				}
+				// 맞은 쪽의 낮은 체력 조건은 스킬 피해에도 발동한다(시간 감속·재정비·먹물: 피해를 주지 않아 연쇄가 생기지 않음)
+				if (entity instanceof ServerPlayer victim && victim.isAlive()) {
+					LivingEntity attacker = source.getEntity() instanceof LivingEntity living ? living : null;
+					fire(victim, TriggerEffect.Event.LOW_HEALTH, null,
+							new Skill.Context(victim, 1, attacker, damageTaken, source, null, null));
+				}
 				return;
 			}
 			if (source.getEntity() instanceof ServerPlayer attacker && attacker != entity) {
@@ -113,6 +121,15 @@ public final class SkillService {
 				fire(serverPlayer, TriggerEffect.Event.MINE, state, new Skill.Context(serverPlayer, 1, null, 0, null, pos, null));
 			}
 		});
+	}
+
+	/** 무기로 친 근접 공격(일반 공격으로 치는 증강 피해 포함)인가. 스킬 피해는 아니다. */
+	public static boolean isMeleeHit(DamageSource source) {
+		if (!source.is(DamageTypes.PLAYER_ATTACK) && !source.is(DamageTypes.MACE_SMASH) && !source.is(DamageTypes.SPEAR)) {
+			return false;
+		}
+		com.mayhem.combat.AugmentDamage.Hit hit = com.mayhem.combat.AugmentDamage.current();
+		return hit != null ? hit.normalAttack() : !running;
 	}
 
 	private static boolean active(ServerPlayer player) {

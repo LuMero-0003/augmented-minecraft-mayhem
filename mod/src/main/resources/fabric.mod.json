@@ -3,8 +3,14 @@
 	"id": "mayhem",
 	"version": "${version}",
 	"name": "Augmented Minecraft: Mayhem",
-	"description": "Augment-based survival multiplayer mod.",
-	"authors": [],
+	"description": "Augment-based survival multiplayer mod. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.",
+	"authors": [
+		"LuMero"
+	],
+	"contact": {
+		"email": "lumero00003@gmail.com",
+		"homepage": "https://github.com/LuMero-0003/augmented-minecraft-mayhem"
+	},
 	"license": "All-Rights-Reserved",
 	"environment": "*",
 	"entrypoints": {
