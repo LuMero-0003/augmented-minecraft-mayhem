@@ -156,7 +156,6 @@ public final class Minions {
 		mob.setAttached(Companion.ATTACHMENT, new Companion(owner.getUUID(), KIND));
 		var targets = ((MobAccessor) mob).mayhem$targetSelector();
 		targets.removeAllGoals(goal -> !(mob instanceof Wolf));
-		targets.addGoal(1, new Companions.EnemyTargetGoal(mob));
 		TamerBonus.apply(owner.level().getServer(), mob);
 		mob.setHealth(mob.getMaxHealth());
 		summoning = true;
@@ -192,11 +191,7 @@ public final class Minions {
 			}
 			Mob mob = (Mob) entity;
 			if (now % 10 == 0) {
-				LivingEntity wanted = owner.getLastHurtMob();
-				if (mob.getTarget() == null && wanted != null && wanted.isAlive() && wanted != mob && Targets.canHit(owner, wanted)
-						&& wanted.distanceToSqr(mob) < 24 * 24) {
-					mob.setTarget(wanted);
-				}
+				PetCombat.retarget(owner, mob);
 				if (mob.getTarget() == null && mob.distanceTo(owner) > 8) {
 					mob.getNavigation().moveTo(owner, 1.2);
 				}

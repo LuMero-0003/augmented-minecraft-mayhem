@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** 던진 삼지창: 고정 피해 8에 공격력·투사체 피해 보너스를 더한다(wild/Sailor). 블랙홀 화살도 적용. */
+/** 던진 삼지창: 고정 피해 8에 공격력·투사체 피해 보너스를 더한다(wild/Sailor). 블랙홀 화살은 포세이돈이 있을 때만. */
 @Mixin(ThrownTrident.class)
 public abstract class ThrownTridentMixin {
 	@ModifyExpressionValue(method = "onHitEntity", at = @At(value = "CONSTANT", args = "floatValue=8.0"))

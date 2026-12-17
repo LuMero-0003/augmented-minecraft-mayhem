@@ -69,6 +69,8 @@ public class Mayhem implements ModInitializer {
 		com.mayhem.stealth.Scout.register();
 		com.mayhem.augment.ModAttributes.init();
 		com.mayhem.combat.Bleed.init();
+		com.mayhem.combat.WaterPrison.init();
+		com.mayhem.pet.PetCombat.register();
 		com.mayhem.game.StartEffects.register();
 		// 플레이어 첨부는 저장 데이터를 읽기 전에 등록돼 있어야 한다(지연 등록이면 재접속 때 값이 버려진다: 상점 가격 초기화 버그)
 		com.mayhem.augment.AugmentMarks.init();

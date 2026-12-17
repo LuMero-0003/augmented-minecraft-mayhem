@@ -19,6 +19,7 @@ import org.joml.Quaternionf;
  * <li>gravity_well: 0.5초 동안 범위를 감싸며 커지는 우주(성운·별) 구 2겹 → 가운데 검은 블랙홀 + 광자 고리 + 기울어진 강착 원반 2장,
  * 끌어당기는 동안 별빛 줄기가 블랙홀로 빨려 든다. 끝나기 직전 블랙홀이 쪼그라들며 닫힌다.</li>
  * <li>sandevistan_ghost: 연한 반투명 청록 입체 사람 형상(머리·몸·팔·다리 상자, 몸 방향·팔다리 흔들림은 엔티티 yRot·xRot, 크기 = 플레이어 키), 수명 동안 옅어진다.</li>
+ * <li>water_prison: 머리를 감싼 물방울(반투명 물 + 흐르는 물결 빛). 본인 1인칭에서는 그리지 않는다(후처리가 대신한다).</li>
  * <li>cleave: 대상 둘레를 한 바퀴 도는 붉은 휘두름 궤적 + 반경까지 퍼지는 충격 고리.</li>
  * </ul>
  */
@@ -30,6 +31,7 @@ final class SkillFxCosmic {
 	private static final Identifier HOLE_GLOW = tex("hole_glow");
 	private static final Identifier STAR_STREAK = tex("star_streak");
 	private static final Identifier GHOST_FACE = tex("sandevistan_ghost_face");
+	private static final Identifier WATER_ORB = tex("water_orb");
 	private static final Identifier CLEAVE_ARC = tex("cleave_arc");
 	private static final Identifier SHOCK_RING = tex("shock_ring");
 	private static final int FULL_BRIGHT = 0xF000F0;
@@ -57,6 +59,7 @@ final class SkillFxCosmic {
 			case "gravity_well" -> gravityWell(s, poseStack, collector, camera);
 			case "sandevistan_ghost" -> ghost(s, poseStack, collector, camera);
 			case "cleave" -> cleave(s, poseStack, collector);
+			case "water_prison" -> waterPrison(s, poseStack, collector);
 			default -> {
 				return false;
 			}
@@ -215,6 +218,24 @@ final class SkillFxCosmic {
 		vertex(p, b, x1, y0, z1, 1, 0, bright, 0, -1, 0);
 		vertex(p, b, x0, y0, z1, 0, 0, bright, 0, -1, 0);
 	}
+	// ---------------------------------------------------------------- 물 감옥
+
+	private static void waterPrison(SkillFxRenderer.State s, PoseStack poseStack, SubmitNodeCollector collector) {
+		if (!s.hasMouth || s.ownView) {
+			return;
+		}
+		float grow = easeOut(s.time / 5F);
+		float r = s.radius * grow;
+		poseStack.pushPose();
+		poseStack.translate(s.head.x, s.head.y, s.head.z);
+		// 물이 출렁이는 모양: 가로·세로가 번갈아 조금씩 늘어난다
+		float wave = 0.045F * (float) Math.sin(s.time * 0.35F);
+		poseStack.scale(1F + wave, 1F - wave, 1F + wave);
+		collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(WATER_ORB),
+				(p, b) -> sphere(p, b, r, s.time * 0.03F, 0.85F, OUTER, true));
+		poseStack.popPose();
+	}
+
 	// ---------------------------------------------------------------- 광역 강타
 
 	private static void cleave(SkillFxRenderer.State s, PoseStack poseStack, SubmitNodeCollector collector) {

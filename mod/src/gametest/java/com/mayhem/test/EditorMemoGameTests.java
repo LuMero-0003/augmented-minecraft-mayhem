@@ -132,6 +132,7 @@ public class EditorMemoGameTests {
 		plain.discard();
 
 		player.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5);
+		player.getAttribute(ModAttributes.POSEIDON).setBaseValue(3);
 		player.getAttribute(com.mayhem.combat.Archery.DAMAGE).setBaseValue(0.5);
 		player.getAttribute(ModAttributes.TRIDENT_SPEED).setBaseValue(0.5);
 		player.setOnGround(true);

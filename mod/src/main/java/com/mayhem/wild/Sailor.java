@@ -48,8 +48,9 @@ import net.minecraft.world.phys.Vec3;
  * <li>{@code loyalty_speed}(항해사 4·삼지창 달인): 충성 삼지창이 돌아오는 속도 ×(1 + 값).</li>
  * <li>{@code trident_speed}(항해사 3·5): 던지는 속도 +. {@code trident_charge}(삼지창 달인): 당기는 시간 감소.</li>
  * <li>{@code trident_return}(항해사 5): 돌아오는 삼지창도 지나는 대상마다 1번 같은 피해를 준다.</li>
- * <li>던진 삼지창 피해(2026-12-16, {@link #throwDamage}) = (8 + 던질 때의 공격력 보너스) × 투사체 피해 보너스. 속도·중력·튕김·
- * 유도·빙결 같은 화살 효과도 받는다({@link Archery#onTridentThrown}, 화살 복제는 제외).</li>
+ * <li>던진 삼지창 피해(2026-12-16, {@link #throwDamage}) = 8 + 던질 때의 공격력 보너스.</li>
+ * <li>{@code poseidon}(포세이돈, 값 = 물 감옥 초): 던진 삼지창이 화살의 피해·속도·중력·튕김·유도·빙결 등을 받고({@link Archery#onTridentThrown},
+ * 화살 복제는 제외) 맞힌 대상을 물 감옥 II로 만든다({@link com.mayhem.combat.WaterPrison}).</li>
  * </ul>
  */
 public final class Sailor {

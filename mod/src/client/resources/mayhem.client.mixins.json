@@ -10,6 +10,8 @@
 		"MinecraftAttackMixin",
 		"EntityTeamColorMixin",
 		"LavaFogMixin",
+		"HudWaterPrisonMixin",
+		"LevelExtractorStatusWindowMixin",
 		"LocalPlayerPostEffectsMixin",
 		"MinecraftGlowingMixin",
 		"EnchantmentScreenMixin",

@@ -47,7 +47,7 @@ public class AugmentGameTests {
 		// mayhem_test 네임스페이스는 GameTest 전용 증강(src/gametest/resources)
 		long count = AugmentRegistry.lookup(server).listElements()
 				.filter(h -> h.key().identifier().getNamespace().equals(Mayhem.MOD_ID)).count();
-		check(helper, count == 324, "expected 324 augments, got " + count);
+		check(helper, count == 325, "expected 325 augments, got " + count);
 		AugmentDefinition heart = AugmentRegistry.get(server, Mayhem.id("sturdy_heart")).orElse(null);
 		check(helper, heart != null && heart.tier() == AugmentTier.IRON && heart.icon().isPresent(),
 				"sturdy_heart should be iron with an icon");
@@ -89,7 +89,8 @@ public class AugmentGameTests {
 				.filter(h -> h.value().effects().stream().anyMatch(e -> e instanceof com.mayhem.augment.effect.PolymorphEffect))
 				.findFirst().orElseThrow().key().identifier();
 		AugmentService.giveAugment(player, polymorph, 1);
-		check(helper, AugmentService.data(player).owned().size() == 2 && AugmentService.data(player).stacks(polymorph) == 1,
+		// 새로 얻은 증강이 또 증강을 줄 수 있어(저주받은 보물 등) 2개 이상이다
+		check(helper, AugmentService.data(player).owned().size() >= 2 && AugmentService.data(player).stacks(polymorph) == 1,
 				"one-time effect works outside a running game " + AugmentService.data(player).owned());
 		var holder = server.getAdvancements().get(com.mayhem.augment.ModAdvancements.POLYMORPH);
 		check(helper, !player.getAdvancements().getOrStartProgress(holder).isDone(), "no advancement outside a running game");

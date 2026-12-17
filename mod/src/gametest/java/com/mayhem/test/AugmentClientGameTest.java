@@ -184,7 +184,39 @@ public class AugmentClientGameTest implements FabricClientGameTest {
 						.anyMatch(id -> id.getPath().startsWith("skill/" + cue + "_high_f"))), "cue applied: " + cue);
 			}
 			context.runOnClient(mc -> com.mayhem.client.fx.VisualCueManager.stop());
+			// 물 감옥: 효과가 걸려 있는 동안 물빛 막이 유지되고, 끝나면 사라진다
+			world.getServer().runCommand("effect give @a mayhem:water_prison 30 1");
+			context.waitTicks(15);
+			require(context.computeOnClient(mc -> mc.gameRenderer.getAppliedPostEffects().stream()
+					.anyMatch(id -> id.getPath().equals("skill/water_prison_high_f7"))), "water prison veil");
+			world.getServer().runCommand("effect clear @a mayhem:water_prison");
+			context.waitTicks(15);
+			require(context.computeOnClient(mc -> mc.gameRenderer.getAppliedPostEffects().stream()
+					.noneMatch(id -> id.getPath().startsWith("skill/water_prison"))), "veil ends with the effect");
 			context.runOnClient(mc -> ClientSettings.get().postEffectLevel = ClientSettings.PostEffectLevel.OFF);
+			// 내 동물 상태창은 조준선 근처일 때만 뜬다(전투 밖)
+			int pet = world.getServer().computeOnServer(s -> {
+				var p = s.getPlayerList().getPlayers().getFirst();
+				var wolf = net.minecraft.world.entity.EntityTypes.WOLF.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+				wolf.tame(p);
+				wolf.setNoAi(true);
+				var ahead = p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(-3)); // 앞은 시험용 돌벽
+				wolf.snapTo(ahead.x, p.getY(), ahead.z);
+				p.level().addFreshEntity(wolf);
+				return wolf.getId();
+			});
+			float yaw = context.computeOnClient(mc -> mc.player.getYRot());
+			context.waitTicks(30);
+			require(!context.computeOnClient(mc -> com.mayhem.client.StatusWindowClient.shows(pet)), "pet window hidden while looking away");
+			context.runOnClient(mc -> mc.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,
+					mc.level.getEntity(pet).getBoundingBox().getCenter()));
+			context.waitFor(mc -> com.mayhem.client.StatusWindowClient.shows(pet));
+			context.waitTick();
+			world.getServer().runOnServer(s -> s.overworld().getEntity(pet).discard());
+			context.runOnClient(mc -> {
+				mc.player.setXRot(0);
+				mc.player.setYRot(yaw);
+			});
 			// 7c) 스킬 월드 이펙트 엔티티가 클라이언트에 도착한다(모양은 확인 끝, 스크린샷 없음)
 			world.getServer().runOnServer(s -> {
 				var p = s.getPlayerList().getPlayers().getFirst();

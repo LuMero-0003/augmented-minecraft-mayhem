@@ -1,7 +1,8 @@
 {
   "tier": "iron",
   "tags": [
-    "summoner"
+    "summoner",
+    "blood"
   ],
   "icon": "mayhem:augment_icon/bat_scouts",
   "effects": [

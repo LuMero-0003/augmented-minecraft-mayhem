@@ -1,0 +1,14 @@
+{
+  "tier": "diamond",
+  "tags": [
+    "sailor"
+  ],
+  "icon": "mayhem:augment_icon/poseidon",
+  "effects": [
+    {
+      "type": "attribute",
+      "attribute": "mayhem:poseidon",
+      "amount": 3
+    }
+  ]
+}

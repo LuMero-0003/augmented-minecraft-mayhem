@@ -44,12 +44,12 @@ public class SkillFx extends Entity {
 	}
 
 	/** 서버: 이펙트를 띄운다. follow가 있으면 그 엔티티를 따라간다. */
-	public static void spawn(ServerLevel level, Vec3 at, String kind, float radius, int lifetime, Entity follow) {
-		spawn(level, at, kind, radius, lifetime, follow, 0F, 0F);
+	public static SkillFx spawn(ServerLevel level, Vec3 at, String kind, float radius, int lifetime, Entity follow) {
+		return spawn(level, at, kind, radius, lifetime, follow, 0F, 0F);
 	}
 
 	/** yRot·xRot은 생성 패킷으로 함께 가는 값: kind마다 쓰는 뜻이 다르다(산데비스탄 잔상 = 몸 방향·팔다리 흔들림 각도). */
-	public static void spawn(ServerLevel level, Vec3 at, String kind, float radius, int lifetime, Entity follow, float yRot, float xRot) {
+	public static SkillFx spawn(ServerLevel level, Vec3 at, String kind, float radius, int lifetime, Entity follow, float yRot, float xRot) {
 		SkillFx fx = new SkillFx(TYPE, level);
 		fx.setPos(at);
 		fx.setYRot(yRot);
@@ -59,6 +59,7 @@ public class SkillFx extends Entity {
 		fx.entityData.set(LIFETIME, lifetime);
 		fx.entityData.set(FOLLOW, follow == null ? -1 : follow.getId());
 		level.addFreshEntity(fx);
+		return fx;
 	}
 
 	/** 클라이언트 전용 미리보기(조준 범위 등): 서버에 없는 엔티티를 만든다. 레벨에 넣고 빼는 건 호출한 쪽이 한다. */
@@ -111,7 +112,9 @@ public class SkillFx extends Entity {
 			setPos(follow.position());
 		}
 		// 따라가던 대상이 사라지거나 죽으면 같이 끝난다(머리 위 아이콘 등)
-		if (!level().isClientSide() && entityData.get(FOLLOW) >= 0 && (follow == null || !follow.isAlive())) {
+		if (!level().isClientSide() && entityData.get(FOLLOW) >= 0 && (follow == null || !follow.isAlive()
+				|| com.mayhem.combat.WaterPrison.FX.equals(kind()) && follow instanceof net.minecraft.world.entity.LivingEntity living
+						&& !com.mayhem.combat.WaterPrison.active(living))) {
 			discard();
 			return;
 		}

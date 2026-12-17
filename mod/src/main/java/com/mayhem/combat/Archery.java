@@ -75,6 +75,8 @@ public final class Archery {
 	public static final double HOMING_ANGLE = Math.toRadians(20);
 	public static final double HOMING_RANGE = 64;
 	public static final double HOMING_TURN = 0.3;
+	/** 쏜 뒤 이 시간 안에 맞지 않으면 유도를 푼다(대상 둘레를 계속 도는 현상, 2026-12-17) */
+	public static final int HOMING_TICKS = 60;
 	/** 배틀로얄 튕김 각도 보정 범위 */
 	public static final double BOUNCE_AIM_RANGE = 24;
 
@@ -95,7 +97,13 @@ public final class Archery {
 	public static final AttachmentType<Boolean> HOMING_ARROW = AttachmentRegistry.<Boolean>builder()
 			.persistent(Codec.BOOL).buildAndRegister(Mayhem.id("arrow_homing"));
 
+	/** 포세이돈이 있을 때 던진 삼지창(서버 전용): 화살 효과와 물 감옥을 받는다 */
+	public static final AttachmentType<Boolean> POSEIDON_TRIDENT = AttachmentRegistry.<Boolean>builder()
+			.persistent(Codec.BOOL).buildAndRegister(Mayhem.id("poseidon_trident"));
+
 	private static final Map<AbstractArrow, Entity> TARGETS = new WeakHashMap<>();
+	/** 유도가 풀리는 서버 tick */
+	private static final Map<AbstractArrow, Integer> HOMING_UNTIL = new WeakHashMap<>();
 	/** 추가 화살을 만드는 동안 다시 처리하지 않게 막는다 */
 	private static boolean spawningExtras;
 
@@ -108,11 +116,14 @@ public final class Archery {
 	}
 
 	public static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(server -> steer());
+		ServerTickEvents.END_SERVER_TICK.register(server -> steer(server.getTickCount()));
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
 			if (damageTaken > 0 && source.getDirectEntity() instanceof AbstractArrow arrow
 					&& arrow.getOwner() instanceof ServerPlayer owner
-					&& (arrow instanceof ThrownTrident || appliesTo(owner, arrow.getWeaponItem()))) {
+					&& (arrow instanceof ThrownTrident ? arrowEffects(arrow) : appliesTo(owner, arrow.getWeaponItem()))) {
+				if (arrow instanceof ThrownTrident) {
+					WaterPrison.apply(entity, (int) Math.round(owner.getAttributeValue(com.mayhem.augment.ModAttributes.POSEIDON) * 20), 1, owner);
+				}
 				double seconds = owner.getAttributeValue(FREEZE);
 				if (seconds > 0) {
 					Frost.freeze(entity, (int) Math.round(seconds * 20), 0, owner);
@@ -122,6 +133,11 @@ public final class Archery {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
 				!(source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getOwner() instanceof ServerPlayer owner
 						&& owner.getAttributeValue(MOUNTED) > 0 && owner.getVehicle() == entity));
+	}
+
+	/** 화살 전용 효과를 받는 투사체인가: 화살은 항상, 던진 삼지창은 포세이돈이 있을 때 던진 것만 */
+	public static boolean arrowEffects(AbstractArrow arrow) {
+		return !(arrow instanceof ThrownTrident) || Boolean.TRUE.equals(arrow.getAttached(POSEIDON_TRIDENT));
 	}
 
 	/** 활이거나, 쇠뇌수(crossbow_archery)가 있을 때의 쇠뇌 */
@@ -188,11 +204,16 @@ public final class Archery {
 	}
 
 	/**
-	 * 던진 삼지창도 화살처럼 속도·중력·튕김·유도를 받는다(2026-12-16). 되돌아와야 하는 무기라 복제(3발·분열)는 하지 않는다.
+	 * 포세이돈이 있으면 던진 삼지창도 화살처럼 속도·중력·튕김·유도를 받는다(2026-12-17, 없으면 배율 1).
+	 * 되돌아와야 하는 무기라 복제(3발·분열)는 하지 않는다.
 	 *
 	 * @return 피해 배율(화살 피해·주몽·공중 사격). 삼지창은 화살 기본 피해를 쓰지 않아 wild/Sailor가 따로 곱한다.
 	 */
 	public static double onTridentThrown(ServerPlayer player, ThrownTrident trident) {
+		if (com.mayhem.augment.ModAttributes.value(player, com.mayhem.augment.ModAttributes.POSEIDON) <= 0) {
+			return 1;
+		}
+		trident.setAttached(POSEIDON_TRIDENT, true);
 		configure(player, trident);
 		home(player, List.of(trident));
 		double scale = 1 + player.getAttributeValue(DAMAGE) + (mounted(player) ? MOUNTED_BONUS : 0);
@@ -207,6 +228,7 @@ public final class Archery {
 			Entity target = findTarget(player, player.getEyePosition(), player.getLookAngle());
 			for (AbstractArrow each : arrows) {
 				each.setAttached(HOMING_ARROW, true);
+				HOMING_UNTIL.put(each, player.level().getServer().getTickCount() + HOMING_TICKS);
 				if (target != null) {
 					TARGETS.put(each, target);
 				}
@@ -308,7 +330,7 @@ public final class Archery {
 		arrow.needsSync = true;
 		level.playSound(null, at.x, at.y, at.z, SoundEvents.ARROW_HIT, SoundSource.NEUTRAL, 0.6F, 1.6F);
 		level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 6, 0.1, 0.1, 0.1, 0.05);
-		if (arrow.getAttached(HOMING_ARROW) != null && arrow.getOwner() instanceof ServerPlayer owner
+		if (homing(arrow, level.getServer().getTickCount()) && arrow.getOwner() instanceof ServerPlayer owner
 				&& (TARGETS.get(arrow) == null || !TARGETS.get(arrow).isAlive())) {
 			Entity target = findTarget(owner, at, reflected.normalize());
 			if (target != null) {
@@ -316,6 +338,10 @@ public final class Archery {
 			}
 		}
 		return true;
+	}
+
+	private static boolean homing(AbstractArrow arrow, int now) {
+		return arrow.getAttached(HOMING_ARROW) != null && now < HOMING_UNTIL.getOrDefault(arrow, 0);
 	}
 
 	/** 튕기는 화살은 쏜 사람(과 그가 탄 것)을 맞히지 않는다(양쪽 사이드, AbstractArrowMixin). */
@@ -356,7 +382,7 @@ public final class Archery {
 	}
 
 	/** 유도 화살을 매 tick 대상 쪽으로 꺾는다(속력 유지). */
-	private static void steer() {
+	private static void steer(int now) {
 		var iterator = TARGETS.entrySet().iterator();
 		while (iterator.hasNext()) {
 			var entry = iterator.next();
@@ -368,7 +394,7 @@ public final class Archery {
 				iterator.remove();
 				continue;
 			}
-			if (arrow.isRemoved() || target.isRemoved() || !target.isAlive() || arrow.getDeltaMovement().lengthSqr() < 0.01
+			if (!homing(arrow, now) || arrow.isRemoved() || target.isRemoved() || !target.isAlive() || arrow.getDeltaMovement().lengthSqr() < 0.01
 					|| arrow.level() != target.level()) {
 				iterator.remove();
 				continue;

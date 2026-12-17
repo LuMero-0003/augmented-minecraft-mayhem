@@ -20,6 +20,8 @@
 		"LivingEntityTimeAccessor",
 		"ServerLevelTimeWarpMixin",
 		"BeeAccessor",
+		"BatAccessor",
+		"WaterPrisonAirMixin",
 		"FarmlandScarecrowMixin",
 		"RabbitGardenMixin",
 		"VillagerDiscountMixin",

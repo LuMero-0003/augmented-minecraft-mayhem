@@ -66,6 +66,8 @@ public class SkillFxRenderer extends EntityRenderer<SkillFx, SkillFxRenderer.Sta
 		boolean ownView;
 		/** 따라가는 대상의 키(머리 위 아이콘 높이). */
 		float ownerHeight;
+		/** 따라가는 대상의 머리 중심(렌더 위치 기준, 물 감옥). */
+		Vec3 head = Vec3.ZERO;
 		/** 엔티티마다 다른 각도(치명타 별·불똥 방향). */
 		int seed;
 		/** 산데비스탄 잔상: 몸 방향(도)·팔다리 흔들림(도). 엔티티 yRot·xRot으로 온다. */
@@ -106,6 +108,12 @@ public class SkillFxRenderer extends EntityRenderer<SkillFx, SkillFxRenderer.Sta
 			Vec3 eye = owner.getEyePosition(partialTick);
 			state.look = look;
 			state.ownerHeight = owner.getBbHeight();
+			state.head = eye.subtract(state.x, state.y, state.z);
+			if (owner.getBbHeight() < owner.getBbWidth() * 1.8F) {
+				// 네발 동물은 머리가 몸통 앞에 있다
+				Vec3 front = new Vec3(look.x, 0, look.z).normalize().scale(owner.getBbWidth() * 0.6);
+				state.head = state.head.add(front);
+			}
 			state.mouth = eye.add(look.scale(0.5)).add(0, -0.2, 0).subtract(state.x, state.y, state.z);
 			Minecraft minecraft = Minecraft.getInstance();
 			state.ownView = owner == minecraft.getCameraEntity() && minecraft.options.getCameraType().isFirstPerson();

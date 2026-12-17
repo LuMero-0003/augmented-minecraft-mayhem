@@ -32,6 +32,8 @@ public final class VisualCueManager {
 	record CueSpec(String path, int frames, boolean intensity, Priority priority) {
 	}
 
+	private static final String WATER_PRISON = "water_prison";
+
 	private static final Map<String, CueSpec> CUES = Map.ofEntries(
 			Map.entry("dash", new CueSpec("skill/dash", 8, false, Priority.IMPACT)),
 			Map.entry("shockwave", new CueSpec("skill/shockwave", 14, false, Priority.IMPACT)),
@@ -48,12 +50,13 @@ public final class VisualCueManager {
 			Map.entry("sandevistan", new CueSpec("skill/sandevistan", 8, true, Priority.BUFF)),
 			Map.entry("sandevistan_start", new CueSpec("skill/sandevistan_start", 10, false, Priority.IMPACT)),
 			Map.entry("sandevistan_end", new CueSpec("skill/sandevistan_end", 10, false, Priority.IMPACT)),
+			Map.entry(WATER_PRISON, new CueSpec("skill/water_prison", 8, true, Priority.BUFF)),
 			Map.entry("ink", new CueSpec("skill/ink", 16, false, Priority.IMPACT)));
 
 	private static final class Running {
 		final String base;
 		final CueSpec spec;
-		final int duration;
+		int duration;
 		int age;
 
 		Running(String base, CueSpec spec, int duration) {
@@ -108,11 +111,32 @@ public final class VisualCueManager {
 		RUNNING.add(new Running(spec.path() + "_" + level().suffix() + "_f", spec, ticks));
 	}
 
+	/** 상태 효과처럼 남은 시간이 바뀌는 연출: 켜져 있으면 처음부터 다시 켜지 않고 끝나는 시각만 맞춘다. */
+	private static void hold(String cue, int remaining) {
+		CueSpec spec = CUES.get(cue);
+		for (Running r : RUNNING) {
+			if (r.spec == spec) {
+				r.duration = remaining > 0 ? r.age + remaining : Math.min(r.duration, r.age + 10);
+				return;
+			}
+		}
+		if (remaining > 0) {
+			play(cue, remaining);
+		}
+	}
+
+	private static void holdWaterPrison() {
+		var player = net.minecraft.client.Minecraft.getInstance().player;
+		var effect = player == null ? null : player.getEffect(com.mayhem.combat.WaterPrison.EFFECT);
+		hold(WATER_PRISON, effect == null ? 0 : effect.isInfiniteDuration() ? 200 : effect.getDuration());
+	}
+
 	public static void stop() {
 		RUNNING.clear();
 	}
 
 	public static void tick() {
+		holdWaterPrison();
 		RUNNING.removeIf(r -> ++r.age >= r.duration);
 	}
 

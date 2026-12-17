@@ -152,7 +152,8 @@ public final class Voidwalker {
 
 	/** AbstractArrowMixin: 화살이 블록·대상에 맞았을 때 */
 	public static void onArrowHit(AbstractArrow arrow, Vec3 at) {
-		if (!(arrow.getOwner() instanceof ServerPlayer player) || ModAttributes.value(player, ModAttributes.BLACK_HOLE_ARROW) <= 0) {
+		if (!(arrow.getOwner() instanceof ServerPlayer player) || ModAttributes.value(player, ModAttributes.BLACK_HOLE_ARROW) <= 0
+				|| !com.mayhem.combat.Archery.arrowEffects(arrow)) {
 			return;
 		}
 		int now = player.level().getServer().getTickCount();

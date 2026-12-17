@@ -223,6 +223,8 @@ public final class ModAttributes {
 	public static final Holder<Attribute> TRIDENT_CHARGE = synced("trident_charge", 0.9);
 	/** 돌아오는 삼지창도 피해(항해사 5단계) */
 	public static final Holder<Attribute> TRIDENT_RETURN = server("trident_return", 1);
+	/** 포세이돈(2026-12-17): 던진 삼지창에 화살 효과 적용 + 맞힌 대상에게 물 감옥 II(값 = 초) */
+	public static final Holder<Attribute> POSEIDON = server("poseidon", 60);
 	/** 실전 단조(gear/BattleForging) */
 	public static final Holder<Attribute> BATTLE_FORGING = server("battle_forging", 1);
 	// 분쇄자(combat/Crusher)

@@ -136,6 +136,10 @@ public final class DamageCredit {
 			// 냉기술사 2: 내가 건 빙결 피해는 내 피해(처치 포함)
 			attacker = Frost.freezeOwner(target);
 			kind = Kind.AUGMENT;
+		} else if (source.is(DamageTypeTags.IS_DROWNING) && WaterPrison.owner(target) != null) {
+			// 물 감옥으로 익사시키면 건 플레이어의 피해(처치 포함)
+			attacker = WaterPrison.owner(target);
+			kind = Kind.AUGMENT;
 		}
 		if (attacker == null || attacker == target) {
 			return;

@@ -18,7 +18,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
 
 /**
- * 상태창(2026-12-14): 바닐라가 공격력을 클라이언트에 보내지 않으므로 서버가 10 tick마다 근처 생명체의 공격력을 보낸다.
+ * 상태창(2026-12-14): 바닐라가 공격력을 클라이언트에 보내지 않으므로 서버가 근처 생명체의 공격력을 바뀐 경우에만 보낸다.
+ * 상태창! 보유자는 10 tick, 나머지(자기 동물만)는 20 tick마다, 플레이어마다 다른 tick에 확인한다(2026-12-17, 서버 부하 분산).
  * 상태창! 증강이 있으면 {@link #RANGE}칸 안 전부, 없어도 자기 소환수·길들인 동물({@link #PET_RANGE}칸)은 보낸다
  * (주인에게만 보이는 동물 상태창, 클라이언트 StatusWindowClient).
  */
@@ -33,8 +34,11 @@ public final class StatusAttack {
 	public static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(StatusAttackPayload.TYPE, StatusAttackPayload.CODEC);
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
-			if (server.getTickCount() % 10 == 0) {
-				server.getPlayerList().getPlayers().forEach(StatusAttack::send);
+			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+				boolean window = ModAttributes.value(player, ModAttributes.STATUS_WINDOW) > 0;
+				if ((server.getTickCount() + player.getId()) % (window ? 10 : 20) == 0) {
+					send(player, window);
+				}
 			}
 		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> LAST_SENT.remove(handler.player.getUUID()));
@@ -49,26 +53,21 @@ public final class StatusAttack {
 		return companion != null && player.getUUID().equals(companion.owner());
 	}
 
-	private static void send(ServerPlayer player) {
-		boolean window = ModAttributes.value(player, ModAttributes.STATUS_WINDOW) > 0;
-		double radius = window ? Math.max(RANGE, PET_RANGE) : PET_RANGE;
+	private static void send(ServerPlayer player, boolean window) {
 		List<Integer> ids = new ArrayList<>();
 		List<Float> attack = new ArrayList<>();
 		List<Integer> pets = new ArrayList<>();
 		if (!player.isSpectator()) {
-			for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(radius),
-					e -> e != player && e.isAlive() && !(e instanceof ArmorStand))) {
+			for (LivingEntity entity : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(PET_RANGE),
+					e -> e != player && e.isAlive() && !(e instanceof ArmorStand)
+							&& (window && e.distanceToSqr(player) <= RANGE * RANGE || ownedBy(e, player)))) {
 				if (ids.size() >= StatusAttackPayload.MAX) {
 					break;
-				}
-				boolean pet = ownedBy(entity, player);
-				if (!pet && (!window || entity.distanceTo(player) > RANGE)) {
-					continue;
 				}
 				ids.add(entity.getId());
 				attack.add(entity.getAttribute(Attributes.ATTACK_DAMAGE) == null ? 0F
 						: (float) entity.getAttributeValue(Attributes.ATTACK_DAMAGE));
-				if (pet) {
+				if (ownedBy(entity, player)) {
 					pets.add(entity.getId());
 				}
 			}
