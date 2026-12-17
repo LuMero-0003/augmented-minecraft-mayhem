@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="clr-namespace:Mayhem.Launcher.Ui;assembly=Mayhem.Launcher.Ui"
         Title="Mayhem 서버 런처" Width="1100" Height="740" MinWidth="880" MinHeight="560"
-        WindowStartupLocation="CenterScreen" Closing="OnClosing">
+        WindowStartupLocation="CenterScreen" Closing="OnClosing"
+        Icon="pack://application:,,,/Mayhem.Launcher.Server;component/Images/icon_server.png">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="64"/>

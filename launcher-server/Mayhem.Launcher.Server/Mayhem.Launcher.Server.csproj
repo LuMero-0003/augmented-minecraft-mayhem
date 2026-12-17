@@ -11,7 +11,11 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <ApplicationIcon>..\..\shared\dotnet\Mayhem.Launcher.Ui\Images\icon.ico</ApplicationIcon>
+    <ApplicationIcon>Images\icon_server.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\icon_server.png" />
+  </ItemGroup>
 
 </Project>
